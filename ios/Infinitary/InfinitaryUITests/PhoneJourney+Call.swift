@@ -207,16 +207,23 @@ extension PhoneJourney {
     }
 
     /// A computer from before calls, and one that only lets this phone read, offer no call; a computer that takes changes
-    /// again offers it again. Each says it has answered by a line or control of its own, since a phone that is still
-    /// reaching offers no call either.
+    /// again offers it again. A phone that is still redialing offers no call either, so each step first waits for what only
+    /// that computer's own welcome brings: Send turning on for words in the box, and the line for a phone that only reads.
     private func callNotOffered() async throws {
         _ = try await home("carried-older-home")
         XCTAssertTrue(callStart.waitForAbsence(timeout: 20), "A computer from before calls offers none")
-        XCTAssertEqual(waitForPhonePredicate(NSPredicate(format: "enabled == true"), object: app.buttons["add-photos"], timeout: 20), .completed, app.debugDescription)
+        let input = app.textFields["message-box"], send = app.buttons["send-message"], words = "Hi"
+        focusForPhoneTyping(input, in: app); input.typeText(words)
+        XCTAssertEqual(waitForPhonePredicate(NSPredicate { _, _ in send.exists && send.isEnabled }, object: nil, timeout: 20), .completed, app.debugDescription)
+        // Call takes Send's place in an empty box, so Send standing there with nothing to send shows no call is offered.
+        input.typeText(String(repeating: XCUIKeyboardKey.delete.rawValue, count: words.count))
+        XCTAssertEqual(waitForPhonePredicate(NSPredicate { _, _ in send.exists && !send.isEnabled }, object: nil, timeout: 10), .completed, "A computer from before calls offers none once it takes changes")
         XCTAssertFalse(callStart.exists, "A computer from before calls offers none once it takes changes")
+        try await dismissKeyboardForProbe()
         _ = try await home("read-only")
-        XCTAssertTrue(app.staticTexts["connection-refusal"].waitForPresence(timeout: 20), app.debugDescription)
-        XCTAssertTrue(callStart.waitForAbsence(timeout: 10), "Reading only, the phone offers no call")
+        let reading = "Your first mate still hears your messages. Buttons come back once Infinitary on this phone is updated."
+        XCTAssertEqual(waitForPhonePredicate(NSPredicate { _, _ in self.app.staticTexts[reading].exists }, object: nil, timeout: 20), .completed, app.debugDescription)
+        XCTAssertFalse(callStart.exists, "Reading only, the phone offers no call")
         picture("call-read-only")
         _ = try await home("within-floor")
         callIsOffered()
