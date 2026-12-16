@@ -72,6 +72,8 @@ const INPUTS = [
   "tests/helpers/phoneCarried.ts",
   // INF-7521's plan, parts 2 and 3: the sent-rows part's pictures and pastes, and the gate on each picture's read.
   "tests/helpers/phoneSentRows.ts",
+  // The call part's stand-in voice and the live voice model its computer has picked.
+  "tests/helpers/phoneCall.ts", "tests/helpers/liveVoiceHome.ts", "src/core/call/grokVoiceStandIn.ts",
   // INF-2820 piece 2: the project-filter part's three projects.
   "tests/helpers/phoneProjectFilter.ts",
   // INF-7399: the new cards "N new" walks and the switch that refuses their sightings.

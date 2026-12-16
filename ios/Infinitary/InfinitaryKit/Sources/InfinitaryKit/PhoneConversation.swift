@@ -68,6 +68,8 @@ public struct PhoneConversationRound: Decodable, Identifiable, Sendable, Equatab
     public let sent: PhoneSentPictures?
     public let files: [PhoneSentFile]
     public let words: String?
+    /// Said on a call with the first mate, not typed (docs/live-voice.md).
+    public let spoken: Bool
 
     /// The captain's words as the phone shows them: what they typed, never a file's preview the first mate read.
     public var shown: String { words ?? you }
@@ -77,7 +79,7 @@ public struct PhoneConversationRound: Decodable, Identifiable, Sendable, Equatab
         return files.first?.shownName ?? PhoneMessages.phoneComposerPictureOnly()
     }
 
-    private enum Keys: String, CodingKey { case id, at, kind, you, label, card, reply, answer, through, takenBack, replaces, sent, files, words }
+    private enum Keys: String, CodingKey { case id, at, kind, you, label, card, reply, answer, through, takenBack, replaces, sent, files, words, spoken }
 
     public init(from decoder: Decoder) throws {
         let keys = try decoder.container(keyedBy: Keys.self)
@@ -98,6 +100,7 @@ public struct PhoneConversationRound: Decodable, Identifiable, Sendable, Equatab
         sent = (try? keys.decodeIfPresent(PhoneSentPictures.self, forKey: .sent)).flatMap { $0 }
         files = (try? keys.decodeIfPresent([PhoneSentFile].self, forKey: .files)).flatMap { $0 } ?? []
         words = try keys.decodeIfPresent(String.self, forKey: .words)
+        spoken = keys.contains(.spoken)
     }
 
     /// A message the phone holds before the computer read it: the last turn's.
@@ -105,7 +108,7 @@ public struct PhoneConversationRound: Decodable, Identifiable, Sendable, Equatab
         self.id = id; at = 0; kind = .message; you = round.you; card = nil
         reply = round.reply.map(Reply.init); answer = nil; through = false; typedAsMessage = false
         takenBack = round.takenBack == true; replaces = nil; askId = round.askId; sentAt = round.sentAt
-        sent = nil; files = round.files ?? []; words = round.words
+        sent = nil; files = round.files ?? []; words = round.words; spoken = round.spoken == true
     }
 
     /// The same round with what the last turn holds of it: the reply line, which a live reply reaches first, the id and
@@ -163,6 +166,13 @@ public enum PhoneConversation {
         guard let read else { return now.previous == nil ? 1 : 2 }
         if now.you == read.you && now.previous?.you == read.previous?.you { return 0 }
         return now.previous?.you == read.you ? 1 : 2
+    }
+
+    /// Whether `now` holds a message that `before` did not. Ids tell the same words sent again apart; a message shown
+    /// before the computer took it gains its id without being a new one.
+    static func opened(after before: PhoneLastTurn?, _ now: PhoneLastTurn) -> Bool {
+        if let old = before?.askId, let new = now.askId { return old != new }
+        return sentSince(before, now) > 0
     }
 
     /// The strip's rounds, newest first (INF-6337's plan, by the rule of the Mac's `stripRounds`): the page's order,

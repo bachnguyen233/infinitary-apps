@@ -266,6 +266,26 @@ import XCTest
         XCTAssertEqual(differing(held, try pixels(late)), 0, "The rings stand where they stood")
     }
 
+    /// The approved call plan's "it should feel like a phone call with the first mate", and the desktop's own rule for its
+    /// character: it listens while a call is on, its ember burns while its turn runs, and both end with their cause.
+    func testOnACallTheFirstMateListensAndItsTurnLightsTheEmber() {
+        CharacterCues.greetingPending = false
+        let motion = CharacterMotion()
+        var time = 0.0
+        func run(onCall: Bool, busy: Bool) -> CharacterPose {
+            for _ in 0..<240 { time += 1 / 60; _ = motion.advance(to: time, state: .of(onCall: onCall, busy: busy)) }
+            return motion.advance(to: time, state: .of(onCall: onCall, busy: busy))
+        }
+        let quiet = run(onCall: true, busy: false)
+        XCTAssertEqual(quiet.mode, .listening); XCTAssertEqual(quiet.heat, 0, accuracy: 0.01)
+        let answering = run(onCall: true, busy: true)
+        XCTAssertEqual(answering.mode, .listening, "A turn on a call never spins the first mate")
+        XCTAssertEqual(answering.heat, 1, accuracy: 0.01)
+        let after = run(onCall: false, busy: true)
+        XCTAssertEqual(after.mode, .working, "A turn still running when the call ends shows as work"); XCTAssertEqual(after.heat, 1, accuracy: 0.01)
+        XCTAssertNotEqual(run(onCall: false, busy: false).mode, .listening)
+    }
+
     private func pixels(_ pose: CharacterPose) throws -> [UInt8] {
         let cache = CharacterPainter.Cache()
         let renderer = ImageRenderer(content: Canvas { context, _ in

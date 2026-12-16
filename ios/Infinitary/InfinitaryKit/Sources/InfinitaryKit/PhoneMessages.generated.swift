@@ -3256,6 +3256,24 @@ public enum PhoneMessages {
     public static func `phoneAskedReplied`() -> String { PhoneWords.format("phoneAskedReplied", []) }
     public static func `phoneAskedRepliedOn`(`card`: String) -> String { PhoneWords.format("phoneAskedRepliedOn", [`card`]) }
     public static func `phoneAskedSaid`() -> String { PhoneWords.format("phoneAskedSaid", []) }
+    public static func `phoneCallAgain`() -> String { PhoneWords.format("phoneCallAgain", []) }
+    public static func `phoneCallBusy`() -> String { PhoneWords.format("phoneCallBusy", []) }
+    public static func `phoneCallConnecting`() -> String { PhoneWords.format("phoneCallConnecting", []) }
+    public static func `phoneCallControls`() -> String { PhoneWords.format("phoneCallControls", []) }
+    public static func `phoneCallDropped`() -> String { PhoneWords.format("phoneCallDropped", []) }
+    public static func `phoneCallEnd`() -> String { PhoneWords.format("phoneCallEnd", []) }
+    public static func `phoneCallLeft`() -> String { PhoneWords.format("phoneCallLeft", []) }
+    public static func `phoneCallLevel`() -> String { PhoneWords.format("phoneCallLevel", []) }
+    public static func `phoneCallMicrophoneOff`() -> String { PhoneWords.format("phoneCallMicrophoneOff", []) }
+    public static func `phoneCallMute`() -> String { PhoneWords.format("phoneCallMute", []) }
+    public static func `phoneCallMuted`() -> String { PhoneWords.format("phoneCallMuted", []) }
+    public static func `phoneCallNoModel`(`computer`: String) -> String { PhoneWords.format("phoneCallNoModel", [`computer`]) }
+    public static func `phoneCallNotStarted`() -> String { PhoneWords.format("phoneCallNotStarted", []) }
+    public static func `phoneCallOpenSettings`() -> String { PhoneWords.format("phoneCallOpenSettings", []) }
+    public static func `phoneCallPlaceholder`() -> String { PhoneWords.format("phoneCallPlaceholder", []) }
+    public static func `phoneCallSpoken`() -> String { PhoneWords.format("phoneCallSpoken", []) }
+    public static func `phoneCallStart`() -> String { PhoneWords.format("phoneCallStart", []) }
+    public static func `phoneCallUnavailable`(`computer`: String) -> String { PhoneWords.format("phoneCallUnavailable", [`computer`]) }
     public static func `phoneCardBrowser`() -> String { PhoneWords.format("phoneCardBrowser", []) }
     public static func `phoneCardFileMismatch`() -> String { PhoneWords.format("phoneCardFileMismatch", []) }
     public static func `phoneCardFileProgress`(`received`: String, `total`: String) -> String { PhoneWords.format("phoneCardFileProgress", [`received`, `total`]) }
@@ -3471,6 +3489,7 @@ public enum PhoneMessages {
     public static func `phonePromptCamera`() -> String { PhoneWords.format("phonePromptCamera", []) }
     public static func `phonePromptFaceId`() -> String { PhoneWords.format("phonePromptFaceId", []) }
     public static func `phonePromptLocalNetwork`() -> String { PhoneWords.format("phonePromptLocalNetwork", []) }
+    public static func `phonePromptMicrophone`() -> String { PhoneWords.format("phonePromptMicrophone", []) }
     public static func `phonePromptPhotosAdd`() -> String { PhoneWords.format("phonePromptPhotosAdd", []) }
     public static func `phonePushAskLine`(`computer`: String, `device`: String) -> String { PhoneWords.format("phonePushAskLine", [`computer`, `device`]) }
     public static func `phonePushAskLineGoogle`(`computer`: String, `device`: String) -> String { PhoneWords.format("phonePushAskLineGoogle", [`computer`, `device`]) }
@@ -11167,6 +11186,24 @@ extension PhoneWords {
         "phoneAskedReplied": [],
         "phoneAskedRepliedOn": ["card"],
         "phoneAskedSaid": [],
+        "phoneCallAgain": [],
+        "phoneCallBusy": [],
+        "phoneCallConnecting": [],
+        "phoneCallControls": [],
+        "phoneCallDropped": [],
+        "phoneCallEnd": [],
+        "phoneCallLeft": [],
+        "phoneCallLevel": [],
+        "phoneCallMicrophoneOff": [],
+        "phoneCallMute": [],
+        "phoneCallMuted": [],
+        "phoneCallNoModel": ["computer"],
+        "phoneCallNotStarted": [],
+        "phoneCallOpenSettings": [],
+        "phoneCallPlaceholder": [],
+        "phoneCallSpoken": [],
+        "phoneCallStart": [],
+        "phoneCallUnavailable": ["computer"],
         "phoneCardBrowser": [],
         "phoneCardFileMismatch": [],
         "phoneCardFileProgress": ["received", "total"],
@@ -11382,6 +11419,7 @@ extension PhoneWords {
         "phonePromptCamera": [],
         "phonePromptFaceId": [],
         "phonePromptLocalNetwork": [],
+        "phonePromptMicrophone": [],
         "phonePromptPhotosAdd": [],
         "phonePushAskLine": ["computer", "device"],
         "phonePushAskLineGoogle": ["computer", "device"],

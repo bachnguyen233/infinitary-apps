@@ -2,11 +2,17 @@ import InfinitaryKit
 import Synchronization
 import SwiftUI
 
-/// INF-209's native three-state first mate, moving as the Mac's character does (INF-589 item 18).
+/// INF-209's native first mate, moving as the Mac's character does (INF-589 item 18).
 /// The conversation owner supplies its real state. Every number below is the Mac character's own, from
 /// src/renderer/src/character (Firstmate.tsx, machine.ts, face.ts, replies.ts and glow.ts), so the two stay the same.
 struct PhoneCharacter: View {
-    enum State: String, CaseIterable { case idle, listening, working }
+    /// `answering` listens with its turn running: a call holds the listening pose while the ember burns, as on the desktop.
+    enum State: String, CaseIterable {
+        case idle, listening, working, answering
+        static func of(onCall: Bool, busy: Bool) -> Self { onCall ? (busy ? .answering : .listening) : busy ? .working : .idle }
+        var listens: Bool { self == .listening || self == .answering }
+        var busy: Bool { self == .working || self == .answering }
+    }
     var state: State = .idle
     /// The first mate shortening its conversation: the cinch over working (CharacterCinch).
     var fold = CharacterFold()
@@ -157,8 +163,8 @@ struct CharacterPose: Sendable {
     /// Reduce Motion's still: the state's targets settled, eyes open and on the state's own look.
     /// A shortening shows its tight pose, with no ring throw, glint or motes.
     static func still(_ state: PhoneCharacter.State, folding: Bool = false, at time: Double) -> Self {
-        let mode: CharacterMachine.Mode = state == .listening ? .listening : state == .working ? .working : .idle
-        var pose = Self(mode: mode, cur: .of(mode), heat: state == .working ? 1 : 0, milliseconds: time * 1000)
+        let mode: CharacterMachine.Mode = state.listens ? .listening : state.busy ? .working : .idle
+        var pose = Self(mode: mode, cur: .of(mode), heat: state.busy ? 1 : 0, milliseconds: time * 1000)
         pose.still = true
         pose.cinch = CharacterCinch.still(folding)
         pose.cinchGate = mode == .working ? 1 : 0
@@ -282,7 +288,7 @@ final class CharacterMotion: @unchecked Sendable {
         cinch?.update(time, fold)
         guard var machine else { return pose }
         // Inputs first, then the request: a nod asked for as a turn starts is held for that turn's end.
-        machine.setInputs(listening: state == .listening, busy: state == .working, now: time)
+        machine.setInputs(listening: state.listens, busy: state.busy, now: time)
         for (emote, variant) in requests { machine.request(emote, now: time, variant: variant) }
         requests.removeAll(keepingCapacity: true)
         let (mode, et) = machine.update(now: time)
@@ -294,7 +300,7 @@ final class CharacterMotion: @unchecked Sendable {
         pose.variant = machine.variant
         pose.flicker = flickerBoost * CharacterFlicker.envelope(time - flickerAt)
         pose.cur = pose.cur.eased(toward: .of(mode), by: min(dt * 4, 1))
-        pose.heat += ((state == .working ? 1 : 0) - pose.heat) * min(dt * 3, 1)
+        pose.heat += ((state.busy ? 1 : 0) - pose.heat) * min(dt * 3, 1)
         pose.still = false
         pose.cinch = cinch?.frame(time)
         pose.cinchGate += ((mode == .working ? 1 : 0) - pose.cinchGate) * min(dt * 3, 1)

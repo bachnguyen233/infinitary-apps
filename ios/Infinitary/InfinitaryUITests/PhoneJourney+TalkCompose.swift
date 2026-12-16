@@ -342,11 +342,11 @@ extension PhoneJourney {
     /// turned into a box: a card round draws the card's name beside the answer at the row's trailing edge, as the Mac
     /// does, so the row's first 24 points stay the first mate's logo column; the answer keeps up to 55% of the row, the
     /// staged `card_mark` the captain approved. The row spans the message box's column, which starts where the Photos
-    /// button's frame does and ends where Send's does, so the row is read from them, not from an accessibility container,
+    /// button's frame does and ends where Send's or Call's does, so the row is read from them, not from an accessibility container,
     /// whose frame is only its children's. Data: the strip's card round as drawn. Resources: this part's simulator.
     @discardableResult
     private func verifyCardRowPlaces(name: XCUIElement, answer: XCUIElement) -> CGRect {
-        let start = app.buttons["add-photos"].frame.minX, end = app.buttons["send-message"].frame.maxX
+        let start = app.buttons["add-photos"].frame.minX, end = phoneMessageBoxEnd(app).frame.maxX
         let named = name.frame, said = answer.frame
         let line = CGRect(x: start, y: named.minY, width: end - start, height: named.height)
         XCTAssertGreaterThanOrEqual(named.minX, line.minX + 24, "The card's name stays out of the logo column: \(named) in \(line)")

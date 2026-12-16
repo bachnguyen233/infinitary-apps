@@ -41,7 +41,7 @@ struct PhoneCrewScene: View {
                                               home: CGPoint(x: roster.homeX, y: roster.height / 2),
                                               size: geometry.size, generation: roster.generation, scale: scale)
             ScrollView([.horizontal, .vertical]) {
-                PhoneSceneControls(roster: roster, crew: renderer.crew, state: session.firstmateBusy ? .working : .idle, observed: session.firstmateObserved,
+                PhoneSceneControls(roster: roster, crew: renderer.crew, state: .of(onCall: session.call.on, busy: session.firstmateBusy), observed: session.firstmateObserved,
                                    offset: viewport.offset, scale: viewport.scale, preview: $preview, computerPreview: $computerPreview,
                                    previewComputer: $previewComputer, selection: selectedCrew, magnifying: pinching)
                     .frame(width: viewport.content.width, height: viewport.content.height)
@@ -68,7 +68,7 @@ struct PhoneCrewScene: View {
             // INF-3462, the captain's "never clipped": the scroller takes touch in the middle space only, and Home draws
             // the scene under everything else across its whole window (`PhoneSceneBackdrop`), lined up with this frame.
             .anchorPreference(key: PhoneSceneBackdrop.Key.self, value: .bounds) { stage in
-                PhoneSceneBackdrop(stage: stage, renderer: renderer, roster: roster, state: session.firstmateBusy ? .working : .idle,
+                PhoneSceneBackdrop(stage: stage, renderer: renderer, roster: roster, state: .of(onCall: session.call.on, busy: session.firstmateBusy),
                                    fold: CharacterFold(folding: session.firstmateFolding, starts: session.firstmateFoldStarts), still: still,
                                    running: !still && preview == nil, offset: viewport.offset, scale: viewport.scale, selection: selectedCrew,
                                    bracketed: preview.map { ($0.id, previewComputer ?? roster.groupID($0)) },

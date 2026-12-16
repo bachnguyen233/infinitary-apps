@@ -2,4 +2,5 @@
 "NSCameraUsageDescription" = "Infinitary は、このスマートフォンをコンピューターに接続するために、コンピューターの「デバイス」で開いたコードを読み取ります。また、返信に添付する写真を撮影します。";
 "NSFaceIDUsageDescription" = "Infinitary は、このデバイスから許可するシークレットの使用のたびに Face ID を求めます。";
 "NSLocalNetworkUsageDescription" = "Infinitary は、ネットワーク上でコンピューターを見つけてそのカードとアクティビティを読み込みます。また、アドレスで接続するときに、リモートログインがオンのコンピューターをここに一覧表示します。";
+"NSMicrophoneUsageDescription" = "一等航海士との通話中、Infinitary はあなたが話した内容をコンピュータに送り、そこからあなたが選んだライブ音声モデルに送ります。";
 "NSPhotoLibraryAddUsageDescription" = "カードのファイルの画像やビデオを、選んだときに Infinitary が写真に保存します。";

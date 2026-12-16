@@ -577,7 +577,8 @@ struct AddressJoin: Equatable {
             connection?.noteUsage(.opened)
             if let pushes { Task { await pushes.opened() } }
         }
-        else { nearby.stop(); keepThroughBackgroundTime() }
+        // Infinitary plays no sound in the background, so iOS would suspend a call with it: the call ends as the app leaves.
+        else { nearby.stop(); connection?.call.left(); keepThroughBackgroundTime() }
     }
 
     /// INF-1528: a short trip away keeps the connection, so the app comes back in reach. It stays open for the

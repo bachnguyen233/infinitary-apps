@@ -35,6 +35,10 @@ public enum PhoneContract {
     public static let messagesWhileReading = "messages-while-reading"
     public static let homeUpdate = "home-update"
     public static let homeUpdateFolded = 17
+    public static let liveVoiceCalls = "live-voice-calls"
+    public static let callLive = "inf:call:live"
+    public static let callAudioInRate = 16000
+    public static let callAudioOutRate = 24000
     public static let takeBackMessage = "take-back-message"
     public static let ownThemesWorked = "own-themes-worked"
     public static let crewGrouping = "crew-grouping"
@@ -167,6 +171,11 @@ public enum PhoneRequest: String, Sendable {
     case devicesPush = "inf:devices:push"
     case devicesPhoneTailscale = "inf:devices:phone-tailscale"
     case takeBack = "inf:conversation:take-back"
+    case liveVoice = "inf:settings:live-voice"
+    case callStart = "inf:call:start"
+    case callAudio = "inf:call:audio"
+    case callCard = "inf:call:card"
+    case callEnd = "inf:call:end"
     case crewGrouping = "inf:settings:crew-grouping:get"
     case ownThemes = "inf:settings:own-themes:get"
     case sentPicture = "inf:pictures:sent"
@@ -176,7 +185,7 @@ public enum PhoneRequest: String, Sendable {
     case reportPreview = "inf:settings:sharing:report-preview"
     case report = "inf:settings:sharing:report"
     public var changes: Bool {
-        switch self { case .converse, .run, .pin, .steer, .interrupt, .secretEnroll, .secretDecide, .secretKeep, .secretBring, .signIn, .signInReturn, .signInCancel, .integrationRemove, .keepClient, .integrationCheck, .automationApply, .automationState, .automationPauseAll, .automationSave, .projectConfigure, .runbookSet, .homeUpdateInstall, .homeUpdateLater, .devicesPush, .takeBack, .viewAnswer, .devicesAddedAddressAdd, .report: true; default: false }
+        switch self { case .converse, .run, .pin, .steer, .interrupt, .secretEnroll, .secretDecide, .secretKeep, .secretBring, .signIn, .signInReturn, .signInCancel, .integrationRemove, .keepClient, .integrationCheck, .automationApply, .automationState, .automationPauseAll, .automationSave, .projectConfigure, .runbookSet, .homeUpdateInstall, .homeUpdateLater, .devicesPush, .takeBack, .callStart, .callAudio, .callCard, .callEnd, .viewAnswer, .devicesAddedAddressAdd, .report: true; default: false }
     }
 }
 

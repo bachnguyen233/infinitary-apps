@@ -158,19 +158,24 @@ extension TextFieldStyle where Self == PhoneFieldStyle {
 /// elsewhere it is the app's field fill and hairline.
 private struct PhoneInputSurface: ViewModifier {
     let floating: Bool
+    /// The accent edge of a box with a call on.
+    let lit: Bool
     private let shape = RoundedRectangle(cornerRadius: 22, style: .continuous)
     @ViewBuilder func body(content: Content) -> some View {
         if #available(iOS 26, *) {
-            if floating { content.glassEffect(.regular, in: ConcentricRectangle(corners: .concentric(minimum: 22), isUniform: true)) } else { plain(content) }
+            if floating {
+                let glass = ConcentricRectangle(corners: .concentric(minimum: 22), isUniform: true)
+                content.glassEffect(.regular, in: glass).overlay { if lit { glass.stroke(PhoneTheme.accent.opacity(0.5)) } }
+            } else { plain(content) }
         } else { plain(content) }
     }
     private func plain(_ content: Content) -> some View {
-        content.background(PhoneTheme.panel, in: shape).overlay { shape.strokeBorder(PhoneTheme.line) }
+        content.background(PhoneTheme.panel, in: shape).overlay { shape.strokeBorder(lit ? PhoneTheme.accent.opacity(0.5) : PhoneTheme.line) }
     }
 }
 
 extension View {
-    func phoneInput(floating: Bool = false) -> some View { modifier(PhoneInputSurface(floating: floating)) }
+    func phoneInput(floating: Bool = false, lit: Bool = false) -> some View { modifier(PhoneInputSurface(floating: floating, lit: lit)) }
 }
 
 extension SensoryFeedback {

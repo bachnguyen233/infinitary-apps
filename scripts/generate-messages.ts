@@ -105,6 +105,7 @@ export const PHONE_INFO_PLIST_MESSAGES: Readonly<Record<string, string>> = {
   NSCameraUsageDescription: "phonePromptCamera",
   NSFaceIDUsageDescription: "phonePromptFaceId",
   NSLocalNetworkUsageDescription: "phonePromptLocalNetwork",
+  NSMicrophoneUsageDescription: "phonePromptMicrophone",
   // INF-7850 part 2: Share on an opened card file can save a picture or video to Photos, which asks with these words.
   NSPhotoLibraryAddUsageDescription: "phonePromptPhotosAdd",
 };

@@ -306,11 +306,14 @@ private struct PhoneConversationRoundView: View {
                             .fixedSize().accessibilityIdentifier("conversation-reverted")
                     }
                     if !rowsOnly {
-                        Text(words).font(PhoneFont.callout).strikethrough(round.takenBack)
-                            .foregroundStyle(round.takenBack ? PhoneTheme.muted : PhoneTheme.text).textSelection(.enabled)
+                        HStack(alignment: .firstTextBaseline, spacing: 6) {
+                            if round.spoken { PhoneSpokenMark() }
+                            Text(words).font(PhoneFont.callout).strikethrough(round.takenBack)
+                                .foregroundStyle(round.takenBack ? PhoneTheme.muted : PhoneTheme.text).textSelection(.enabled)
+                                .accessibilityIdentifier("conversation-you")
+                        }
                             .padding(.vertical, 6).padding(.horizontal, 12)
                             .background(PhoneTheme.text.opacity(round.takenBack ? 0.04 : 0.1), in: PhoneConversationBubble())
-                            .accessibilityIdentifier("conversation-you")
                     }
                 }
                 PhoneSentRows(sent: round.sent, files: round.files)

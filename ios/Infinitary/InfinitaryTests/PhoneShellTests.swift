@@ -4,7 +4,7 @@ import XCTest
 @testable import Infinitary
 @testable import InfinitaryKit
 
-/// INF-209: native three-state drawing, and the Mac-authored Activity key/age presentation.
+/// INF-209: native drawing of each state, and the Mac-authored Activity key/age presentation.
 /// Uses the disposable test home and simulator; no account, camera or signing operation.
 @MainActor final class PhoneShellTests: XCTestCase {
     func testCardFoldsThePanelOnlyBelowItsDockedReadingWidth() {
@@ -23,7 +23,7 @@ import XCTest
         XCTAssertNil(PhoneLayout.readingWidth("full"))
     }
 
-    func testNativeCharacterHasThreeDistinctReducedMotionPoses() throws {
+    func testNativeCharacterHasADistinctReducedMotionPosePerState() throws {
         var drawings = Set<Data>()
         for state in PhoneCharacter.State.allCases {
             for theme in [ColorScheme.light, .dark] {
@@ -39,7 +39,7 @@ import XCTest
             }
         }
         XCTAssertEqual(drawings.count, PhoneCharacter.State.allCases.count * 2,
-                       "Idle, listening and working must draw differently in each appearance")
+                       "Every state must draw differently in each appearance")
     }
 
     /// INF-589 item 1: the system draws the launch screen before any Swift runs, so its color must be the void the app opens onto.

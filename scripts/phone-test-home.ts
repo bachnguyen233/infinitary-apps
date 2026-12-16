@@ -8,6 +8,8 @@ const argument = process.argv[2];
 if (!argument) throw new Error("Pass an output JSON file outside the working copy");
 // --settings starts the computer on the Settings pages' data (tests/helpers/phoneSettings.ts).
 const settings = process.argv.slice(3).includes("--settings");
+// --call starts it with a live voice model picked (tests/helpers/phoneCall.ts).
+const call = process.argv.slice(3).includes("--call");
 const output = resolve(argument);
 if (output === REPO_ROOT || output.startsWith(REPO_ROOT + "/"))
   throw new Error("The test home's private control file must stay outside the working copy");
@@ -26,7 +28,7 @@ const runner = await openModuleRunner();
 const { startPhoneHome } = await runner.import<typeof import("../tests/helpers/phoneHome")>(
   join(REPO_ROOT, "tests/helpers/phoneHome.ts"),
 );
-const fixture = await startPhoneHome(root, undefined, { settings });
+const fixture = await startPhoneHome(root, undefined, { settings, call });
 writeFileSync(output, JSON.stringify({ url: fixture.url, root }) + "\n", { mode: 0o600 });
 console.log("The disposable phone test home is ready.");
 let closing = false;

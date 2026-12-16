@@ -371,12 +371,17 @@ extension PhoneJourney {
     XCTAssertTrue(add.waitForPresence(timeout: 10)); XCTAssertTrue(add.isEnabled); tapOnPhone(add)
 }
 
+/// The control the message box ends with: Send, or Call while there is nothing to send (docs/live-voice.md).
+@MainActor func phoneMessageBoxEnd(_ app: XCUIApplication) -> XCUIElement {
+    app.buttons.matching(NSPredicate(format: "identifier IN %@", ["send-message", "call-start"])).firstMatch
+}
+
 /// INF-230: the actual footer contains every visible row and does not overlap the keyboard; INF-1062: it sits in Home's
 /// own column with no bar under it.
 @MainActor func verifyPhoneComposerBounds(app: XCUIApplication) {
     let footer = app.otherElements["phone-composer"].firstMatch
     XCTAssertTrue(footer.waitForPresence(timeout: 10))
-    let controls = [app.textFields["message-box"], app.buttons["add-photos"], app.buttons["send-message"],
+    let controls = [app.textFields["message-box"], app.buttons["add-photos"], phoneMessageBoxEnd(app),
                     app.buttons["photo-chip"], app.staticTexts["last-turn-you"],
                     app.descendants(matching: .any).matching(identifier: "last-turn-reply").firstMatch,
                     app.staticTexts["connection-refusal"], app.staticTexts["message-problem"]]
@@ -442,7 +447,7 @@ extension PhoneJourney {
 /// INF-589 item 15: the reading column, read from the message box on Home, where it is (INF-1062).
 @MainActor func phoneReadingColumn(app: XCUIApplication) -> ClosedRange<CGFloat> {
     let left = phoneAccessibilityBounds(app.buttons["add-photos"].frame).minX
-    let right = phoneAccessibilityBounds(app.buttons["send-message"].frame).maxX
+    let right = phoneAccessibilityBounds(phoneMessageBoxEnd(app).frame).maxX
     return left...right
 }
 

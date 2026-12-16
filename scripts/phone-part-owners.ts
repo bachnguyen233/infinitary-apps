@@ -412,6 +412,15 @@ const GROUPS: { parts: readonly string[]; files: readonly string[] }[] = [
     "ios/Infinitary/CardRuntime/textSize.ts",
     "ios/Infinitary/InfinitaryApp/PhoneTextSize.swift",
   ] },
+  // A call with the first mate: its sound, its controls and the stand-in voice the test home opens for it.
+  { parts: ["call"], files: [
+    "ios/Infinitary/InfinitaryApp/PhoneCallSound.swift",
+    "ios/Infinitary/InfinitaryApp/PhoneCallViews.swift",
+    "ios/Infinitary/InfinitaryKit/Sources/InfinitaryKit/PhoneCall.swift",
+    "tests/helpers/phoneCall.ts",
+    "tests/helpers/liveVoiceHome.ts",
+    "src/core/call/grokVoiceStandIn.ts",
+  ] },
   { parts: family("settings"), files: ["scripts/generate-phone-settings.ts"] },
   // The test home's appearance commands sit with its settings seeds: the panels part turns the music on, and the
   // join-read part saves and removes an own theme (INF-7024).
