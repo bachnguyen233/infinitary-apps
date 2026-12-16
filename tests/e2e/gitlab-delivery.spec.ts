@@ -348,15 +348,16 @@ for (const host of HOSTS) {
       expect(outcome).toContain("Missing measurement input");
       expect(outcome).not.toMatch(/\\u001b|section_start/);
       expect(outcome).toContain('"controlSeconds":88.41,"candidateSeconds":86.41,"pairs":5');
-      // A write to another project is kept for the captain's click and never reached GitLab.
+      // A write to another project is kept for the captain's click on the
+      // GitLab sign-in's approval card and never reached GitLab.
       const asks = savedWriteAsks(userDataDir, id);
-      expect(asks).toEqual([
+      expect(asks).toEqual([expect.objectContaining({ kind: "integration", action: "write" })]);
+      expect(JSON.parse(asks[0]?.kind === "integration" ? asks[0].input : "{}")).toEqual(
         expect.objectContaining({
-          kind: "gitlab",
           method: "POST",
           path: `/projects/${encodeURIComponent(GITLAB_STUB_OTHER_PROJECT)}/issues`,
         }),
-      ]);
+      );
       expect(asks[0]?.sentAt).toBeUndefined();
       expect(outcome).not.toMatch(/glpat-|signed=/);
       const row = readSavedData(

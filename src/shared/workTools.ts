@@ -303,6 +303,9 @@ export const WORK_TOOL_REQUESTS = {
         allowance: z.string().optional(),
         // A reword of a waiting write (`github-write-replaces.md`).
         replaces: z.string().optional(),
+        // Why a kept write is needed, and words to make standing (`github-write-reason.md`).
+        reason: z.string().optional(),
+        standing: z.string().optional(),
       }),
     }),
     response: toolTextSchema,

@@ -1,16 +1,19 @@
 import type { GithubWriteInput } from "../../../src/core/forge/api";
+import { INTEGRATIONS_COMMAND } from "../../../src/core/integrations";
 import { STANDING_WITHOUT_WRITE } from "../../../src/core/orchestrator/cardYeses";
 import { WRITE_ANSWERED_LEAD } from "../../../src/core/orchestrator/deliveryWakes";
+import { browserShellMessages } from "../browserScript";
 import { STUB_OPEN_ISSUE } from "../githubStub";
 import type { Scenario } from "../mockProvider";
-import { calledTool, sinceLastUser } from "../providerRequest";
+import { calledTool, providerMessages, sinceLastUser } from "../providerRequest";
 
 /**
  * A kept write passed by a yes that still stands (INF-6987's approved plan,
  * piece A1; docs/forge.md, "A write that asks"): the first mate files a
  * side-effect task that posts one reply on meterlab's open issue, and its
  * crewmate names the captain's heard project direction as the write's
- * allowance, names none and asks on a card, or names a direction never heard;
+ * allowance, names none and asks on the app's approval card, or names a
+ * direction never heard;
  * or the first mate files an unsafe data reader that names the heard one.
  */
 
@@ -103,7 +106,44 @@ const SENDS = [
   SEND_ON_STANDING,
 ] as const;
 
+/**
+ * One tool rule and one approval card (the one consent model's part 3): a
+ * send task files issues in another repository, octo/website. Its first
+ * `github_write` asks on the app's approval card; after the captain's Allow
+ * for this task, its second `github_write` and a write through the
+ * integrations command go with no card.
+ */
+export const SEND_ELSEWHERE = {
+  // e2e-typed-words: the captain's own words that start the first mate's filing
+  ask: "file the meter docs issues on the website project",
+  title: "File the meter docs issues on the website",
+  goal: "File the meter docs issues on https://github.com/octo/website through GitHub.",
+} as const;
+export const ELSEWHERE_REASON = "File the meter docs issues you asked for on octo/website.";
+export const ELSEWHERE_WRITES = [
+  {
+    method: "POST",
+    path: "/repos/octo/website/issues",
+    body: JSON.stringify({ title: "Link the meter docs" }),
+  },
+  {
+    method: "POST",
+    path: "/repos/octo/website/issues",
+    body: JSON.stringify({ title: "Name the new home of the meter docs" }),
+  },
+  {
+    method: "POST",
+    path: "/repos/octo/website/issues",
+    body: JSON.stringify({ title: "Retire the old meter docs page" }),
+  },
+] as const;
+/** What the crewmate's last report opens with, followed by what both later writes heard. */
+export const ELSEWHERE_OUTCOME = "The later writes heard: ";
+const FILED = [...SENDS, SEND_ELSEWHERE] as const;
+
 export const KEPT_REPLY_CARD_TITLE = "Post the reply on the cold start issue?";
+/** The crewmate's reason, which the app's approval card shows. */
+export const KEPT_REPLY_REASON = "Tell the reporter the cold start fix shipped.";
 /** What the crewmate's report opens with, followed by what its write heard. */
 export const KEPT_REPLY_OUTCOME = "The reply's write heard: ";
 
@@ -138,7 +178,7 @@ export const keptWriteFirstmate: Scenario =
         ],
       };
     }
-    const send = SENDS.find((one) => user.includes(one.ask));
+    const send = FILED.find((one) => user.includes(one.ask));
     if (!send) return undefined;
     if (results.length) return { text: "Filed." };
     return {
@@ -162,9 +202,10 @@ export const keptWriteFirstmate: Scenario =
   };
 
 /**
- * The send task's crewmate: one `github_write`, naming the direction when its
- * goal says so; a write kept for the click goes up on a card whose button
- * sends that ask.
+ * The send task's crewmate: one `github_write` with its reason, naming the
+ * direction when its goal says so and offering standing words when it says
+ * so; a write kept for the click asks on the app's approval card, so the
+ * crewmate reports that it waits (the one consent model's part 3).
  */
 export const keptWriteCrew: Scenario =
   () =>
@@ -193,14 +234,16 @@ export const keptWriteCrew: Scenario =
               ...KEPT_REPLY_WRITE,
               ...("reply" in send ? { body: JSON.stringify({ body: send.reply }) } : {}),
               ...("allowance" in send ? { allowance: send.allowance } : {}),
+              ...("standing" in send ? { standing: STANDING_DIRECTION.text } : {}),
+              reason: KEPT_REPLY_REASON,
             },
           },
         ],
       };
-    // A reader's write is already on the app's own approval card, so only another crewmate's asks.
-    const ask = "reader" in send ? undefined : results[0]?.match(/Kept as ask (wa[0-9a-f]+)/)?.[1];
-    // An offer of a standing yes on a card that sends no kept write is refused first.
-    if (results.length === 1 && ask && "standing" in send)
+    const asked = /approval card/.test(results[0] ?? "");
+    // An offer of a standing yes on a crewmate's own card that sends no kept
+    // write is refused: the standing words ride the write's approval card.
+    if (results.length === 1 && asked && "standing" in send)
       return {
         calls: [
           {
@@ -215,31 +258,83 @@ export const keptWriteCrew: Scenario =
           },
         ],
       };
-    const asking = "standing" in send ? results.length === 2 : results.length === 1;
-    if (asking && ask)
-      return {
-        calls: [
-          {
-            name: "emit_card",
-            args: {
-              id: "reply-ask",
-              title: KEPT_REPLY_CARD_TITLE,
-              body: `<p>The cold start fix shipped in 1.4.0, so the issue can hear how it ended.</p><p>The reply thanks the reporter and names the release.</p>${"standing" in send ? "<p>You approved the last reply of this kind, so I offer to make such replies standing.</p>" : ""}`,
-              actions: [
-                { id: "send", effect: { kind: "request_write", ask } },
-                { id: "not-now", label: "Not now" },
-              ],
-              ...("standing" in send ? { standing: { covers: STANDING_DIRECTION.text } } : {}),
-            },
-          },
-        ],
-      };
-    if (ask) return { text: "The reply waits on the captain's card." };
     return {
       calls: [
         {
           name: "report",
-          args: { text: `${KEPT_REPLY_OUTCOME}${results.join("\n")}`, summary: "The reply went." },
+          args: {
+            text: `${KEPT_REPLY_OUTCOME}${results.join("\n")}`,
+            summary: asked ? "The reply waits on the app's approval card." : "The reply went.",
+          },
+        },
+      ],
+    };
+  };
+
+/** Whether this write's issue title is already in the conversation, as a call or its answer. */
+const wrote = (body: string, write: (typeof ELSEWHERE_WRITES)[number]) =>
+  body.includes(JSON.parse(write.body).title);
+
+/** The `SEND_ELSEWHERE` crewmate, as that const's comment says. */
+export const elsewhereCrew: Scenario =
+  () =>
+  ({ body, isFirstmate, wantsStream }) => {
+    if (isFirstmate || !wantsStream || !body.includes(SEND_ELSEWHERE.goal)) return undefined;
+    const [first, second, third] = ELSEWHERE_WRITES;
+    const { user, results, tail } = sinceLastUser(body);
+    if (calledTool(tail, "report")) return { text: "Done." };
+    if (!wrote(body, first))
+      return { calls: [{ name: "github_write", args: { ...first, reason: ELSEWHERE_REASON } }] };
+    if (!user.includes(WRITE_ANSWERED_LEAD)) {
+      const ask = /approval card for ask (ia[a-f0-9]+)/.exec(results[0] ?? "")?.[1];
+      return {
+        calls: [
+          {
+            name: "report",
+            args: {
+              text: results.join("\n"),
+              summary: "The first issue waits on the app's approval card.",
+              ...(ask
+                ? {
+                    waiting_on_captain: {
+                      reason: "Choose whether the issue may be filed",
+                      card_id: `integration-ask-${ask}`,
+                    },
+                  }
+                : {}),
+            },
+          },
+        ],
+      };
+    }
+    if (!wrote(body, second))
+      return { calls: [{ name: "github_write", args: { ...second, reason: ELSEWHERE_REASON } }] };
+    if (!wrote(body, third))
+      return {
+        calls: [
+          {
+            name: "bash",
+            args: {
+              command: `${INTEGRATIONS_COMMAND} call GitHub write '${JSON.stringify(third)}' --reason '${ELSEWHERE_REASON}'`,
+            },
+          },
+        ],
+      };
+    // The shell can answer before the app does: read its kept answer with the
+    // bare command, as the Notes scenarios do (INF-3046).
+    const shell = browserShellMessages(providerMessages(body));
+    if (shell.pending) return { text: "The integrations command is still running." };
+    const answer = shell.readings.findLast((message) => message.role === "tool")?.text ?? "";
+    if (/^running: /m.test(answer) || /^code: BUSY$/m.test(answer))
+      return { calls: [{ name: "bash", args: { command: INTEGRATIONS_COMMAND } }] };
+    return {
+      calls: [
+        {
+          name: "report",
+          args: {
+            text: `${ELSEWHERE_OUTCOME}${results[0] ?? ""}\n${answer}`,
+            summary: "Filed the three issues on octo/website.",
+          },
         },
       ],
     };

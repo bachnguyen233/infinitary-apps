@@ -3,7 +3,7 @@
   "integrationsAheadExact": "El mismo tipo de solicitud a {path}",
   "integrationsAheadExample": "La solicitud de ejemplo",
   "integrationsAheadNeeds": "El trabajo necesita",
-  "integrationsAheadNote": "Tu sí cubre las líneas marcadas hasta que se cierre esta tarea. Todo lo demás sigue preguntando.",
+  "integrationsAheadNote": "Tu sí cubre las líneas marcadas para esta tarea y cualquier tarea que retome su trabajo. Todo lo demás sigue preguntando.",
   "integrationsAheadTitle": "¿Permitir que esta tarea use {place}?",
   "integrationsAskAddOrChange": "Añadir o cambiar {path}",
   "integrationsAskAlways": "Permitir siempre",

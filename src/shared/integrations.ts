@@ -569,6 +569,24 @@ export const integrationPlacesViewSchema = z
           .strict(),
       )
       .max(1024),
+    /**
+     * Each project whose directions heard from the captain can let a
+     * crewmate's outside write go when it names one, and `everywhere` for
+     * those said for every project, with how many (INF-8232 part 3). Absent
+     * from a home without them (`integration-places-directions.md`).
+     */
+    directions: z
+      .array(
+        z
+          .object({
+            scope: z.string().min(1).max(64),
+            name: z.string().max(1024),
+            count: z.number().int().positive(),
+          })
+          .strict(),
+      )
+      .max(1024)
+      .optional(),
   })
   .strict();
 export type IntegrationPlacesView = z.infer<typeof integrationPlacesViewSchema>;
@@ -1284,7 +1302,7 @@ export function integrationApprovalsButtonLines(
       : [
           {
             choice: "task" as const,
-            words: `The same, and later calls for ${covers} run without asking until the task closes.`,
+            words: `The same, and later calls for ${covers} run without asking for this task and any task that takes over its work.`,
           },
         ]),
     {

@@ -3,7 +3,7 @@
   "integrationsAheadExact": "The same kind of request to {path}",
   "integrationsAheadExample": "The example request",
   "integrationsAheadNeeds": "The job needs",
-  "integrationsAheadNote": "Your yes covers the ticked lines until this task closes. Anything else still asks.",
+  "integrationsAheadNote": "Your yes covers the ticked lines for this task and any task that takes over its work. Anything else still asks.",
   "integrationsAheadTitle": "Allow this task to use {place}?",
   "integrationsAskAddOrChange": "Add or change {path}",
   "integrationsAskAlways": "Always allow",

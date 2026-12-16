@@ -94,7 +94,12 @@ export const forgeSignin: Scenario =
       const project = "/repos/octo/meterlab";
       const runs = `${project}/actions/runs?branch=main&event=workflow_dispatch`;
       if (!results.length) {
-        return call("github_write", { method: "POST", path: "/user/keys", body: "{}" });
+        return call("github_write", {
+          method: "POST",
+          path: "/user/keys",
+          body: "{}",
+          reason: "Add the deploy key this task needs.",
+        });
       }
       if (results.length === 1) {
         return call("github_write", {

@@ -98,7 +98,7 @@ export function alreadyAllowedWords(allowed: AlreadyAllowed, reader: AllowedRead
   const close =
     reader === "reviewer"
       ? "Access or a step an entry covers is not a finding; access or a step none covers still needs the captain's consent on a card."
-      : "Where an ask of yours falls inside an entry, it is that consent: do not ask again; for a write github_write would keep, name the entry's card as its allowance. A browser handoff and anything no entry names still ask. Only the captain's words take an entry back.";
+      : "Where an ask of yours falls inside an entry, it is that consent: do not ask again; for a write github_write would keep, name the entry's card as its allowance, except a yes the action gate kept, which lets only its own call run, once. A browser handoff and anything no entry names still ask. Only the captain's words take an entry back.";
   return [
     `${ALREADY_ALLOWED_HEADING}, as the app recorded it from the captain's own words and clicks${reader === "reviewer" ? " on this change" : " on this task"}:`,
     ...lines,

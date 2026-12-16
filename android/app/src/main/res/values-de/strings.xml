@@ -2483,7 +2483,7 @@
     <string name="integrationsAheadExact">Dieselbe Art von Anfrage an %1$s</string>
     <string name="integrationsAheadExample">Die Beispielanfrage</string>
     <string name="integrationsAheadNeeds">Die Aufgabe braucht</string>
-    <string name="integrationsAheadNote">Dein Ja gilt für die angehakten Zeilen, bis diese Aufgabe endet. Alles andere fragt weiterhin.</string>
+    <string name="integrationsAheadNote">Dein Ja gilt für die angehakten Zeilen für diese Aufgabe und jede Aufgabe, die ihre Arbeit übernimmt. Alles andere fragt weiterhin.</string>
     <string name="integrationsAheadTitle">Dieser Aufgabe erlauben, %1$s zu verwenden?</string>
     <string name="integrationsAskAddOrChange">%1$s hinzufügen oder ändern</string>
     <string name="integrationsAskAlways">Immer erlauben</string>
@@ -6401,6 +6401,15 @@
     <string name="settingsIntegrationsConnectionsTitle">Verbindungen</string>
     <string name="settingsIntegrationsCopying">Wird kopiert ...</string>
     <string name="settingsIntegrationsData">Daten</string>
+    <plurals name="settingsIntegrationsDirectionYesCount">
+        <item quantity="one">%1$s Vorgabe</item>
+        <item quantity="other">%1$s Vorgaben</item>
+    </plurals>
+    <string name="settingsIntegrationsDirectionYesEverywhere">Für jedes Projekt</string>
+    <string name="settingsIntegrationsDirectionYesOpen">Anzeigen</string>
+    <string name="settingsIntegrationsDirectionYesProject">Für %1$s</string>
+    <string name="settingsIntegrationsDirectionYeses">Durch deine Vorgaben erlaubt</string>
+    <string name="settingsIntegrationsDirectionYesesNote">Ein Schreibvorgang eines Crewmitglieds läuft ohne Rückfrage, wenn es eine Vorgabe nennt, deren Worte ihn abdecken.</string>
     <plurals name="settingsIntegrationsHomeLine">
         <item quantity="one">Der Computer des ersten Offiziers. Dein erster Offizier und deine Crew auf jedem Computer erreichen %2$s über diese Anmeldung.</item>
         <item quantity="other">Der Computer des ersten Offiziers. Dein erster Offizier und deine Crew auf jedem Computer erreichen %2$s über diese Anmeldungen.</item>
@@ -6433,7 +6442,7 @@
     <string name="settingsIntegrationsStarting">Wird gestartet ...</string>
     <string name="settingsIntegrationsTaskYes">%1$s: %2$s</string>
     <string name="settingsIntegrationsTaskYeses">Für offene Aufgaben erlaubt</string>
-    <string name="settingsIntegrationsTaskYesesNote">Jede gilt, bis ihre Aufgabe geschlossen wird.</string>
+    <string name="settingsIntegrationsTaskYesesNote">Jede gilt, solange ihre Aufgabe offen ist, und geht auf eine Aufgabe über, die ihre Arbeit übernimmt.</string>
     <string name="settingsIntegrationsThroughCli">über GitHub CLI</string>
     <string name="settingsIntegrationsTitle">Integrationen</string>
     <string name="settingsIntegrationsUnreachable">nicht erreichbar</string>

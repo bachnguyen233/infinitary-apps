@@ -78,7 +78,7 @@ describe("the card for rows asked ahead (INF-7339 piece 3)", () => {
     // One shared reason is said once, above the lines.
     expect(card.body?.split(asks[0]?.reason ?? "-")).toHaveLength(2);
     expect(card.body).toContain(
-      "Your yes covers the ticked lines until this task closes. Anything else still asks.",
+      "Your yes covers the ticked lines for this task and any task that takes over its work. Anything else still asks.",
     );
     expect(card.actions.map((action) => [action.label, action.default === true])).toEqual([
       [INTEGRATION_APPROVAL_WORDS.deny, false],

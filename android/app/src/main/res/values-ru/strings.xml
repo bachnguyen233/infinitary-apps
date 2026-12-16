@@ -2653,7 +2653,7 @@
     <string name="integrationsAheadExact">Такой же запрос по адресу %1$s</string>
     <string name="integrationsAheadExample">Пример запроса</string>
     <string name="integrationsAheadNeeds">Для задания нужно</string>
-    <string name="integrationsAheadNote">Ваше согласие распространяется на отмеченные строки, пока эта задача не закроется. Всё остальное по-прежнему требует разрешения.</string>
+    <string name="integrationsAheadNote">Ваше согласие распространяется на отмеченные строки для этой задачи и любой задачи, которая продолжит её работу. Всё остальное по-прежнему требует разрешения.</string>
     <string name="integrationsAheadTitle">Разрешить этой задаче использовать %1$s?</string>
     <string name="integrationsAskAddOrChange">Добавить или изменить %1$s</string>
     <string name="integrationsAskAlways">Разрешать всегда</string>
@@ -6841,6 +6841,17 @@
     <string name="settingsIntegrationsConnectionsTitle">Подключения</string>
     <string name="settingsIntegrationsCopying">Копирование…</string>
     <string name="settingsIntegrationsData">Данные</string>
+    <plurals name="settingsIntegrationsDirectionYesCount">
+        <item quantity="one">%1$s указание</item>
+        <item quantity="few">%1$s указания</item>
+        <item quantity="many">%1$s указаний</item>
+        <item quantity="other">%1$s указания</item>
+    </plurals>
+    <string name="settingsIntegrationsDirectionYesEverywhere">Для всех проектов</string>
+    <string name="settingsIntegrationsDirectionYesOpen">Показать</string>
+    <string name="settingsIntegrationsDirectionYesProject">Для %1$s</string>
+    <string name="settingsIntegrationsDirectionYeses">Разрешено вашими указаниями</string>
+    <string name="settingsIntegrationsDirectionYesesNote">Запись члена экипажа выполняется без вопроса, когда он называет указание, слова которого её покрывают.</string>
     <plurals name="settingsIntegrationsHomeLine">
         <item quantity="one">Компьютер старпома. Старпом и экипаж на каждом компьютере попадают в %2$s через этот вход.</item>
         <item quantity="few">Компьютер старпома. Старпом и экипаж на каждом компьютере попадают в %2$s через эти входы.</item>
@@ -6875,7 +6886,7 @@
     <string name="settingsIntegrationsStarting">Запуск…</string>
     <string name="settingsIntegrationsTaskYes">%1$s: %2$s</string>
     <string name="settingsIntegrationsTaskYeses">Разрешено для открытых задач</string>
-    <string name="settingsIntegrationsTaskYesesNote">Каждое разрешение действует, пока его задача не закроется.</string>
+    <string name="settingsIntegrationsTaskYesesNote">Каждое действует, пока его задача открыта, и переходит к задаче, которая продолжит её работу.</string>
     <string name="settingsIntegrationsThroughCli">через GitHub CLI</string>
     <string name="settingsIntegrationsTitle">Интеграции</string>
     <string name="settingsIntegrationsUnreachable">не удалось связаться</string>

@@ -150,7 +150,7 @@ export function standingRefusal(
  * writer's own bounds and checks, or undefined: the click approves exactly
  * the words the card showed, so none are trimmed or cut afterwards.
  */
-function coversRefusal(covers: string): string | undefined {
+export function coversRefusal(covers: string): string | undefined {
   // i18n-exempt: refusals served to the crewmate, never shown to a person
   if (!covers.trim())
     return "standing needs covers, the project direction's words in the captain's voice.";

@@ -72,6 +72,7 @@ export const auditBodySchema = z.discriminatedUnion("name", [
       "captain-once",
       "captain-task",
       "captain-always",
+      "words",
       "none",
     ]),
     outcome: z.enum(["ran", "refused", "unknown", "asked"]),

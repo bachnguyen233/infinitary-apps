@@ -546,7 +546,7 @@ describe("a crewmate's asks folded into one waiting card (INF-2993 piece 2)", ()
     expect(
       still(integrationAheadCard([{ ...ask(1), ahead: { signature: "s", request: 1 } }], task)),
     ).toBe(
-      `Your yes covers the ticked lines until this task closes. Anything else still asks. ${screened}`,
+      `Your yes covers the ticked lines for this task and any task that takes over its work. Anything else still asks. ${screened}`,
     );
   });
 

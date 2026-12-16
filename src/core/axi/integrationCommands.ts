@@ -175,7 +175,7 @@ const COMMANDS: Record<string, AxiCommand<IntegrationsConnection>> = {
   "ask-ahead": {
     usage: AHEAD_USAGE,
     description:
-      "Ask the captain once for the calls a job needs, before making them: each row an integration, an action, an example input in the action's own shape and a reason. Nothing runs; the app raises one card per integration, and its Allow for this task covers each ticked row's calls until the task closes.",
+      "Ask the captain once for the calls a job needs, before making them: each row an integration, an action, an example input in the action's own shape and a reason. Nothing runs; the app raises one card per integration, and its Allow for this task covers each ticked row's calls for this task and any task that takes over its work.",
     run: async (args: AxiArguments, connection) => {
       const [raw, extra] = args.positional;
       if (extra !== undefined)

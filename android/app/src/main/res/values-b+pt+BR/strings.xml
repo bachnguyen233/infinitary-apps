@@ -2568,7 +2568,7 @@
     <string name="integrationsAheadExact">O mesmo tipo de solicitação a %1$s</string>
     <string name="integrationsAheadExample">A solicitação de exemplo</string>
     <string name="integrationsAheadNeeds">O trabalho precisa de</string>
-    <string name="integrationsAheadNote">Seu sim cobre as linhas marcadas até esta tarefa ser fechada. Todo o resto continua perguntando.</string>
+    <string name="integrationsAheadNote">Seu sim cobre as linhas marcadas para esta tarefa e qualquer tarefa que assuma o trabalho dela. Todo o resto continua perguntando.</string>
     <string name="integrationsAheadTitle">Permitir que esta tarefa use %1$s?</string>
     <string name="integrationsAskAddOrChange">Adicionar ou alterar %1$s</string>
     <string name="integrationsAskAlways">Sempre permitir</string>
@@ -6621,6 +6621,16 @@
     <string name="settingsIntegrationsConnectionsTitle">Conexões</string>
     <string name="settingsIntegrationsCopying">Copiando...</string>
     <string name="settingsIntegrationsData">Dados</string>
+    <plurals name="settingsIntegrationsDirectionYesCount">
+        <item quantity="one">%1$s diretriz</item>
+        <item quantity="many">%1$s diretrizes</item>
+        <item quantity="other">%1$s diretrizes</item>
+    </plurals>
+    <string name="settingsIntegrationsDirectionYesEverywhere">Para todos os projetos</string>
+    <string name="settingsIntegrationsDirectionYesOpen">Mostrar</string>
+    <string name="settingsIntegrationsDirectionYesProject">Para %1$s</string>
+    <string name="settingsIntegrationsDirectionYeses">Permitido pelas suas diretrizes</string>
+    <string name="settingsIntegrationsDirectionYesesNote">Uma escrita de um tripulante é feita sem perguntar quando ele cita uma diretriz cujas palavras a cobrem.</string>
     <plurals name="settingsIntegrationsHomeLine">
         <item quantity="one">O computador do imediato. Seu imediato e sua tripulação em todos os computadores chegam ao %2$s por este login.</item>
         <item quantity="many">O computador do imediato. Seu imediato e sua tripulação em todos os computadores chegam a %2$s por estes logins.</item>
@@ -6654,7 +6664,7 @@
     <string name="settingsIntegrationsStarting">Iniciando...</string>
     <string name="settingsIntegrationsTaskYes">%1$s: %2$s</string>
     <string name="settingsIntegrationsTaskYeses">Permitido para tarefas abertas</string>
-    <string name="settingsIntegrationsTaskYesesNote">Cada uma dura até a tarefa dela ser fechada.</string>
+    <string name="settingsIntegrationsTaskYesesNote">Cada uma dura enquanto a tarefa dela está aberta e passa para uma tarefa que assuma o trabalho dela.</string>
     <string name="settingsIntegrationsThroughCli">pelo GitHub CLI</string>
     <string name="settingsIntegrationsTitle">Integrações</string>
     <string name="settingsIntegrationsUnreachable">não foi possível contatar</string>

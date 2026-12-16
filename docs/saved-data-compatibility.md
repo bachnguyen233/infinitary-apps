@@ -920,6 +920,8 @@ A task's `integrationAllowances` may also carry an optional `reason`, the crewma
 Its `card` names the approval card the person clicked, which several rows of a grouped or asked-ahead card share, and an optional `ask` names the row; an allowance kept before names the row in `card` alone, and an older build ignores `ask`.
 A task's delivery facts may carry `integrationDeclines`, one connection and action per entry the person turned down a crewmate's ask of, and a refused write ask's outcome may carry `declined`; a decision model never screens a declined connection and action on that task, a close drops the list, and an older build ignores both.
 An ask kept before `always` keeps the whole action's Always allow its card showed; an older build ignores the field, so its card for a removal kept by this build offers Always allow for the whole action, as every card there does.
+A task's close keeps its `integrationAllowances` on the record, so a task that takes over or retries its work reads them (`docs/integrations.md`, "The rules"); this build never lets the closed task's own calls run inside them, and an older build, which dropped them at the close, reads a list that is no longer empty only on a closed task, whose calls it already refuses.
+An integration ask kept for a `github_write` may carry `standing`, words its one-row card offers to keep as a project direction (`docs/forge.md`, "A write that asks"); an older build ignores the field and draws the card without Yes, and make it standing.
 
 ## Read a resource's fixed description
 

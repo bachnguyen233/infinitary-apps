@@ -4403,6 +4403,26 @@
       <string>%1$ld действия</string>
     </dict>
   </dict>
+  <key>settingsIntegrationsDirectionYesCount</key>
+  <dict>
+    <key>NSStringLocalizedFormatKey</key>
+    <string>%1$#@count@</string>
+    <key>count</key>
+    <dict>
+      <key>NSStringFormatSpecTypeKey</key>
+      <string>NSStringPluralRuleType</string>
+      <key>NSStringFormatValueTypeKey</key>
+      <string>ld</string>
+      <key>one</key>
+      <string>%1$ld указание</string>
+      <key>few</key>
+      <string>%1$ld указания</string>
+      <key>many</key>
+      <string>%1$ld указаний</string>
+      <key>other</key>
+      <string>%1$ld указания</string>
+    </dict>
+  </dict>
   <key>settingsIntegrationsHomeLine</key>
   <dict>
     <key>NSStringLocalizedFormatKey</key>

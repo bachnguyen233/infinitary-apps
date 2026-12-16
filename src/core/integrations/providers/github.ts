@@ -4,6 +4,7 @@ import { INTEGRATION_KIND_NAMES, INTEGRATIONS_SIGN_IN_HOST } from "@shared/integ
 import { z } from "zod";
 import type { GithubReadInput, GithubWriteInput } from "../../forge";
 import { type ApiDialect, apiDialectAt } from "../../forge/api";
+import { forgeSignInKey } from "../../forge/signIns";
 import type { IntegrationActionSpec, IntegrationBinding } from "../binding";
 import { forgeScope } from "../scopes";
 import { GITHUB_RELEASE_EVENTS, lookForReleases, RELEASE_PUBLISHED } from "./githubReleases";
@@ -179,6 +180,7 @@ export function githubIntegration(
       return [
         {
           id,
+          forgeSignIn: forgeSignInKey(host),
           account: options.signIns.loginOf(host),
           health,
           actions,

@@ -2398,7 +2398,7 @@
     <string name="integrationsAheadExact">Cùng loại yêu cầu tới %1$s</string>
     <string name="integrationsAheadExample">Yêu cầu mẫu</string>
     <string name="integrationsAheadNeeds">Công việc cần</string>
-    <string name="integrationsAheadNote">Sự đồng ý của bạn áp dụng cho các dòng đã chọn cho đến khi tác vụ này đóng. Mọi thứ khác vẫn sẽ hỏi.</string>
+    <string name="integrationsAheadNote">Sự đồng ý của bạn áp dụng cho các dòng đã chọn cho tác vụ này và mọi tác vụ tiếp nhận công việc của nó. Mọi thứ khác vẫn sẽ hỏi.</string>
     <string name="integrationsAheadTitle">Cho phép tác vụ này dùng %1$s?</string>
     <string name="integrationsAskAddOrChange">Thêm hoặc thay đổi %1$s</string>
     <string name="integrationsAskAlways">Luôn cho phép</string>
@@ -6181,6 +6181,14 @@
     <string name="settingsIntegrationsConnectionsTitle">Kết nối</string>
     <string name="settingsIntegrationsCopying">Đang sao chép…</string>
     <string name="settingsIntegrationsData">Dữ liệu</string>
+    <plurals name="settingsIntegrationsDirectionYesCount">
+        <item quantity="other">%1$s chỉ dẫn</item>
+    </plurals>
+    <string name="settingsIntegrationsDirectionYesEverywhere">Cho mọi dự án</string>
+    <string name="settingsIntegrationsDirectionYesOpen">Hiện</string>
+    <string name="settingsIntegrationsDirectionYesProject">Cho %1$s</string>
+    <string name="settingsIntegrationsDirectionYeses">Được cho phép bởi chỉ dẫn của bạn</string>
+    <string name="settingsIntegrationsDirectionYesesNote">Một lần ghi của thủy thủ được thực hiện mà không hỏi khi nó nêu một chỉ dẫn có lời bao quát lần ghi đó.</string>
     <plurals name="settingsIntegrationsHomeLine">
         <item quantity="other">Máy tính của thuyền phó. Thuyền phó và thủy thủ đoàn trên mọi máy tính truy cập %2$s qua đăng nhập này.</item>
     </plurals>
@@ -6212,7 +6220,7 @@
     <string name="settingsIntegrationsStarting">Đang khởi chạy…</string>
     <string name="settingsIntegrationsTaskYes">%1$s: %2$s</string>
     <string name="settingsIntegrationsTaskYeses">Đã cho phép cho các tác vụ đang mở</string>
-    <string name="settingsIntegrationsTaskYesesNote">Mỗi quyền có hiệu lực cho đến khi tác vụ đó đóng lại.</string>
+    <string name="settingsIntegrationsTaskYesesNote">Mỗi quyền có hiệu lực khi tác vụ đó còn mở, và chuyển sang tác vụ tiếp nhận công việc của nó.</string>
     <string name="settingsIntegrationsThroughCli">qua GitHub CLI</string>
     <string name="settingsIntegrationsTitle">Tích hợp</string>
     <string name="settingsIntegrationsUnreachable">không thể liên lạc</string>

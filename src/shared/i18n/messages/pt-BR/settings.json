@@ -1225,6 +1225,17 @@
   "settingsIntegrationsConnectionsTitle": "Conexões",
   "settingsIntegrationsCopying": "Copiando...",
   "settingsIntegrationsData": "Dados",
+  "settingsIntegrationsDirectionYesCount": {
+    "plural": "count",
+    "one": "{count} diretriz",
+    "many": "{count} diretrizes",
+    "other": "{count} diretrizes"
+  },
+  "settingsIntegrationsDirectionYesEverywhere": "Para todos os projetos",
+  "settingsIntegrationsDirectionYesOpen": "Mostrar",
+  "settingsIntegrationsDirectionYesProject": "Para {project}",
+  "settingsIntegrationsDirectionYeses": "Permitido pelas suas diretrizes",
+  "settingsIntegrationsDirectionYesesNote": "Uma escrita de um tripulante é feita sem perguntar quando ele cita uma diretriz cujas palavras a cobrem.",
   "settingsIntegrationsHomeLine": {
     "plural": "count",
     "one": "O computador do imediato. Seu imediato e sua tripulação em todos os computadores chegam ao {hosts} por este login.",
@@ -1259,7 +1270,7 @@
   "settingsIntegrationsStarting": "Iniciando...",
   "settingsIntegrationsTaskYes": "{action}: {place}",
   "settingsIntegrationsTaskYeses": "Permitido para tarefas abertas",
-  "settingsIntegrationsTaskYesesNote": "Cada uma dura até a tarefa dela ser fechada.",
+  "settingsIntegrationsTaskYesesNote": "Cada uma dura enquanto a tarefa dela está aberta e passa para uma tarefa que assuma o trabalho dela.",
   "settingsIntegrationsThroughCli": "pelo GitHub CLI",
   "settingsIntegrationsTitle": "Integrações",
   "settingsIntegrationsUnreachable": "não foi possível contatar",

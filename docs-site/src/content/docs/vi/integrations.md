@@ -21,7 +21,7 @@ source:
   "#a-server-that-needs-an-app-of-your-own":
     "91b5c7e04d4e1cba"
   "#what-each-action-may-do-without-asking-you":
-    "505f8c1832278ac2"
+    "a127371a7f3b9565"
   "#a-crewmate-that-reads-words-anyone-can-write":
     "0e9db82c221cf93e"
   "#what-an-integration-can-tell":
@@ -304,15 +304,17 @@ Mọi thao tác đều bắt đầu ở **Hỏi bạn**, kể cả thao tác đ�
 Nhấn vào quy tắc của nó để chuyển giữa **Hỏi bạn** và **Luôn cho phép**, mà trên hàng Google hiển thị là **Google hỏi**.
 Chỉ bạn mới có thể thay đổi một quy tắc.
 Dưới một thao tác, mỗi nơi bạn đã chọn **Luôn cho phép tại đây** có một nút **Gỡ bỏ**, và các tác vụ đang mở mà bạn đã chọn **Cho phép trong tác vụ này** được liệt kê theo tác vụ.
+Trên GitHub, GitLab và Bitbucket, hàng đó còn liệt kê mỗi dự án mà các chỉ dẫn bạn đã đưa cho thuyền phó có thể cho thay đổi của một thủy thủ đi qua, cùng số chỉ dẫn, với nút **Hiện** để đọc chúng trong Kiến thức.
 Công tắc bên cạnh một thao tác sẽ tắt thao tác đó, và khi đó không ai chạy được nó.
 
 Khi thuyền phó hoặc một thủy thủ dùng một thao tác cần hỏi bạn, Infinitary đưa ra thẻ phê duyệt riêng của nó.
 Thẻ hiển thị chính xác những gì sẽ chạy, và lý do đã được đưa ra.
+Một thay đổi của thủy thủ trên GitHub, GitLab hoặc Bitbucket đang chờ bạn sẽ đến trên cùng thẻ đó, với cùng các lựa chọn, dù thủy thủ đã thực hiện nó theo cách nào.
 
 - **Luôn cho phép tại đây**, với một thao tác thêm, thay đổi hoặc gửi ở một nơi, sẽ chạy nó, và sau đó thuyền phó, bất kỳ thủy thủ nào và các bảng của bạn chạy cùng thao tác đó ở nơi đó mà không hỏi, cho đến khi bạn gỡ bỏ nó trong Cài đặt.
   Trên GitHub, GitLab và Bitbucket, nơi đó là một dự án: xóa bất cứ thứ gì và thay đổi chính dự án vẫn cần hỏi, và thẻ của chúng không có **Luôn cho phép**. Một thay đổi ở dự án khác cũng cần hỏi, và thẻ của nó đề xuất dự án đó như một nơi riêng. Bên ngoài một dự án, nơi đó là cùng loại yêu cầu đến địa chỉ đó, chẳng hạn tạo bất kỳ kho lưu trữ nào.
 - **Luôn cho phép**, với một thao tác đọc hoặc một thao tác không có nơi, sẽ chạy nó, và sau đó thao tác đó chạy mà không hỏi cho đến khi bạn thay đổi trong Cài đặt, thay kết nối, hoặc thao tác đó thay đổi.
-- **Cho phép trong tác vụ này**, với yêu cầu của một thủy thủ, sẽ chạy nó và cho thủy thủ đó chạy cùng thao tác ở cùng nơi mà không hỏi cho đến khi tác vụ của nó đóng.
+- **Cho phép trong tác vụ này**, với yêu cầu của một thủy thủ, sẽ chạy nó và cho thủy thủ đó chạy cùng thao tác ở cùng nơi mà không hỏi trong khi tác vụ của nó còn mở. Một tác vụ tiếp quản công việc của nó, hoặc thử lại công việc đó, vẫn giữ cùng sự đồng ý.
   Thẻ cho biết nơi đó là gì, chẳng hạn một kho lưu trữ trên GitHub hoặc những người nhận một thư.
   Trên GitHub, GitLab và Bitbucket, nơi đó là một dự án: mọi thao tác thêm hoặc thay đổi trong đó đều được bao gồm, còn xóa bất cứ thứ gì trong đó vẫn cần hỏi.
 - **Chỉ lần này** chạy nó một lần.
@@ -324,7 +326,7 @@ Bỏ đánh dấu một hàng, và hàng đó sẽ không bao giờ chạy.
 
 Một thủy thủ biết công việc của mình cần gì có thể hỏi một lần, trước khi bắt đầu.
 Thẻ của nó, **Cho phép tác vụ này dùng GitHub?**, liệt kê mỗi nơi công việc cần trên một dòng đã được đánh dấu, chẳng hạn mọi thao tác thêm hoặc thay đổi trong một dự án, với các thao tác xóa được đánh dấu riêng.
-Bỏ đánh dấu dòng bạn không muốn, rồi chọn **Cho phép trong tác vụ này**: không gì chạy khi bạn nhấn, và các yêu cầu sau đó của thủy thủ nằm trong các dòng đã đánh dấu sẽ chạy mà không hỏi cho đến khi tác vụ của nó đóng.
+Bỏ đánh dấu dòng bạn không muốn, rồi chọn **Cho phép trong tác vụ này**: không gì chạy khi bạn nhấn, và các yêu cầu sau đó của thủy thủ nằm trong các dòng đã đánh dấu sẽ chạy mà không hỏi trong khi tác vụ của nó, hoặc một tác vụ tiếp quản công việc của nó, còn mở.
 Mọi thứ khác vẫn cần hỏi.
 
 Một công tắc trong cài đặt Quyết định, **Sàng lọc yêu cầu phê duyệt**, thay đổi điều đó khi được bật. Khi một thao tác thêm hoặc thay đổi của thủy thủ trên GitHub, GitLab hoặc Bitbucket sẽ phải chờ bạn, và tác vụ của nó đã có **Cho phép trong tác vụ này** của bạn cho một dự án, một mô hình quyết định sẽ kiểm tra xem yêu cầu có rõ ràng thuộc về công việc đó không, chẳng hạn một thay đổi trong một bản fork mà công việc đã tạo. Nếu có, yêu cầu chạy một lần mà không có thẻ, và hồ sơ của tác vụ ghi lại nó. Xóa bất cứ thứ gì, cài đặt của một dự án, việc gộp, bất cứ thứ gì bạn đã chọn **Để sau** trong tác vụ đó và bất cứ điều gì mô hình không chắc chắn vẫn cần hỏi bạn, và các thẻ phê duyệt nêu tên công tắc này ở chỗ chúng cho biết những gì vẫn cần hỏi. Công tắc tắt cho đến khi bạn bật nó.

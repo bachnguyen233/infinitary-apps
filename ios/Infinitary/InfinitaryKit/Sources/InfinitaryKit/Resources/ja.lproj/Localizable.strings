@@ -2140,7 +2140,7 @@
 "integrationsAheadExact" = "%1$@ への同じ種類のリクエスト";
 "integrationsAheadExample" = "例のリクエスト";
 "integrationsAheadNeeds" = "この作業に必要なもの";
-"integrationsAheadNote" = "許可はこのタスクが終わるまで、チェックした行に適用されます。それ以外は引き続き確認します。";
+"integrationsAheadNote" = "許可は、このタスクとその作業を引き継ぐタスクについて、チェックした行に適用されます。それ以外は引き続き確認します。";
 "integrationsAheadTitle" = "このタスクに %1$@ の使用を許可しますか？";
 "integrationsAskAddOrChange" = "%1$@ を追加または変更";
 "integrationsAskAlways" = "常に許可";
@@ -5518,6 +5518,11 @@
 "settingsIntegrationsConnectionsTitle" = "接続";
 "settingsIntegrationsCopying" = "コピー中...";
 "settingsIntegrationsData" = "データ";
+"settingsIntegrationsDirectionYesEverywhere" = "すべてのプロジェクト";
+"settingsIntegrationsDirectionYesOpen" = "表示";
+"settingsIntegrationsDirectionYesProject" = "%1$@";
+"settingsIntegrationsDirectionYeses" = "あなたの方針で許可済み";
+"settingsIntegrationsDirectionYesesNote" = "乗組員の書き込みは、その内容を言葉で認める方針を挙げたとき、確認なしで実行されます。";
 "settingsIntegrationsHomeLineNone" = "一等航海士のコンピュータです。";
 "settingsIntegrationsIntro" = "一等航海士と乗組員がプロジェクトの外で届く先と、各コンピュータがプロジェクトの保管先に届く方法です。";
 "settingsIntegrationsMcpAdd" = "MCP サーバー";
@@ -5546,7 +5551,7 @@
 "settingsIntegrationsStarting" = "開始中...";
 "settingsIntegrationsTaskYes" = "%1$@：%2$@";
 "settingsIntegrationsTaskYeses" = "開いているタスクに許可済み";
-"settingsIntegrationsTaskYesesNote" = "それぞれ、そのタスクが閉じるまで有効です。";
+"settingsIntegrationsTaskYesesNote" = "それぞれ、そのタスクが開いている間有効で、その作業を引き継ぐタスクにも引き継がれます。";
 "settingsIntegrationsThroughCli" = "GitHub CLI 経由";
 "settingsIntegrationsTitle" = "連携";
 "settingsIntegrationsUnreachable" = "接続できませんでした";

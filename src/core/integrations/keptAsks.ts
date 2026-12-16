@@ -29,6 +29,11 @@ export type AskedCall = {
   spec: IntegrationActionSpec;
   input: unknown;
   reason: string | undefined;
+  /**
+   * Words a crewmate's github_write offered to make standing with the yes
+   * (`IntegrationAsk.standing`).
+   */
+  standing?: string;
   /** The caller is an unsafe data reader's task (docs/agents-reach.md, "An unsafe data reader"). */
   reader: boolean;
   /** What a grant binds to (`IntegrationsService.signature`). */
@@ -147,6 +152,7 @@ export function askOf(call: AskedCall): IntegrationAsk {
     effect: spec.effect,
     signature: call.signature,
     ...(call.reason !== undefined ? { reason: call.reason } : {}),
+    ...(call.standing !== undefined ? { standing: call.standing } : {}),
     input: JSON.stringify(input),
     // A reader's card offers no Allow for the rest of this task.
     ...(call.scope ? { scope: savedScope(call.scope) } : {}),

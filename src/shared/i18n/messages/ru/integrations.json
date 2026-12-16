@@ -3,7 +3,7 @@
   "integrationsAheadExact": "Такой же запрос по адресу {path}",
   "integrationsAheadExample": "Пример запроса",
   "integrationsAheadNeeds": "Для задания нужно",
-  "integrationsAheadNote": "Ваше согласие распространяется на отмеченные строки, пока эта задача не закроется. Всё остальное по-прежнему требует разрешения.",
+  "integrationsAheadNote": "Ваше согласие распространяется на отмеченные строки для этой задачи и любой задачи, которая продолжит её работу. Всё остальное по-прежнему требует разрешения.",
   "integrationsAheadTitle": "Разрешить этой задаче использовать {place}?",
   "integrationsAskAddOrChange": "Добавить или изменить {path}",
   "integrationsAskAlways": "Разрешать всегда",

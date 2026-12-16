@@ -2140,7 +2140,7 @@
 "integrationsAheadExact" = "The same kind of request to %1$@";
 "integrationsAheadExample" = "The example request";
 "integrationsAheadNeeds" = "The job needs";
-"integrationsAheadNote" = "Your yes covers the ticked lines until this task closes. Anything else still asks.";
+"integrationsAheadNote" = "Your yes covers the ticked lines for this task and any task that takes over its work. Anything else still asks.";
 "integrationsAheadTitle" = "Allow this task to use %1$@?";
 "integrationsAskAddOrChange" = "Add or change %1$@";
 "integrationsAskAlways" = "Always allow";
@@ -5518,6 +5518,11 @@
 "settingsIntegrationsConnectionsTitle" = "Connections";
 "settingsIntegrationsCopying" = "Copying...";
 "settingsIntegrationsData" = "Data";
+"settingsIntegrationsDirectionYesEverywhere" = "For every project";
+"settingsIntegrationsDirectionYesOpen" = "Show";
+"settingsIntegrationsDirectionYesProject" = "For %1$@";
+"settingsIntegrationsDirectionYeses" = "Allowed by your directions";
+"settingsIntegrationsDirectionYesesNote" = "A crewmate's write goes without asking when it names one whose words cover it.";
 "settingsIntegrationsHomeLineNone" = "The first mate’s computer.";
 "settingsIntegrationsIntro" = "What your first mate and your crew reach outside your projects, and how each computer reaches where your projects live.";
 "settingsIntegrationsMcpAdd" = "MCP server";
@@ -5546,7 +5551,7 @@
 "settingsIntegrationsStarting" = "Starting...";
 "settingsIntegrationsTaskYes" = "%1$@: %2$@";
 "settingsIntegrationsTaskYeses" = "Allowed for open tasks";
-"settingsIntegrationsTaskYesesNote" = "Each lasts until its task closes.";
+"settingsIntegrationsTaskYesesNote" = "Each lasts while its task is open, and carries to a task that takes over its work.";
 "settingsIntegrationsThroughCli" = "through GitHub CLI";
 "settingsIntegrationsTitle" = "Integrations";
 "settingsIntegrationsUnreachable" = "could not reach it";

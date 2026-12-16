@@ -2398,7 +2398,7 @@
     <string name="integrationsAheadExact">对 %1$s 的同类请求</string>
     <string name="integrationsAheadExample">示例请求</string>
     <string name="integrationsAheadNeeds">这项工作需要</string>
-    <string name="integrationsAheadNote">你的同意涵盖已勾选的各行，直到此任务关闭。其他任何操作仍会询问。</string>
+    <string name="integrationsAheadNote">你的同意涵盖此任务及接手其工作的任何任务中已勾选的各行。其他任何操作仍会询问。</string>
     <string name="integrationsAheadTitle">允许此任务使用 %1$s 吗？</string>
     <string name="integrationsAskAddOrChange">添加或更改 %1$s</string>
     <string name="integrationsAskAlways">始终允许</string>
@@ -6181,6 +6181,14 @@
     <string name="settingsIntegrationsConnectionsTitle">连接</string>
     <string name="settingsIntegrationsCopying">正在复制...</string>
     <string name="settingsIntegrationsData">数据</string>
+    <plurals name="settingsIntegrationsDirectionYesCount">
+        <item quantity="other">%1$s 条指引</item>
+    </plurals>
+    <string name="settingsIntegrationsDirectionYesEverywhere">所有项目</string>
+    <string name="settingsIntegrationsDirectionYesOpen">显示</string>
+    <string name="settingsIntegrationsDirectionYesProject">%1$s</string>
+    <string name="settingsIntegrationsDirectionYeses">由你的指引允许</string>
+    <string name="settingsIntegrationsDirectionYesesNote">船员的写入若指明一条措辞涵盖它的指引，便无需询问即可进行。</string>
     <plurals name="settingsIntegrationsHomeLine">
         <item quantity="other">大副所在的电脑。每台电脑上的大副和船员都通过这里的登录访问 %2$s。</item>
     </plurals>
@@ -6212,7 +6220,7 @@
     <string name="settingsIntegrationsStarting">正在启动...</string>
     <string name="settingsIntegrationsTaskYes">%1$s：%2$s</string>
     <string name="settingsIntegrationsTaskYeses">已为未关闭的任务允许</string>
-    <string name="settingsIntegrationsTaskYesesNote">每一项在其任务关闭前有效。</string>
+    <string name="settingsIntegrationsTaskYesesNote">每一项在其任务打开期间有效，并延续到接手其工作的任务。</string>
     <string name="settingsIntegrationsThroughCli">通过 GitHub CLI</string>
     <string name="settingsIntegrationsTitle">集成</string>
     <string name="settingsIntegrationsUnreachable">无法连接到它</string>

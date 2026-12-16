@@ -379,6 +379,7 @@ export class IntegrationsService {
     action: string,
     input: unknown,
     reason?: string,
+    standing?: string,
   ): Promise<IntegrationAnswer> {
     const checked = await this.checked(caller, name, action, input);
     if (!("spec" in checked)) return checked;
@@ -394,6 +395,7 @@ export class IntegrationsService {
         {
           ...this.asked(caller, row, view.name, spec, parsed),
           reason: caller.kind === "panel" ? this.panelUse(caller.panel, row)?.why : reason,
+          ...(standing !== undefined ? { standing } : {}),
         },
         this.options.asks,
       );
@@ -425,6 +427,32 @@ export class IntegrationsService {
     return caller.kind === "firstmate" && spec.effect !== "reads" && !answer.refused
       ? { ...answer, ran: spec.effect }
       : answer;
+  }
+
+  /**
+   * The reference of the connection whose write action one of `ids` names
+   * (`forgeHostIntegrationIds`), where a task's kept github_write asks
+   * (docs/forge.md, "A write that asks"); none where no such row is set up.
+   */
+  connectionSending(signIn: string): string | undefined {
+    return this.rows().find(
+      (row) =>
+        row.connection.forgeSignIn === signIn &&
+        row.connection.actions.some((spec) => spec.name === "write"),
+    )?.ref;
+  }
+
+  /**
+   * A github_write sent on a yes in words, on the audit stream as its
+   * connection's write with the approval `words` (docs/audit-stream.md).
+   */
+  auditWords(taskId: string, connection: string, input: unknown, outcome: CallOutcome): void {
+    const row = this.find(connection);
+    const spec =
+      "connection" in row ? row.connection.actions.find((at) => at.name === "write") : undefined;
+    const caller: IntegrationCaller = { kind: "task", taskId };
+    const at = spec && "connection" in row ? { row, view: this.viewOf(row), spec } : undefined;
+    if (at) this.options.audit?.(caller, callAudit(caller, at, input, "words", outcome));
   }
 
   /**
@@ -1124,7 +1152,9 @@ Do not repeat this call; read ${name} to check what happened first.`
 
   /** Settings' list of saved places and open tasks' yeses (INF-7339 piece 2). */
   places(): IntegrationPlacesView {
-    return this.yeses.view(this.rows().map(yesRow), this.options.openAllowances?.() ?? []);
+    const directions = this.options.directionYeses?.() ?? [];
+    const view = this.yeses.view(this.rows().map(yesRow), this.options.openAllowances?.() ?? []);
+    return directions.length ? { ...view, directions } : view;
   }
 
   /** The captain's Remove on one saved place, in Settings: the next call there asks. */

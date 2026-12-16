@@ -2398,7 +2398,7 @@
     <string name="integrationsAheadExact">%1$s에 대한 같은 종류의 요청</string>
     <string name="integrationsAheadExample">예시 요청</string>
     <string name="integrationsAheadNeeds">이 작업에 필요한 것</string>
-    <string name="integrationsAheadNote">허용은 이 작업이 끝날 때까지 체크한 줄에 적용됩니다. 그 밖의 것은 계속 묻습니다.</string>
+    <string name="integrationsAheadNote">허용은 이 작업과 그 일을 이어받는 작업에 대해 체크한 줄에 적용됩니다. 그 밖의 것은 계속 묻습니다.</string>
     <string name="integrationsAheadTitle">이 작업이 %1$s을(를) 사용하도록 허용할까요?</string>
     <string name="integrationsAskAddOrChange">%1$s 추가 또는 변경</string>
     <string name="integrationsAskAlways">항상 허용</string>
@@ -6181,6 +6181,14 @@
     <string name="settingsIntegrationsConnectionsTitle">연결</string>
     <string name="settingsIntegrationsCopying">복사 중...</string>
     <string name="settingsIntegrationsData">데이터</string>
+    <plurals name="settingsIntegrationsDirectionYesCount">
+        <item quantity="other">지침 %1$s개</item>
+    </plurals>
+    <string name="settingsIntegrationsDirectionYesEverywhere">모든 프로젝트</string>
+    <string name="settingsIntegrationsDirectionYesOpen">보기</string>
+    <string name="settingsIntegrationsDirectionYesProject">%1$s</string>
+    <string name="settingsIntegrationsDirectionYeses">내 지침으로 허용됨</string>
+    <string name="settingsIntegrationsDirectionYesesNote">선원이 쓰기를 포함하는 지침을 지목하면 그 쓰기는 묻지 않고 진행됩니다.</string>
     <plurals name="settingsIntegrationsHomeLine">
         <item quantity="other">일등항해사의 컴퓨터예요. 모든 컴퓨터의 일등항해사와 선원들이 이 로그인으로 %2$s에 닿아요.</item>
     </plurals>
@@ -6212,7 +6220,7 @@
     <string name="settingsIntegrationsStarting">시작하는 중...</string>
     <string name="settingsIntegrationsTaskYes">%1$s: %2$s</string>
     <string name="settingsIntegrationsTaskYeses">열린 작업에 허용됨</string>
-    <string name="settingsIntegrationsTaskYesesNote">각각 해당 작업이 닫힐 때까지 유지됩니다.</string>
+    <string name="settingsIntegrationsTaskYesesNote">각각 해당 작업이 열려 있는 동안 유지되며, 그 일을 이어받는 작업에도 이어집니다.</string>
     <string name="settingsIntegrationsThroughCli">GitHub CLI를 통해</string>
     <string name="settingsIntegrationsTitle">연동</string>
     <string name="settingsIntegrationsUnreachable">연락이 닿지 않았음</string>

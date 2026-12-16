@@ -2140,7 +2140,7 @@
 "integrationsAheadExact" = "Такой же запрос по адресу %1$@";
 "integrationsAheadExample" = "Пример запроса";
 "integrationsAheadNeeds" = "Для задания нужно";
-"integrationsAheadNote" = "Ваше согласие распространяется на отмеченные строки, пока эта задача не закроется. Всё остальное по-прежнему требует разрешения.";
+"integrationsAheadNote" = "Ваше согласие распространяется на отмеченные строки для этой задачи и любой задачи, которая продолжит её работу. Всё остальное по-прежнему требует разрешения.";
 "integrationsAheadTitle" = "Разрешить этой задаче использовать %1$@?";
 "integrationsAskAddOrChange" = "Добавить или изменить %1$@";
 "integrationsAskAlways" = "Разрешать всегда";
@@ -5518,6 +5518,11 @@
 "settingsIntegrationsConnectionsTitle" = "Подключения";
 "settingsIntegrationsCopying" = "Копирование…";
 "settingsIntegrationsData" = "Данные";
+"settingsIntegrationsDirectionYesEverywhere" = "Для всех проектов";
+"settingsIntegrationsDirectionYesOpen" = "Показать";
+"settingsIntegrationsDirectionYesProject" = "Для %1$@";
+"settingsIntegrationsDirectionYeses" = "Разрешено вашими указаниями";
+"settingsIntegrationsDirectionYesesNote" = "Запись члена экипажа выполняется без вопроса, когда он называет указание, слова которого её покрывают.";
 "settingsIntegrationsHomeLineNone" = "Компьютер старпома.";
 "settingsIntegrationsIntro" = "Что ваш старпом и экипаж используют за пределами ваших проектов и как каждый компьютер попадает туда, где размещены ваши проекты.";
 "settingsIntegrationsMcpAdd" = "Сервер MCP";
@@ -5546,7 +5551,7 @@
 "settingsIntegrationsStarting" = "Запуск…";
 "settingsIntegrationsTaskYes" = "%1$@: %2$@";
 "settingsIntegrationsTaskYeses" = "Разрешено для открытых задач";
-"settingsIntegrationsTaskYesesNote" = "Каждое разрешение действует, пока его задача не закроется.";
+"settingsIntegrationsTaskYesesNote" = "Каждое действует, пока его задача открыта, и переходит к задаче, которая продолжит её работу.";
 "settingsIntegrationsThroughCli" = "через GitHub CLI";
 "settingsIntegrationsTitle" = "Интеграции";
 "settingsIntegrationsUnreachable" = "не удалось связаться";

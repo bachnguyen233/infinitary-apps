@@ -88,6 +88,18 @@ export type GithubWriteInput = {
    * one is never sent.
    */
   replaces?: string;
+  /**
+   * Why the write is needed, in the crewmate's words: a write the task keeps
+   * asks on the app's approval card, which shows it, and is refused without
+   * it (docs/forge.md, "A write that asks").
+   */
+  reason?: string;
+  /**
+   * Words the crewmate offers to keep as the project's direction: the
+   * approval card of a write a yes in words could pass then offers Yes, and
+   * make it standing (docs/forge.md, "A yes that still stands").
+   */
+  standing?: string;
 };
 
 /** A release file the gateway streams. The caller owns the stream until `upload` reads it. */

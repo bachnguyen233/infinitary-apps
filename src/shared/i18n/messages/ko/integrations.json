@@ -3,7 +3,7 @@
   "integrationsAheadExact": "{path}에 대한 같은 종류의 요청",
   "integrationsAheadExample": "예시 요청",
   "integrationsAheadNeeds": "이 작업에 필요한 것",
-  "integrationsAheadNote": "허용은 이 작업이 끝날 때까지 체크한 줄에 적용됩니다. 그 밖의 것은 계속 묻습니다.",
+  "integrationsAheadNote": "허용은 이 작업과 그 일을 이어받는 작업에 대해 체크한 줄에 적용됩니다. 그 밖의 것은 계속 묻습니다.",
   "integrationsAheadTitle": "이 작업이 {place}을(를) 사용하도록 허용할까요?",
   "integrationsAskAddOrChange": "{path} 추가 또는 변경",
   "integrationsAskAlways": "항상 허용",

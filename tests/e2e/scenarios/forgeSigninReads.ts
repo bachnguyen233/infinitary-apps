@@ -1,8 +1,8 @@
 import {
   READS_ANYWHERE_MARKER,
   WRITE_ASK_ANSWER_MARKER,
-  WRITE_ASK_CARD_TITLE,
   WRITE_ASK_MARKER,
+  WRITE_ASK_REASON,
   WRITE_ASK_SENT_WAKE,
   writeAskCall,
 } from "../apiWriteCases";
@@ -12,7 +12,7 @@ import { sinceLastUser } from "../providerRequest";
 /**
  * The crewmate's reads and kept writes through the project's sign-in
  * (FI3-1571 pieces 3 and 4): reads past the old read list, and a write
- * that is kept, asked for on a card, and sent once.
+ * that is kept, asked for on the app's approval card, and sent once.
  */
 export const forgeSigninReads: Scenario =
   () =>
@@ -50,60 +50,16 @@ export const forgeSigninReads: Scenario =
       latestUserTail.includes(WRITE_ASK_MARKER) ||
       latestUserTail.includes(WRITE_ASK_ANSWER_MARKER)
     ) {
-      // FI3-1571 piece 4: a write that is kept, then asked for on a card.
+      // A write the task keeps asks on the app's approval card for the
+      // sign-in's connection (the one consent model's part 3), with the
+      // crewmate's reason and no card of its own.
       const { results } = sinceLastUser(body);
-      const ask = results[0]?.match(/Kept as ask (wa[0-9a-f]+)/)?.[1];
-      if (!results.length) {
-        return { calls: [{ name: "github_write", args: writeAskCall(latestUserTail) }] };
-      }
-      if (results.length === 1 && ask) {
-        return {
-          calls: [
-            {
-              name: "emit_card",
-              args: {
-                id: "write-ask",
-                title: WRITE_ASK_CARD_TITLE,
-                body: "<p>This write is outside what I may send myself, so it waits on you.</p><p>It records what this task found where the people who need it will look.</p>",
-                actions: [
-                  { id: "send", effect: { kind: "request_write", ask } },
-                  { id: "not-now", label: "Not now" },
-                ],
-              },
-            },
-          ],
-        };
-      }
-      if (results.length <= 2) {
-        return {
-          calls: [
-            {
-              name: "report",
-              args: { text: results.join("\n"), summary: "The write waits on the captain's card." },
-            },
-          ],
-        };
-      }
-      return { text: "The write is waiting on the captain." };
-    }
-    if (latestUserTail.includes(WRITE_ASK_SENT_WAKE)) {
-      // Once sent, the same ask on a revised card sends nothing again.
-      const { results } = sinceLastUser(body);
-      const ask = body.match(/Kept as ask (wa[0-9a-f]+)/)?.[1] ?? "";
       if (!results.length) {
         return {
           calls: [
             {
-              name: "emit_card",
-              args: {
-                id: "write-ask",
-                title: WRITE_ASK_CARD_TITLE,
-                body: "<p>Asking again for the same write.</p><p>The first answer did not reach me, so I am checking it went.</p>",
-                actions: [
-                  { id: "send", effect: { kind: "request_write", ask } },
-                  { id: "not-now", label: "Not now" },
-                ],
-              },
+              name: "github_write",
+              args: { ...writeAskCall(latestUserTail), reason: WRITE_ASK_REASON },
             },
           ],
         };
@@ -114,7 +70,25 @@ export const forgeSigninReads: Scenario =
             {
               name: "report",
               args: {
-                text: `Asking again: ${results[0]}\nThe answer I heard: ${latestUserTail.match(/answered (\d{3})/)?.[1] ?? "none"}`,
+                text: results[0] ?? "",
+                summary: "The write waits on the app's approval card.",
+              },
+            },
+          ],
+        };
+      }
+      return { text: "The write is waiting on the captain." };
+    }
+    if (latestUserTail.includes(WRITE_ASK_SENT_WAKE)) {
+      // The captain's click sent it once; the crewmate reports what it heard.
+      const { results } = sinceLastUser(body);
+      if (!results.length) {
+        return {
+          calls: [
+            {
+              name: "report",
+              args: {
+                text: `The answer I heard: ${latestUserTail.split("\n").find((line) => line.includes(WRITE_ASK_SENT_WAKE)) ?? ""}`,
                 summary: "The captain sent the write once.",
               },
             },

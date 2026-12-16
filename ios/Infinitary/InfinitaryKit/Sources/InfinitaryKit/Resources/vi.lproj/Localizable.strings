@@ -2140,7 +2140,7 @@
 "integrationsAheadExact" = "Cùng loại yêu cầu tới %1$@";
 "integrationsAheadExample" = "Yêu cầu mẫu";
 "integrationsAheadNeeds" = "Công việc cần";
-"integrationsAheadNote" = "Sự đồng ý của bạn áp dụng cho các dòng đã chọn cho đến khi tác vụ này đóng. Mọi thứ khác vẫn sẽ hỏi.";
+"integrationsAheadNote" = "Sự đồng ý của bạn áp dụng cho các dòng đã chọn cho tác vụ này và mọi tác vụ tiếp nhận công việc của nó. Mọi thứ khác vẫn sẽ hỏi.";
 "integrationsAheadTitle" = "Cho phép tác vụ này dùng %1$@?";
 "integrationsAskAddOrChange" = "Thêm hoặc thay đổi %1$@";
 "integrationsAskAlways" = "Luôn cho phép";
@@ -5518,6 +5518,11 @@
 "settingsIntegrationsConnectionsTitle" = "Kết nối";
 "settingsIntegrationsCopying" = "Đang sao chép…";
 "settingsIntegrationsData" = "Dữ liệu";
+"settingsIntegrationsDirectionYesEverywhere" = "Cho mọi dự án";
+"settingsIntegrationsDirectionYesOpen" = "Hiện";
+"settingsIntegrationsDirectionYesProject" = "Cho %1$@";
+"settingsIntegrationsDirectionYeses" = "Được cho phép bởi chỉ dẫn của bạn";
+"settingsIntegrationsDirectionYesesNote" = "Một lần ghi của thủy thủ được thực hiện mà không hỏi khi nó nêu một chỉ dẫn có lời bao quát lần ghi đó.";
 "settingsIntegrationsHomeLineNone" = "Máy tính của thuyền phó.";
 "settingsIntegrationsIntro" = "Những nơi thuyền phó và thủy thủ đoàn truy cập bên ngoài các dự án của bạn, và cách mỗi máy tính truy cập nơi lưu trữ dự án.";
 "settingsIntegrationsMcpAdd" = "Máy chủ MCP";
@@ -5546,7 +5551,7 @@
 "settingsIntegrationsStarting" = "Đang khởi chạy…";
 "settingsIntegrationsTaskYes" = "%1$@: %2$@";
 "settingsIntegrationsTaskYeses" = "Đã cho phép cho các tác vụ đang mở";
-"settingsIntegrationsTaskYesesNote" = "Mỗi quyền có hiệu lực cho đến khi tác vụ đó đóng lại.";
+"settingsIntegrationsTaskYesesNote" = "Mỗi quyền có hiệu lực khi tác vụ đó còn mở, và chuyển sang tác vụ tiếp nhận công việc của nó.";
 "settingsIntegrationsThroughCli" = "qua GitHub CLI";
 "settingsIntegrationsTitle" = "Tích hợp";
 "settingsIntegrationsUnreachable" = "không thể liên lạc";

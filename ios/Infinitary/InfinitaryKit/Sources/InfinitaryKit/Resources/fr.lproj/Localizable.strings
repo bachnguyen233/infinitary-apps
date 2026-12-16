@@ -2140,7 +2140,7 @@
 "integrationsAheadExact" = "Le même type de requête à %1$@";
 "integrationsAheadExample" = "La requête d’exemple";
 "integrationsAheadNeeds" = "Le travail a besoin de";
-"integrationsAheadNote" = "Votre oui couvre les lignes cochées jusqu’à la fermeture de cette tâche. Tout le reste demande toujours.";
+"integrationsAheadNote" = "Votre oui couvre les lignes cochées pour cette tâche et toute tâche qui reprend son travail. Tout le reste demande toujours.";
 "integrationsAheadTitle" = "Autoriser cette tâche à utiliser %1$@ ?";
 "integrationsAskAddOrChange" = "Ajouter ou modifier %1$@";
 "integrationsAskAlways" = "Toujours autoriser";
@@ -5518,6 +5518,11 @@
 "settingsIntegrationsConnectionsTitle" = "Connexions";
 "settingsIntegrationsCopying" = "Copie...";
 "settingsIntegrationsData" = "Données";
+"settingsIntegrationsDirectionYesEverywhere" = "Pour tous les projets";
+"settingsIntegrationsDirectionYesOpen" = "Afficher";
+"settingsIntegrationsDirectionYesProject" = "Pour %1$@";
+"settingsIntegrationsDirectionYeses" = "Autorisé par vos consignes";
+"settingsIntegrationsDirectionYesesNote" = "Une écriture d’un équipier part sans demander quand il nomme une consigne dont les mots la couvrent.";
 "settingsIntegrationsHomeLineNone" = "L’ordinateur du second.";
 "settingsIntegrationsIntro" = "Ce que votre second et votre équipage atteignent en dehors de vos projets, et comment chaque ordinateur atteint là où vos projets sont hébergés.";
 "settingsIntegrationsMcpAdd" = "Serveur MCP";
@@ -5546,7 +5551,7 @@
 "settingsIntegrationsStarting" = "Démarrage...";
 "settingsIntegrationsTaskYes" = "%1$@ : %2$@";
 "settingsIntegrationsTaskYeses" = "Autorisé pour les tâches ouvertes";
-"settingsIntegrationsTaskYesesNote" = "Chacune dure jusqu’à la clôture de sa tâche.";
+"settingsIntegrationsTaskYesesNote" = "Chacune dure tant que sa tâche est ouverte, et passe à une tâche qui reprend son travail.";
 "settingsIntegrationsThroughCli" = "via GitHub CLI";
 "settingsIntegrationsTitle" = "Intégrations";
 "settingsIntegrationsUnreachable" = "injoignable";

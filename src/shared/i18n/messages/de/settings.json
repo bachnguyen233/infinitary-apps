@@ -1199,6 +1199,16 @@
   "settingsIntegrationsConnectionsTitle": "Verbindungen",
   "settingsIntegrationsCopying": "Wird kopiert ...",
   "settingsIntegrationsData": "Daten",
+  "settingsIntegrationsDirectionYesCount": {
+    "plural": "count",
+    "one": "{count} Vorgabe",
+    "other": "{count} Vorgaben"
+  },
+  "settingsIntegrationsDirectionYesEverywhere": "Für jedes Projekt",
+  "settingsIntegrationsDirectionYesOpen": "Anzeigen",
+  "settingsIntegrationsDirectionYesProject": "Für {project}",
+  "settingsIntegrationsDirectionYeses": "Durch deine Vorgaben erlaubt",
+  "settingsIntegrationsDirectionYesesNote": "Ein Schreibvorgang eines Crewmitglieds läuft ohne Rückfrage, wenn es eine Vorgabe nennt, deren Worte ihn abdecken.",
   "settingsIntegrationsHomeLine": {
     "plural": "count",
     "one": "Der Computer des ersten Offiziers. Dein erster Offizier und deine Crew auf jedem Computer erreichen {hosts} über diese Anmeldung.",
@@ -1232,7 +1242,7 @@
   "settingsIntegrationsStarting": "Wird gestartet ...",
   "settingsIntegrationsTaskYes": "{action}: {place}",
   "settingsIntegrationsTaskYeses": "Für offene Aufgaben erlaubt",
-  "settingsIntegrationsTaskYesesNote": "Jede gilt, bis ihre Aufgabe geschlossen wird.",
+  "settingsIntegrationsTaskYesesNote": "Jede gilt, solange ihre Aufgabe offen ist, und geht auf eine Aufgabe über, die ihre Arbeit übernimmt.",
   "settingsIntegrationsThroughCli": "über GitHub CLI",
   "settingsIntegrationsTitle": "Integrationen",
   "settingsIntegrationsUnreachable": "nicht erreichbar",

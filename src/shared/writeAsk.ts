@@ -209,6 +209,13 @@ export type IntegrationAsk = {
   description?: string;
   effect?: "reads" | "changes" | "sends";
   reason?: string;
+  /**
+   * Words a crewmate's github_write offered to make standing with this yes
+   * (docs/forge.md, "A write that asks"): a one-row card draws Yes, and make
+   * it standing, which keeps them as the task's project direction. Only a
+   * write a yes in words could pass carries them.
+   */
+  standing?: string;
   signature?: string;
   /** The action's input as JSON text, after its schema checked it. */
   input: string;

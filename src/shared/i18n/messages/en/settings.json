@@ -1199,6 +1199,16 @@
   "settingsIntegrationsConnectionsTitle": "Connections",
   "settingsIntegrationsCopying": "Copying...",
   "settingsIntegrationsData": "Data",
+  "settingsIntegrationsDirectionYesCount": {
+    "plural": "count",
+    "one": "{count} direction",
+    "other": "{count} directions"
+  },
+  "settingsIntegrationsDirectionYesEverywhere": "For every project",
+  "settingsIntegrationsDirectionYesOpen": "Show",
+  "settingsIntegrationsDirectionYesProject": "For {project}",
+  "settingsIntegrationsDirectionYeses": "Allowed by your directions",
+  "settingsIntegrationsDirectionYesesNote": "A crewmate's write goes without asking when it names one whose words cover it.",
   "settingsIntegrationsHomeLine": {
     "plural": "count",
     "one": "The first mate’s computer. Your first mate and your crew on every computer reach {hosts} through this sign-in.",
@@ -1232,7 +1242,7 @@
   "settingsIntegrationsStarting": "Starting...",
   "settingsIntegrationsTaskYes": "{action}: {place}",
   "settingsIntegrationsTaskYeses": "Allowed for open tasks",
-  "settingsIntegrationsTaskYesesNote": "Each lasts until its task closes.",
+  "settingsIntegrationsTaskYesesNote": "Each lasts while its task is open, and carries to a task that takes over its work.",
   "settingsIntegrationsThroughCli": "through GitHub CLI",
   "settingsIntegrationsTitle": "Integrations",
   "settingsIntegrationsUnreachable": "could not reach it",

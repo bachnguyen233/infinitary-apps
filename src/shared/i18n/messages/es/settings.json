@@ -1225,6 +1225,17 @@
   "settingsIntegrationsConnectionsTitle": "Conexiones",
   "settingsIntegrationsCopying": "Copiando...",
   "settingsIntegrationsData": "Datos",
+  "settingsIntegrationsDirectionYesCount": {
+    "plural": "count",
+    "one": "{count} directriz",
+    "many": "{count} directrices",
+    "other": "{count} directrices"
+  },
+  "settingsIntegrationsDirectionYesEverywhere": "Para todos los proyectos",
+  "settingsIntegrationsDirectionYesOpen": "Mostrar",
+  "settingsIntegrationsDirectionYesProject": "Para {project}",
+  "settingsIntegrationsDirectionYeses": "Permitido por tus directrices",
+  "settingsIntegrationsDirectionYesesNote": "Una escritura de un tripulante se hace sin preguntar cuando nombra una directriz cuyas palabras la cubren.",
   "settingsIntegrationsHomeLine": {
     "plural": "count",
     "one": "La computadora del primer oficial. Tu primer oficial y tu tripulación en cada computadora llegan a {hosts} con este inicio de sesión.",
@@ -1259,7 +1270,7 @@
   "settingsIntegrationsStarting": "Iniciando...",
   "settingsIntegrationsTaskYes": "{action}: {place}",
   "settingsIntegrationsTaskYeses": "Permitido para tareas abiertas",
-  "settingsIntegrationsTaskYesesNote": "Cada una dura hasta que se cierra su tarea.",
+  "settingsIntegrationsTaskYesesNote": "Cada una dura mientras su tarea está abierta y pasa a una tarea que retome su trabajo.",
   "settingsIntegrationsThroughCli": "a través de GitHub CLI",
   "settingsIntegrationsTitle": "Integraciones",
   "settingsIntegrationsUnreachable": "no se pudo contactar",

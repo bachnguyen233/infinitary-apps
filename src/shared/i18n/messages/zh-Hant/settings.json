@@ -1173,6 +1173,15 @@
   "settingsIntegrationsConnectionsTitle": "連線",
   "settingsIntegrationsCopying": "複製中…",
   "settingsIntegrationsData": "資料",
+  "settingsIntegrationsDirectionYesCount": {
+    "plural": "count",
+    "other": "{count} 條指引"
+  },
+  "settingsIntegrationsDirectionYesEverywhere": "所有專案",
+  "settingsIntegrationsDirectionYesOpen": "顯示",
+  "settingsIntegrationsDirectionYesProject": "{project}",
+  "settingsIntegrationsDirectionYeses": "由你的指引允許",
+  "settingsIntegrationsDirectionYesesNote": "船員的寫入若指明一條措辭涵蓋它的指引，便無需詢問即可進行。",
   "settingsIntegrationsHomeLine": {
     "plural": "count",
     "other": "大副所在的電腦。每台電腦上的大副和船員都透過這裡的登入存取 {hosts}。"
@@ -1205,7 +1214,7 @@
   "settingsIntegrationsStarting": "啟動中…",
   "settingsIntegrationsTaskYes": "{action}：{place}",
   "settingsIntegrationsTaskYeses": "已為未關閉的任務允許",
-  "settingsIntegrationsTaskYesesNote": "每一項在其任務關閉前有效。",
+  "settingsIntegrationsTaskYesesNote": "每一項在其任務開啟期間有效，並延續到接手其工作的任務。",
   "settingsIntegrationsThroughCli": "透過 GitHub CLI",
   "settingsIntegrationsTitle": "整合",
   "settingsIntegrationsUnreachable": "連不上它",

@@ -1173,6 +1173,15 @@
   "settingsIntegrationsConnectionsTitle": "连接",
   "settingsIntegrationsCopying": "正在复制...",
   "settingsIntegrationsData": "数据",
+  "settingsIntegrationsDirectionYesCount": {
+    "plural": "count",
+    "other": "{count} 条指引"
+  },
+  "settingsIntegrationsDirectionYesEverywhere": "所有项目",
+  "settingsIntegrationsDirectionYesOpen": "显示",
+  "settingsIntegrationsDirectionYesProject": "{project}",
+  "settingsIntegrationsDirectionYeses": "由你的指引允许",
+  "settingsIntegrationsDirectionYesesNote": "船员的写入若指明一条措辞涵盖它的指引，便无需询问即可进行。",
   "settingsIntegrationsHomeLine": {
     "plural": "count",
     "other": "大副所在的电脑。每台电脑上的大副和船员都通过这里的登录访问 {hosts}。"
@@ -1205,7 +1214,7 @@
   "settingsIntegrationsStarting": "正在启动...",
   "settingsIntegrationsTaskYes": "{action}：{place}",
   "settingsIntegrationsTaskYeses": "已为未关闭的任务允许",
-  "settingsIntegrationsTaskYesesNote": "每一项在其任务关闭前有效。",
+  "settingsIntegrationsTaskYesesNote": "每一项在其任务打开期间有效，并延续到接手其工作的任务。",
   "settingsIntegrationsThroughCli": "通过 GitHub CLI",
   "settingsIntegrationsTitle": "集成",
   "settingsIntegrationsUnreachable": "无法连接到它",

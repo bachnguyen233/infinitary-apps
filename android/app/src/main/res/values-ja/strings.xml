@@ -2398,7 +2398,7 @@
     <string name="integrationsAheadExact">%1$s への同じ種類のリクエスト</string>
     <string name="integrationsAheadExample">例のリクエスト</string>
     <string name="integrationsAheadNeeds">この作業に必要なもの</string>
-    <string name="integrationsAheadNote">許可はこのタスクが終わるまで、チェックした行に適用されます。それ以外は引き続き確認します。</string>
+    <string name="integrationsAheadNote">許可は、このタスクとその作業を引き継ぐタスクについて、チェックした行に適用されます。それ以外は引き続き確認します。</string>
     <string name="integrationsAheadTitle">このタスクに %1$s の使用を許可しますか？</string>
     <string name="integrationsAskAddOrChange">%1$s を追加または変更</string>
     <string name="integrationsAskAlways">常に許可</string>
@@ -6181,6 +6181,14 @@
     <string name="settingsIntegrationsConnectionsTitle">接続</string>
     <string name="settingsIntegrationsCopying">コピー中...</string>
     <string name="settingsIntegrationsData">データ</string>
+    <plurals name="settingsIntegrationsDirectionYesCount">
+        <item quantity="other">%1$s件の方針</item>
+    </plurals>
+    <string name="settingsIntegrationsDirectionYesEverywhere">すべてのプロジェクト</string>
+    <string name="settingsIntegrationsDirectionYesOpen">表示</string>
+    <string name="settingsIntegrationsDirectionYesProject">%1$s</string>
+    <string name="settingsIntegrationsDirectionYeses">あなたの方針で許可済み</string>
+    <string name="settingsIntegrationsDirectionYesesNote">乗組員の書き込みは、その内容を言葉で認める方針を挙げたとき、確認なしで実行されます。</string>
     <plurals name="settingsIntegrationsHomeLine">
         <item quantity="other">一等航海士のコンピュータです。どのコンピュータの一等航海士と乗組員も、このサインインで %2$s に届きます。</item>
     </plurals>
@@ -6212,7 +6220,7 @@
     <string name="settingsIntegrationsStarting">開始中...</string>
     <string name="settingsIntegrationsTaskYes">%1$s：%2$s</string>
     <string name="settingsIntegrationsTaskYeses">開いているタスクに許可済み</string>
-    <string name="settingsIntegrationsTaskYesesNote">それぞれ、そのタスクが閉じるまで有効です。</string>
+    <string name="settingsIntegrationsTaskYesesNote">それぞれ、そのタスクが開いている間有効で、その作業を引き継ぐタスクにも引き継がれます。</string>
     <string name="settingsIntegrationsThroughCli">GitHub CLI 経由</string>
     <string name="settingsIntegrationsTitle">連携</string>
     <string name="settingsIntegrationsUnreachable">接続できませんでした</string>

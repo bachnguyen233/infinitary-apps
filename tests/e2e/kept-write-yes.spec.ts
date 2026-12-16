@@ -11,28 +11,35 @@ import {
 import { FIRSTMATE_PERSONA } from "../../src/core/pi/piResources";
 import { openDatabase } from "../../src/core/storage/db";
 import { TaskStore } from "../../src/core/storage/taskRecords";
+import * as m from "../../src/shared/i18n/messages.generated";
 import { cardReaderWritesTitle, cardStandingYes } from "../../src/shared/i18n/messages.generated";
-import { sendWriteWords } from "../../src/shared/vocabulary";
-import type { ForgeWriteAsk } from "../../src/shared/writeAsk";
+import { INTEGRATION_APPROVAL_WORDS, INTEGRATION_ASK_WORDS } from "../../src/shared/integrations";
+import type { WriteAsk } from "../../src/shared/writeAsk";
 import { scratchDir } from "../helpers/scratchDirs";
 import { cardBody } from "./frames";
 import { type GitHubStub, STUB_OPEN_ISSUE, seedGitHubSignIn, startGitHubStub } from "./githubStub";
 import { type LaunchedApp, launchApp } from "./launch";
 import { resizeWindow } from "./layout";
+import { heroShot, regionShot } from "./pictures";
 import { seedProject } from "./projectSeed";
 import { promptInput } from "./prompt";
 import { openRecord, recordFrame, showRecordTab } from "./rails";
 import { readSavedData } from "./savedData";
 import {
+  ELSEWHERE_OUTCOME,
+  ELSEWHERE_REASON,
+  elsewhereCrew,
   INTAKE_DIRECTION,
   KEPT_REPLY,
   KEPT_REPLY_CARD_TITLE,
   KEPT_REPLY_OUTCOME,
+  KEPT_REPLY_REASON,
   KEPT_REPLY_WRITE,
   keptWriteCrew,
   keptWriteFirstmate,
   NEXT_REPLY,
   SEND_AS_READER,
+  SEND_ELSEWHERE,
   SEND_ON_CLICK,
   SEND_ON_DIRECTION,
   SEND_ON_STANDING,
@@ -42,8 +49,9 @@ import {
   STANDING_DIRECTION,
   STANDING_WITHOUT_WRITE_REFUSAL,
 } from "./scenarios/keptWriteYes";
+import { settingsSection } from "./settings";
 import { showCard, shownCard } from "./stack";
-import { pressKey } from "./windowKeys";
+import { pressKey, runFromSearch } from "./windowKeys";
 
 /**
  * A kept write passed by a yes that still stands (INF-6987's approved plan,
@@ -53,14 +61,17 @@ import { pressKey } from "./windowKeys";
  *   the app keeps for the captain's click, goes to GitHub once with no card
  *   when its crewmate names a project direction heard from the captain, and
  *   the task's Activity quotes the words it rested on; a reply that names no
- *   yes sends nothing until the captain's click, which sends it once; one
+ *   yes asks on the app's approval card for the GitHub sign-in (the one
+ *   consent model's part 3) and sends nothing until the captain's click,
+ *   which sends it once; one
  *   that names a direction never heard from the captain is refused with
  *   nothing kept or sent; and an unsafe data reader's reply that names the
  *   heard direction waits on the reader's approval card, sending nothing.
  *   After the captain's one-time click sends a reply and makes nothing
- *   standing, the next reply's card offers Yes, and make it standing
- *   (INF-7712's approved plan, part 3), which a card sending no kept write
- *   cannot carry; that click sends it once, the first mate hears the send's
+ *   standing, the next reply's approval card offers Yes, and make it
+ *   standing (INF-7712's approved plan, part 3), from the words the
+ *   crewmate's write offered, which a card sending no kept write cannot
+ *   carry; that click sends it once, the first mate hears the send's
  *   answer and the card's words for meterlab and keeps them as meterlab's
  *   direction heard from that card, and the next reply that names it goes
  *   with no card.
@@ -148,10 +159,11 @@ async function launch(userDataDir: string): Promise<LaunchedApp> {
   github = await startGitHubStub();
   github.setProjects([
     { fullName: "octo/meterlab", private: true, updatedAt: "2026-09-22T10:00:00Z" },
+    { fullName: "octo/website", updatedAt: "2026-09-01T10:00:00Z" },
   ]);
   launched = await launchApp({
     withMockProvider: true,
-    scenarios: [keptWriteFirstmate, keptWriteCrew],
+    scenarios: [keptWriteFirstmate, keptWriteCrew, elsewhereCrew],
     userDataDir,
     env: github.env,
   });
@@ -185,8 +197,32 @@ async function rowTitled(page: Page, title: string): Promise<{ id: string; key: 
 const keptAsks = (userDataDir: string, id: string) =>
   readSavedData(
     userDataDir,
-    (db) => (new TaskStore(db).get(id)?.delivery?.writeAsks ?? []) as ForgeWriteAsk[],
+    (db) => (new TaskStore(db).get(id)?.delivery?.writeAsks ?? []) as WriteAsk[],
   );
+
+/** The call a kept ask holds: a forge ask's own fields, or the integration ask's input. */
+const askedCall = (ask: WriteAsk | undefined) =>
+  ask?.kind === "integration"
+    ? (JSON.parse(ask.input) as { method: string; path: string; body?: string })
+    : ask && "path" in ask
+      ? { method: ask.method, path: ask.path }
+      : undefined;
+
+/** The app's approval card for a write to GitHub, shown. */
+const APPROVAL_TITLE = INTEGRATION_ASK_WORDS.changeTitle("GitHub");
+async function approvalCard(page: Page) {
+  await expect
+    .poll(
+      async () =>
+        (await page.evaluate(() => window.infinitary.cards.list())).some(
+          (one) => one.title === APPROVAL_TITLE,
+        ),
+      { timeout: 60_000 },
+    )
+    .toBe(true);
+  await showCard(page, APPROVAL_TITLE);
+  return shownCard(page, APPROVAL_TITLE);
+}
 
 /** The captain's ask in their own words: a project direction lets plain replies go (INF-6987, A1). */
 test("a side-effect task's reply that names a heard direction goes to GitHub once, with no card, and its Activity quotes the direction", async () => {
@@ -247,7 +283,7 @@ test("a side-effect task's reply that names a heard direction goes to GitHub onc
 });
 
 /** The soft hold's other way: the captain's click on the ask's card (INF-6987, A1). */
-test("a side-effect task's reply that names no yes waits for the captain's click, which sends it once", async () => {
+test("a side-effect task's reply that names no yes waits on the app's approval card for the captain's click, which sends it once", async () => {
   test.setTimeout(3 * 60_000);
   const userDataDir = arrange("infinitary-kept-write-click-");
   const { page } = await launch(userDataDir);
@@ -255,19 +291,24 @@ test("a side-effect task's reply that names no yes waits for the captain's click
   await send(page, SEND_ON_CLICK.ask);
   const row = await rowTitled(page, SEND_ON_CLICK.title);
   const detail = () => page.evaluate((taskId) => window.infinitary.tasks.detail(taskId), row.id);
-  const card = shownCard(page, KEPT_REPLY_CARD_TITLE);
-  await expect(card).toBeVisible({ timeout: 60_000 });
+  const card = await approvalCard(page);
+  await expect(cardBody(page, APPROVAL_TITLE).locator("body")).toContainText(KEPT_REPLY_REASON);
   expect(github?.requests()).not.toContain(REPLY_CALL);
   expect(github?.commentsOn(STUB_OPEN_ISSUE)).toEqual([]);
   const [kept] = keptAsks(userDataDir, row.id);
-  expect(kept).toMatchObject({ method: KEPT_REPLY_WRITE.method, path: KEPT_REPLY_WRITE.path });
-  expect(kept?.yes).toBeUndefined();
+  expect(kept).toMatchObject({ kind: "integration", action: "write" });
+  expect(askedCall(kept)).toMatchObject({
+    method: KEPT_REPLY_WRITE.method,
+    path: KEPT_REPLY_WRITE.path,
+  });
   expect(kept?.sentAt).toBeUndefined();
+  const cards = await page.evaluate(() => window.infinitary.cards.list());
+  expect(cards.map((one) => one.title)).not.toContain(KEPT_REPLY_CARD_TITLE);
 
   const evidence = process.env.INFINITARY_TASK_EVIDENCE_DIR;
   if (evidence) await page.screenshot({ path: join(evidence, "kept-write-card.png") });
   await pressKey(
-    page.getByRole("button", { name: sendWriteWords("GitHub"), exact: true }),
+    card.getByRole("button", { name: INTEGRATION_APPROVAL_WORDS.once, exact: true }),
     "Enter",
   );
   await expect
@@ -328,7 +369,7 @@ test("an unsafe data reader's reply that names a heard direction waits on the re
   expect(github?.commentsOn(STUB_OPEN_ISSUE)).toEqual([]);
   const [kept] = keptAsks(userDataDir, row.id);
   expect(kept).toMatchObject({ method: KEPT_REPLY_WRITE.method, path: KEPT_REPLY_WRITE.path });
-  expect(kept?.yes).toBeUndefined();
+  expect(kept).not.toHaveProperty("yes");
   expect(kept?.sentAt).toBeUndefined();
 
   const evidence = process.env.INFINITARY_TASK_EVIDENCE_DIR;
@@ -336,7 +377,7 @@ test("an unsafe data reader's reply that names a heard direction waits on the re
 });
 
 /** INF-7712's approved plan, part 3: the yes on a reply's card could have been made standing. */
-test("after the captain's click sends one reply, the next reply's Yes, and make it standing sends it once, keeps the card's words as meterlab's heard direction, and the reply after goes with no card", async () => {
+test("after the captain's click sends one reply, the next reply's approval card's Yes, and make it standing sends it once, keeps the card's words as meterlab's heard direction, and the reply after goes with no card", async () => {
   test.setTimeout(5 * 60_000);
   const userDataDir = arrange("infinitary-kept-write-standing-");
   const { page } = await launch(userDataDir);
@@ -355,15 +396,24 @@ test("after the captain's click sends one reply, the next reply's Yes, and make 
   // The captain's one-time click sends the first reply and makes nothing standing.
   await send(page, SEND_ON_CLICK.ask);
   const first = await rowTitled(page, SEND_ON_CLICK.title);
-  await expect(shownCard(page, KEPT_REPLY_CARD_TITLE)).toBeVisible({ timeout: 60_000 });
+  const firstCard = await approvalCard(page);
   await expect(page.getByRole("button", { name: cardStandingYes(), exact: true })).toHaveCount(0);
   await pressKey(
-    page.getByRole("button", { name: sendWriteWords("GitHub"), exact: true }),
+    firstCard.getByRole("button", { name: INTEGRATION_APPROVAL_WORDS.once, exact: true }),
     "Enter",
   );
   await expect
     .poll(() => keptAsks(userDataDir, first.id), { timeout: 20_000 })
-    .toMatchObject([{ outcome: { kind: "answered", status: 201 } }]);
+    .toMatchObject([{ outcome: { kind: "ran" } }]);
+  await expect
+    .poll(
+      async () =>
+        (await page.evaluate(() => window.infinitary.cards.list())).some(
+          (one) => one.title === APPROVAL_TITLE,
+        ),
+      { timeout: 20_000 },
+    )
+    .toBe(false);
   expect(github?.commentsOn(STUB_OPEN_ISSUE)).toEqual([KEPT_REPLY]);
   expect(firstmateHeard("asked to make that yes standing")).toBe(false);
   expect(await direction()).toBeUndefined();
@@ -372,7 +422,8 @@ test("after the captain's click sends one reply, the next reply's Yes, and make 
   // kept write cannot carry one.
   await send(page, SEND_TO_STAND.ask);
   const row = await rowTitled(page, SEND_TO_STAND.title);
-  const strip = cardBody(page, KEPT_REPLY_CARD_TITLE).locator('[data-inf-call="standing"]');
+  await approvalCard(page);
+  const strip = cardBody(page, APPROVAL_TITLE).locator('[data-inf-call="standing"]');
   await expect(strip).toContainText(STANDING_DIRECTION.text, { timeout: 60_000 });
   expect(
     (launched?.mockProvider?.requestBodies() ?? []).some(
@@ -385,7 +436,7 @@ test("after the captain's click sends one reply, the next reply's Yes, and make 
   expect(github?.commentsOn(STUB_OPEN_ISSUE)).toEqual([KEPT_REPLY]);
 
   const cardId = (await page.evaluate(() => window.infinitary.cards.list())).find(
-    (one) => one.title === KEPT_REPLY_CARD_TITLE,
+    (one) => one.title === APPROVAL_TITLE,
   )?.id;
   const evidence = process.env.INFINITARY_TASK_EVIDENCE_DIR;
   if (evidence) await page.screenshot({ path: join(evidence, "kept-write-standing-card.png") });
@@ -396,7 +447,7 @@ test("after the captain's click sends one reply, the next reply's Yes, and make 
   // GitHub holds the comment before the app saves its answer to the ask.
   await expect
     .poll(() => keptAsks(userDataDir, row.id), { timeout: 20_000 })
-    .toMatchObject([{ path: KEPT_REPLY_WRITE.path, outcome: { kind: "answered", status: 201 } }]);
+    .toMatchObject([{ kind: "integration", outcome: { kind: "ran" } }]);
 
   // The first mate hears how the send ended and the card's words for
   // meterlab, and keeps them as meterlab's direction, heard from that card.
@@ -405,7 +456,7 @@ test("after the captain's click sends one reply, the next reply's Yes, and make 
       () =>
         firstmateHeard(
           // The request body is JSON, so the words' quotes reach it escaped.
-          `The captain's click sent the task's write, which where the project lives answered 201 and asked to make that yes standing for project ${METERLAB.name} (${METERLAB.id}), in the words the card showed: \\"${STANDING_DIRECTION.text}\\".`,
+          `The captain's click sent the task's write and asked to make that yes standing for project ${METERLAB.name} (${METERLAB.id}), in the words the card showed: \\"${STANDING_DIRECTION.text}\\".`,
         ),
       { timeout: 45_000 },
     )
@@ -427,7 +478,7 @@ test("after the captain's click sends one reply, the next reply's Yes, and make 
       { yes: `d:${STANDING_DIRECTION.id}`, outcome: { kind: "answered", status: 201 } },
     ]);
   const cards = await page.evaluate(() => window.infinitary.cards.list());
-  expect(cards.filter((one) => one.title === KEPT_REPLY_CARD_TITLE)).toEqual([]);
+  expect(cards.filter((one) => one.title === APPROVAL_TITLE)).toEqual([]);
   expect(github?.requests().filter((entry) => entry === REPLY_CALL)).toEqual([
     REPLY_CALL,
     REPLY_CALL,
@@ -438,4 +489,82 @@ test("after the captain's click sends one reply, the next reply's Yes, and make 
       join(evidence, "kept-write-standing.txt"),
       `Requests:\n${github?.requests().join("\n")}\n\nComments:\n${github?.commentsOn(STUB_OPEN_ISSUE).join("\n")}\n`,
     );
+});
+
+/**
+ * The one consent model's part 3 (INF-8232's approved plan): a kept
+ * github_write asks on the app's approval card for the GitHub sign-in, the
+ * captain's Allow for this task lets the task's next writes there go with no
+ * card through github_write and through the integrations command alike, and
+ * Settings -> Integrations lists that yes under its task beside the line for
+ * meterlab's heard direction.
+ */
+test("a write to another repository asks on the app's approval card, and after Allow for this task the next writes there go with no card through either tool, listed in Settings", async () => {
+  test.setTimeout(4 * 60_000);
+  const userDataDir = arrange("infinitary-kept-write-one-card-", "heard");
+  const { app, page } = await launch(userDataDir);
+  const issues = () =>
+    github?.requests().filter((entry) => entry === "POST /repos/octo/website/issues") ?? [];
+
+  await send(page, SEND_ELSEWHERE.ask);
+  const row = await rowTitled(page, SEND_ELSEWHERE.title);
+  const card = await approvalCard(page);
+  const facts = cardBody(page, APPROVAL_TITLE).locator("[data-inf-ask-facts]");
+  await expect(facts).toContainText("octo/website");
+  await expect(facts).toContainText(ELSEWHERE_REASON);
+  expect(issues()).toEqual([]);
+  const evidence = process.env.INFINITARY_TASK_EVIDENCE_DIR;
+  if (evidence) {
+    await regionShot(card, join(evidence, "one-card-other-repository.png"));
+    await heroShot(app, page, { region: card, name: "github-write-one-card" });
+  }
+  await pressKey(
+    card.getByRole("button", { name: INTEGRATION_APPROVAL_WORDS.task, exact: true }),
+    "Enter",
+  );
+
+  // The first write goes on the click, the next two on the task's yes.
+  await expect.poll(issues, { timeout: 60_000 }).toHaveLength(3);
+  await expect
+    .poll(
+      async () =>
+        (await page.evaluate((taskId) => window.infinitary.tasks.detail(taskId), row.id))
+          ?.outcome ?? "",
+      { timeout: 45_000 },
+    )
+    .toContain(ELSEWHERE_OUTCOME);
+  const cards = await page.evaluate(() => window.infinitary.cards.list());
+  expect(cards.filter((one) => one.title === APPROVAL_TITLE)).toEqual([]);
+  expect(keptAsks(userDataDir, row.id).filter((ask) => ask.kind === "integration")).toHaveLength(1);
+  expect(issues()).toHaveLength(3);
+
+  await runFromSearch(app, page, "settings.integrations");
+  const settings = settingsSection(page, "integrations");
+  await pressKey(settings.locator('[data-integration-toggle="github"]'), "Enter");
+  const yeses = settings.locator('[data-integration-task-yeses="github"]');
+  const taskYes = yeses
+    .locator("[data-integration-task-yes]")
+    .filter({ hasText: SEND_ELSEWHERE.title });
+  await expect(taskYes.locator('[data-integration-task-yes-action="write"]')).toHaveText(
+    m.settingsIntegrationsTaskYes({
+      action: "Change something on GitHub",
+      place: m.integrationsPlaceChanges({ project: "octo/website" }),
+    }),
+  );
+  const direction = settings.locator('[data-integration-direction-yes="repo-meterlab"]');
+  await expect(direction).toContainText(
+    m.settingsIntegrationsDirectionYesProject({ project: "meterlab" }),
+  );
+  await expect(direction).toContainText(m.settingsIntegrationsDirectionYesCount({ count: 1 }));
+  if (evidence) {
+    await regionShot(yeses, join(evidence, "settings-task-yeses-after.png"));
+    await regionShot(
+      settings.locator("[data-integration-direction-yeses]"),
+      join(evidence, "settings-direction-yeses-after.png"),
+    );
+    writeFileSync(
+      join(evidence, "one-card-other-repository.txt"),
+      `Requests:\n${github?.requests().join("\n")}\n\nKept asks:\n${JSON.stringify(keptAsks(userDataDir, row.id), null, 2)}\n`,
+    );
+  }
 });

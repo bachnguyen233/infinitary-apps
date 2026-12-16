@@ -2,8 +2,10 @@ import { homedir } from "node:os";
 import { join } from "node:path";
 import { settingFrom } from "@shared/envSettings";
 import { SERVER_INTEGRATION_KINDS } from "@shared/forgeKinds";
+import type { IntegrationPlacesView } from "@shared/integrations";
 import type { EffectivePolicy } from "@shared/managedPolicy";
 import type { McpPolicy } from "@shared/mcpPolicy";
+import { contractChange, listsChange } from "../connection/contractChanges";
 import type { CoreEventSink } from "../events";
 import type { ForgeSignIns } from "../forge";
 import type { HostCapabilities } from "../host";
@@ -17,11 +19,13 @@ import type { ManagedPolicyOwner } from "../policy/managedPolicy";
 import type { SignInReturnTo } from "../signInReturns";
 import type { StandIns } from "../standIns";
 import { FIRSTMATE_USAGE_TASK_ID } from "../storage/usageStore";
+import { sameWorkAllowances } from "../tasks/alreadyAllowed";
 import type { TaskService } from "../tasks/taskService";
 import { atUtilityQos } from "../utilityQos";
 import type { IntegrationCaller } from "./binding";
 import { INFINITARY_COMMAND } from "./commandWords";
 import type { InsideJobModels } from "./insideJob";
+import { keptWriteHand } from "./keptWriteHand";
 import { OutsideReads } from "./outsideReads";
 import { PanelAsks } from "./panelAsks";
 import { forgeHostIntegration } from "./providers/forgeHosts";
@@ -60,6 +64,9 @@ export type HomeIntegrations = {
 /** What an integration's ask and a saved attachment reach of the crew. */
 export type IntegrationsCrew = Pick<CrewSupervisor, "integrationAsks" | "sessions">;
 
+/** A kept github_write asks on the app's approval card with a reason (`github-write-reason.md`). */
+const GITHUB_WRITE_REASON = contractChange("github-write-reason");
+
 export function startHomeIntegrations(options: {
   host: Pick<HostCapabilities, "app" | "openExternal" | "openSignInPage">;
   paths: Pick<AppPaths, "integrationsDir" | "userData">;
@@ -70,7 +77,10 @@ export function startHomeIntegrations(options: {
   /** Secrets, where a sign-in keeps its key (docs/integrations.md, "Keys"). */
   keys: IntegrationKeys;
   gateway: GithubGatewayService;
-  tasks: Pick<TaskService, "delivery" | "get" | "listLive" | "note">;
+  tasks: Pick<
+    TaskService,
+    "delivery" | "get" | "byKey" | "graph" | "capture" | "listLive" | "note"
+  >;
   /** The decision models, built after the integrations and read only once a call would ask (INF-7339 piece 6). */
   decisions: () => InsideJobModels;
   /** A panel holds words from outside no longer than their kind does. */
@@ -91,6 +101,10 @@ export function startHomeIntegrations(options: {
   };
   now: () => number;
   emit: CoreEventSink;
+  /** Where heard directions can let a write go, for Settings (`directionYeses`). */
+  directionYeses?: () => NonNullable<IntegrationPlacesView["directions"]>;
+  /** The contract changes a computer that runs work listed, by its device id (`WorkDevices.version`). */
+  workChanges: (deviceId: string) => readonly string[] | undefined;
   /** The home's sender of the organization's audit events (`OrgTelemetry.audit`, docs/audit-stream.md). */
   audit?: (owner: string, call: IntegrationCallAudit) => void;
 }): HomeIntegrations {
@@ -245,7 +259,8 @@ export function startHomeIntegrations(options: {
         tasks.delivery.recordWriteAskOutcome(taskId, askId, outcome),
       // Allow for the rest of this task lives on the task's record (INF-2993).
       allow: (taskId, allowance) => tasks.delivery.allowIntegration(taskId, allowance),
-      allowances: (taskId) => tasks.delivery.integrationAllowances(taskId),
+      // Read across the tasks doing the same work (INF-8232 part 3).
+      allowances: (taskId) => sameWorkAllowances(tasks, taskId),
       // A close drops them, as it drops the task's yeses.
       declines: (taskId) => tasks.get(taskId)?.delivery?.integrationDeclines ?? [],
     },
@@ -271,7 +286,7 @@ export function startHomeIntegrations(options: {
     // Settings lists each open task's yeses by task (INF-7339 piece 2).
     openAllowances: () =>
       tasks.listLive().flatMap((record) => {
-        const allowances = record.delivery?.integrationAllowances ?? [];
+        const allowances = sameWorkAllowances(tasks, record.id);
         return allowances.length
           ? [
               {
@@ -283,11 +298,18 @@ export function startHomeIntegrations(options: {
             ]
           : [];
       }),
+    ...(options.directionYeses ? { directionYeses: options.directionYeses } : {}),
     now,
     push: (view) => options.emit("inf:integrations", view),
     ruleChanged: () => options.crew().integrationAsks.redrawQuestions(),
   });
   integrationsChanged = () => integrations.changed();
+  githubGateway.handKeptWritesTo(
+    keptWriteHand(integrations, (taskId) => {
+      const deviceId = tasks.get(taskId)?.deviceId;
+      return !deviceId || listsChange(options.workChanges(deviceId), GITHUB_WRITE_REASON);
+    }),
+  );
   return {
     integrations,
     inbox: integrationInbox,

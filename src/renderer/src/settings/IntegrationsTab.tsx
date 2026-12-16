@@ -52,7 +52,7 @@ import { appReadExecutor } from "../plugins/reads/appExecutor";
 import { DeviceForgeRows } from "./DeviceForgeRows";
 import { ForgeSignInStep, HostChip, plusIcon, useForgeHostSignIn } from "./ForgeSection";
 import { GoogleClientSetup, googleClientState, useGoogleReturnCheck } from "./GoogleClientSetup";
-import { ActionPlaceKept, ActionPlaces, TaskYeses } from "./IntegrationPlaces";
+import { ActionPlaceKept, ActionPlaces, DirectionYeses, TaskYeses } from "./IntegrationPlaces";
 import { ActionRule, AskerLine } from "./IntegrationRule";
 import { McpAddForm, type McpFormWait, McpSignInWait, takeMcpFormAttempt } from "./McpAddForm";
 import { McpCommandEditor } from "./McpCommandEditor";
@@ -1276,6 +1276,10 @@ function IntegrationActions({
         ))}
       </ul>
       <TaskYeses integration={integration} tasks={places.tasks} />
+      {integration.actions.some((action) => action.name === "write") &&
+      (integration.kind === "github" || integration.host) ? (
+        <DirectionYeses directions={places.directions} />
+      ) : null}
     </>
   );
 }

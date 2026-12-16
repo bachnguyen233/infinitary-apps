@@ -2140,7 +2140,7 @@
 "integrationsAheadExact" = "El mismo tipo de solicitud a %1$@";
 "integrationsAheadExample" = "La solicitud de ejemplo";
 "integrationsAheadNeeds" = "El trabajo necesita";
-"integrationsAheadNote" = "Tu sí cubre las líneas marcadas hasta que se cierre esta tarea. Todo lo demás sigue preguntando.";
+"integrationsAheadNote" = "Tu sí cubre las líneas marcadas para esta tarea y cualquier tarea que retome su trabajo. Todo lo demás sigue preguntando.";
 "integrationsAheadTitle" = "¿Permitir que esta tarea use %1$@?";
 "integrationsAskAddOrChange" = "Añadir o cambiar %1$@";
 "integrationsAskAlways" = "Permitir siempre";
@@ -5518,6 +5518,11 @@
 "settingsIntegrationsConnectionsTitle" = "Conexiones";
 "settingsIntegrationsCopying" = "Copiando...";
 "settingsIntegrationsData" = "Datos";
+"settingsIntegrationsDirectionYesEverywhere" = "Para todos los proyectos";
+"settingsIntegrationsDirectionYesOpen" = "Mostrar";
+"settingsIntegrationsDirectionYesProject" = "Para %1$@";
+"settingsIntegrationsDirectionYeses" = "Permitido por tus directrices";
+"settingsIntegrationsDirectionYesesNote" = "Una escritura de un tripulante se hace sin preguntar cuando nombra una directriz cuyas palabras la cubren.";
 "settingsIntegrationsHomeLineNone" = "La computadora del primer oficial.";
 "settingsIntegrationsIntro" = "Lo que tu primer oficial y tu tripulación alcanzan fuera de tus proyectos, y cómo cada computadora llega a donde se alojan tus proyectos.";
 "settingsIntegrationsMcpAdd" = "Servidor MCP";
@@ -5546,7 +5551,7 @@
 "settingsIntegrationsStarting" = "Iniciando...";
 "settingsIntegrationsTaskYes" = "%1$@: %2$@";
 "settingsIntegrationsTaskYeses" = "Permitido para tareas abiertas";
-"settingsIntegrationsTaskYesesNote" = "Cada una dura hasta que se cierra su tarea.";
+"settingsIntegrationsTaskYesesNote" = "Cada una dura mientras su tarea está abierta y pasa a una tarea que retome su trabajo.";
 "settingsIntegrationsThroughCli" = "a través de GitHub CLI";
 "settingsIntegrationsTitle" = "Integraciones";
 "settingsIntegrationsUnreachable" = "no se pudo contactar";

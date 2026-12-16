@@ -185,6 +185,13 @@ export type IntegrationConnection = {
   id: string;
   /** The forge sign-in this connection manages, when it has one. */
   host?: string;
+  /**
+   * The forge sign-in its calls go through, by the key the forge's sign-in
+   * store keeps it under (`forgeSignInKey`), so a write the gateway keeps
+   * finds the connection of the sign-in that would send it
+   * (`IntegrationsService.connectionSending`) without naming a kind or an id.
+   */
+  forgeSignIn?: string;
   /** Who it is signed in as; null until it has answered once, or where nothing signs in. */
   account: string | null;
   health: ForgeSignInState;

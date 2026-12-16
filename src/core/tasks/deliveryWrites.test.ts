@@ -129,8 +129,10 @@ describe("a task's delivery write (INF-2220)", () => {
   });
 });
 
-// INF-2993: Allow for the rest of this task is kept on the task and ends
-// with it; choosing it again for the same place replaces the older one.
+// INF-2993: Allow for the rest of this task is kept on the task and lets
+// none of its calls run once it closes; choosing it again for the same
+// place replaces the older one. INF-8232 part 3: the closed task's record
+// keeps them, where a task doing its work again reads them.
 describe("a task's Allow for the rest of this task (INF-2993)", () => {
   const allowance = {
     connection: "c-github",
@@ -143,7 +145,7 @@ describe("a task's Allow for the rest of this task (INF-2993)", () => {
     card: "integration-ask-pulls",
   };
 
-  it("keeps one per place while the task is open, and none once it closes", () => {
+  it("keeps one per place while the task is open, and none for its own calls once it closes", () => {
     const { tasks } = setup();
     tasks.delivery.allowIntegration("t1", allowance);
     tasks.delivery.allowIntegration("t1", { ...allowance, mark: "renewed", at: 47_000 });
@@ -156,7 +158,10 @@ describe("a task's Allow for the rest of this task (INF-2993)", () => {
     tasks.close("t1", { status: "done", reason: "settled", actor: "host" });
 
     expect(tasks.delivery.integrationAllowances("t1")).toEqual([]);
-    expect(tasks.get("t1")?.delivery?.integrationAllowances).toBeUndefined();
+    expect(tasks.get("t1")?.delivery?.integrationAllowances?.map((kept) => kept.mark)).toEqual([
+      "renewed",
+      "",
+    ]);
     expect(() => tasks.delivery.allowIntegration("t1", allowance)).toThrow("is closed");
   });
 });

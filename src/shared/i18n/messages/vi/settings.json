@@ -1173,6 +1173,15 @@
   "settingsIntegrationsConnectionsTitle": "Kết nối",
   "settingsIntegrationsCopying": "Đang sao chép…",
   "settingsIntegrationsData": "Dữ liệu",
+  "settingsIntegrationsDirectionYesCount": {
+    "plural": "count",
+    "other": "{count} chỉ dẫn"
+  },
+  "settingsIntegrationsDirectionYesEverywhere": "Cho mọi dự án",
+  "settingsIntegrationsDirectionYesOpen": "Hiện",
+  "settingsIntegrationsDirectionYesProject": "Cho {project}",
+  "settingsIntegrationsDirectionYeses": "Được cho phép bởi chỉ dẫn của bạn",
+  "settingsIntegrationsDirectionYesesNote": "Một lần ghi của thủy thủ được thực hiện mà không hỏi khi nó nêu một chỉ dẫn có lời bao quát lần ghi đó.",
   "settingsIntegrationsHomeLine": {
     "plural": "count",
     "other": "Máy tính của thuyền phó. Thuyền phó và thủy thủ đoàn trên mọi máy tính truy cập {hosts} qua đăng nhập này."
@@ -1205,7 +1214,7 @@
   "settingsIntegrationsStarting": "Đang khởi chạy…",
   "settingsIntegrationsTaskYes": "{action}: {place}",
   "settingsIntegrationsTaskYeses": "Đã cho phép cho các tác vụ đang mở",
-  "settingsIntegrationsTaskYesesNote": "Mỗi quyền có hiệu lực cho đến khi tác vụ đó đóng lại.",
+  "settingsIntegrationsTaskYesesNote": "Mỗi quyền có hiệu lực khi tác vụ đó còn mở, và chuyển sang tác vụ tiếp nhận công việc của nó.",
   "settingsIntegrationsThroughCli": "qua GitHub CLI",
   "settingsIntegrationsTitle": "Tích hợp",
   "settingsIntegrationsUnreachable": "không thể liên lạc",

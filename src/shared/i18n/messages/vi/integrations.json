@@ -3,7 +3,7 @@
   "integrationsAheadExact": "Cùng loại yêu cầu tới {path}",
   "integrationsAheadExample": "Yêu cầu mẫu",
   "integrationsAheadNeeds": "Công việc cần",
-  "integrationsAheadNote": "Sự đồng ý của bạn áp dụng cho các dòng đã chọn cho đến khi tác vụ này đóng. Mọi thứ khác vẫn sẽ hỏi.",
+  "integrationsAheadNote": "Sự đồng ý của bạn áp dụng cho các dòng đã chọn cho tác vụ này và mọi tác vụ tiếp nhận công việc của nó. Mọi thứ khác vẫn sẽ hỏi.",
   "integrationsAheadTitle": "Cho phép tác vụ này dùng {place}?",
   "integrationsAskAddOrChange": "Thêm hoặc thay đổi {path}",
   "integrationsAskAlways": "Luôn cho phép",

@@ -2140,7 +2140,7 @@
 "integrationsAheadExact" = "النوع نفسه من الطلبات إلى %1$@";
 "integrationsAheadExample" = "الطلب المثال";
 "integrationsAheadNeeds" = "ما تحتاجه المهمة";
-"integrationsAheadNote" = "موافقتك تشمل الأسطر المحددة حتى تُغلق هذه المهمة. أي شيء آخر سيظل يطلب إذنك.";
+"integrationsAheadNote" = "موافقتك تشمل الأسطر المحددة لهذه المهمة ولأي مهمة تتولى عملها. أي شيء آخر سيظل يطلب إذنك.";
 "integrationsAheadTitle" = "هل تسمح لهذه المهمة باستخدام %1$@؟";
 "integrationsAskAddOrChange" = "إضافة %1$@ أو تغييره";
 "integrationsAskAlways" = "السماح دائمًا";
@@ -5518,6 +5518,11 @@
 "settingsIntegrationsConnectionsTitle" = "الاتصالات";
 "settingsIntegrationsCopying" = "جارٍ النسخ...";
 "settingsIntegrationsData" = "البيانات";
+"settingsIntegrationsDirectionYesEverywhere" = "لكل المشاريع";
+"settingsIntegrationsDirectionYesOpen" = "عرض";
+"settingsIntegrationsDirectionYesProject" = "لـ %1$@";
+"settingsIntegrationsDirectionYeses" = "مسموح بتوجيهاتك";
+"settingsIntegrationsDirectionYesesNote" = "تتم كتابة فرد الطاقم دون سؤال عندما يذكر توجيهًا تشملها كلماته.";
 "settingsIntegrationsHomeLineNone" = "حاسوب نائب القبطان.";
 "settingsIntegrationsIntro" = "ما يصل إليه نائب القبطان وطاقمك خارج مشاريعك، وكيف يصل كل حاسوب إلى حيث تُستضاف مشاريعك.";
 "settingsIntegrationsMcpAdd" = "خادم MCP";
@@ -5546,7 +5551,7 @@
 "settingsIntegrationsStarting" = "جارٍ البدء...";
 "settingsIntegrationsTaskYes" = "%1$@: %2$@";
 "settingsIntegrationsTaskYeses" = "مسموح للمهام المفتوحة";
-"settingsIntegrationsTaskYesesNote" = "يبقى كلٌّ منها حتى تُغلق مهمته.";
+"settingsIntegrationsTaskYesesNote" = "يبقى كلٌّ منها ما دامت مهمته مفتوحة، وينتقل إلى مهمة تتولى عملها.";
 "settingsIntegrationsThroughCli" = "عبر GitHub CLI";
 "settingsIntegrationsTitle" = "التكاملات";
 "settingsIntegrationsUnreachable" = "تعذّر الوصول إليه";

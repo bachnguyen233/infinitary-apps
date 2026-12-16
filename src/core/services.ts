@@ -47,6 +47,7 @@ import type { HostCapabilities } from "./host";
 import { captureLoginPath } from "./hostEnv";
 import { HomeImages } from "./image/homeImages";
 import type { IntegrationKeys } from "./integrations";
+import { directionYeses } from "./integrations/directionYeses";
 import { startHomeIntegrations } from "./integrations/homeIntegrations";
 import { startHomeSavedOutsideData } from "./integrations/homeSavedOutsideData";
 import { type JobExit, JobManager } from "./jobs/jobManager";
@@ -747,6 +748,8 @@ export async function createServices(
     policy: { home: policy, on: devicePolicy },
     now: ticker.now,
     emit,
+    workChanges: (deviceId) => workDevices.version(deviceId)?.changes,
+    directionYeses: () => directionYeses(knowledge.directions, (repoId) => repos.get(repoId)?.name),
     audit: (owner, call) => org.telemetry.audit(owner, call),
   });
   forges.attachIntegrations(() => integrations.changed());

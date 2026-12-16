@@ -111,6 +111,7 @@ export class CardWriteAsks {
     takenCard: TakenCard,
     answers?: readonly { name: string; values: readonly string[] }[],
     pick?: string,
+    settled?: (sent: WriteAskSent) => void,
   ): Promise<void> {
     const delivery = this.core.options.tasks.delivery;
     const send = this.core.options.sendTakenIntegrationAsk;
@@ -140,6 +141,8 @@ export class CardWriteAsks {
       outcomes.push({ id, sent });
     };
     for (const one of taken) await run(one.id, one.taken, choice);
+    const clicked = outcomes.find((one) => one.id === askId);
+    if (clicked && settled) settled(clicked.sent);
     // The waiting asks of the same task inside a new allowance run on the
     // same click (INF-2993), their cards revised or taken down. An ask
     // whose card its crewmate withdrew no longer waits, so it never runs

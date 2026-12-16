@@ -19,6 +19,31 @@ export function notStandingWords(allowance: string): string {
   return `Refused: nothing was kept or sent. ${allowance} is no yes that still stands on this task: a direction you are served counts only while its served heard is not false, a card only while it is on your Already allowed list, and standing only while the captain's standing override stands. Name one whose words cover this write, or leave allowance out and the write is kept for the captain's click. ${softHoldWords("kept-write", "crewmate")}`;
 }
 
+/**
+ * The answer to an allowance that names a yes the action gate kept, which
+ * lets only the one call it stopped run, once (docs/action-gate.md, "The
+ * captain's yes"): nothing kept or sent.
+ */
+export function gateYesWords(allowance: string): string {
+  // i18n-exempt: served to the crewmate as a tool answer
+  return `Refused: nothing was kept or sent. ${allowance} is the captain's yes to one call the action gate stopped, and it lets only that call run, once; it passes no other write. Name a yes whose words cover this write, or leave allowance out and the write asks the captain on the app's approval card.`;
+}
+
+/**
+ * The answer to a write kept for the captain that names no reason: it
+ * would ask on the app's approval card, which shows the crewmate's reason,
+ * so nothing is kept or sent until a call gives one.
+ */
+export function noReasonWords(why: string): string {
+  // i18n-exempt: served to the crewmate as a tool answer
+  return `Not sent: ${why}. It asks on the app's approval card, which shows your reason, so call ${appTool("github_write")} again with reason saying why it is needed. Nothing was kept or sent.`;
+}
+
+/** What a kept write's answer adds when the call offered standing words the card cannot carry. */
+export const STANDING_NOT_OFFERED =
+  // i18n-exempt: served to the crewmate as a tool answer
+  "The card offers no Yes, and make it standing for this write: a yes in words passes only a write this task would keep on its own project or through the github.com sign-in.";
+
 /** The line a kept write's answer ends with when the allowance it named could not pass it. */
 export function passedNothingWords(allowance: string): string {
   // i18n-exempt: served to the crewmate as a tool answer

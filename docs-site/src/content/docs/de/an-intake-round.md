@@ -7,7 +7,7 @@ source:
   "#the-crewmate-that-reads":
     "9e770d9d9cdd5198"
   "#let-plain-replies-go-without-your-click":
-    "9e666e907a14bfe9"
+    "990c8fe91448b224"
   "#answer-offers-to-start-work-once":
     "6d6e59e7a39a33ac"
   "#what-still-waits-for-you":
@@ -51,12 +51,12 @@ Eine Antwort kann ohne Karte hinausgehen, wenn du in deinen eigenen Worten gesag
    Zum Beispiel: „Sendeaufgaben der Eingangsrunde dürfen Antworten posten, die eindeutig unserer Eingangsmethode folgen, und sonst nichts; alles Seltsame oder Unklare wartet auf meinen Klick.“
 2. Bitte deinen ersten Offizier in deiner Methode, für jede entworfene Antwort eine eigene Aufgabe zu starten, die sie postet und keinen Text der Fremden liest.
 3. Ist eine Antwort eindeutig eine, die deine Vorgabe abdeckt, postet das Crewmitglied dieser Aufgabe sie einmal, ohne Karte, und nennt dabei deine Vorgabe.
-   Eine Antwort, die es seltsam findet oder die deine Vorgabe nicht abdeckt, wartet auf einer Karte auf deinen Klick.
+   Eine Antwort, die es seltsam findet oder die deine Vorgabe nicht abdeckt, wartet auf der Genehmigungskarte von Infinitary auf deinen Klick.
 
 Infinitary prüft nur, dass deine Vorgabe noch gilt: Ihr aktueller Wortlaut wurde von dir gehört, und sie ist nicht zurückgezogen.
 Ob eine Antwort eine ist, die deine Worte erlauben, beurteilt dein Crewmitglied.
 Ein Ja, das du schon auf einer Karte für dieselbe Arbeit gegeben hast, lässt eine Antwort auf dieselbe Weise gehen.
-Wenn du dieselbe Art von Antwort schon einmal genehmigt hast, kann ihre Karte auch **Ja, und dauerhaft erlauben** anbieten.
+Wenn du dieselbe Art von Antwort schon einmal genehmigt hast, kann ihre Genehmigungskarte auch **Ja, und dauerhaft erlauben** anbieten.
 Diese Taste sendet die Antwort und bittet deinen ersten Offizier, die Worte darunter als Vorgabe für das Projekt zu behalten, damit spätere Antworten, die sie abdecken, ohne Karte rausgehen.
 Siehe [Wer einer Vorgabe folgt](/de/knowledge/#who-follows-a-direction).
 

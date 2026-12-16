@@ -1173,6 +1173,15 @@
   "settingsIntegrationsConnectionsTitle": "接続",
   "settingsIntegrationsCopying": "コピー中...",
   "settingsIntegrationsData": "データ",
+  "settingsIntegrationsDirectionYesCount": {
+    "plural": "count",
+    "other": "{count}件の方針"
+  },
+  "settingsIntegrationsDirectionYesEverywhere": "すべてのプロジェクト",
+  "settingsIntegrationsDirectionYesOpen": "表示",
+  "settingsIntegrationsDirectionYesProject": "{project}",
+  "settingsIntegrationsDirectionYeses": "あなたの方針で許可済み",
+  "settingsIntegrationsDirectionYesesNote": "乗組員の書き込みは、その内容を言葉で認める方針を挙げたとき、確認なしで実行されます。",
   "settingsIntegrationsHomeLine": {
     "plural": "count",
     "other": "一等航海士のコンピュータです。どのコンピュータの一等航海士と乗組員も、このサインインで {hosts} に届きます。"
@@ -1205,7 +1214,7 @@
   "settingsIntegrationsStarting": "開始中...",
   "settingsIntegrationsTaskYes": "{action}：{place}",
   "settingsIntegrationsTaskYeses": "開いているタスクに許可済み",
-  "settingsIntegrationsTaskYesesNote": "それぞれ、そのタスクが閉じるまで有効です。",
+  "settingsIntegrationsTaskYesesNote": "それぞれ、そのタスクが開いている間有効で、その作業を引き継ぐタスクにも引き継がれます。",
   "settingsIntegrationsThroughCli": "GitHub CLI 経由",
   "settingsIntegrationsTitle": "連携",
   "settingsIntegrationsUnreachable": "接続できませんでした",

@@ -1251,6 +1251,18 @@
   "settingsIntegrationsConnectionsTitle": "Подключения",
   "settingsIntegrationsCopying": "Копирование…",
   "settingsIntegrationsData": "Данные",
+  "settingsIntegrationsDirectionYesCount": {
+    "plural": "count",
+    "one": "{count} указание",
+    "few": "{count} указания",
+    "many": "{count} указаний",
+    "other": "{count} указания"
+  },
+  "settingsIntegrationsDirectionYesEverywhere": "Для всех проектов",
+  "settingsIntegrationsDirectionYesOpen": "Показать",
+  "settingsIntegrationsDirectionYesProject": "Для {project}",
+  "settingsIntegrationsDirectionYeses": "Разрешено вашими указаниями",
+  "settingsIntegrationsDirectionYesesNote": "Запись члена экипажа выполняется без вопроса, когда он называет указание, слова которого её покрывают.",
   "settingsIntegrationsHomeLine": {
     "plural": "count",
     "one": "Компьютер старпома. Старпом и экипаж на каждом компьютере попадают в {hosts} через этот вход.",
@@ -1286,7 +1298,7 @@
   "settingsIntegrationsStarting": "Запуск…",
   "settingsIntegrationsTaskYes": "{action}: {place}",
   "settingsIntegrationsTaskYeses": "Разрешено для открытых задач",
-  "settingsIntegrationsTaskYesesNote": "Каждое разрешение действует, пока его задача не закроется.",
+  "settingsIntegrationsTaskYesesNote": "Каждое действует, пока его задача открыта, и переходит к задаче, которая продолжит её работу.",
   "settingsIntegrationsThroughCli": "через GitHub CLI",
   "settingsIntegrationsTitle": "Интеграции",
   "settingsIntegrationsUnreachable": "не удалось связаться",

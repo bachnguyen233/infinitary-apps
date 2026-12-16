@@ -5283,6 +5283,30 @@
       <string>%1$ld إجراء</string>
     </dict>
   </dict>
+  <key>settingsIntegrationsDirectionYesCount</key>
+  <dict>
+    <key>NSStringLocalizedFormatKey</key>
+    <string>%1$#@count@</string>
+    <key>count</key>
+    <dict>
+      <key>NSStringFormatSpecTypeKey</key>
+      <string>NSStringPluralRuleType</string>
+      <key>NSStringFormatValueTypeKey</key>
+      <string>ld</string>
+      <key>zero</key>
+      <string>%1$ld توجيه</string>
+      <key>one</key>
+      <string>توجيه واحد (%1$ld)</string>
+      <key>two</key>
+      <string>توجيهان (%1$ld)</string>
+      <key>few</key>
+      <string>%1$ld توجيهات</string>
+      <key>many</key>
+      <string>%1$ld توجيهًا</string>
+      <key>other</key>
+      <string>%1$ld توجيه</string>
+    </dict>
+  </dict>
   <key>settingsIntegrationsHomeLine</key>
   <dict>
     <key>NSStringLocalizedFormatKey</key>

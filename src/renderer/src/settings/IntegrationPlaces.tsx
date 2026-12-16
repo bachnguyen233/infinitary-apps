@@ -6,7 +6,9 @@ import {
   type IntegrationView,
   placeWords,
 } from "@shared/integrations";
+import { focusPanelCard } from "../app/shellCommands";
 import { Button } from "../design";
+import { openKnowledgeDirections, useKnowledgeHere } from "../plugins/point/openKnowledge";
 import { ruleWords } from "./IntegrationRule";
 
 /**
@@ -134,6 +136,56 @@ export function TaskYeses({
             ))}
           </li>
         ))}
+      </ul>
+    </section>
+  );
+}
+
+/**
+ * Where directions heard from the captain can let a crewmate's write on a
+ * forge go (INF-8232 part 3): one line per project, then Everywhere, each
+ * opening those directions in Knowledge where the window has it.
+ */
+export function DirectionYeses({
+  directions,
+}: {
+  directions: IntegrationPlacesView["directions"];
+}) {
+  const here = useKnowledgeHere();
+  if (!directions?.length) return null;
+  return (
+    <section className="fm-integrations-task-yeses" data-integration-direction-yeses="">
+      <div className="fm-integrations-keys-head">
+        {m.settingsIntegrationsDirectionYeses()} · {m.settingsIntegrationsDirectionYesesNote()}
+      </div>
+      <ul>
+        {directions.map((line) => {
+          const where = line.name
+            ? m.settingsIntegrationsDirectionYesProject({ project: line.name })
+            : m.settingsIntegrationsDirectionYesEverywhere();
+          return (
+            <li
+              key={line.scope}
+              className="fm-integrations-direction-yes"
+              data-integration-direction-yes={line.scope}
+            >
+              <span className="fm-integrations-task-yes-title">{where}</span>
+              <span className="fm-integrations-task-yes-line">
+                {m.settingsIntegrationsDirectionYesCount({ count: line.count })}
+              </span>
+              {here ? (
+                <Button
+                  variant="ghost"
+                  size="sm"
+                  aria-description={where}
+                  onClick={() => openKnowledgeDirections(line.scope, focusPanelCard)}
+                >
+                  {m.settingsIntegrationsDirectionYesOpen()}
+                </Button>
+              ) : null}
+            </li>
+          );
+        })}
       </ul>
     </section>
   );

@@ -1,7 +1,7 @@
 import type { IntegrationActionSpec } from "../integrations/binding";
 import type { IntegrationCallAudit } from "../integrations/serviceTypes";
 import type { StandingDirections } from "../knowledge/directions";
-import { keptYeses } from "../tasks/alreadyAllowed";
+import { alreadyAllowed, keptYeses } from "../tasks/alreadyAllowed";
 import type { TaskService } from "../tasks/taskService";
 
 /**
@@ -21,13 +21,15 @@ import type { TaskService } from "../tasks/taskService";
  *    captain itself, Always allow here, then Allow for this task;
  * 4. a yes of the captain's in words, which the crewmate names, goes where
  *    the write would be kept softly: on the task's own project or through
- *    the github.com sign-in;
+ *    the github.com sign-in; a yes from the action gate passes none;
  * 5. otherwise it asks, and a task's integration call may still be placed
  *    inside a job by the opt-in decision model (`screenCall`).
  *
- * The two kinds of request still get different yeses for one write to
- * another repository: an action call reads the typed yeses, an API write
- * the words (the split part 3 of the one consent model's plan closes).
+ * An API write it would keep becomes a request to the write action of the
+ * connection its sign-in serves (`ApiWrite.connection`), which this check
+ * then answers as an action call, so one write gets the same typed yeses
+ * and the same approval card from either tool. A named yes in words is read
+ * first, since the crewmate named it, and passes only where step 4 says.
  */
 
 /**
@@ -83,6 +85,14 @@ export type ActionWrite = {
   };
 };
 
+/**
+ * A yes the crewmate named, as it still stands on the task: its card, the
+ * captain's words, and whether the action gate recorded it (`gate`), which
+ * lets only the one call it stopped run, once (docs/action-gate.md, "The
+ * captain's yes").
+ */
+export type StandingYes = { card: string; words: string; gate?: true };
+
 /** A write sent to a forge's API by the sign-in that carries it: what `github_write` asks. */
 export type ApiWrite = {
   kind: "api";
@@ -103,7 +113,16 @@ export type ApiWrite = {
   /** The card, direction or `standing` the crewmate named as its yes. */
   allowance?: string;
   /** Reads whether the named yes still stands on the task, with the captain's words. */
-  standing: (taskId: string, allowance: string) => { card: string; words: string } | undefined;
+  standing: (taskId: string, allowance: string) => StandingYes | undefined;
+  /**
+   * The name of the connection whose write action a kept write becomes a
+   * request to: the integration serving the sign-in that would send it.
+   * Absent where none can take it - a release file, a validation effect, an
+   * unsafe data reader's write, or a task on a computer that runs work
+   * whose build keeps today's ask - and the write is then kept for the
+   * captain's click on the crewmate's own card.
+   */
+  connection?: string;
 };
 
 export type OutsideWrite = ActionWrite | ApiWrite;
@@ -129,9 +148,18 @@ export type ApiCover =
       keep: KeepReason;
       /** The allowance the crewmate named, which passed nothing on this keep. */
       passedNothing?: string;
+      /**
+       * The connection whose write action the write becomes a request to,
+       * which this check answers as an action call: a typed yes lets it go,
+       * or it asks on that connection's approval card.
+       */
+      through?: string;
     }
-  /** The named yes no longer stands on the task: nothing is kept or sent. */
-  | { refused: "not-standing"; allowance: string };
+  /**
+   * The named yes no longer stands on the task, or it is the action gate's
+   * yes for one other call: nothing is kept or sent.
+   */
+  | { refused: "not-standing" | "gate-yes"; allowance: string };
 
 export type Cover = ActionCover | ApiCover;
 
@@ -188,11 +216,16 @@ function coverAction(request: ActionWrite, caller: OutsideCaller): ActionCover {
 function coverApi(request: ApiWrite, caller: OutsideCaller): ApiCover {
   const keep = apiKeep(request, caller);
   if (!keep) return { goes: "own-project" };
+  const reader = caller.kind === "task" && caller.reader;
+  const through =
+    request.connection !== undefined && !reader ? { through: request.connection } : {};
   const allowance = request.allowance;
-  if (allowance === undefined || caller.kind !== "task") return { asks: true, keep };
-  if (!keep.soft) return { asks: true, keep, passedNothing: allowance };
+  if (allowance === undefined || caller.kind !== "task") return { asks: true, keep, ...through };
+  if (!keep.soft) return { asks: true, keep, passedNothing: allowance, ...through };
   const yes = request.standing(caller.taskId, allowance);
-  return yes ? { goes: "words", yes } : { refused: "not-standing", allowance };
+  if (!yes) return { refused: "not-standing", allowance };
+  if (yes.gate) return { refused: "gate-yes", allowance };
+  return { goes: "words", yes: { card: yes.card, words: yes.words } };
 }
 
 function apiKeep(request: ApiWrite, caller: OutsideCaller): KeepReason | undefined {
@@ -247,11 +280,17 @@ export function standingYes(
   taskId: string,
   allowance: string,
   directions?: Pick<StandingDirections, "standing">,
-): { card: string; words: string } | undefined {
+): StandingYes | undefined {
   const record = tasks.get(taskId);
   if (!record) return undefined;
   const yes = keptYeses(tasks, record, record.delivery?.headSha, directions).find(
     (kept) => kept.card === allowance,
   );
-  return yes ? { card: yes.card, words: yes.words } : undefined;
+  if (!yes) return undefined;
+  // keptYeses serves every Already allowed entry; one the action gate kept
+  // names the one call it stopped, whatever its words say.
+  const gate = alreadyAllowed(tasks, record).allowances.some(
+    (entry) => entry.card === allowance && entry.gate !== undefined,
+  );
+  return { card: yes.card, words: yes.words, ...(gate ? { gate: true as const } : {}) };
 }

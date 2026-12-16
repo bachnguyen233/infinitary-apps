@@ -3,7 +3,7 @@
   "integrationsAheadExact": "النوع نفسه من الطلبات إلى {path}",
   "integrationsAheadExample": "الطلب المثال",
   "integrationsAheadNeeds": "ما تحتاجه المهمة",
-  "integrationsAheadNote": "موافقتك تشمل الأسطر المحددة حتى تُغلق هذه المهمة. أي شيء آخر سيظل يطلب إذنك.",
+  "integrationsAheadNote": "موافقتك تشمل الأسطر المحددة لهذه المهمة ولأي مهمة تتولى عملها. أي شيء آخر سيظل يطلب إذنك.",
   "integrationsAheadTitle": "هل تسمح لهذه المهمة باستخدام {place}؟",
   "integrationsAskAddOrChange": "إضافة {path} أو تغييره",
   "integrationsAskAlways": "السماح دائمًا",

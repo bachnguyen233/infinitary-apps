@@ -3,7 +3,7 @@
   "integrationsAheadExact": "對 {path} 的同類請求",
   "integrationsAheadExample": "範例請求",
   "integrationsAheadNeeds": "這項工作需要",
-  "integrationsAheadNote": "你的同意涵蓋已勾選的各行，直到此任務關閉。其他任何操作仍會詢問。",
+  "integrationsAheadNote": "你的同意涵蓋此任務及接手其工作的任何任務中已勾選的各行。其他任何操作仍會詢問。",
   "integrationsAheadTitle": "允許此任務使用 {place} 嗎？",
   "integrationsAskAddOrChange": "新增或變更 {path}",
   "integrationsAskAlways": "一律允許",

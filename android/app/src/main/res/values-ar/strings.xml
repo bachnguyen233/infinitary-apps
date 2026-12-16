@@ -2823,7 +2823,7 @@
     <string name="integrationsAheadExact">النوع نفسه من الطلبات إلى %1$s</string>
     <string name="integrationsAheadExample">الطلب المثال</string>
     <string name="integrationsAheadNeeds">ما تحتاجه المهمة</string>
-    <string name="integrationsAheadNote">موافقتك تشمل الأسطر المحددة حتى تُغلق هذه المهمة. أي شيء آخر سيظل يطلب إذنك.</string>
+    <string name="integrationsAheadNote">موافقتك تشمل الأسطر المحددة لهذه المهمة ولأي مهمة تتولى عملها. أي شيء آخر سيظل يطلب إذنك.</string>
     <string name="integrationsAheadTitle">هل تسمح لهذه المهمة باستخدام %1$s؟</string>
     <string name="integrationsAskAddOrChange">إضافة %1$s أو تغييره</string>
     <string name="integrationsAskAlways">السماح دائمًا</string>
@@ -7281,6 +7281,19 @@
     <string name="settingsIntegrationsConnectionsTitle">الاتصالات</string>
     <string name="settingsIntegrationsCopying">جارٍ النسخ...</string>
     <string name="settingsIntegrationsData">البيانات</string>
+    <plurals name="settingsIntegrationsDirectionYesCount">
+        <item quantity="zero">%1$s توجيه</item>
+        <item quantity="one">توجيه واحد (%1$s)</item>
+        <item quantity="two">توجيهان (%1$s)</item>
+        <item quantity="few">%1$s توجيهات</item>
+        <item quantity="many">%1$s توجيهًا</item>
+        <item quantity="other">%1$s توجيه</item>
+    </plurals>
+    <string name="settingsIntegrationsDirectionYesEverywhere">لكل المشاريع</string>
+    <string name="settingsIntegrationsDirectionYesOpen">عرض</string>
+    <string name="settingsIntegrationsDirectionYesProject">لـ %1$s</string>
+    <string name="settingsIntegrationsDirectionYeses">مسموح بتوجيهاتك</string>
+    <string name="settingsIntegrationsDirectionYesesNote">تتم كتابة فرد الطاقم دون سؤال عندما يذكر توجيهًا تشملها كلماته.</string>
     <plurals name="settingsIntegrationsHomeLine">
         <item quantity="zero">حاسوب نائب القبطان. يصل نائب القبطان والطاقم على كل حاسوب إلى %2$s عبر تسجيلات الدخول هذه.</item>
         <item quantity="one">حاسوب نائب القبطان. يصل نائب القبطان والطاقم على كل حاسوب إلى %2$s عبر تسجيل الدخول هذا.</item>
@@ -7317,7 +7330,7 @@
     <string name="settingsIntegrationsStarting">جارٍ البدء...</string>
     <string name="settingsIntegrationsTaskYes">%1$s: %2$s</string>
     <string name="settingsIntegrationsTaskYeses">مسموح للمهام المفتوحة</string>
-    <string name="settingsIntegrationsTaskYesesNote">يبقى كلٌّ منها حتى تُغلق مهمته.</string>
+    <string name="settingsIntegrationsTaskYesesNote">يبقى كلٌّ منها ما دامت مهمته مفتوحة، وينتقل إلى مهمة تتولى عملها.</string>
     <string name="settingsIntegrationsThroughCli">عبر GitHub CLI</string>
     <string name="settingsIntegrationsTitle">التكاملات</string>
     <string name="settingsIntegrationsUnreachable">تعذّر الوصول إليه</string>

@@ -17,6 +17,7 @@ import { placeOf } from "@shared/placeFacts";
 import type { IntegrationAsk, SavedScope } from "@shared/writeAsk";
 import { WHOLE_ACTION } from "../integrations/scopes";
 import { escapeCardText } from "./cardText";
+import { STANDING_YES_ACTION_ID, standingStrip } from "./cardYeses";
 import { HOST_CARD_PRIORITY } from "./hostCards";
 import { integrationConfirmCard } from "./integrationConfirmCard";
 import { writeAskStrip } from "./requestStrips";
@@ -70,6 +71,9 @@ export function integrationApprovalCard(
       ? "the panel's manifest"
       : "your first mate's words";
   const place = placeOf(scope);
+  // A kept github_write that offered words to make standing (docs/forge.md,
+  // "A write that asks"): the same send, and the words the first mate keeps.
+  const standing = task && ask.by === undefined ? ask.standing : undefined;
   return {
     id: options.id ?? `integration-ask-${ask.id}`,
     ...(task ? { taskId: task.id } : {}),
@@ -93,14 +97,33 @@ export function integrationApprovalCard(
             `<h3>Why, in ${words}</h3><blockquote>${text(ask.reason ?? "")}</blockquote>`,
             alwaysParagraph(ask),
             writeAskStrip(ask),
-          ].join("")) + moreWaitingFold(options.more),
-    actions: choices.map((choice) => ({
-      id: choice,
-      label: choiceLabel(choice, ask.always),
-      variant: choice === preferred ? "primary" : "secondary",
-      default: choice === preferred,
-      effect: { kind: "request_write", ask: ask.id, integration: choice },
-    })),
+          ].join("")) +
+      (standing ? standingStrip(standing) : "") +
+      moreWaitingFold(options.more),
+    actions: [
+      ...choices.map((choice) => ({
+        id: choice,
+        label: choiceLabel(choice, ask.always),
+        variant: choice === preferred ? ("primary" as const) : ("secondary" as const),
+        default: choice === preferred,
+        effect: { kind: "request_write" as const, ask: ask.id, integration: choice },
+      })),
+      ...(standing
+        ? [
+            {
+              id: STANDING_YES_ACTION_ID,
+              label: m.cardStandingYes(),
+              variant: "secondary" as const,
+              effect: {
+                kind: "request_write" as const,
+                ask: ask.id,
+                integration: "once" as const,
+                standing,
+              },
+            },
+          ]
+        : []),
+    ],
     status: "ready",
     createdAt: ask.at,
   };

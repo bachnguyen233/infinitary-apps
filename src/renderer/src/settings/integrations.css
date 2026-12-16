@@ -119,6 +119,13 @@
   overflow-wrap: anywhere;
 }
 
+/* A direction line: where, how many, and its Show in Knowledge. */
+.fm-integrations-task-yeses li.fm-integrations-direction-yes {
+  flex-direction: row;
+  align-items: baseline;
+  gap: var(--space-2);
+}
+
 /* An open row's keys: each slot, whether it is kept, and a write-only field. */
 .fm-integrations-keys {
   padding: 0 var(--space-4) 12px calc(var(--space-4) + 20px);

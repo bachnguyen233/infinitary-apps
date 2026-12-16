@@ -2,6 +2,7 @@ import { readFileSync, statSync, writeFileSync } from "node:fs";
 import { join } from "node:path";
 import { expect, test } from "@playwright/test";
 import { parseApiRequest } from "../../src/core/forge";
+import { WRITE_ANSWERED_LEAD } from "../../src/core/orchestrator/deliveryWakes";
 import { FOLLOWUP_PROVENANCE_OPENING } from "../../src/core/orchestrator/intentBrief";
 import { UNSAFE_DATA_READER_ANSWERS } from "../../src/core/orchestrator/workShape";
 import {
@@ -10,7 +11,6 @@ import {
   feedUnsafeDataReaderReported,
 } from "../../src/shared/i18n/messages.generated";
 import { ASK_ROW_WORDS, INTEGRATION_APPROVAL_WORDS } from "../../src/shared/integrations";
-import { NEVER_SENT_AGAIN } from "../../src/shared/writeAsk";
 import type { ScriptedCall } from "../helpers/scriptedCalls";
 import {
   PAGED_REPOSITORY,
@@ -26,8 +26,8 @@ import {
   UNSAFE_DATA_READER_WRITES,
   UNSAFE_DATA_READER_WRITTEN,
   WRITE_ASK_ANSWER_MARKER,
-  WRITE_ASK_CARD_TITLE,
   WRITE_ASK_MARKER,
+  WRITE_ASK_REASON,
   writeAskCall,
 } from "./apiWriteCases";
 import {
@@ -36,7 +36,6 @@ import {
   askFirstmate as askFirstmateOn,
   git,
   send,
-  sendWriteWords,
 } from "./forgeSigninFixtures";
 import { cardBody } from "./frames";
 import {
@@ -73,7 +72,7 @@ import { forgeSigninReads } from "./scenarios/forgeSigninReads";
 import { githubChange } from "./scenarios/githubChange";
 import { mergeWriteGuard } from "./scenarios/mergeWriteGuard";
 import { unsafeDataReader } from "./scenarios/unsafeDataReader";
-import { shownCard } from "./stack";
+import { showCard, shownCard } from "./stack";
 import { pressKey, typeInto } from "./windowKeys";
 
 /**
@@ -168,10 +167,11 @@ test("a crewmate on a project kept on this computer reads past the old list thro
 });
 
 /**
- * A crewmate's write that waits on its card (FI3-1571 piece 4): the card
- * shows the exact call the app kept, nothing reaches GitHub before the
- * captain's key, then the call goes once; the crewmate hears GitHub's
- * answer once, and the same ask on a revised card sends nothing again.
+ * A crewmate's write that the task keeps (FI3-1571 piece 4; the one consent
+ * model's part 3): it asks on the app's approval card for the GitHub
+ * sign-in's connection, with the crewmate's reason and the exact call in its
+ * fold, nothing reaches GitHub before the captain's key, then the call goes
+ * once and the crewmate hears GitHub's answer.
  */
 async function writeAskJourney(title: string, evidenceName: string): Promise<string> {
   const { page } = launched;
@@ -179,28 +179,30 @@ async function writeAskJourney(title: string, evidenceName: string): Promise<str
   const request = `${call.method} ${call.path}`;
   const sent = () => github.requests().filter((entry) => entry === request);
   await send(page, `${SPAWN_PROMPT_MARKER} ${title}`);
-  const card = shownCard(page, WRITE_ASK_CARD_TITLE);
-  await expect(card).toBeVisible({ timeout: 45_000 });
-  const strip = cardBody(page, WRITE_ASK_CARD_TITLE).locator('[data-inf-call="write"]');
-  await expect(strip.locator("[data-inf-call-line]")).toHaveText(request);
-  await expect(strip.locator("[data-inf-call-body]")).toHaveText(
-    JSON.stringify(JSON.parse(call.body ?? "{}"), null, 2),
-  );
+  let cardTitle = "";
+  await expect
+    .poll(
+      async () => {
+        const cards = await page.evaluate(() => window.infinitary.cards.list());
+        cardTitle = cards.find((card) => card.id.startsWith("integration-ask-"))?.title ?? "";
+        return cardTitle;
+      },
+      { timeout: 45_000 },
+    )
+    .not.toBe("");
+  await showCard(page, cardTitle);
+  const card = shownCard(page, cardTitle);
+  const body = cardBody(page, cardTitle);
+  await expect(body.locator("body")).toContainText(WRITE_ASK_REASON);
+  await expect(body.locator("body")).toContainText(call.path);
   expect(sent()).toEqual([]);
   const evidence = process.env.INFINITARY_TASK_EVIDENCE_DIR;
   if (evidence) {
     await resizeWindow(launched.app, page, { width: 1100, height: 860 });
     await page.screenshot({ path: join(evidence, `${evidenceName}.png`) });
-    if (evidenceName === "write-ask-other-repository") {
-      await heroShot(launched.app, page, {
-        region: card,
-        anchors: [page.getByRole("button", { name: sendWriteWords("GitHub"), exact: true })],
-        name: "write-asks",
-      });
-    }
   }
   await pressKey(
-    page.getByRole("button", { name: sendWriteWords("GitHub"), exact: true }),
+    card.getByRole("button", { name: INTEGRATION_APPROVAL_WORDS.once, exact: true }),
     "Enter",
   );
   await expect.poll(sent, { timeout: 20_000 }).toEqual([request]);
@@ -219,29 +221,26 @@ async function writeAskJourney(title: string, evidenceName: string): Promise<str
       },
       { timeout: 45_000 },
     )
-    .toMatch(
-      new RegExp(
-        `Asking again: Card refused[^\\n]*${NEVER_SENT_AGAIN}[\\s\\S]*The answer I heard: 201`,
-      ),
-    );
+    .toMatch(new RegExp(`The answer I heard: .*${WRITE_ANSWERED_LEAD}.*once, and it ran`));
   expect(sent()).toEqual([request]);
   const detail = await page.evaluate((taskId) => window.infinitary.tasks.detail(taskId), id);
-  expect(savedWriteAsks(userDataDir, id)).toEqual([
+  const asks = savedWriteAsks(userDataDir, id);
+  expect(asks).toEqual([
     expect.objectContaining({
-      method: call.method,
-      path: call.path,
-      body: call.body,
+      kind: "integration",
+      action: "write",
+      reason: WRITE_ASK_REASON,
       sentAt: expect.any(Number),
-      outcome: expect.objectContaining({ kind: "answered", status: 201 }),
     }),
   ]);
-  const transcript = `${detail?.outcome ?? ""}\n\nRequests:\n${github.requests().join("\n")}`;
+  expect(JSON.parse(asks[0]?.kind === "integration" ? asks[0].input : "{}")).toEqual(call);
+  const transcript = `${detail?.outcome ?? ""}\n\nSaved asks:\n${JSON.stringify(asks, null, 2)}\n\nRequests:\n${github.requests().join("\n")}`;
   await test.info().attach(evidenceName, { body: transcript, contentType: "text/plain" });
   if (evidence) writeFileSync(join(evidence, `${evidenceName}.txt`), transcript);
   return id;
 }
 
-test("a crewmate's write to another repository waits on its card and goes once on the captain's key", async () => {
+test("a crewmate's write to another repository waits on the app's approval card and goes once on the captain's key", async () => {
   await arrange({ signedIn: true });
   await writeAskJourney(`meterlab ${WRITE_ASK_MARKER} website issue`, "write-ask-other-repository");
 });
@@ -567,10 +566,21 @@ for (const signedIn of [true, false]) {
       id,
     );
     const outcome = detail?.outcome ?? "";
-    // The account-level write is kept for the captain's click, never sent.
+    // The account-level write is kept for the captain's click, never sent:
+    // with the sign-in, as an ask on its connection's approval card; without
+    // it, as the crewmate's own write ask.
     const asks = savedWriteAsks(userDataDir, id);
-    expect(asks).toEqual([expect.objectContaining({ method: "POST", path: "/user/keys" })]);
-    expect(asks[0]?.sentAt).toBeUndefined();
+    expect(asks).toHaveLength(1);
+    const kept = asks[0];
+    if (signedIn) {
+      expect(kept).toEqual(expect.objectContaining({ kind: "integration", action: "write" }));
+      expect(JSON.parse(kept?.kind === "integration" ? kept.input : "{}")).toEqual(
+        expect.objectContaining({ method: "POST", path: "/user/keys" }),
+      );
+    } else {
+      expect(kept).toEqual(expect.objectContaining({ method: "POST", path: "/user/keys" }));
+    }
+    expect(kept?.sentAt).toBeUndefined();
     expect(outcome).not.toMatch(/gho_/);
     if (signedIn) {
       const headSha = git("-C", bare, "rev-parse", "refs/heads/main");

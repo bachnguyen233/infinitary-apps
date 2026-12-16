@@ -2568,7 +2568,7 @@
     <string name="integrationsAheadExact">El mismo tipo de solicitud a %1$s</string>
     <string name="integrationsAheadExample">La solicitud de ejemplo</string>
     <string name="integrationsAheadNeeds">El trabajo necesita</string>
-    <string name="integrationsAheadNote">Tu sí cubre las líneas marcadas hasta que se cierre esta tarea. Todo lo demás sigue preguntando.</string>
+    <string name="integrationsAheadNote">Tu sí cubre las líneas marcadas para esta tarea y cualquier tarea que retome su trabajo. Todo lo demás sigue preguntando.</string>
     <string name="integrationsAheadTitle">¿Permitir que esta tarea use %1$s?</string>
     <string name="integrationsAskAddOrChange">Añadir o cambiar %1$s</string>
     <string name="integrationsAskAlways">Permitir siempre</string>
@@ -6621,6 +6621,16 @@
     <string name="settingsIntegrationsConnectionsTitle">Conexiones</string>
     <string name="settingsIntegrationsCopying">Copiando...</string>
     <string name="settingsIntegrationsData">Datos</string>
+    <plurals name="settingsIntegrationsDirectionYesCount">
+        <item quantity="one">%1$s directriz</item>
+        <item quantity="many">%1$s directrices</item>
+        <item quantity="other">%1$s directrices</item>
+    </plurals>
+    <string name="settingsIntegrationsDirectionYesEverywhere">Para todos los proyectos</string>
+    <string name="settingsIntegrationsDirectionYesOpen">Mostrar</string>
+    <string name="settingsIntegrationsDirectionYesProject">Para %1$s</string>
+    <string name="settingsIntegrationsDirectionYeses">Permitido por tus directrices</string>
+    <string name="settingsIntegrationsDirectionYesesNote">Una escritura de un tripulante se hace sin preguntar cuando nombra una directriz cuyas palabras la cubren.</string>
     <plurals name="settingsIntegrationsHomeLine">
         <item quantity="one">La computadora del primer oficial. Tu primer oficial y tu tripulación en cada computadora llegan a %2$s con este inicio de sesión.</item>
         <item quantity="many">La computadora del primer oficial. Tu primer oficial y tu tripulación en cada computadora llegan a %2$s con estos inicios de sesión.</item>
@@ -6654,7 +6664,7 @@
     <string name="settingsIntegrationsStarting">Iniciando...</string>
     <string name="settingsIntegrationsTaskYes">%1$s: %2$s</string>
     <string name="settingsIntegrationsTaskYeses">Permitido para tareas abiertas</string>
-    <string name="settingsIntegrationsTaskYesesNote">Cada una dura hasta que se cierra su tarea.</string>
+    <string name="settingsIntegrationsTaskYesesNote">Cada una dura mientras su tarea está abierta y pasa a una tarea que retome su trabajo.</string>
     <string name="settingsIntegrationsThroughCli">a través de GitHub CLI</string>
     <string name="settingsIntegrationsTitle">Integraciones</string>
     <string name="settingsIntegrationsUnreachable">no se pudo contactar</string>

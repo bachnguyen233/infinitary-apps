@@ -2140,7 +2140,7 @@
 "integrationsAheadExact" = "對 %1$@ 的同類請求";
 "integrationsAheadExample" = "範例請求";
 "integrationsAheadNeeds" = "這項工作需要";
-"integrationsAheadNote" = "你的同意涵蓋已勾選的各行，直到此任務關閉。其他任何操作仍會詢問。";
+"integrationsAheadNote" = "你的同意涵蓋此任務及接手其工作的任何任務中已勾選的各行。其他任何操作仍會詢問。";
 "integrationsAheadTitle" = "允許此任務使用 %1$@ 嗎？";
 "integrationsAskAddOrChange" = "新增或變更 %1$@";
 "integrationsAskAlways" = "一律允許";
@@ -5518,6 +5518,11 @@
 "settingsIntegrationsConnectionsTitle" = "連線";
 "settingsIntegrationsCopying" = "複製中…";
 "settingsIntegrationsData" = "資料";
+"settingsIntegrationsDirectionYesEverywhere" = "所有專案";
+"settingsIntegrationsDirectionYesOpen" = "顯示";
+"settingsIntegrationsDirectionYesProject" = "%1$@";
+"settingsIntegrationsDirectionYeses" = "由你的指引允許";
+"settingsIntegrationsDirectionYesesNote" = "船員的寫入若指明一條措辭涵蓋它的指引，便無需詢問即可進行。";
 "settingsIntegrationsHomeLineNone" = "大副所在的電腦。";
 "settingsIntegrationsIntro" = "你的大副和船員能在你的專案之外存取的內容，以及每台電腦如何存取專案所在處。";
 "settingsIntegrationsMcpAdd" = "MCP 伺服器";
@@ -5546,7 +5551,7 @@
 "settingsIntegrationsStarting" = "啟動中…";
 "settingsIntegrationsTaskYes" = "%1$@：%2$@";
 "settingsIntegrationsTaskYeses" = "已為未關閉的任務允許";
-"settingsIntegrationsTaskYesesNote" = "每一項在其任務關閉前有效。";
+"settingsIntegrationsTaskYesesNote" = "每一項在其任務開啟期間有效，並延續到接手其工作的任務。";
 "settingsIntegrationsThroughCli" = "透過 GitHub CLI";
 "settingsIntegrationsTitle" = "整合";
 "settingsIntegrationsUnreachable" = "連不上它";

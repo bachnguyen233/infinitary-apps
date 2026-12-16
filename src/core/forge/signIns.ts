@@ -135,6 +135,17 @@ export type ForgeSignInRecord = {
   program?: string;
 };
 
+/**
+ * The key this store keeps one sign-in under: the one name both a connection
+ * that calls through the sign-in (`IntegrationConnection.forgeSignIn`) and
+ * the gateway, naming the sign-in that would send a write, give it, so the
+ * two meet on the sign-in rather than on a kind or an id. This store holds
+ * one sign-in per host.
+ */
+export function forgeSignInKey(host: string): string {
+  return host;
+}
+
 export const SIGN_IN_FILE = "sign-in.json";
 export const HEALTH_LOG = "health.log";
 export const HEALTH_LOG_MAX_BYTES = 64 * 1024;

@@ -25,8 +25,11 @@ import { type ActionWrite, type ApiWrite, cover, type OutsideCaller } from "./ou
  *     Settings rule covers the whole action, so its place does not matter.
  * R5: a yes in words passes only the writes the captain's answer A allows:
  *     on the task's own project or through the github.com sign-in.
- * And today's split for one write to another repository, which part 3 of
- * the plan closes.
+ * R8 (part 3): a yes from the action gate passes no write named with it.
+ * And the split part 3 closes: one write to another repository that goes
+ * on a place yes as an action call now asks through that same connection
+ * as an API write. R2 is owned by oneCard.bounded.test.ts, which drives
+ * both tools.
  */
 
 const EFFECTS = ["reads", "changes", "sends"] as const;
@@ -195,7 +198,71 @@ describe("one check for an API write", () => {
                 }
     expect(cases).toBe(3 * 3 * 2 * 2 * 2 * 3);
   });
+
+  it("R8: a yes the action gate kept, named as an allowance, passes no write for any caller or sign-in", () => {
+    let cases = 0;
+    for (const signIn of SIGN_INS)
+      for (const own of BOOLS)
+        for (const runStart of own ? BOOLS : [false])
+          for (const reader of BOOLS)
+            for (const answers of BOOLS)
+              for (const sideEffect of BOOLS)
+                for (const connection of [undefined, "c-github"]) {
+                  const request: ApiWrite = {
+                    kind: "api",
+                    signIn,
+                    own,
+                    runStart: () => runStart,
+                    allowance: GATE_YES.card,
+                    standing: (_task, named) => (named === GATE_YES.card ? GATE_YES : undefined),
+                    ...(connection ? { connection } : {}),
+                  };
+                  const caller: OutsideCaller = {
+                    kind: "task",
+                    taskId: "t-1",
+                    reader,
+                    answers,
+                    sideEffect,
+                    project: true,
+                  };
+                  const answer = cover(request, caller);
+                  cases++;
+                  const label = JSON.stringify({
+                    signIn,
+                    own,
+                    runStart,
+                    reader,
+                    answers,
+                    sideEffect,
+                    connection,
+                  });
+                  // The only write that goes is one its own project sends with no yes at all.
+                  const project = signIn.via === "project";
+                  const heldOnOwn = (answers || sideEffect) && !runStart;
+                  if (!reader && project && own && !heldOnOwn) {
+                    expect(answer, label).toEqual({ goes: "own-project" });
+                    continue;
+                  }
+                  expect("goes" in answer, label).toBe(false);
+                  const wordsMayPass =
+                    !reader && (signIn.via === "account" || (project && own && heldOnOwn));
+                  if (wordsMayPass)
+                    expect(answer, label).toEqual({
+                      refused: "gate-yes",
+                      allowance: GATE_YES.card,
+                    });
+                  else
+                    expect(answer, label).toMatchObject({
+                      asks: true,
+                      passedNothing: GATE_YES.card,
+                    });
+                }
+    expect(cases).toBe(3 * 3 * 2 * 2 * 2 * 2);
+  });
 });
+
+/** An Already allowed entry the action gate kept for the one call it stopped. */
+const GATE_YES = { card: "card-gate", words: "Yes, run that once", gate: true as const };
 
 describe("one check over the kept typed yeses", () => {
   const REF = "c-github";
@@ -369,7 +436,7 @@ describe("one check over the kept typed yeses", () => {
     expect(cases).toBe(2 * 2 * 2 * 3);
   });
 
-  it("records today's split: one write to another repository goes on a place yes as an action call and is kept as an API write", () => {
+  it("closes the split: one write to another repository that goes on a place yes as an action call asks through that connection as an API write", () => {
     const { store, yeses } = kept();
     const at = spec(description);
     const input = call(`${REPO}/issues/7/comments`);
@@ -391,6 +458,7 @@ describe("one check over the kept typed yeses", () => {
         runStart: () => false,
         allowance: STANDING.card,
         standing: () => STANDING,
+        connection: REF,
       },
       { kind: "task", taskId: "t-other", reader: false, project: true },
     );
@@ -398,6 +466,7 @@ describe("one check over the kept typed yeses", () => {
       asks: true,
       keep: { why: "it goes outside this task's own project, so it asks the captain", soft: false },
       passedNothing: STANDING.card,
+      through: REF,
     });
   });
 });

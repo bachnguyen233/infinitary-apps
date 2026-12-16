@@ -2140,7 +2140,7 @@
 "integrationsAheadExact" = "O mesmo tipo de solicitação a %1$@";
 "integrationsAheadExample" = "A solicitação de exemplo";
 "integrationsAheadNeeds" = "O trabalho precisa de";
-"integrationsAheadNote" = "Seu sim cobre as linhas marcadas até esta tarefa ser fechada. Todo o resto continua perguntando.";
+"integrationsAheadNote" = "Seu sim cobre as linhas marcadas para esta tarefa e qualquer tarefa que assuma o trabalho dela. Todo o resto continua perguntando.";
 "integrationsAheadTitle" = "Permitir que esta tarefa use %1$@?";
 "integrationsAskAddOrChange" = "Adicionar ou alterar %1$@";
 "integrationsAskAlways" = "Sempre permitir";
@@ -5518,6 +5518,11 @@
 "settingsIntegrationsConnectionsTitle" = "Conexões";
 "settingsIntegrationsCopying" = "Copiando...";
 "settingsIntegrationsData" = "Dados";
+"settingsIntegrationsDirectionYesEverywhere" = "Para todos os projetos";
+"settingsIntegrationsDirectionYesOpen" = "Mostrar";
+"settingsIntegrationsDirectionYesProject" = "Para %1$@";
+"settingsIntegrationsDirectionYeses" = "Permitido pelas suas diretrizes";
+"settingsIntegrationsDirectionYesesNote" = "Uma escrita de um tripulante é feita sem perguntar quando ele cita uma diretriz cujas palavras a cobrem.";
 "settingsIntegrationsHomeLineNone" = "O computador do imediato.";
 "settingsIntegrationsIntro" = "O que seu imediato e sua tripulação alcançam fora dos seus projetos, e como cada computador chega aonde seus projetos ficam.";
 "settingsIntegrationsMcpAdd" = "Servidor MCP";
@@ -5546,7 +5551,7 @@
 "settingsIntegrationsStarting" = "Iniciando...";
 "settingsIntegrationsTaskYes" = "%1$@: %2$@";
 "settingsIntegrationsTaskYeses" = "Permitido para tarefas abertas";
-"settingsIntegrationsTaskYesesNote" = "Cada uma dura até a tarefa dela ser fechada.";
+"settingsIntegrationsTaskYesesNote" = "Cada uma dura enquanto a tarefa dela está aberta e passa para uma tarefa que assuma o trabalho dela.";
 "settingsIntegrationsThroughCli" = "pelo GitHub CLI";
 "settingsIntegrationsTitle" = "Integrações";
 "settingsIntegrationsUnreachable" = "não foi possível contatar";

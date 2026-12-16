@@ -2140,7 +2140,7 @@
 "integrationsAheadExact" = "Dieselbe Art von Anfrage an %1$@";
 "integrationsAheadExample" = "Die Beispielanfrage";
 "integrationsAheadNeeds" = "Die Aufgabe braucht";
-"integrationsAheadNote" = "Dein Ja gilt für die angehakten Zeilen, bis diese Aufgabe endet. Alles andere fragt weiterhin.";
+"integrationsAheadNote" = "Dein Ja gilt für die angehakten Zeilen für diese Aufgabe und jede Aufgabe, die ihre Arbeit übernimmt. Alles andere fragt weiterhin.";
 "integrationsAheadTitle" = "Dieser Aufgabe erlauben, %1$@ zu verwenden?";
 "integrationsAskAddOrChange" = "%1$@ hinzufügen oder ändern";
 "integrationsAskAlways" = "Immer erlauben";
@@ -5518,6 +5518,11 @@
 "settingsIntegrationsConnectionsTitle" = "Verbindungen";
 "settingsIntegrationsCopying" = "Wird kopiert ...";
 "settingsIntegrationsData" = "Daten";
+"settingsIntegrationsDirectionYesEverywhere" = "Für jedes Projekt";
+"settingsIntegrationsDirectionYesOpen" = "Anzeigen";
+"settingsIntegrationsDirectionYesProject" = "Für %1$@";
+"settingsIntegrationsDirectionYeses" = "Durch deine Vorgaben erlaubt";
+"settingsIntegrationsDirectionYesesNote" = "Ein Schreibvorgang eines Crewmitglieds läuft ohne Rückfrage, wenn es eine Vorgabe nennt, deren Worte ihn abdecken.";
 "settingsIntegrationsHomeLineNone" = "Der Computer des ersten Offiziers.";
 "settingsIntegrationsIntro" = "Was dein erster Offizier und deine Crew außerhalb deiner Projekte erreichen, und wie jeder Computer erreicht, wo deine Projekte liegen.";
 "settingsIntegrationsMcpAdd" = "MCP-Server";
@@ -5546,7 +5551,7 @@
 "settingsIntegrationsStarting" = "Wird gestartet ...";
 "settingsIntegrationsTaskYes" = "%1$@: %2$@";
 "settingsIntegrationsTaskYeses" = "Für offene Aufgaben erlaubt";
-"settingsIntegrationsTaskYesesNote" = "Jede gilt, bis ihre Aufgabe geschlossen wird.";
+"settingsIntegrationsTaskYesesNote" = "Jede gilt, solange ihre Aufgabe offen ist, und geht auf eine Aufgabe über, die ihre Arbeit übernimmt.";
 "settingsIntegrationsThroughCli" = "über GitHub CLI";
 "settingsIntegrationsTitle" = "Integrationen";
 "settingsIntegrationsUnreachable" = "nicht erreichbar";

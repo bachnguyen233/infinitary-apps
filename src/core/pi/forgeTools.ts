@@ -614,7 +614,7 @@ const BITBUCKET_READ_SCOPE =
   "Bitbucket API after /2.0: /repositories/{workspace}/{repo_slug}/..., with page size pagelen. Bitbucket Data Center: the path after the server's address, /rest/api/latest/projects/{KEY}/repos/{slug}/..., and build statuses under /rest/build-status/latest/commits/{commit}.";
 
 function githubWriteScope(mode?: AppToolWordsMode): string {
-  return `Your project: /repos/{owner}/{repo}/... on GitHub, /projects/<url-encoded group/name>/... on GitLab or /repositories/{workspace}/{repo_slug}/... on Bitbucket (/rest/api/latest/projects/{KEY}/repos/{slug}/... on Bitbucket Data Center). A shipping task sends writes at once, including workflows, other branches, settings and permissions; an answer task sends only run starts and reruns. Merges and default-branch moves or deletion are refused: use ${appTool("check_change", mode)} pull and your merge card. Other writes (another project, account, organization, or a task without a project API) are kept with an ask id. Explain why on an ${appTool("emit_card", mode)} action with {kind: request_write, ask}, beside Not now; the captain's click, or a yes named in allowance where that parameter allows it, sends it once, then you hear the answer.`;
+  return `Your project: /repos/{owner}/{repo}/... on GitHub, /projects/<url-encoded group/name>/... on GitLab or /repositories/{workspace}/{repo_slug}/... on Bitbucket (/rest/api/latest/projects/{KEY}/repos/{slug}/... on Bitbucket Data Center). A shipping task sends writes at once, including workflows, other branches, settings and permissions; an answer task sends only run starts and reruns. Merges and default-branch moves or deletion are refused: use ${appTool("check_change", mode)} pull and your merge card. Other writes (another project, account, organization, or a task without a project API) ask the captain on the app's approval card with your reason, under the same yeses as an integration's write: give reason, emit no card of your own, and hear the answer once. A yes named in allowance where that parameter allows it sends it once with no card. A write the answer says was kept with an ask id waits on an ${appTool("emit_card", mode)} action with {kind: request_write, ask}, beside Not now.`;
 }
 
 export const GITHUB_READ_TOOL = crewmateTool({
@@ -659,7 +659,19 @@ export function githubWriteToolFor(mode?: AppToolWordsMode) {
       allowance: Type.Optional(
         Type.String({
           description:
-            "Only for a write your task would keep, on your own project or through the github.com sign-in: a yes still standing whose words cover it - a heard direction's d: id, an Already allowed card, or standing. It then goes once with no card; the app checks only that the yes stands. Never for an unsafe data reader, an integration, or another project outside the github.com sign-in.",
+            "Only for a write your task would keep, on your own project or through the github.com sign-in: a yes still standing whose words cover it - a heard direction's d: id, an Already allowed card, or standing. It then goes once with no card; the app checks only that the yes stands. A yes the action gate kept lets only its own call run and passes no write. Never for an unsafe data reader, an integration, or another project outside the github.com sign-in.",
+        }),
+      ),
+      reason: Type.Optional(
+        Type.String({
+          description:
+            "Why this write is needed, which the captain reads on the app's approval card. Required for a write that asks; one without it is refused unsent.",
+        }),
+      ),
+      standing: Type.Optional(
+        Type.String({
+          description:
+            "Words in the captain's voice for a project direction that would cover writes like this one: the approval card then offers Yes, and make it standing, which also keeps them. Only for a write on your own project or through the github.com sign-in, on a task with a project.",
         }),
       ),
       replaces: Type.Optional(
