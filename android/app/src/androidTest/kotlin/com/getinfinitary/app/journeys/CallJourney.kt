@@ -121,7 +121,8 @@ class CallJourney : TalkJourney() {
 
     private fun callProblem(words: String) {
         requireWords(By.res("call-problem"), words, "The line under the message box", 35_000)
-        requireAbsent(By.res("call-row"), "No call is on under \"$words\"")
+        // The line and the row change in one frame, but the accessibility tree hears of them one at a time.
+        requireThat(waitForGone(By.res("call-row")), "A call is still on under \"$words\"")
     }
 
     /** Mute sends the voice no more speech until the microphone is opened again. */

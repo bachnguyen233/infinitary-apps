@@ -98,7 +98,7 @@ extension PhoneJourney {
         let line = app.staticTexts["call-problem"]
         XCTAssertTrue(line.waitForPresence(timeout: 35), app.debugDescription)
         XCTAssertEqual(line.label, words)
-        XCTAssertFalse(callRow.exists, "No call is on under \(words)")
+        XCTAssertTrue(callRow.waitForAbsence(timeout: 10), "A call is still on under \(words)")
     }
 
     /// Mute sends the voice no more speech until the microphone is opened again.
@@ -216,7 +216,7 @@ extension PhoneJourney {
         XCTAssertFalse(callStart.exists, "A computer from before calls offers none once it takes changes")
         _ = try await home("read-only")
         XCTAssertTrue(app.staticTexts["connection-refusal"].waitForPresence(timeout: 20), app.debugDescription)
-        XCTAssertFalse(callStart.exists, "Reading only, the phone offers no call")
+        XCTAssertTrue(callStart.waitForAbsence(timeout: 10), "Reading only, the phone offers no call")
         picture("call-read-only")
         _ = try await home("within-floor")
         callIsOffered()
