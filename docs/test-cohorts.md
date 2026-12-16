@@ -423,6 +423,7 @@ A file whose slowest test fits the 5 s default under the rule carries none.
 | `src/core/core.settings.doors.test.ts` | the whole core: git at the run's own priority, the login shell | 60 s on its boot |
 | `src/core/core.settings.test.ts` | the whole core: git at the run's own priority, the login shell | 60 s on its boot |
 | `src/core/core.settings.trail.test.ts` | the whole core: git at the run's own priority, the login shell, the MCP stand-in as a Node child | 60 s on its boot; 20 s on adding three MCP servers (Linux fastest 3.567 s, three child starts) |
+| `src/core/integrations/sameWorkYes.test.ts` | the whole core: git at the run's own priority, the login shell, the MCP stand-in as a Node child | 60 s on its boot; 30 s on its case (one MCP server added) |
 | `src/core/core.settingsParity.test.ts` | the whole core: git at the run's own priority, the login shell, a kept job's check as a shell command | 60 s on its boot |
 | `src/core/core.intelligence.test.ts` | the whole core: git at the run's own priority, the login shell | 60 s on its boot |
 | `src/core/core.projects.test.ts` | the whole core: git at the run's own priority, the login shell | 60 s on its boot |

@@ -25,7 +25,11 @@ export function keptWriteHand(
         reason,
         standing,
       );
-      return { text: answer.text, ...(answer.refused ? { refused: answer.refused } : {}) };
+      return {
+        text: answer.text,
+        ...(answer.refused ? { refused: answer.refused } : {}),
+        ...(answer.asking ? { asking: true } : {}),
+      };
     },
     sentOnWords: (taskId, connection, input, outcome) =>
       integrations.auditWords(taskId, connection, input, outcome),

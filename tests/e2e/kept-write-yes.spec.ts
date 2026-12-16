@@ -18,6 +18,7 @@ import type { WriteAsk } from "../../src/shared/writeAsk";
 import { scratchDir } from "../helpers/scratchDirs";
 import { cardBody } from "./frames";
 import { type GitHubStub, STUB_OPEN_ISSUE, seedGitHubSignIn, startGitHubStub } from "./githubStub";
+import { browser } from "./knowledgeBrowser";
 import { type LaunchedApp, launchApp } from "./launch";
 import { resizeWindow } from "./layout";
 import { heroShot, regionShot } from "./pictures";
@@ -567,4 +568,14 @@ test("a write to another repository asks on the app's approval card, and after A
       `Requests:\n${github?.requests().join("\n")}\n\nKept asks:\n${JSON.stringify(keptAsks(userDataDir, row.id), null, 2)}\n`,
     );
   }
+  // Show opens Knowledge's Directions filtered to that project's directions.
+  await pressKey(
+    direction.getByRole("button", { name: m.settingsIntegrationsDirectionYesOpen() }),
+    "Enter",
+  );
+  await expect(browser(page).locator('[data-knowledge-list="directions"]')).toBeVisible({
+    timeout: 30_000,
+  });
+  await expect(browser(page).locator("[data-knowledge-scope-select]")).toHaveValue("repo-meterlab");
+  await expect(browser(page).locator("[data-knowledge-row]")).toHaveCount(1);
 });

@@ -115,14 +115,15 @@ export type ApiWrite = {
   /** Reads whether the named yes still stands on the task, with the captain's words. */
   standing: (taskId: string, allowance: string) => StandingYes | undefined;
   /**
-   * The name of the connection whose write action a kept write becomes a
-   * request to: the integration serving the sign-in that would send it.
-   * Absent where none can take it - a release file, a validation effect, an
+   * Reads the name of the connection whose write action a kept write
+   * becomes a request to: the integration serving the sign-in that would
+   * send it. Read only once the write is kept, since it reads the
+   * integration stores. Absent, or answering undefined, where none can take it - a release file, a validation effect, an
    * unsafe data reader's write, or a task on a computer that runs work
    * whose build keeps today's ask - and the write is then kept for the
    * captain's click on the crewmate's own card.
    */
-  connection?: string;
+  connection?: () => string | undefined;
 };
 
 export type OutsideWrite = ActionWrite | ApiWrite;
@@ -217,8 +218,8 @@ function coverApi(request: ApiWrite, caller: OutsideCaller): ApiCover {
   const keep = apiKeep(request, caller);
   if (!keep) return { goes: "own-project" };
   const reader = caller.kind === "task" && caller.reader;
-  const through =
-    request.connection !== undefined && !reader ? { through: request.connection } : {};
+  const connection = reader ? undefined : request.connection?.();
+  const through = connection !== undefined ? { through: connection } : {};
   const allowance = request.allowance;
   if (allowance === undefined || caller.kind !== "task") return { asks: true, keep, ...through };
   if (!keep.soft) return { asks: true, keep, passedNothing: allowance, ...through };

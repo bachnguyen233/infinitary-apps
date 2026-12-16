@@ -26,7 +26,7 @@ export type KeptWriteHand = {
     input: WriteCall,
     reason: string,
     standing?: string,
-  ) => Promise<{ text: string; refused?: string }>;
+  ) => Promise<{ text: string; refused?: string; asking?: boolean }>;
   /** Record a write sent on a yes in words on the audit stream, as that connection's write. */
   sentOnWords?: (
     taskId: string,
@@ -76,7 +76,7 @@ export async function askThrough(
   );
   const lines = [answer.text];
   // i18n-exempt: served to the crewmate as a tool answer
-  if (answer.refused) lines.push(`It asked because ${keep.why}.`);
+  if (answer.asking) lines.push(`It asked because ${keep.why}.`);
   if (offered && !standing) lines.push(STANDING_NOT_OFFERED);
   return lines.join("\n");
 }

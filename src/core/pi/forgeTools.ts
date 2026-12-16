@@ -671,7 +671,7 @@ export function githubWriteToolFor(mode?: AppToolWordsMode) {
       standing: Type.Optional(
         Type.String({
           description:
-            "Words in the captain's voice for a project direction that would cover writes like this one: the approval card then offers Yes, and make it standing, which also keeps them. Only for a write on your own project or through the github.com sign-in, on a task with a project.",
+            "Words in the captain's voice for a project direction that would cover writes like this one: the approval card then offers Yes, and make it standing, which also keeps them. Only for a write on your own project or through the github.com sign-in, on a task with a project. Offer it only when the task record, the rule's notes or your Already allowed list show the captain approved this same kind of write before.",
         }),
       ),
       replaces: Type.Optional(

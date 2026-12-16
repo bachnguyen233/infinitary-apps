@@ -3,13 +3,14 @@
  * plan, part 3): a real integrations service whose GitHub connection serves
  * the github.com sign-in, wired to the gateway as the home wires it, over
  * the gateway harness's stand-in of GitHub's API. Its approval cards are
- * the asks it presents.
+ * the asks it presents, and its audit stream the calls it records.
  */
 import { join } from "node:path";
 import type { IntegrationAsk } from "@shared/writeAsk";
 import { keptWriteHand } from "../../src/core/integrations/keptWriteHand";
 import { githubIntegration } from "../../src/core/integrations/providers/github";
 import { IntegrationsService } from "../../src/core/integrations/service";
+import type { IntegrationCallAudit } from "../../src/core/integrations/serviceTypes";
 import { IntegrationSettingsStore } from "../../src/core/integrations/store";
 import type { StandingDirections } from "../../src/core/knowledge/directions";
 import { fixture } from "./githubGatewayHarness";
@@ -27,6 +28,7 @@ export async function oneCard(
   const built = await fixture(directions ? { directions } : {});
   const { service, tasks } = built;
   const presented: IntegrationAsk[] = [];
+  const audits: IntegrationCallAudit[] = [];
   const integrations = new IntegrationsService({
     bindings: [
       githubIntegration({
@@ -45,6 +47,9 @@ export async function oneCard(
       }),
     ],
     store: new IntegrationSettingsStore(join(scratchDir("fm-one-card-"), "integrations")),
+    audit: (_caller, call) => {
+      audits.push(call);
+    },
     asks: {
       keep: (taskId, ask) => tasks.delivery.keepWriteAsk(taskId, ask),
       present: (_taskId, ask) => {
@@ -63,5 +68,5 @@ export async function oneCard(
     (tasks.get(taskId)?.delivery?.writeAsks ?? []).filter(
       (ask): ask is IntegrationAsk => ask.kind === "integration",
     );
-  return { ...built, integrations, presented, asksOf };
+  return { ...built, integrations, presented, asksOf, audits };
 }

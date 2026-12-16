@@ -122,10 +122,12 @@ export function keepAsk(call: AskedCall, asks: IntegrationAskStore | undefined):
     return {
       text: READER_WORDS.kept(name, spec.name, ask.id, joined),
       refused: "refused",
+      ...(caller.kind === "task" ? { asking: ask.id } : {}),
     };
   return {
     text: `Not run: ${name}'s ${spec.name} asks the captain. ${joined ? `The app added ask ${ask.id} to the approval card already waiting for your asks to ${name}.` : `The app raised its approval card for ask ${ask.id}.`} Do not emit another card or repeat the call. You will hear the outcome once through write-answered.`,
     refused: "refused",
+    ...(caller.kind === "task" ? { asking: ask.id } : {}),
     ...(card ? { card } : {}),
   };
 }

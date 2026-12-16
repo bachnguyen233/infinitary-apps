@@ -5,7 +5,7 @@ INF-8232's plan, part 3, which the captain approved with "as today, writes on yo
 What a crewmate is now told:
 
 - `github_write`'s description: a write outside the task's project asks the captain on the app's approval card with the crewmate's reason, under the same yeses as an integration's write; the crewmate gives `reason`, emits no card of its own and hears the answer once. A yes named in `allowance` still sends it once with no card. A write an answer says was kept with an ask id (a release file, a validation effect, or a home that keeps today's ask) still waits on a `request_write` card action.
-- Two new `github_write` parameters: `reason`, required for a write that asks, and `standing`, words for a project direction the approval card offers to keep with Yes, and make it standing.
+- Two new `github_write` parameters: `reason`, required for a write that asks, and `standing`, words for a project direction the approval card offers to keep with Yes, and make it standing, offered only when the task record, the rule's notes or the Already allowed list show the captain approved the same kind of write before, as for a standing card.
 - `allowance`: a yes the action gate kept lets only its own call run and passes no write.
 - The card contract's `request_write` names the id a `github_write` answer said it kept.
 - The Already allowed block's closing line: a yes the action gate kept lets only its own call run, once.

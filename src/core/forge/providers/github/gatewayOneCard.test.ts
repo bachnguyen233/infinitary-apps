@@ -16,6 +16,7 @@ import { oneCard } from "../../../../../tests/helpers/oneCardGateway";
 import { KnowledgeService } from "../../../knowledge/knowledgeService";
 import { STANDING_YES_ACTION_ID } from "../../../orchestrator/cardYeses";
 import { integrationApprovalCard } from "../../../orchestrator/integrationApprovalCard";
+import { STANDING_NOT_OFFERED } from "../../../orchestrator/keptWriteYes";
 
 afterEach(async () => {
   for (const close of cleanup.splice(0)) await close();
@@ -67,6 +68,18 @@ describe("a kept github_write goes on the app's approval card", () => {
     ]);
   });
 
+  it("refuses a write the connection's Off write action stops, unsent and without saying why it asked", async () => {
+    const { write, integrations, presented, seen } = await oneCard();
+    const github = integrations.view().integrations.find((row) => row.kind === "github");
+    integrations.configure(github?.id ?? "", { actions: { write: false } });
+    const before = seen.length;
+    const refused = (await write.run({ ...ISSUE, reason: REASON })).text;
+    expect(refused).toContain("GitHub's action write is off.");
+    expect(refused).not.toContain("It asked because");
+    expect(presented).toEqual([]);
+    expect(seen).toHaveLength(before);
+  });
+
   it("refuses a write that asks with no reason, keeping and sending nothing", async () => {
     const { write, presented, asksOf, seen } = await oneCard();
     const before = seen.length;
@@ -98,7 +111,7 @@ describe("a kept github_write goes on the app's approval card", () => {
     const words = (
       await writeAs("task-side-effect").run({ ...reply, reason: REASON, standing: covers })
     ).text;
-    expect(words).not.toContain("not offered");
+    expect(words).not.toContain(STANDING_NOT_OFFERED);
     const standing = presented.at(-1);
     expect(standing?.standing).toBe(covers);
     const card = integrationApprovalCard(standing as IntegrationAsk, {
@@ -114,13 +127,14 @@ describe("a kept github_write goes on the app's approval card", () => {
     // A task with no project has no project to keep a direction for.
     const none = (await writeAs("task-2").run({ ...ISSUE, reason: REASON, standing: covers })).text;
     expect(none).toContain("asks the captain");
+    expect(none).toContain(STANDING_NOT_OFFERED);
     expect(presented.at(-1)?.standing).toBeUndefined();
   });
 });
 
 describe("a yes the action gate kept passes no write (R8)", () => {
-  it("refuses the gate's yes named as an allowance, and sends on a word yes that covers the write", async () => {
-    const { writeWithoutProject, tasks, seen, presented } = await oneCard();
+  it("refuses the gate's yes named as an allowance, and sends on a word yes that covers the write, recording its source on the audit stream", async () => {
+    const { writeWithoutProject, tasks, seen, presented, audits } = await oneCard();
     tasks.delivery.recordAllowance("task-2", {
       words: "Yes, run that once",
       covers: "the one call the gate stopped",
@@ -143,6 +157,20 @@ describe("a yes the action gate kept passes no write (R8)", () => {
     expect(sent).not.toContain("Refused");
     expect(seen.slice(before).map((request) => `${request.method} ${request.path}`)).toEqual([
       "POST /repos/acme/site/issues",
+    ]);
+    // Plan part 3: the audit stream records the write's source, the yes in words.
+    expect(audits.filter((call) => call.action === "write")).toEqual([
+      {
+        name: "integration.call",
+        kind: "github",
+        connection: "GitHub",
+        action: "write",
+        effect: "changes",
+        caller: "task",
+        approval: "words",
+        outcome: "ran",
+        input: ISSUE,
+      },
     ]);
   });
 });

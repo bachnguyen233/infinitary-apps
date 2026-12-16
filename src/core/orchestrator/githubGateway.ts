@@ -962,9 +962,10 @@ export class GithubGatewayService {
     const record = this.options.tasks.get(taskId);
     // A JSON write alone fits the connection's write action; a reader's
     // writes keep its own approval card (docs/agents-reach.md).
+    const keptWrites = this.keptWrites;
     const connection =
-      plain && !target.integration && !this.isReader(taskId)
-        ? this.keptWrites?.connection(taskId, sendingSignIn(target))
+      keptWrites && plain && !target.integration && !this.isReader(taskId)
+        ? () => keptWrites.connection(taskId, sendingSignIn(target))
         : undefined;
     return cover(
       {

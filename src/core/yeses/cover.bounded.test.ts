@@ -215,7 +215,7 @@ describe("one check for an API write", () => {
                     runStart: () => runStart,
                     allowance: GATE_YES.card,
                     standing: (_task, named) => (named === GATE_YES.card ? GATE_YES : undefined),
-                    ...(connection ? { connection } : {}),
+                    ...(connection ? { connection: () => connection } : {}),
                   };
                   const caller: OutsideCaller = {
                     kind: "task",
@@ -458,7 +458,7 @@ describe("one check over the kept typed yeses", () => {
         runStart: () => false,
         allowance: STANDING.card,
         standing: () => STANDING,
-        connection: REF,
+        connection: () => REF,
       },
       { kind: "task", taskId: "t-other", reader: false, project: true },
     );

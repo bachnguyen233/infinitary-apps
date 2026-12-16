@@ -430,9 +430,10 @@ export class IntegrationsService {
   }
 
   /**
-   * The reference of the connection whose write action one of `ids` names
-   * (`forgeHostIntegrationIds`), where a task's kept github_write asks
-   * (docs/forge.md, "A write that asks"); none where no such row is set up.
+   * The reference of the connection that calls through the sign-in store's
+   * key `signIn` (`IntegrationConnection.forgeSignIn`) and has a write
+   * action, where a task's kept github_write asks (docs/forge.md, "One tool
+   * rule and one approval card"); none where no such row is set up.
    */
   connectionSending(signIn: string): string | undefined {
     return this.rows().find(

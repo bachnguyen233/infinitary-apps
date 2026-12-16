@@ -246,6 +246,8 @@ export type IntegrationConnection = {
 export type IntegrationAnswer = {
   text: string;
   refused?: "refused" | "invalid";
+  /** A task's call kept for the captain's approval card: the id of the ask that waits there. */
+  asking?: string;
   /**
    * The first mate's call only, set by the service (INF-1108): the approval
    * card the host raised for its held call, or that a change or send ran.
