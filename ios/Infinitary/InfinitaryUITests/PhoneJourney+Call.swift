@@ -83,6 +83,11 @@ extension PhoneJourney {
         XCTAssertTrue(callRow.exists, app.debugDescription)
     }
 
+    /// The phone is connected, so Call is there. Settings reads Live through a short drop, so it does not show this.
+    private func callIsOffered() {
+        XCTAssertTrue(callStart.waitForPresence(timeout: 30), app.debugDescription)
+    }
+
     private func callIsOver() {
         XCTAssertTrue(callRow.waitForAbsence(timeout: 10), app.debugDescription)
         XCTAssertTrue(callStart.waitForPresence(timeout: 10), "The Call button is back")
@@ -142,14 +147,14 @@ extension PhoneJourney {
         try await callReads("Leaving the app closes the voice") { $0.opened == 3 && $0.closed == 3 }
         app.activate()
         callProblem("The call ended when you left the app.")
-        reach("Live")
+        callIsOffered()
 
         tapOnPhone(app.buttons["call-problem-action"])
         callIsOn()
         _ = try await home("offline")
         callProblem("The call dropped.")
         _ = try await home("online")
-        reach("Live", timeout: 30)
+        callIsOffered()
         try await callReads("A lost phone closes the voice") { $0.opened == 4 && $0.closed == 4 }
     }
 
@@ -178,7 +183,7 @@ extension PhoneJourney {
         tapOnPhone(callStart)
         callIsOn()
         reads("listening")
-        try await appearances("call-home", showing: callRow)
+        try await appearances("call-home", showing: app.buttons["call-end"])
         tapOnPhone(app.buttons["call-end"])
         callIsOver()
         reads("idle")
