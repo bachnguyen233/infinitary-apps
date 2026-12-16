@@ -1,0 +1,19 @@
+{
+  "entries": [
+    {
+      "id": "phone-calls",
+      "kind": "feature",
+      "area": "devices",
+      "title": "Call your first mate from your phone and tablet",
+      "body": "Press the phone beside Home's message box on your iPhone, iPad, Android phone or Android tablet to talk with the first mate on your computer, in the live voice model picked there. Your first mate knows which card you are looking at, and what you ask for aloud shows up as a message marked as spoken. Mute and End stay in reach on every tab, and the sound travels through your computer.",
+      "picture": {
+        "dark": "phone-calls-dark.webp",
+        "light": "phone-calls-light.webp",
+        "alt": "The message box on an iPhone during a call: the last words said and the first mate's answer above it, and its row with End, the sound of the voice, the time and Mute"
+      },
+      "docsSite": ["iphone-and-ipad", "what-leaves-your-computer"],
+      "provenance": { "origin": "change" }
+    }
+  ],
+  "exclusions": []
+}
