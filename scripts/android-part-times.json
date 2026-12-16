@@ -68,7 +68,8 @@
     "sample": 36950,
     "move-reach": 60000,
     "push-doze": 60000,
-    "settings-pages": 116832
+    "settings-pages": 116832,
+    "call": 94553
   },
   "phone-low": {
     "scene-tier": 99000
@@ -105,6 +106,7 @@
     "keyboard-pinned": 64835,
     "keys": 110000,
     "stylus": 64000,
-    "settings-pages": 118510
+    "settings-pages": 118510,
+    "call": 86561
   }
 }
