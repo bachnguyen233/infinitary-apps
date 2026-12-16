@@ -122,6 +122,29 @@ extension UIApplication {
     @objc fileprivate func infinitaryCall(_ command: UIKeyCommand) { PhoneCallKeys.Anchor.shown?.press(command) }
 }
 
+/// What a call needs of the whole workspace: its keys, the card in front, and a screen that stays on.
+struct PhoneCallInWorkspace: ViewModifier {
+    let call: PhoneCall
+    /// The card the captain looks at now.
+    let card: String?
+    /// The message box offers a call and is in sight.
+    let offered: Bool
+
+    private var start: (() -> Void)? {
+        guard offered else { return nil }
+        return { call.dial(card: card) }
+    }
+
+    func body(content: Content) -> some View {
+        content
+            .background { PhoneCallKeys(call: call, start: start).frame(width: 0, height: 0) }
+            .onChange(of: card) { _, card in call.show(card: card) }
+            // A phone left on the table during a call stays awake, as it does on a phone call with the loudspeaker on.
+            .onChange(of: call.on) { _, on in UIApplication.shared.isIdleTimerDisabled = on }
+            .onDisappear { UIApplication.shared.isIdleTimerDisabled = false }
+    }
+}
+
 /// How long the call has been on: 0:07, 12:40, 1:02:09.
 private struct PhoneCallTimer: View {
     let call: PhoneCall

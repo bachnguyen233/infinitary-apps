@@ -283,7 +283,6 @@ struct PhoneWorkspace<Tasks: View, Composer: View>: View {
     private var callCovered: Bool {
         shown != .home || maximized || pages.homeWaits || (messageContext.composerAside && !phoneOnItsSide(verticalSize))
     }
-    private func dial() { session.call.dial(card: messageContext.cardInFront) }
     private var offersPanelToggle: Bool {
         shown == .home && openDuo && messageContext.cardShown && !messageContext.keyboardUp && !maximized
     }
@@ -442,13 +441,7 @@ struct PhoneWorkspace<Tasks: View, Composer: View>: View {
         // The first reading is the layout the workspace opens in, so the bar starts there.
         .onChange(of: paged, initial: true) { old, paged in if old == paged { wideBar = paged } else { settle(paged) } }
         .onChange(of: shown == .home, initial: true) { _, visible in messageContext.cardsVisible = visible }
-        .onChange(of: messageContext.cardInFront) { _, card in session.call.show(card: card) }
-        .background {
-            PhoneCallKeys(call: session.call, start: session.offersCall && !callCovered ? dial : nil).frame(width: 0, height: 0)
-        }
-        // A phone left on the table during a call stays awake, as it does on a phone call with the loudspeaker on.
-        .onChange(of: session.call.on) { _, on in UIApplication.shared.isIdleTimerDisabled = on }
-        .onDisappear { UIApplication.shared.isIdleTimerDisabled = false }
+        .modifier(PhoneCallInWorkspace(call: session.call, card: messageContext.cardInFront, offered: session.offersCall && !callCovered))
         .onChange(of: session.projectFocus, initial: true) { _, focus in messageContext.projectFocus = focus; panels.focus = focus }
         // The message box is Home's alone, so a keyboard typing into it closes with the tab it leaves.
         .onChange(of: shown) { _, tab in if tab != .home { dismissPhoneKeyboard() } }
