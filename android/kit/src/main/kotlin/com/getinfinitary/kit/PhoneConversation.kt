@@ -42,6 +42,8 @@ data class PhoneConversationRound(
     val sent: PhoneSentPictures?,
     val files: List<PhoneSentFile>,
     val words: String?,
+    /** Said on a call with the first mate, not typed (docs/live-voice.md). */
+    val spoken: Boolean = false,
 ) {
     enum class Kind(val raw: String) {
         message("message"), choice("choice"), reply("reply");
@@ -147,6 +149,7 @@ data class PhoneConversationRound(
                 sent = PhoneSentPictures.of(f.raw("sent")),
                 files = PhoneSentFile.list(f.raw("files")),
                 words = f.stringOr("words"),
+                spoken = f.has("spoken"),
             )
         }
 
@@ -155,6 +158,7 @@ data class PhoneConversationRound(
             id = id, at = 0.0, kind = Kind.message, you = round.you, card = null, reply = round.reply?.let(::Reply), answer = null,
             through = false, typedAsMessage = false, takenBack = round.takenBack == true, replaces = null, askId = round.askId,
             sentAt = round.sentAt, sent = null, files = round.files.orEmpty(), words = round.words,
+            spoken = round.spoken == true,
         )
     }
 }
@@ -210,6 +214,13 @@ object PhoneConversation {
         if (now.you == read.you && now.previous?.you == read.previous?.you) return 0
         return if (now.previous?.you == read.you) 1 else 2
     }
+
+    /**
+     * Whether `now` holds a message that `before` did not. Ids tell the same words sent again apart; a message shown
+     * before the computer took it gains its id without being a new one.
+     */
+    internal fun opened(before: PhoneLastTurn?, now: PhoneLastTurn): Boolean =
+        if (before?.askId != null && now.askId != null) before.askId != now.askId else sentSince(before, now) > 0
 
     /**
      * The strip's rounds, newest first (INF-6337's plan, by the rule of the Mac's `stripRounds`): the page's order, times

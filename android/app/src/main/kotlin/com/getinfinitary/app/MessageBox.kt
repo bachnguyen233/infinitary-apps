@@ -8,6 +8,7 @@ import androidx.compose.animation.core.animateFloatAsState
 import androidx.compose.animation.core.tween
 import androidx.compose.foundation.ExperimentalFoundationApi
 import androidx.compose.foundation.background
+import androidx.compose.foundation.border
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.content.contentReceiver
 import androidx.compose.foundation.gestures.detectTapGestures
@@ -24,6 +25,7 @@ import androidx.compose.foundation.layout.heightIn
 import androidx.compose.foundation.layout.isImeVisible
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
+import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.layout.widthIn
 import androidx.compose.foundation.layout.wrapContentHeight
 import androidx.compose.foundation.shape.CircleShape
@@ -120,6 +122,8 @@ private const val READING_MS = 15_000L
  * keyboard's own. A copied picture pastes in as one more photo. For a minute after the computer names the newest
  * message, a revert icon beside it takes it back, and a long press on it (or the context-menu key) offers Revert and
  * Edit, whose send replaces it (docs/android.md, "The message box and the Conversation").
+ * Call takes Send's place while there is nothing to send, and during a call the box grows by the call's row
+ * (PhoneCallViews.kt).
  * While the box holds the software keyboard, the keyboard-down button sits just before send, on send's center line.
  *
  * `onItsSide` is a phone on its side, where the box draws no last rounds, as the iPhone's composer on its side, so the
@@ -143,6 +147,7 @@ fun MessageBox(
      * Send beside its first line, where the words start.
      */
     onTop: Boolean = false,
+    call: () -> Unit = {},
 ) {
     val palette = LocalPalette.current
     val context = LocalContext.current
@@ -168,6 +173,9 @@ fun MessageBox(
     // Report on the first mate's reply opens its sheet over the box (docs/sharing.md, "A report of a model's words").
     var reportingReply by rememberSaveable { mutableStateOf(false) }
     val hides = focused && WindowInsets.isImeVisible
+    val onCall by session.call.shown.collectAsState()
+    // Call stands where Send does while there is nothing to send.
+    val callInSendsPlace = offersCall(session) && !onCall.on && text.isBlank() && photos.isEmpty() && !loading
 
     val rounds by session.stripRounds.collectAsState()
     // The sent words stand as the newest round until the computer's own last turn moves past the mark taken at the tap.
@@ -289,6 +297,7 @@ fun MessageBox(
         )
         val mark = TurnMark.of(lastTurn)
         field.clearText(); photos.clear(); problem = null; replacing = null
+        session.call.dismissProblem()
         sending = words.trim().ifEmpty { PhoneMessages.`phoneComposerPictureOnly`() }
         sentFrom = mark
         lost = false
@@ -314,10 +323,17 @@ fun MessageBox(
         Modifier.fillMaxWidth().widthIn(max = 720.dp).padding(horizontal = PhoneTheme.space4).padding(bottom = PhoneTheme.space2),
         verticalArrangement = Arrangement.spacedBy(PhoneTheme.space2),
     ) {
-        if (!onItsSide) LastRounds(
-            rounds, sending, busy, cardUp || onTop, openConversation, revertible, revert = { ask -> session.launch { takeBack(ask) } }, edit = ::edit,
-            report = { reportingReply = true },
-        )
+        if (!onItsSide) {
+            val caption = onCall.caption
+            if (caption != null) {
+                // The round recorded before what is being said stands above it, as any older one does.
+                if (!cardUp && !onTop) rounds.firstOrNull()?.let { Round(it, "last-turn-older", Modifier.alpha(0.5f), busy = false, sending = false, open = openConversation) }
+                PhoneCallCaptionLines(caption, working = onCall.working || busy)
+            } else LastRounds(
+                rounds, sending, busy, cardUp || onTop, openConversation, revertible, revert = { ask -> session.launch { takeBack(ask) } }, edit = ::edit,
+                report = { reportingReply = true },
+            )
+        }
         // The Mac's mark on a recalled draft: an Edit put the newest message's words back, and the next send replaces it;
         // the cross drops the mark and keeps the words, so the next send goes as a new message.
         if (replaces != null) {
@@ -334,7 +350,8 @@ fun MessageBox(
             }
         }
         Column(
-            Modifier.fillMaxWidth().floating(haze, RoundedCornerShape(24.dp), palette, frosted, over).padding(PhoneTheme.space2)
+            Modifier.fillMaxWidth().floating(haze, RoundedCornerShape(24.dp), palette, frosted, over)
+                .then(if (onCall.on) Modifier.border(1.dp, palette.accent.copy(alpha = 0.5f), RoundedCornerShape(24.dp)) else Modifier).padding(PhoneTheme.space2)
                 .testTag(if (aside) "message-box-aside" else "message-box"),
         ) {
             if (photos.isNotEmpty()) {
@@ -358,7 +375,7 @@ fun MessageBox(
                     Modifier.weight(1f).then(if (onTop) Modifier.alignBy { firstLine / 2 } else Modifier).padding(horizontal = PhoneTheme.space2),
                     contentAlignment = if (onTop) Alignment.TopStart else Alignment.CenterStart,
                 ) {
-                    if (text.isEmpty()) Text(PhoneMessages.`phoneComposerPlaceholder`(), style = PhoneFonts.body, color = palette.muted, maxLines = 1,
+                    if (text.isEmpty()) Text(if (onCall.on) PhoneMessages.`phoneCallPlaceholder`() else PhoneMessages.`phoneComposerPlaceholder`(), style = PhoneFonts.body, color = palette.muted, maxLines = 1,
                         overflow = TextOverflow.Ellipsis)
                     BasicTextField(
                         state = field,
@@ -379,13 +396,17 @@ fun MessageBox(
                 // Send's circle is drawn 48 dp wide, Material's minimum touch size, 4 dp past each side of its 40 dp box, so 12 dp
                 // of room beside this circle leaves 8 dp between the two circles.
                 if (hides) Box(middle) { HideKeyboardButton(circle = 40.dp, width = 40.dp + PhoneTheme.space3 * 2, height = 40.dp) }
-                IconButton(
+                if (callInSendsPlace) Box(middle) { PhoneCallButton(call) } else IconButton(
                     onClick = ::send, enabled = canSend,
                     modifier = middle.size(40.dp).background(if (canSend) palette.accent else palette.raised, CircleShape)
                         .testTag("send-button").semantics { contentDescription = PhoneMessages.`phoneCommonSend`() },
                 ) { Icon(PhoneIcons.send, contentDescription = null, tint = if (canSend) palette.onAccent else palette.muted, modifier = Modifier.size(18.dp)) }
+                // A phone on its side has no height to spare, so there the call's row stands beside the words.
+                if (onCall.on && onItsSide) PhoneCallRow(session.call, Modifier.width(260.dp))
             }
+            if (onCall.on && !onItsSide) PhoneCallRow(session.call)
         }
+        onCall.problem?.let { PhoneCallNotice(it, session.mac.collectAsState().value.name, call) }
         val line = when {
             loading -> PhoneMessages.`phoneComposerAddingPhotos`()
             problem != null -> problem
@@ -615,14 +636,20 @@ private fun Bubble(round: PhoneConversationRound, tag: String, open: (() -> Unit
     val gestures = if (menu == null) Modifier else Modifier
         .pointerInput(Unit) { detectTapGestures(onTap = { tap?.invoke() }, onLongPress = { hold?.invoke() }) }
         .semantics { onLongClick { hold?.invoke(); true } }
-    Text(
-        if (round.kind == PhoneConversationRound.Kind.choice) PhoneMessages.`shellConversationChose`(`label` = round.cue) else round.cue,
-        style = PhoneFonts.subheadline.copy(textDecoration = if (struck) TextDecoration.LineThrough else null),
-        color = if (struck) palette.muted else palette.text, maxLines = 1, overflow = TextOverflow.Ellipsis,
-        modifier = Modifier.background(if (struck) palette.background else palette.raised, shape)
+    Row(
+        Modifier.background(if (struck) palette.background else palette.raised, shape)
             .then(if (struck) Modifier.background(palette.text.copy(alpha = 0.04f), shape) else Modifier)
-            .then(gestures).padding(horizontal = PhoneTheme.space3, vertical = 6.dp).testTag("$tag-you"),
-    )
+            .then(gestures).padding(horizontal = PhoneTheme.space3, vertical = 6.dp),
+        verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(6.dp),
+    ) {
+        if (round.spoken) PhoneSpokenMark()
+        Text(
+            if (round.kind == PhoneConversationRound.Kind.choice) PhoneMessages.`shellConversationChose`(`label` = round.cue) else round.cue,
+            style = PhoneFonts.subheadline.copy(textDecoration = if (struck) TextDecoration.LineThrough else null),
+            color = if (struck) palette.muted else palette.text, maxLines = 1, overflow = TextOverflow.Ellipsis,
+            modifier = Modifier.testTag("$tag-you"),
+        )
+    }
 }
 
 /** The long press's menu on the newest message: Revert, then Edit, as the iPhone's, then Report for its reply when it has one. */

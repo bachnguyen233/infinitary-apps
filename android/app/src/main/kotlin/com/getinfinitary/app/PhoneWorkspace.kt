@@ -61,6 +61,7 @@ import androidx.compose.runtime.rememberCoroutineScope
 import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.runtime.saveable.rememberSaveableStateHolder
 import androidx.compose.runtime.setValue
+import androidx.compose.runtime.snapshotFlow
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.platform.LocalFocusManager
@@ -80,7 +81,6 @@ import androidx.compose.ui.graphics.graphicsLayer
 import androidx.compose.ui.graphics.vector.ImageVector
 import androidx.compose.ui.input.key.Key
 import androidx.compose.ui.input.key.KeyEventType
-import androidx.compose.ui.input.key.isAltPressed
 import androidx.compose.ui.input.key.isCtrlPressed
 import androidx.compose.ui.input.key.isMetaPressed
 import androidx.compose.ui.input.key.isShiftPressed
@@ -90,6 +90,7 @@ import androidx.compose.ui.input.key.type
 import androidx.compose.ui.input.pointer.pointerInput
 import androidx.compose.ui.layout.onSizeChanged
 import androidx.compose.ui.platform.LocalDensity
+import androidx.compose.ui.platform.LocalView
 import androidx.compose.ui.platform.testTag
 import androidx.compose.ui.semantics.Role
 import androidx.compose.ui.semantics.contentDescription
@@ -180,6 +181,16 @@ fun PhoneWorkspace(
     val haze = remember { HazeState() }
     // A card's sound clip pauses when the captain leaves the app, as on the iPhone; their next press plays it on.
     LifecycleEventEffect(Lifecycle.Event.ON_STOP) { CardSound.pause() }
+    val call by session.call.shown.collectAsState()
+    val window = LocalActivity.current
+    // Android keeps the microphone from an app out of sight, so a call ends as the captain leaves; a window made again
+    // for a new appearance or language is no leaving.
+    LifecycleEventEffect(Lifecycle.Event.ON_STOP) { if (window?.isChangingConfigurations != true) session.call.left() }
+    // Another computer's workspace takes this one's place while this computer's session lives on: no call stays behind unseen.
+    DisposableEffect(session) { onDispose { if (window?.isChangingConfigurations != true) session.call.hangUp() } }
+    // A phone left on the table during a call stays awake, as it does on a phone call with the loudspeaker on.
+    val view = LocalView.current
+    DisposableEffect(call.on) { view.keepScreenOn = call.on; onDispose { view.keepScreenOn = false } }
     val bodies = remember { mutableStateMapOf<String, Int>() }
     // Home's card bodies wait here while another tab shows, so each card comes back with what it drew, as on the iPhone.
     val keeper = remember(session) { CardBodyKeeper() }
@@ -197,7 +208,7 @@ fun PhoneWorkspace(
     // the scene does, and closing it goes back to the scene. A wide window opens it in the sidebar instead.
     var sceneRecord by rememberSaveable { mutableStateOf<String?>(null) }
     // The task whose record is on screen, which a related key may have moved from `record`; null while no record shows.
-    // Only a send reads it, so a record opening or closing recomposes nothing here.
+    // Only a send and a call read it, outside composition, so a record opening or closing recomposes nothing here.
     var recordTask by remember { mutableStateOf<String?>(null) }
     var sheet by rememberSaveable { mutableStateOf(PhoneSheet.None) }
     // The Conversation's view and the card one of its tiles opened, kept while it is away so it comes back as it was left.
@@ -242,6 +253,10 @@ fun PhoneWorkspace(
     var panelFocused by remember { mutableStateOf(false) }
     // The card the stage shows, which the message box names as its hint.
     var inView by remember { mutableStateOf<PhoneCard?>(null) }
+    fun cardInFront() = PhoneMessageHint.fields(inView, recordTask)["visibleCardId"]
+    LaunchedEffect(session) { snapshotFlow { cardInFront() }.collect { session.call.show(it) } }
+    val dial = rememberPhoneCallDial(session, ::cardInFront)
+    val offersCall = offersCall(session)
     val pagerKeys = remember { PagerKeys() }
     val swipe = appearance?.swipeToDecide?.collectAsState()?.value == true
     // A press of the find key asks the list to open its search and take focus, even when Tasks is already shown; the list
@@ -396,6 +411,14 @@ fun PhoneWorkspace(
                 // Show all projects has no key on the Mac or the iPhone, where a menu lists it; Android has no menu bar,
                 // so its shortcut list gives it the Focus chord with Alt, as the next new card's chord adds Alt to Next.
                 PhoneKeyCommand.ShowAllProjects -> (focus.focus != null).also { if (it) focus.choose(null) }
+                // Calls the first mate while the message box shows, and ends the call from anywhere, as ⌥⌘C does on the
+                // desktop and the iPad.
+                PhoneKeyCommand.Call -> event.nativeKeyEvent.repeatCount == 0 && when {
+                    call.on -> { session.call.hangUp(); true }
+                    homeUp && offersCall -> { dial(); true }
+                    else -> false
+                }
+                PhoneKeyCommand.MuteCall -> (event.nativeKeyEvent.repeatCount == 0 && call.on).also { if (it) session.call.toggleMute() }
                 // Ctrl+Shift+] and [ show the next and previous card on Home's stage, as the desktop's ⇧⌘] and ⇧⌘[ do; like
                 // theirs, a held chord turns one card. A sheet keeps them from the stage behind it, as on the iPhone.
                 PhoneKeyCommand.NextCard, PhoneKeyCommand.PreviousCard -> (sheet == PhoneSheet.None && pagerKeys.turn != null).also {
@@ -534,15 +557,19 @@ fun PhoneWorkspace(
         // The keyboard is left to the pages, which place each part above it or under it.
         Column(Modifier.fillMaxSize().hazeSource(haze).windowInsetsPadding(WindowInsets.safeDrawing.exclude(WindowInsets.ime))) {
             Spacer(Modifier.height(if (barAside) 0.dp else TOP_BAR))
+            val homeShown = wide || shown == PhoneTab.Home
+            val cardTyping = imeUp && typing.card != null
+            val homeWaits = pages is PhonePages.Pages.PanelTyping
             Column(Modifier.fillMaxWidth().stepAside(barAside).onSizeChanged { underBar = with(density) { it.height.toDp() } }) {
+                // The call's own row is in the message box; wherever that is out of sight, the chip stands for it.
+                if (call.on && (!homeShown || maximized || homeWaits || cardTyping)) {
+                    PhoneCallChip(session.call, Modifier.align(Alignment.CenterHorizontally).padding(bottom = PhoneTheme.space2))
+                }
                 // The sample says so on the same line, with Leave the sample beside it.
                 if (session.isSample) SampleLine(home::leaveSample) else ReachLine(session, reach) { sheet = PhoneSheet.Computer }
                 FocusRow(session, focus) { openFilter(fromKeys = false) }
             }
-            val homeShown = wide || shown == PhoneTab.Home
             val panelShown = if (wide) !folded && !maximized else shown != PhoneTab.Home
-            val cardTyping = imeUp && typing.card != null
-            val homeWaits = pages is PhonePages.Pages.PanelTyping
             val sizeControl = if (wide && homeStage.isNotEmpty()) CardSizeControl(maximized) { foldPrefs.maximize(!maximized) } else null
             CompositionLocalProvider(LocalStylus provides stylus, LocalCrewGrouping provides phoneGrouping) {
             PhonePagesBox(room, choices, pages, keyboard, Modifier.weight(1f).fillMaxWidth()) {
@@ -595,7 +622,7 @@ fun PhoneWorkspace(
                         }
                     }
                     if (!maximized) Box(Modifier.layoutId(PagePart.Composer).waits(homeWaits).stepAside(cardTyping)) {
-                        MessageBox(session, draft, focus.focus, cardUp = homeStage.isNotEmpty(), { PhoneMessageHint.fields(inView, recordTask) }, haze, frosted, over("message-box", 24.dp), ::openConversation, pastCard = past?.id, onItsSide = onItsSide, short = imeUp && onItsSide, aside = cardTyping, onTop = onTop)
+                        MessageBox(session, draft, focus.focus, cardUp = homeStage.isNotEmpty(), { PhoneMessageHint.fields(inView, recordTask) }, haze, frosted, over("message-box", 24.dp), ::openConversation, pastCard = past?.id, onItsSide = onItsSide, short = imeUp && onItsSide, aside = cardTyping, onTop = onTop, call = dial)
                     }
                 }
             }

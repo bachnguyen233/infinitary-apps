@@ -20,6 +20,8 @@ internal class PhoneSessionStrip(
     private val sessionContact: () -> PhoneReach,
     private val sessionGeneration: () -> Int,
     private val read: suspend (String, List<JsonElement>) -> JsonElement,
+    /** A message opened a round, said on a call or not. */
+    private val opened: (Boolean) -> Unit,
 ) {
     private val contact: PhoneReach get() = sessionContact()
     private val generation: Int get() = sessionGeneration()
@@ -52,7 +54,9 @@ internal class PhoneSessionStrip(
     }
 
     fun folded(lastTurn: JsonElement?) {
+        val before = turn
         turn = lastTurn?.let { runCatching { PhoneLastTurn.read(it) }.getOrNull() }
+        turn?.let { if (PhoneConversation.opened(before, it)) opened(it.spoken == true) }
         restrip()
     }
 

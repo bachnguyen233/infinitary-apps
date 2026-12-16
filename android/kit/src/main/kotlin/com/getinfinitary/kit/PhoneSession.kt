@@ -166,7 +166,10 @@ class PhoneSession(
      * card is shown on Home, the notice is opened or dismissed, or the connection stops (the iPhone's `notice`).
      */
     val notice: StateFlow<PhoneNotice?> = attention.notice
-    private val strip = PhoneSessionStrip(scope, { contact }, { generation }, { channel, args -> read(channel, args) })
+    /** The call with the first mate this phone holds, if any (docs/live-voice.md, "From a phone"). */
+    val call = PhoneCall(scope, PhoneSessionCallLink(::ask), now)
+    private val strip = PhoneSessionStrip(scope, { contact }, { generation }, { channel, args -> read(channel, args) },
+        { spoken -> call.round(spoken) })
     /**
      * INF-6366, the iPhone's `stripRounds`: the message area's rounds, newest first, from the conversation's newest page
      * with each message's reply taken from the last turn (`PhoneConversation.strip`); the last turn's two messages alone
@@ -266,6 +269,9 @@ class PhoneSession(
      * Send waits.
      */
     val homeTakesReports: StateFlow<Boolean> = _homeTakesReports.asStateFlow()
+    private val _homeHoldsCalls = MutableStateFlow(false)
+    /** The computer holds a call for a phone (`live-voice-calls`), so the message box offers one while changes are on. */
+    val homeHoldsCalls: StateFlow<Boolean> = _homeHoldsCalls.asStateFlow()
     private val _homeTakesChoiceAttachments = MutableStateFlow(false)
     /**
      * The computer takes a card button's press carrying the field's photos and queued notes (`choice-attachments`); one
@@ -831,6 +837,7 @@ class PhoneSession(
             "push" -> push(decoded, socket)
             "result" -> result(decoded, socket)
             "live" -> when (frame["channel"].text) {
+                PhoneContract.callLive -> PhoneCallLive.read(frame["payload"])?.let { (id, live) -> call.heard(id, live) }
                 "inf:cards:draft" -> frame["payload"]?.let(PhoneCardDraft::read)?.let(drafts::heard)
                 // The computers that keep a copy, and the routes, as the home now lists them.
                 PhoneStandbyContract.routes -> PhoneTakeOver.routed(_mac.value, frame["payload"])?.let(::updateMac)
@@ -902,6 +909,7 @@ class PhoneSession(
         _homeTakesPictureSets.value = PhoneContract.pictureSets in changes
         _homeTakesBack.value = PhoneContract.takeBackMessage in changes
         _homeTakesReports.value = PhoneContract.outputReport in changes
+        _homeHoldsCalls.value = PhoneContract.liveVoiceCalls in changes && !isSample
         _homeTakesChoiceAttachments.value = PhoneContract.choiceAttachments in changes
         _homeWorksOwnThemes.value = PhoneContract.ownThemesWorked in changes
         homePreviewsRule = PhoneContract.automationPreviewRule in changes
@@ -1651,7 +1659,8 @@ class PhoneSession(
         } else continuation.resumeWithException(PhoneError.Unavailable)
     }
 
-    private fun failCalls() { calls.keys.toList().forEach(::failCall) }
+    /** The connection ended: no answer still owed arrives, and the computer ended the phone's call with it. */
+    private fun failCalls() { call.dropped(); calls.keys.toList().forEach(::failCall) }
 
     private fun clearContent() {
         wakeReachWaiters()

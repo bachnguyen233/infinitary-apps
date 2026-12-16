@@ -9,8 +9,20 @@ import kotlin.math.max
 import kotlin.math.min
 import kotlin.math.sin
 
-/** The first mate's three real states, which its conversation supplies. */
-enum class CharacterState { IDLE, LISTENING, WORKING }
+/** The first mate's real states, which its conversation and the phone's own call supply. */
+enum class CharacterState {
+    IDLE, LISTENING, WORKING,
+
+    /** Listens with its turn running: a call holds the listening pose while the ember burns, as on the desktop. */
+    ANSWERING;
+
+    val listens get() = this == LISTENING || this == ANSWERING
+    val busy get() = this == WORKING || this == ANSWERING
+
+    companion object {
+        fun of(onCall: Boolean, busy: Boolean) = if (onCall) (if (busy) ANSWERING else LISTENING) else if (busy) WORKING else IDLE
+    }
+}
 
 /** The desktop's per-state targets (FM_STATES), which the drawing eases toward. */
 data class CharacterTargets(
@@ -63,11 +75,11 @@ data class CharacterPose(
          */
         fun still(state: CharacterState, folding: Boolean = false, time: Double): CharacterPose {
             val mode = when (state) {
-                CharacterState.LISTENING -> Mode.LISTENING
+                CharacterState.LISTENING, CharacterState.ANSWERING -> Mode.LISTENING
                 CharacterState.WORKING -> Mode.WORKING
                 CharacterState.IDLE -> Mode.IDLE
             }
-            val pose = CharacterPose(mode = mode, cur = CharacterTargets.of(mode), heat = if (state == CharacterState.WORKING) 1.0 else 0.0, milliseconds = time * 1000)
+            val pose = CharacterPose(mode = mode, cur = CharacterTargets.of(mode), heat = if (state.busy) 1.0 else 0.0, milliseconds = time * 1000)
             pose.still = true
             pose.cinch = CharacterCinch.still(folding)
             pose.cinchGate = if (mode == Mode.WORKING) 1.0 else 0.0
@@ -202,7 +214,7 @@ class CharacterMotion(private val random: () -> Double = { Math.random() }) {
         clock.update(time, fold)
         val machine = machine!!
         // Inputs first, then the request: a nod asked for as a turn starts is held for that turn's end.
-        machine.setInputs(state == CharacterState.LISTENING, state == CharacterState.WORKING, time)
+        machine.setInputs(state.listens, state.busy, time)
         for ((emote, variant) in requests) machine.request(emote, time, variant)
         requests.clear()
         val (mode, et) = machine.update(time)
@@ -213,7 +225,7 @@ class CharacterMotion(private val random: () -> Double = { Math.random() }) {
         pose.variant = machine.variant
         pose.flicker = flickerBoost * CharacterFlicker.envelope(time - flickerAt)
         pose.cur = pose.cur.eased(CharacterTargets.of(mode), min(dt * 4, 1.0))
-        pose.heat += ((if (state == CharacterState.WORKING) 1.0 else 0.0) - pose.heat) * min(dt * 3, 1.0)
+        pose.heat += ((if (state.busy) 1.0 else 0.0) - pose.heat) * min(dt * 3, 1.0)
         pose.still = false
         pose.cinch = clock.frame(time)
         pose.cinchGate += ((if (mode == Mode.WORKING) 1.0 else 0.0) - pose.cinchGate) * min(dt * 3, 1.0)

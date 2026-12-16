@@ -5,6 +5,7 @@ import android.content.ContentValues
 import android.graphics.Bitmap
 import android.graphics.Rect
 import android.net.Uri
+import android.os.Build
 import android.os.LocaleList
 import android.os.SystemClock
 import android.provider.MediaStore
@@ -172,6 +173,24 @@ abstract class TalkJourney : Journey() {
         type(By.res("message-input"), words)
         requireSoon("Send never lit for \"$words\"") { device.findObject(By.res("send-button"))?.isEnabled == true }
         tap(By.res("send-button"))
+    }
+
+    /** The accessibility state of the node with this tag, or its description when it says no state. */
+    protected fun stateOf(tag: String): String? {
+        var found: String? = null
+        eachNode { node ->
+            if (node.viewIdResourceName == tag) {
+                val state = if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.R) node.stateDescription else null
+                found = (state ?: node.contentDescription)?.toString()
+            }
+            found == null
+        }
+        return found
+    }
+
+    protected fun requireCharacter(state: String, timeout: Long = WAIT_MS) {
+        requireVisible(By.res("phone-character"), "the first mate's character", timeout)
+        requireSoon("The first mate reads ${stateOf("phone-character")}, not $state", timeout) { stateOf("phone-character") == state }
     }
 
     /** A node's words: its own text, or else its descendants' joined, since a Compose control keeps its label in a child. */

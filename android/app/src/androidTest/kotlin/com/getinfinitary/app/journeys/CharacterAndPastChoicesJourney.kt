@@ -1,7 +1,6 @@
 package com.getinfinitary.app.journeys
 
 import android.graphics.Point
-import android.os.Build
 import android.view.KeyEvent
 import android.view.accessibility.AccessibilityWindowInfo
 import androidx.test.ext.junit.runners.AndroidJUnit4
@@ -46,24 +45,6 @@ class CharacterAndPastChoicesJourney : TalkJourney() {
         pastMessageContext()
         photoReadiness()
         requireEveryFact()
-    }
-
-    /** The accessibility state of the node with this tag, or its description when it says no state. */
-    private fun stateOf(tag: String): String? {
-        var found: String? = null
-        eachNode { node ->
-            if (node.viewIdResourceName == tag) {
-                val state = if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.R) node.stateDescription else null
-                found = (state ?: node.contentDescription)?.toString()
-            }
-            found == null
-        }
-        return found
-    }
-
-    private fun requireCharacter(state: String, timeout: Long = WAIT_MS) {
-        requireVisible(By.res("phone-character"), "the first mate's character", timeout)
-        requireSoon("The first mate reads ${stateOf("phone-character")}, not $state", timeout) { stateOf("phone-character") == state }
     }
 
     private fun dp(points: Int) = Math.round(points * instrumentation.targetContext.resources.displayMetrics.density)

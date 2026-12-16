@@ -24,6 +24,8 @@ data class PhoneLastTurn(
     /** With `files`: what the captain typed, without the previews `you` holds for the first mate (`sent-files`). */
     val words: String? = null,
     val files: List<PhoneSentFile>? = null,
+    /** Said on a call with the first mate, not typed. */
+    val spoken: Boolean? = null,
 ) {
     data class Reply(
         val text: String,
@@ -51,7 +53,7 @@ data class PhoneLastTurn(
 
     /** This newest round as the older one, once a newer message is sent. */
     val round: PhoneLastRound
-        get() = PhoneLastRound(you, reply, askId, sentAt, takenBack, words, files)
+        get() = PhoneLastRound(you, reply, askId, sentAt, takenBack, words, files, spoken)
 
     companion object {
         fun read(value: JsonElement): PhoneLastTurn {
@@ -59,7 +61,7 @@ data class PhoneLastTurn(
             return PhoneLastTurn(
                 f.string("you"), f.objOr("reply", Reply::read), f.objOr("previous", PhoneLastRound::read),
                 f.stringOr("askId"), f.doubleOr("sentAt"), f.boolOr("takenBack"), f.stringOr("words"),
-                f.listOr("files", PhoneSentFile::read),
+                f.listOr("files", PhoneSentFile::read), f.boolOr("spoken"),
             )
         }
     }
@@ -74,6 +76,7 @@ data class PhoneLastRound(
     val takenBack: Boolean? = null,
     val words: String? = null,
     val files: List<PhoneSentFile>? = null,
+    val spoken: Boolean? = null,
 ) {
     /** The strip's line for the message, by the Conversation's rule (`PhoneConversationRound.cue`). */
     val cue: String get() = PhoneConversationRound.cueOf(words ?: you, files.orEmpty())
@@ -83,7 +86,7 @@ data class PhoneLastRound(
             val f = PhoneFields.of(value)
             return PhoneLastRound(
                 f.string("you"), f.objOr("reply", PhoneLastTurn.Reply::read), f.stringOr("askId"), f.doubleOr("sentAt"),
-                f.boolOr("takenBack"), f.stringOr("words"), f.listOr("files", PhoneSentFile::read),
+                f.boolOr("takenBack"), f.stringOr("words"), f.listOr("files", PhoneSentFile::read), f.boolOr("spoken"),
             )
         }
     }

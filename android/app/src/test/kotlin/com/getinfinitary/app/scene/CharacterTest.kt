@@ -241,6 +241,31 @@ class CharacterTest {
         assertEquals("The rings stand where they stood", 0, differing(held, recorded(last)))
     }
 
+    /**
+     * The approved call plan's "it should feel like a phone call with the first mate", and the desktop's own rule for its
+     * character: it listens while a call is on, its ember burns while its turn runs, and both end with their cause.
+     */
+    @Test
+    fun onACallTheFirstMateListensAndItsTurnLightsTheEmber() {
+        CharacterReactions.greetingPending = false
+        val motion = CharacterMotion()
+        var time = 0.0
+        fun run(onCall: Boolean, busy: Boolean): CharacterPose {
+            repeat(240) { time += 1 / 60.0; motion.advance(time, CharacterState.of(onCall, busy)) }
+            return motion.advance(time, CharacterState.of(onCall, busy))
+        }
+        val quiet = run(onCall = true, busy = false)
+        assertEquals(Mode.LISTENING, quiet.mode)
+        assertEquals(0.0, quiet.heat, 0.01)
+        val answering = run(onCall = true, busy = true)
+        assertEquals("A turn on a call never spins the first mate", Mode.LISTENING, answering.mode)
+        assertEquals(1.0, answering.heat, 0.01)
+        val after = run(onCall = false, busy = true)
+        assertEquals("A turn still running when the call ends shows as work", Mode.WORKING, after.mode)
+        assertEquals(1.0, after.heat, 0.01)
+        assertNotEquals(Mode.LISTENING, run(onCall = false, busy = false).mode)
+    }
+
     /** Every float the pen records for one 280-point frame on the dark theme: each target's instances, then the polygon points. */
     private fun recorded(pose: CharacterPose): FloatArray {
         val batch = PenBatch()

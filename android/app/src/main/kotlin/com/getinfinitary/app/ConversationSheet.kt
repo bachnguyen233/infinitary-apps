@@ -388,6 +388,7 @@ private fun RoundView(session: PhoneSession, round: PhoneConversationRound, befo
             Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(6.dp)) {
                 if (round.takenBack) Text(PhoneMessages.`shellLastTurnReverted`(), style = PhoneFonts.caption, color = palette.muted,
                     modifier = Modifier.testTag("conversation-reverted"))
+                if (round.spoken) PhoneSpokenMark()
                 if (!rowsOnly) SelectionContainer(Modifier.weight(1f, fill = false)) {
                     Text(
                         if (choice) PhoneMessages.`shellConversationChose`(`label` = round.you) else round.cue,
