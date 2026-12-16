@@ -596,7 +596,7 @@ export async function startPhoneHome(
     without: readonly string[] = [],
   ) => {
     const connection = startConnection({
-      dispatch: async (channel, args, actor) => {
+      dispatch: async (channel, args, actor, viewer) => {
         if (channel === "inf:conversation:state" || channel === "inf:computers:presence") {
           sceneObservationReads += 1;
           if (!sceneSupport) throw new Error("This older home has no scene observation reads");
@@ -669,7 +669,7 @@ export async function startPhoneHome(
           return homeUpdate as Awaited<ReturnType<typeof core.dispatch<typeof channel>>>;
         }
         moveReach.heard(channel, args, actor);
-        const result = await core.dispatch(channel, args, actor);
+        const result = await core.dispatch(channel, args, actor, viewer);
         const lost = channel === "inf:converse" ? loseNextReply : undefined;
         if (lost === "after" || typeof lost === "number") loseNextReply = undefined;
         if (lost === "after") await connection.close();
