@@ -2,12 +2,15 @@ import { openDatabase } from "../../src/core/storage/db";
 import { SettingsStore } from "../../src/core/storage/settingsStore";
 import { GROK_VOICE_MODEL, LIVE_VOICE_APPROVAL_VERSION } from "../../src/shared/liveVoice";
 import { seedAccountAuth, seedAccountRegistry, seedAccountStore } from "../e2e/accountFixtures";
+import { MOCK_MODEL_ID, MOCK_PROVIDER_ID } from "../e2e/mockModels";
 
 /**
  * A first mate's computer where a person signed in to Grok and picked Grok
  * Voice, as Settings leaves it after the approval screen and test call
  * (docs/live-voice.md, "Settings"): its session token is a made-up one, and
- * the voice itself is the test's `VoiceStandIn`.
+ * the voice itself is the test's `VoiceStandIn`. The first mate is kept on
+ * the mock provider: left to choose, it takes the subscription and sends its
+ * turns to the real xAI.
  */
 export function seedGrokVoicePicked(userDataDir: string): void {
   seedAccountStore(userDataDir, "xai", "acct-grok");
@@ -30,10 +33,12 @@ export function seedGrokVoicePicked(userDataDir: string): void {
     },
   ]);
   const db = openDatabase(userDataDir);
-  new SettingsStore(db).setLiveVoice({
+  const settings = new SettingsStore(db);
+  settings.setLiveVoice({
     version: 1,
     pick: { source: "xai", model: GROK_VOICE_MODEL },
     approvals: { xai: LIVE_VOICE_APPROVAL_VERSION },
   });
+  settings.setFirstmateModel({ provider: MOCK_PROVIDER_ID, id: MOCK_MODEL_ID });
   db.close();
 }
