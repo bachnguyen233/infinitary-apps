@@ -322,7 +322,7 @@
     {
       "from": "ios",
       "to": "core",
-      "why": "reads a paired Mac over the connection, and asks a computer that keeps a copy to take over"
+      "why": "reads a paired Mac over the connection, calls its first mate, and asks a computer that keeps a copy to take over"
     },
     {
       "from": "ios",

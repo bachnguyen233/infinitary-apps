@@ -28,6 +28,8 @@ source:
     "9259d8f54a0ee6a1"
   "#talk-to-your-first-mate":
     "0732e025768f9ecd"
+  "#call-your-first-mate":
+    "b154bb28cf193459"
   "#infinitary-on-your-home-screen":
     "b204efba7410bbd9"
   "#shortcuts-and-siri":
@@ -187,6 +189,16 @@ Toque em uma foto que espera o envio para vê-la em tela cheia e passar pelas ou
 **Remover da mensagem**, ou o X no canto da foto, tira uma foto.
 Com um teclado, pressione Tab na caixa para chegar às fotos, Return para abrir uma e Esc para fechá-la.
 Suas últimas mensagens e as respostas do seu imediato aparecem acima da caixa.
+
+### Ligar para seu imediato {#call-your-first-mate}
+
+Enquanto a caixa de mensagem está vazia, toque no telefone que fica nela para falar com seu imediato, como em uma ligação telefônica.
+Ele fala com o modelo de voz ao vivo que você escolheu no computador, em **Voz ao vivo** dentro de [Ajustes → Inteligência](/pt-br/subscriptions-and-quota/#live-voice).
+Na primeira vez, seu celular pergunta se o Infinitary pode usar o microfone.
+Seu imediato sabe qual cartão está na sua frente no celular.
+**Silenciar** fecha o microfone até você tocar de novo, e o telefone vermelho encerra a ligação.
+Sair do app, ou outro app assumir o som, também encerra a ligação.
+Suas palavras entram na sua conversa como texto. O som em si nunca é guardado.
 
 ## Infinitary na sua tela de início {#infinitary-on-your-home-screen}
 

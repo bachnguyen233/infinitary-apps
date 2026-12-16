@@ -147,6 +147,16 @@ Tap a photo waiting to be sent to see it full screen and go through the others t
 With a keyboard, press Tab in the box to reach the photos, Return to open one and Esc to close it.
 Your last messages and your first mate's replies show above the box.
 
+### Call your first mate
+
+While the message box is empty, press the phone in it to talk with your first mate, like a phone call.
+It speaks in the live voice model you picked on your computer, under **Live voice** in [Settings → Intelligence](/subscriptions-and-quota/#live-voice).
+The first time, your phone asks whether Infinitary may use the microphone.
+Your first mate knows which card is in front of you on the phone.
+**Mute** closes the microphone until you press it again, and the red phone ends the call.
+Leaving the app, or another app taking the sound, ends the call too.
+Your words go into your conversation as text. The sound itself is never kept.
+
 ## Infinitary on your Home Screen
 
 Add Infinitary's widget to see what waits on you without opening the app.

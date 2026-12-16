@@ -345,6 +345,8 @@ A field a stylus took for writing keeps the box where it is until the writing en
 On Android 14 and later every text field takes handwriting, the message box, a card's reply and fields, the steer box and the Tasks search among them; a stylus stroke over Home's stage no longer puts the keyboard down, so a stroke that starts writing keeps its field (`KeyboardDown.kt`).
 It sends the words and up to the picture budget's photos, from the system Photo Picker or pasted, as JPEG of at most 2,048 px with 12 MB a set (`PhonePictureBudget.SET_BYTES`) rather than the iPhone's 25 MB: a message goes as one frame, and OkHttp closes the socket rather than send more than 16 MiB (`PhoneSocket.MOST_BYTES`), so a longer message is refused before it is sent and stays in the box.
 The app asks for Android's large heap, since encoding such a frame holds several copies of it at once; dictation is the keyboard's own.
+While the box is empty, Send's place holds Call for a computer that takes calls, and the call reads and behaves as the iPhone's (`docs/live-voice.md`, "From a phone"; `PhoneCallViews.kt`, `PhoneCallSound.kt`): the app asks for the microphone at the first call, and ends a call when it leaves the screen, but not when Android makes the window again for a turn on its side.
+On a phone on its side the call's row stands beside the words rather than under them.
 A paste, from the box's menu, Ctrl+V or the keyboard's own clipboard, adds each copied picture that carries no words as one more photo, weighed by the same budget, and pastes the rest as words, as the iPhone's box does; a picture dropped on the box or sent by the keyboard joins the photos the same way, and a computer that lets the phone only read takes words alone.
 The words and photos stay while Tasks or Activity is shown and when Android makes the window again, for a turn on its side, a new appearance or a new language: the words and an Edit's mark in its saved state and the photos retained in memory (`MessageDraft`), since a photo can pass what saved state holds, so only the process ending lets them go.
 A photo waiting in the message box, a card's field or a task's steer box opens full screen on a tap, as a waiting picture does on the Mac (`docs/composer.md`, "Pictures waiting to be sent"): the picture viewer, titled Pictures not sent yet, opens at that photo and pages the box's others, and Done keeps every one (`PhotoChips`).
@@ -602,6 +604,8 @@ The `move-reach` part (`MoveReachJourney`) has the test home's computers a move 
 | Ctrl+I | Your computer: the arrows move among the kept computers and Enter shows one |
 | Ctrl+J, Ctrl+Shift+J | The shown card's next or previous question, with focus on it so its keys answer it |
 | Ctrl+Enter | Send the message box or the Steer box |
+| Ctrl+Alt+C | Call the first mate, or end the call |
+| Ctrl+Alt+U | Mute or unmute yourself during a call |
 | Ctrl+backslash | Turn the shown card over to its thread, or back to its face |
 | Ctrl+Z on Home | Undo a choice Swipe to decide holds |
 | Ctrl+C in the Crewmate tab | Stop |
@@ -644,6 +648,7 @@ The scene asks for its frame rate with `Surface.setFrameRate`, reports its work 
 Home shows the scene under the whole window while no card is on its stage, as the iPhone does; `SceneRenderer` owns the thread, `CrewSceneHost` keeps it for as long as Home lives, and `SceneRendererThreadTest` holds that a stalled main thread never stops it.
 The first second after the surface arrives is never judged late, while the pen builds its programs, and neither is the first frame after the scene rested.
 The first mate's state reaches accessibility as the iPhone's does: idle or working once the computer has said which, and Activity unknown until it has, such as on an older computer that sends no scene state.
+While a call with the first mate is on, the first mate holds its listening pose, and its ember burns while its turn runs, as on the desktop and the iPhone (`CharacterState.of`).
 Each crewmate and program the last frame drew is a part a person can press, this computer's and another's: a tap finds the one the frame on screen drew under the finger as it landed, and while an accessibility service listens each also stands as a button named by its key and title and read with its state (`crew-task-<id>`), refreshed ten times a second; with none listening, no control is laid out per crewmate.
 A press opens the crewmate's summary in a sheet, as the iPhone's `PhoneCrewSummary` (`CrewSummary`): the board row at once, then the task record's own read polled each second and at once each time contact comes back (`PhoneSession.reachCount`), in the desktop's words, with a program's parts counted; a key in it shows that task in the same sheet, and Open task opens the task's record over Home, or in the sidebar on a wide window.
 While a summary is open the scene stands still, its brackets on the crewmate, and the scene lights that crewmate's project.

@@ -98,8 +98,8 @@ Its approval screen says the call goes to OpenRouter, which passes it on to xAI.
 
 ## A call
 
-`inf:call:start` opens a call for the window that asks (`Calls`, `src/core/call/calls.ts`); one call at a time.
-Its pushes, `inf:call:live`, go to that window alone: state (`connecting`, `live`, `ended` with why), the voice's audio, a cut when the person talks over it, words heard and said, and how many requests are still working.
+`inf:call:start` opens a call for the window or phone that asks (`Calls`, `src/core/call/calls.ts`); one call at a time, whichever computer or phone started it.
+Its pushes, `inf:call:live`, go to that window or phone alone: state (`connecting`, `live`, `ended` with why), the voice's audio, a cut when the person talks over it, words heard and said, and how many requests are still working.
 It ends when the person hangs up (`endCall`), the window goes, the connection to the first mate's computer closes, the provider closes it, or it fails; while a call is on the dictation key is the call's ("Mute") and the ambient music hushes.
 A window ends its own call when its connection to the first mate closes, on another computer or its own, since the first mate's word of that end has no connection left to come by: it hears the call end, says The call dropped and no longer has the microphone (`CallsOverLink`, `src/main/callsHere.ts`); every live voice model ends the same way, since the window's side reads only the call's own pushes.
 A window that hangs up while the call still opens gives the microphone back as soon as the system hands it over, and ends the call as soon as it learns its name.
@@ -159,7 +159,7 @@ While work runs it says a short first-person acknowledgement, and it says a resu
 
 ### The card in front
 
-The window names the card in front at the start and whenever it changes (`inf:call:card`, `follow` in `callController.ts`); the voice gets its title, words and choices (`cardNote`).
+The window or phone names the card in front at the start and whenever it changes (`inf:call:card`, in a window `follow` in `callController.ts`); the voice gets its title, words and choices (`cardNote`).
 Grok reads no conversation item as context, so on the realtime protocol the card rides the session's instructions; Gemini, GPT-Live and Nova Sonic get it as a note in the conversation that asks no reply.
 
 ### The bridge
@@ -194,6 +194,51 @@ With no call on, or no open request for a message the turn read, nothing is said
 The window captures with Chromium's echo cancellation, noise suppression and gain control on, at 16 kHz mono, in pieces of about 100 ms (`CallCapture`, `src/renderer/src/call/callAudio.ts`), and plays the voice at 24 kHz in the same window, so the echo canceller hears what it plays.
 Audio is only ever in memory: nothing writes it to disk (D-13).
 The main process allows the window's microphone during a call even with dictation off (`src/main/callsHere.ts`).
+
+## From another computer
+
+A window that works as a view of another computer (`docs/view.md`) starts the same call: the first mate's computer holds it, with the live voice model picked there, and the provider's sign-in or key never leaves that computer.
+The window's speech, the voice's speech and the card in front travel over the paired connection, encrypted end to end, as the rest of the window's work does (`docs/connection.md`).
+Straight to the provider would save the hop, but it would hand each device a session secret, reach a server the devices otherwise never meet, and build every provider's protocol again on each phone.
+
+The microphone and the loudspeaker are the window's own, and the window's own program allows the microphone only while a call is on there.
+A call ends when its connection ends, and the first mate's word of that end has no connection left to come by, so the window's side ends it there too with the reason `listener-gone` and the microphone closes (`CallsOverLink`, `src/main/callsHere.ts`).
+A first mate whose welcome lacks `live-voice-calls` refuses the start as any call it does not know.
+
+## From a phone
+
+The iPhone, iPad and Android apps hold the same call over the same connection; what they send and hear is the same 16 kHz and 24 kHz speech.
+`PhoneCall` is the phone's side, one port in each kit (`PhoneCall.swift`, `PhoneCall.kt`), and `PhoneCallSound` in each app is its microphone and loudspeaker.
+A phone offers Call only to a home whose welcome lists `live-voice-calls` and that lets the phone act.
+
+A press of Call goes in this order, so a person is asked for the microphone only when a call can open:
+
+1. The phone asks the home whether a live voice model is picked and its sign-in or key holds (`inf:settings:live-voice`).
+2. The phone asks for the microphone, the first time only.
+3. The home opens the call, and then the phone opens its sound.
+
+A hang-up at any step ends the call there, and a call started right after waits until the one before has its answer and its sound has closed.
+
+**Sound.**
+Both apps use the phone's own voice processing, which keeps the voice on the loudspeaker out of the microphone: voice processing on the audio engine on iOS, and the voice-call source with the echo canceller on Android.
+A phone that will not open it opens no call.
+Speech leaves in pieces of 100 ms; past two seconds of pieces the home has not answered, new speech is dropped rather than heard late.
+
+**Mute.**
+While muted the phone sends one second of silence, so the voice answers what was said just before, and then nothing.
+Nothing said while muted leaves the phone.
+
+**What ends it.**
+End, a lost connection, another app or a phone call taking the sound, and leaving the app each end the call and close the microphone.
+Neither app holds a call in the background or behind the lock screen; while a call is on, the screen stays awake.
+Showing another computer ends the call too.
+A call that ended without End, or could not start, leaves one line under the message box with what to do: Call again, Try again or Open Settings.
+
+**The look** is the Mac's in the message box: Call stands where Send does while the box is empty, the box takes the accent's edge and grows by a row with End, who speaks, the time and Mute, and the words of the call stand in the last round's place.
+While the message box is out of sight a small chip stands for the row.
+A message said on a call wears a voice mark before its bubble.
+
+`PhoneCallTests` (iOS, orders of up to three events from eight starting points) and `PhoneCallTest` (Android, up to four from seven) try every order of a call's nine events, and check that speech leaves only while the call is live and not muted, and that the microphone is shut after every end.
 
 ## The record and usage
 

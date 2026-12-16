@@ -28,6 +28,8 @@ source:
     "9259d8f54a0ee6a1"
   "#talk-to-your-first-mate":
     "0732e025768f9ecd"
+  "#call-your-first-mate":
+    "b154bb28cf193459"
   "#infinitary-on-your-home-screen":
     "b204efba7410bbd9"
   "#shortcuts-and-siri":
@@ -187,6 +189,16 @@ Touchez une photo en attente d’envoi pour la voir en plein écran et y parcour
 **Retirer du message**, ou la croix au coin de la photo, retire une photo.
 Avec un clavier, appuyez sur Tab dans la zone pour atteindre les photos, sur Return pour en ouvrir une et sur Échap pour la fermer.
 Vos derniers messages et les réponses de votre second s’affichent au-dessus de la zone.
+
+### Appeler votre second {#call-your-first-mate}
+
+Tant que la zone de message est vide, appuyez sur le téléphone qui s’y trouve pour parler avec votre second, comme lors d’un appel téléphonique.
+Il parle avec le modèle de voix en direct que vous avez choisi sur votre ordinateur, sous **Voix en direct** dans [Réglages → Intelligence](/fr/subscriptions-and-quota/#live-voice).
+La première fois, votre téléphone demande si Infinitary peut utiliser le micro.
+Votre second sait quelle carte se trouve devant vous sur le téléphone.
+**Couper le micro** ferme le micro jusqu’à ce que vous appuyiez de nouveau, et le téléphone rouge met fin à l’appel.
+Quitter l’app, ou une autre app qui prend le son, met aussi fin à l’appel.
+Vos paroles entrent dans votre conversation sous forme de texte. Le son lui-même n’est jamais conservé.
 
 ## Infinitary sur votre écran d’accueil {#infinitary-on-your-home-screen}
 
