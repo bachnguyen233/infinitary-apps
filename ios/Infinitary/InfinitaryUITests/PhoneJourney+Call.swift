@@ -73,6 +73,8 @@ extension PhoneJourney {
     }
 
     private var callStart: XCUIElement { app.buttons["call-start"] }
+    /// Mute reads as a switch, on while the microphone is shut.
+    private var callMute: XCUIElement { app.switches["call-mute"] }
     private var callRow: XCUIElement { app.descendants(matching: .any).matching(identifier: "call-row").firstMatch }
 
     /// The row in the message box counts the call's time, so the voice has answered and the sound is open.
@@ -95,9 +97,9 @@ extension PhoneJourney {
 
     /// Mute sends the voice no more speech until the microphone is opened again.
     private func muteAndOpen() async throws {
-        let mute = app.buttons["call-mute"]
+        let mute = callMute
         tapOnPhone(mute)
-        XCTAssertEqual(waitForPhonePredicate(NSPredicate(format: "selected == true"), object: mute, timeout: 10), .completed, "Mute reads as on")
+        XCTAssertEqual(waitForPhonePredicate(NSPredicate(format: "value == '1'"), object: mute, timeout: 10), .completed, "Mute reads as on")
         XCTAssertEqual(app.staticTexts["call-words"].label, "Muted")
         picture("call-muted")
         // A second of silence follows the last speech, then nothing: two looks a second apart read the same count.
@@ -117,7 +119,7 @@ extension PhoneJourney {
         let chip = app.descendants(matching: .any).matching(identifier: "call-chip").firstMatch
         XCTAssertTrue(chip.waitForPresence(timeout: 10), app.debugDescription)
         XCTAssertTrue(app.staticTexts["call-time"].exists, "The chip counts the call's time")
-        XCTAssertTrue(app.buttons["call-end"].isHittable && app.buttons["call-mute"].isHittable, "The chip ends and mutes the call")
+        XCTAssertTrue(app.buttons["call-end"].isHittable && callMute.isHittable, "The chip ends and mutes the call")
         try await appearances("call-elsewhere", showing: app.buttons["tab-tasks"])
         tab("Home")
         XCTAssertTrue(chip.waitForAbsence(timeout: 10), "Home's own row stands for the call")
@@ -157,7 +159,7 @@ extension PhoneJourney {
         callIsOn()
         tab("Tasks")
         try await pressPhoneKey("u", modifiers: [.command, .option], in: app)
-        XCTAssertEqual(waitForPhonePredicate(NSPredicate(format: "selected == true"), object: app.buttons["call-mute"], timeout: 10), .completed, app.debugDescription)
+        XCTAssertEqual(waitForPhonePredicate(NSPredicate(format: "value == '1'"), object: callMute, timeout: 10), .completed, app.debugDescription)
         try await pressPhoneKey("c", modifiers: [.command, .option], in: app)
         XCTAssertTrue(app.staticTexts["call-time"].waitForAbsence(timeout: 10), app.debugDescription)
         tab("Home")
