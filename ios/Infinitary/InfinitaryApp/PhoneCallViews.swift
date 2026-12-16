@@ -66,7 +66,9 @@ private struct PhoneCallMute: View {
 /// `call.mute` do on the Mac. A SwiftUI shortcut on the message box's own buttons reaches the keyboard only while the
 /// box holds focus, and repeats while held, which would hang up the call it just started; so these are UIKit key
 /// commands on the window's root view controller that never repeat (iOS 26 and later), as the pager's are
-/// (`PhonePagerKeys`).
+/// (`PhonePagerKeys`). Both chords stay registered while the workspace shows, and a press that has nothing to do does
+/// nothing: UIKit tells the event router of an app's chords at moments of its own, so one added as a call starts can
+/// stay unknown to the keyboard for the whole call.
 struct PhoneCallKeys: UIViewRepresentable {
     let call: PhoneCall
     /// Calls the first mate; nil while the message box offers no call or is out of sight.
@@ -75,7 +77,7 @@ struct PhoneCallKeys: UIViewRepresentable {
     func makeUIView(context: Context) -> Anchor { Anchor() }
     func updateUIView(_ anchor: Anchor, context: Context) {
         anchor.call = call; anchor.start = start
-        anchor.offer(on: call.on, start: start != nil)
+        anchor.offer(on: call.on)
     }
 
     final class Anchor: UIView {
@@ -92,9 +94,10 @@ struct PhoneCallKeys: UIViewRepresentable {
             return command
         }
 
-        func offer(on: Bool, start: Bool) {
-            let now = on ? [Self.command(PhoneMessages.phoneCallEnd(), "c"), Self.command(PhoneMessages.phoneCallMute(), "u")]
-                : start ? [Self.command(PhoneMessages.phoneCallStart(), "c")] : []
+        /// The keyboard's own list of shortcuts names what Option-Command-C does now.
+        func offer(on: Bool) {
+            let now = [Self.command(on ? PhoneMessages.phoneCallEnd() : PhoneMessages.phoneCallStart(), "c"),
+                       Self.command(PhoneMessages.phoneCallMute(), "u")]
             guard now.map(\.title) != commands.map(\.title) else { return }
             if let owner { commands.forEach(owner.removeKeyCommand); now.forEach(owner.addKeyCommand) }
             commands = now
