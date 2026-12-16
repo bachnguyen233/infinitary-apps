@@ -438,5 +438,15 @@
       "reads": 855,
       "launches": 2
     }
+  },
+  "call": {
+    "iphone": {
+      "reads": 253,
+      "launches": 2
+    },
+    "ipad": {
+      "reads": 268,
+      "launches": 2
+    }
   }
 }

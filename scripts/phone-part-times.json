@@ -209,5 +209,9 @@
   "cards-swipe": {
     "ipad": 334316,
     "iphone": 305681
+  },
+  "call": {
+    "ipad": 123102,
+    "iphone": 122935
   }
 }
