@@ -748,7 +748,7 @@ export async function createServices(
     policy: { home: policy, on: devicePolicy },
     now: ticker.now,
     emit,
-    workChanges: (deviceId) => workDevices.version(deviceId)?.changes,
+    port: () => computerPort,
     directionYeses: () => directionYeses(knowledge.directions, (repoId) => repos.get(repoId)?.name),
     audit: (owner, call) => org.telemetry.audit(owner, call),
   });

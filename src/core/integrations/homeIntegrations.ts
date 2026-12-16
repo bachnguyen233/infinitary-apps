@@ -5,7 +5,8 @@ import { SERVER_INTEGRATION_KINDS } from "@shared/forgeKinds";
 import type { IntegrationPlacesView } from "@shared/integrations";
 import type { EffectivePolicy } from "@shared/managedPolicy";
 import type { McpPolicy } from "@shared/mcpPolicy";
-import { contractChange, listsChange } from "../connection/contractChanges";
+import { contractChange } from "../connection/contractChanges";
+import type { ComputerPort } from "../computers/computers";
 import type { CoreEventSink } from "../events";
 import type { ForgeSignIns } from "../forge";
 import type { HostCapabilities } from "../host";
@@ -103,8 +104,8 @@ export function startHomeIntegrations(options: {
   emit: CoreEventSink;
   /** Where heard directions can let a write go, for Settings (`directionYeses`). */
   directionYeses?: () => NonNullable<IntegrationPlacesView["directions"]>;
-  /** The contract changes a computer that runs work listed, by its device id (`WorkDevices.version`). */
-  workChanges: (deviceId: string) => readonly string[] | undefined;
+  /** The computer port, read late because it starts after the integrations. */
+  port: () => ComputerPort;
   /** The home's sender of the organization's audit events (`OrgTelemetry.audit`, docs/audit-stream.md). */
   audit?: (owner: string, call: IntegrationCallAudit) => void;
 }): HomeIntegrations {
@@ -305,10 +306,12 @@ export function startHomeIntegrations(options: {
   });
   integrationsChanged = () => integrations.changed();
   githubGateway.handKeptWritesTo(
-    keptWriteHand(integrations, (taskId) => {
-      const deviceId = tasks.get(taskId)?.deviceId;
-      return !deviceId || listsChange(options.workChanges(deviceId), GITHUB_WRITE_REASON);
-    }),
+    keptWriteHand(integrations, (taskId) =>
+      options
+        .port()
+        .at(tasks.get(taskId)?.deviceId ?? null)
+        .supports(GITHUB_WRITE_REASON),
+    ),
   );
   return {
     integrations,

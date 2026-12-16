@@ -5,7 +5,7 @@
       "kind": "improvement",
       "area": "crewmates",
       "title": "A crewmate's change on GitHub asks on the same approval card, however it makes it",
-      "body": "When a crewmate's change on GitHub, GitLab or Bitbucket waits for you, such as an issue in another repository, it now comes on Infinitary's approval card with the crewmate's reason, under the same choices as any integration action: Only this time, Allow for this task, Always allow here and Not now. A yes you give covers the crewmate's later changes there whichever way it makes them, and Allow for this task carries to a task that takes over its work. A yes the action gate kept lets only its own call run. Settings, Integrations now also lists each project whose directions can let a crewmate's change go.",
+      "body": "A crewmate's change on GitHub, GitLab or Bitbucket that waits for you, such as an issue in another repository, now comes on Infinitary's approval card with the crewmate's reason and the usual choices: Only this time, Allow for this task, Always allow here and Not now. Your yes covers its later changes there however it makes them, and Allow for this task carries to a task that takes over its work. Settings, Integrations also lists each project whose directions can let a change go.",
       "picture": {
         "dark": "github-write-one-card-dark.webp",
         "light": "github-write-one-card-light.webp",

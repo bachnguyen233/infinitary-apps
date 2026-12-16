@@ -81904,35 +81904,35 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
   function integrationsAheadNote() {
     switch (currentLanguage()) {
       case "ar":
-        return `موافقتك تشمل الأسطر المحددة حتى تُغلق هذه المهمة. أي شيء آخر سيظل يطلب إذنك.`;
+        return `موافقتك تشمل الأسطر المحددة لهذه المهمة ولأي مهمة تتولى عملها. أي شيء آخر سيظل يطلب إذنك.`;
       case "de":
-        return `Dein Ja gilt für die angehakten Zeilen, bis diese Aufgabe endet. Alles andere fragt weiterhin.`;
+        return `Dein Ja gilt für die angehakten Zeilen für diese Aufgabe und jede Aufgabe, die ihre Arbeit übernimmt. Alles andere fragt weiterhin.`;
       case "es":
-        return `Tu sí cubre las líneas marcadas hasta que se cierre esta tarea. Todo lo demás sigue preguntando.`;
+        return `Tu sí cubre las líneas marcadas para esta tarea y cualquier tarea que retome su trabajo. Todo lo demás sigue preguntando.`;
       case "fr":
-        return `Votre oui couvre les lignes cochées jusqu’à la fermeture de cette tâche. Tout le reste demande toujours.`;
+        return `Votre oui couvre les lignes cochées pour cette tâche et toute tâche qui reprend son travail. Tout le reste demande toujours.`;
       case "ja":
-        return `許可はこのタスクが終わるまで、チェックした行に適用されます。それ以外は引き続き確認します。`;
+        return `許可は、このタスクとその作業を引き継ぐタスクについて、チェックした行に適用されます。それ以外は引き続き確認します。`;
       case "ko":
-        return `허용은 이 작업이 끝날 때까지 체크한 줄에 적용됩니다. 그 밖의 것은 계속 묻습니다.`;
+        return `허용은 이 작업과 그 일을 이어받는 작업에 대해 체크한 줄에 적용됩니다. 그 밖의 것은 계속 묻습니다.`;
       case "pl":
         return `Twoja zgoda obejmuje zaznaczone wiersze do zamknięcia tego zadania. O wszystko inne nadal pojawi się pytanie.`;
       case "pt-BR":
-        return `Seu sim cobre as linhas marcadas até esta tarefa ser fechada. Todo o resto continua perguntando.`;
+        return `Seu sim cobre as linhas marcadas para esta tarefa e qualquer tarefa que assuma o trabalho dela. Todo o resto continua perguntando.`;
       case "ru":
-        return `Ваше согласие распространяется на отмеченные строки, пока эта задача не закроется. Всё остальное по-прежнему требует разрешения.`;
+        return `Ваше согласие распространяется на отмеченные строки для этой задачи и любой задачи, которая продолжит её работу. Всё остальное по-прежнему требует разрешения.`;
       case "vi":
-        return `Sự đồng ý của bạn áp dụng cho các dòng đã chọn cho đến khi tác vụ này đóng. Mọi thứ khác vẫn sẽ hỏi.`;
+        return `Sự đồng ý của bạn áp dụng cho các dòng đã chọn cho tác vụ này và mọi tác vụ tiếp nhận công việc của nó. Mọi thứ khác vẫn sẽ hỏi.`;
       case "zh-Hans":
-        return `你的同意涵盖已勾选的各行，直到此任务关闭。其他任何操作仍会询问。`;
+        return `你的同意涵盖此任务及接手其工作的任何任务中已勾选的各行。其他任何操作仍会询问。`;
       case "zh-Hant":
-        return `你的同意涵蓋已勾選的各行，直到此任務關閉。其他任何操作仍會詢問。`;
+        return `你的同意涵蓋此任務及接手其工作的任何任務中已勾選的各行。其他任何操作仍會詢問。`;
       case "en-XA":
-        return `[Ýöûŕ ýéš çöṽéŕš ţĥé ţîçķéð ļîñéš ûñţîļ ţĥîš ţášķ çļöšéš. Åñýţĥîñĝ éļšé šţîļļ ášķš. ~~~~~~~~~~~~~~~~~~~~~~~~~~~~]`;
+        return `[Ýöûŕ ýéš çöṽéŕš ţĥé ţîçķéð ļîñéš ƒöŕ ţĥîš ţášķ áñð áñý ţášķ ţĥáţ ţáķéš öṽéŕ îţš ŵöŕķ. Åñýţĥîñĝ éļšé šţîļļ ášķš. ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~]`;
       case "ar-XB":
-        return `‮Your yes covers the ticked lines until this task closes. Anything else still asks.‬`;
+        return `‮Your yes covers the ticked lines for this task and any task that takes over its work. Anything else still asks.‬`;
     }
-    return `Your yes covers the ticked lines until this task closes. Anything else still asks.`;
+    return `Your yes covers the ticked lines for this task and any task that takes over its work. Anything else still asks.`;
   }
   function integrationsAheadTitle(input2) {
     const place = input2.place;
@@ -166016,6 +166016,272 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     }
     return `Data`;
   }
+  function settingsIntegrationsDirectionYesCount(input2) {
+    const count = formatNumber(input2.count);
+    switch (currentLanguage()) {
+      case "ar":
+        switch (pluralCategory(input2.count)) {
+          case "zero":
+            return `${count} توجيه`;
+          case "one":
+            return `توجيه واحد (${count})`;
+          case "two":
+            return `توجيهان (${count})`;
+          case "few":
+            return `${count} توجيهات`;
+          case "many":
+            return `${count} توجيهًا`;
+          default:
+            return `${count} توجيه`;
+        }
+      case "de":
+        switch (pluralCategory(input2.count)) {
+          case "one":
+            return `${count} Vorgabe`;
+          default:
+            return `${count} Vorgaben`;
+        }
+      case "es":
+        switch (pluralCategory(input2.count)) {
+          case "one":
+            return `${count} directriz`;
+          case "many":
+            return `${count} directrices`;
+          default:
+            return `${count} directrices`;
+        }
+      case "fr":
+        switch (pluralCategory(input2.count)) {
+          case "one":
+            return `${count} consigne`;
+          case "many":
+            return `${count} consignes`;
+          default:
+            return `${count} consignes`;
+        }
+      case "ja":
+        switch (pluralCategory(input2.count)) {
+          default:
+            return `${count}件の方針`;
+        }
+      case "ko":
+        switch (pluralCategory(input2.count)) {
+          default:
+            return `지침 ${count}개`;
+        }
+      case "pt-BR":
+        switch (pluralCategory(input2.count)) {
+          case "one":
+            return `${count} diretriz`;
+          case "many":
+            return `${count} diretrizes`;
+          default:
+            return `${count} diretrizes`;
+        }
+      case "ru":
+        switch (pluralCategory(input2.count)) {
+          case "one":
+            return `${count} указание`;
+          case "few":
+            return `${count} указания`;
+          case "many":
+            return `${count} указаний`;
+          default:
+            return `${count} указания`;
+        }
+      case "vi":
+        switch (pluralCategory(input2.count)) {
+          default:
+            return `${count} chỉ dẫn`;
+        }
+      case "zh-Hans":
+        switch (pluralCategory(input2.count)) {
+          default:
+            return `${count} 条指引`;
+        }
+      case "zh-Hant":
+        switch (pluralCategory(input2.count)) {
+          default:
+            return `${count} 條指引`;
+        }
+      case "en-XA":
+        switch (pluralCategory(input2.count, "en")) {
+          case "one":
+            return `[${count} ðîŕéçţîöñ ~~~~]`;
+          default:
+            return `[${count} ðîŕéçţîöñš ~~~~]`;
+        }
+      case "ar-XB":
+        switch (pluralCategory(input2.count, "en")) {
+          case "one":
+            return `${count}‮ direction‬`;
+          default:
+            return `${count}‮ directions‬`;
+        }
+    }
+    switch (pluralCategory(input2.count)) {
+      case "one":
+        return `${count} direction`;
+      default:
+        return `${count} directions`;
+    }
+  }
+  function settingsIntegrationsDirectionYesEverywhere() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `لكل المشاريع`;
+      case "de":
+        return `Für jedes Projekt`;
+      case "es":
+        return `Para todos los proyectos`;
+      case "fr":
+        return `Pour tous les projets`;
+      case "ja":
+        return `すべてのプロジェクト`;
+      case "ko":
+        return `모든 프로젝트`;
+      case "pt-BR":
+        return `Para todos os projetos`;
+      case "ru":
+        return `Для всех проектов`;
+      case "vi":
+        return `Cho mọi dự án`;
+      case "zh-Hans":
+        return `所有项目`;
+      case "zh-Hant":
+        return `所有專案`;
+      case "en-XA":
+        return `[Ƒöŕ éṽéŕý þŕöĵéçţ ~~~~~~]`;
+      case "ar-XB":
+        return `‮For every project‬`;
+    }
+    return `For every project`;
+  }
+  function settingsIntegrationsDirectionYesOpen() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `عرض`;
+      case "de":
+        return `Anzeigen`;
+      case "es":
+        return `Mostrar`;
+      case "fr":
+        return `Afficher`;
+      case "ja":
+        return `表示`;
+      case "ko":
+        return `보기`;
+      case "pt-BR":
+        return `Mostrar`;
+      case "ru":
+        return `Показать`;
+      case "vi":
+        return `Hiện`;
+      case "zh-Hans":
+        return `显示`;
+      case "zh-Hant":
+        return `顯示`;
+      case "en-XA":
+        return `[Šĥöŵ ~~]`;
+      case "ar-XB":
+        return `‮Show‬`;
+    }
+    return `Show`;
+  }
+  function settingsIntegrationsDirectionYesProject(input2) {
+    const project = input2.project;
+    switch (currentLanguage()) {
+      case "ar":
+        return `لـ ${project}`;
+      case "de":
+        return `Für ${project}`;
+      case "es":
+        return `Para ${project}`;
+      case "fr":
+        return `Pour ${project}`;
+      case "ja":
+        return `${project}`;
+      case "ko":
+        return `${project}`;
+      case "pt-BR":
+        return `Para ${project}`;
+      case "ru":
+        return `Для ${project}`;
+      case "vi":
+        return `Cho ${project}`;
+      case "zh-Hans":
+        return `${project}`;
+      case "zh-Hant":
+        return `${project}`;
+      case "en-XA":
+        return `[Ƒöŕ ${project} ~~]`;
+      case "ar-XB":
+        return `‮For ‬${project}`;
+    }
+    return `For ${project}`;
+  }
+  function settingsIntegrationsDirectionYeses() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `مسموح بتوجيهاتك`;
+      case "de":
+        return `Durch deine Vorgaben erlaubt`;
+      case "es":
+        return `Permitido por tus directrices`;
+      case "fr":
+        return `Autorisé par vos consignes`;
+      case "ja":
+        return `あなたの方針で許可済み`;
+      case "ko":
+        return `내 지침으로 허용됨`;
+      case "pt-BR":
+        return `Permitido pelas suas diretrizes`;
+      case "ru":
+        return `Разрешено вашими указаниями`;
+      case "vi":
+        return `Được cho phép bởi chỉ dẫn của bạn`;
+      case "zh-Hans":
+        return `由你的指引允许`;
+      case "zh-Hant":
+        return `由你的指引允許`;
+      case "en-XA":
+        return `[Åļļöŵéð ƀý ýöûŕ ðîŕéçţîöñš ~~~~~~~~~]`;
+      case "ar-XB":
+        return `‮Allowed by your directions‬`;
+    }
+    return `Allowed by your directions`;
+  }
+  function settingsIntegrationsDirectionYesesNote() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `تتم كتابة فرد الطاقم دون سؤال عندما يذكر توجيهًا تشملها كلماته.`;
+      case "de":
+        return `Ein Schreibvorgang eines Crewmitglieds läuft ohne Rückfrage, wenn es eine Vorgabe nennt, deren Worte ihn abdecken.`;
+      case "es":
+        return `Una escritura de un tripulante se hace sin preguntar cuando nombra una directriz cuyas palabras la cubren.`;
+      case "fr":
+        return `Une écriture d’un équipier part sans demander quand il nomme une consigne dont les mots la couvrent.`;
+      case "ja":
+        return `乗組員の書き込みは、その内容を言葉で認める方針を挙げたとき、確認なしで実行されます。`;
+      case "ko":
+        return `선원이 쓰기를 포함하는 지침을 지목하면 그 쓰기는 묻지 않고 진행됩니다.`;
+      case "pt-BR":
+        return `Uma escrita de um tripulante é feita sem perguntar quando ele cita uma diretriz cujas palavras a cobrem.`;
+      case "ru":
+        return `Запись члена экипажа выполняется без вопроса, когда он называет указание, слова которого её покрывают.`;
+      case "vi":
+        return `Một lần ghi của thủy thủ được thực hiện mà không hỏi khi nó nêu một chỉ dẫn có lời bao quát lần ghi đó.`;
+      case "zh-Hans":
+        return `船员的写入若指明一条措辞涵盖它的指引，便无需询问即可进行。`;
+      case "zh-Hant":
+        return `船員的寫入若指明一條措辭涵蓋它的指引，便無需詢問即可進行。`;
+      case "en-XA":
+        return `[Å çŕéŵɱáţé'š ŵŕîţé ĝöéš ŵîţĥöûţ ášķîñĝ ŵĥéñ îţ ñáɱéš öñé ŵĥöšé ŵöŕðš çöṽéŕ îţ. ~~~~~~~~~~~~~~~~~~~~~~~~~~]`;
+      case "ar-XB":
+        return `‮A crewmate's write goes without asking when it names one whose words cover it.‬`;
+    }
+    return `A crewmate's write goes without asking when it names one whose words cover it.`;
+  }
   function settingsIntegrationsHomeLine(input2) {
     formatNumber(input2.count);
     const hosts = input2.hosts;
@@ -167084,35 +167350,35 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
   function settingsIntegrationsTaskYesesNote() {
     switch (currentLanguage()) {
       case "ar":
-        return `يبقى كلٌّ منها حتى تُغلق مهمته.`;
+        return `يبقى كلٌّ منها ما دامت مهمته مفتوحة، وينتقل إلى مهمة تتولى عملها.`;
       case "de":
-        return `Jede gilt, bis ihre Aufgabe geschlossen wird.`;
+        return `Jede gilt, solange ihre Aufgabe offen ist, und geht auf eine Aufgabe über, die ihre Arbeit übernimmt.`;
       case "es":
-        return `Cada una dura hasta que se cierra su tarea.`;
+        return `Cada una dura mientras su tarea está abierta y pasa a una tarea que retome su trabajo.`;
       case "fr":
-        return `Chacune dure jusqu’à la clôture de sa tâche.`;
+        return `Chacune dure tant que sa tâche est ouverte, et passe à une tâche qui reprend son travail.`;
       case "ja":
-        return `それぞれ、そのタスクが閉じるまで有効です。`;
+        return `それぞれ、そのタスクが開いている間有効で、その作業を引き継ぐタスクにも引き継がれます。`;
       case "ko":
-        return `각각 해당 작업이 닫힐 때까지 유지됩니다.`;
+        return `각각 해당 작업이 열려 있는 동안 유지되며, 그 일을 이어받는 작업에도 이어집니다.`;
       case "pl":
         return `Każda zgoda trwa do zamknięcia swojego zadania.`;
       case "pt-BR":
-        return `Cada uma dura até a tarefa dela ser fechada.`;
+        return `Cada uma dura enquanto a tarefa dela está aberta e passa para uma tarefa que assuma o trabalho dela.`;
       case "ru":
-        return `Каждое разрешение действует, пока его задача не закроется.`;
+        return `Каждое действует, пока его задача открыта, и переходит к задаче, которая продолжит её работу.`;
       case "vi":
-        return `Mỗi quyền có hiệu lực cho đến khi tác vụ đó đóng lại.`;
+        return `Mỗi quyền có hiệu lực khi tác vụ đó còn mở, và chuyển sang tác vụ tiếp nhận công việc của nó.`;
       case "zh-Hans":
-        return `每一项在其任务关闭前有效。`;
+        return `每一项在其任务打开期间有效，并延续到接手其工作的任务。`;
       case "zh-Hant":
-        return `每一項在其任務關閉前有效。`;
+        return `每一項在其任務開啟期間有效，並延續到接手其工作的任務。`;
       case "en-XA":
-        return `[Éáçĥ ļášţš ûñţîļ îţš ţášķ çļöšéš. ~~~~~~~~~~~]`;
+        return `[Éáçĥ ļášţš ŵĥîļé îţš ţášķ îš öþéñ, áñð çáŕŕîéš ţö á ţášķ ţĥáţ ţáķéš öṽéŕ îţš ŵöŕķ. ~~~~~~~~~~~~~~~~~~~~~~~~~~~~]`;
       case "ar-XB":
-        return `‮Each lasts until its task closes.‬`;
+        return `‮Each lasts while its task is open, and carries to a task that takes over its work.‬`;
     }
-    return `Each lasts until its task closes.`;
+    return `Each lasts while its task is open, and carries to a task that takes over its work.`;
   }
   function settingsIntegrationsThroughCli() {
     switch (currentLanguage()) {
@@ -246971,6 +247237,12 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     settingsIntegrationsConnectionsTitle,
     settingsIntegrationsCopying,
     settingsIntegrationsData,
+    settingsIntegrationsDirectionYesCount,
+    settingsIntegrationsDirectionYesEverywhere,
+    settingsIntegrationsDirectionYesOpen,
+    settingsIntegrationsDirectionYesProject,
+    settingsIntegrationsDirectionYeses,
+    settingsIntegrationsDirectionYesesNote,
     settingsIntegrationsHomeLine,
     settingsIntegrationsHomeLineNone,
     settingsIntegrationsIntro,
@@ -253523,6 +253795,12 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     "settingsIntegrationsConnectionsTitle": [],
     "settingsIntegrationsCopying": [],
     "settingsIntegrationsData": [],
+    "settingsIntegrationsDirectionYesCount": ["count"],
+    "settingsIntegrationsDirectionYesEverywhere": [],
+    "settingsIntegrationsDirectionYesOpen": [],
+    "settingsIntegrationsDirectionYesProject": ["project"],
+    "settingsIntegrationsDirectionYeses": [],
+    "settingsIntegrationsDirectionYesesNote": [],
     "settingsIntegrationsHomeLine": ["count", "hosts"],
     "settingsIntegrationsHomeLineNone": [],
     "settingsIntegrationsIntro": [],
