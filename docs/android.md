@@ -593,6 +593,8 @@ The `move-reach` part (`MoveReachJourney`) has the test home's computers a move 
 | Ctrl+4 | Panels, while the computer has one to show |
 | Ctrl+Shift+F | Search Tasks |
 | Ctrl+Shift+C on Home's crew scene | Browse the crew: Tab selects each crewmate in turn, Space opens its summary, Escape stops |
+| Ctrl+Alt+C | Call the first mate while the message box shows; during a call, end it from anywhere |
+| Ctrl+Alt+U | Mute, or open the microphone again, during a call |
 | Ctrl+Shift+P | The project filter, on its checked row: the arrows move and Enter picks |
 | Ctrl+Alt+Shift+P | Show all projects, while a project is focused |
 | Ctrl+Shift+] and Ctrl+Shift+[ | The next and previous card on Home, going round past either end; held, each turns one card |
