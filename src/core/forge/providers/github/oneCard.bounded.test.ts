@@ -1,10 +1,12 @@
 /**
- * Bounded check of rule R2 of INF-8232's plan for one consent model, part 3:
- * "the same write from the same caller gets the same answer through
- * github_write and through the integrations call". It holds for every write
- * github_write keeps for the captain: a shipping task's write on its own
- * project goes at once by design, a carve-out the plan keeps, and a yes the
- * crewmate names in words is github_write's own (R5, cover.bounded.test.ts).
+ * Bounded check of rule R2 of INF-8232's plan for one consent model, part 3,
+ * as the captain narrowed it in review: "a write github_write holds for the
+ * captain gets the same answer through github_write and through the
+ * integrations call". A shipping task's write on its own project is not
+ * held, so github_write sends it at once while the integrations call asks;
+ * the captain chose to keep that rather than add a no-click path for
+ * integration writes. A yes the crewmate names in words is github_write's
+ * own (R5, cover.bounded.test.ts).
  *
  * Every crewmate kind that writes (a shipping task, a task with no project,
  * an answer task, a side-effect task) times both targets (its own project,

@@ -47,7 +47,7 @@ function writeCall(route: ApiRoute, body: string | undefined): WriteCall {
  * A kept write as a request to its sign-in's connection write action
  * (`cover`'s `through`): the integrations service answers it with that
  * action's typed yeses and, where none covers it, the connection's approval
- * card with the crewmate's reason, so the same write gets the same answer
+ * card with the crewmate's reason, so a held write gets the same answer
  * from either tool. Standing words ride only a write a yes in words could
  * pass, on a task whose project would keep them as its direction.
  */
