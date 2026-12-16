@@ -121,11 +121,11 @@ private fun CallControl(icon: ImageVector, words: String, tag: String, tint: Col
 /** Calls the first mate, where Send stands once there is something to send. */
 @Composable
 internal fun PhoneCallButton(press: () -> Unit) =
-    CallControl(PhoneIcons.phone, PhoneMessages.`phoneCallStart`(), "call-start", LocalPalette.current.secondary, press = press)
+    CallControl(PhoneIcons.handset, PhoneMessages.`phoneCallStart`(), "call-start", LocalPalette.current.secondary, press = press)
 
 @Composable
 private fun PhoneCallEnd(call: PhoneCall) =
-    CallControl(PhoneIcons.phoneOff, PhoneMessages.`phoneCallEnd`(), "call-end", LocalPalette.current.danger, press = call::hangUp)
+    CallControl(PhoneIcons.handsetOff, PhoneMessages.`phoneCallEnd`(), "call-end", LocalPalette.current.danger, press = call::hangUp)
 
 /** Filled while muted, and read as on, so its name stays Mute. */
 @Composable
