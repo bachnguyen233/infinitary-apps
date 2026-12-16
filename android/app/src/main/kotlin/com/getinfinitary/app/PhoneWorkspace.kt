@@ -91,7 +91,6 @@ import androidx.compose.ui.input.key.type
 import androidx.compose.ui.input.pointer.pointerInput
 import androidx.compose.ui.layout.onSizeChanged
 import androidx.compose.ui.platform.LocalDensity
-import androidx.compose.ui.platform.LocalView
 import androidx.compose.ui.platform.testTag
 import androidx.compose.ui.semantics.Role
 import androidx.compose.ui.semantics.contentDescription
@@ -189,9 +188,6 @@ fun PhoneWorkspace(
     LifecycleEventEffect(Lifecycle.Event.ON_STOP) { if (window?.isChangingConfigurations != true) session.call.left() }
     // Another computer's workspace takes this one's place while this computer's session lives on: no call stays behind unseen.
     DisposableEffect(session) { onDispose { if (window?.isChangingConfigurations != true) session.call.hangUp() } }
-    // A phone left on the table during a call stays awake, as it does on a phone call with the loudspeaker on.
-    val view = LocalView.current
-    DisposableEffect(call.on) { view.keepScreenOn = call.on; onDispose { view.keepScreenOn = false } }
     val bodies = remember { mutableStateMapOf<String, Int>() }
     // Home's card bodies wait here while another tab shows, so each card comes back with what it drew, as on the iPhone.
     val keeper = remember(session) { CardBodyKeeper() }
@@ -237,6 +233,8 @@ fun PhoneWorkspace(
         softKeyboard?.hide()
         if (runCatching { keys.requestFocus() }.isFailure) focusManager.clearFocus()
     }
+    // A phone left on the table during a call stays awake, as it does on a phone call with the loudspeaker on.
+    DisposableEffect(call.on) { view.keepScreenOn = call.on; onDispose { view.keepScreenOn = false } }
     // Filter opened from the keys starts on its checked row, for the arrows to move from; opened by a tap it does not.
     var filterFromKeys by remember { mutableStateOf(false) }
     fun openFilter(fromKeys: Boolean) { filterFromKeys = fromKeys; sheet = PhoneSheet.Filter }
