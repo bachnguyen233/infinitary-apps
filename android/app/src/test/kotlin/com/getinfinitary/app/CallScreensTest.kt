@@ -16,6 +16,7 @@ import com.getinfinitary.kit.get
 import com.getinfinitary.kit.text
 import org.junit.After
 import org.junit.Assert.assertEquals
+import org.junit.Assert.assertTrue
 import org.junit.Test
 import org.junit.runner.RunWith
 import org.robolectric.RobolectricTestRunner
@@ -39,6 +40,20 @@ class CallScreensTest : PhoneScreenFixture() {
     @Test @Config(qualifiers = "+ar") fun callInArabic() = drawCall("arabic")
     @Test @Config(fontScale = 2.0f) fun callAtTwiceTheTextSize() = drawCall("text-200")
     @Test @Config(qualifiers = WIDE) fun callOnAWideTablet() = drawCall("wide", wide = true)
+
+    /** The phones start "the same call with the home computer's first mate", so a computer that holds none offers none. */
+    @Test fun aComputerFromBeforeCallsOffersNone() {
+        val session = inReach(StandInComputer())
+        assertTrue(session.canChange)
+        compose.onNodeWithTag("call-start").assertDoesNotExist()
+    }
+
+    /** A call is a change to the computer, so a phone it only lets read offers none. */
+    @Test fun aComputerThatOnlyLetsThePhoneReadOffersNoCall() {
+        val session = inReach(StandInComputer(), changes = listOf(PhoneContract.liveVoiceCalls), access = "read")
+        assertTrue(session.homeHoldsCalls.value)
+        compose.onNodeWithTag("call-start").assertDoesNotExist()
+    }
 
     private fun drawCall(look: String, dark: Boolean = false, wide: Boolean = false) {
         phoneCallSound = { _, _ -> Silence }

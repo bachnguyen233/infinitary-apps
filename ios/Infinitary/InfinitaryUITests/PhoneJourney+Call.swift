@@ -70,6 +70,7 @@ extension PhoneJourney {
         try await callFromKeys()
         try await callFromAnEmptyHome()
         try await callWithoutTheMicrophone()
+        try await callNotOffered()
     }
 
     private var callStart: XCUIElement { app.buttons["call-start"] }
@@ -203,6 +204,22 @@ extension PhoneJourney {
         picture("call-no-microphone")
         let state = try await callState()
         XCTAssertEqual(state.opened, 6, "No call reached the voice")
+    }
+
+    /// A computer from before calls, and one that only lets this phone read, offer no call; a computer that takes changes
+    /// again offers it again. Each says it has answered by a line or control of its own, since a phone that is still
+    /// reaching offers no call either.
+    private func callNotOffered() async throws {
+        _ = try await home("carried-older-home")
+        XCTAssertTrue(callStart.waitForAbsence(timeout: 20), "A computer from before calls offers none")
+        XCTAssertEqual(waitForPhonePredicate(NSPredicate(format: "enabled == true"), object: app.buttons["add-photos"], timeout: 20), .completed, app.debugDescription)
+        XCTAssertFalse(callStart.exists, "A computer from before calls offers none once it takes changes")
+        _ = try await home("read-only")
+        XCTAssertTrue(app.staticTexts["connection-refusal"].waitForPresence(timeout: 20), app.debugDescription)
+        XCTAssertFalse(callStart.exists, "Reading only, the phone offers no call")
+        picture("call-read-only")
+        _ = try await home("within-floor")
+        callIsOffered()
     }
 
     private struct CallState {

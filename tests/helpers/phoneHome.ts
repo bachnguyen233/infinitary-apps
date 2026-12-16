@@ -2011,10 +2011,10 @@ export async function startPhoneHome(
         case "POST carried-past":
           result = await showCarriedPast(core, cardIDs.carried);
           break;
-        // A computer from before the change: this build's home whose welcome leaves choice-attachments out.
+        // A computer from before both changes: this build's home whose welcome leaves choice-attachments and calls out.
         case "POST carried-older-home":
           await connection.close();
-          connection = connect(PROTOCOL_VERSION, true, undefined, [CHOICE_ATTACHMENTS]);
+          connection = connect(PROTOCOL_VERSION, true, undefined, [CHOICE_ATTACHMENTS, "live-voice-calls"]);
           await connection.settled();
           result = { ok: true };
           break;
