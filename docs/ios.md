@@ -852,6 +852,7 @@ Its component owns messages and photos; the shared shell places it at the foot o
 A send carries the visible entry’s `visibleCardId`, `pastCardId` or `taskId` through the published conversation request as a hint, never as the message’s topic.
 The native multiline field uses the keyboard’s own dictation; Infinitary adds no speech model, and asks for the microphone only for a call with the first mate.
 While the box is empty, Send's place holds Call (`call-start`, ⌥⌘C) for a computer that takes calls, and during a call the box grows by the call's row, with ⌥⌘C to end it and ⌥⌘U to mute (`docs/live-voice.md`, "From a phone"; `PhoneCallViews.swift`).
+Both keys are UIKit key commands on the window's root view controller that never repeat (`PhoneCallKeys`), as the pager's are, because a SwiftUI shortcut on one of the box's buttons reaches the keyboard only while the box holds focus.
 A call ends as the app leaves the screen, since Infinitary plays no sound in the background.
 Photos uses the system library picker, converts selected images to orientation-correct JPEG thumbnails up to 2,048 pixels, and bounds each attachment and turn by the published limits.
 Each box opens the system picker itself (`photoLibrary`) and reads a chosen photo with `loadObject(ofClass:)` into a class of its own (`pickedPhotoBytes`), never through SwiftUI's PhotosPicker or the item provider's data and file loads: Photos' item provider watches those loads' progress and can remove its observer before adding it, which ends the app (INF-13217).

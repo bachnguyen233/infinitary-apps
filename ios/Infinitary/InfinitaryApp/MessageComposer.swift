@@ -157,7 +157,7 @@ struct MessageComposer: View {
                         .hidesKeyboardBefore(focused && messageContext.keyboardUp, diameter: 32, height: 48)
                     }
                 }
-                    if session.call.on { PhoneCallRow(call: session.call, keys: !messageContext.callCovered).frame(maxWidth: compact ? 260 : .infinity) }
+                    if session.call.on { PhoneCallRow(call: session.call).frame(maxWidth: compact ? 260 : .infinity) }
                 }
                     // INF-589 item 11: out of reach, the input dims; a draft stays typeable and is kept. INF-3462: only what
                     // the box holds dims, so its glass keeps blurring the crew scene that passes behind it.

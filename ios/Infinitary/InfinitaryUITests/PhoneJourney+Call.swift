@@ -153,7 +153,7 @@ extension PhoneJourney {
         try await callReads("A lost phone closes the voice") { $0.opened == 4 && $0.closed == 4 }
     }
 
-    /// A keyboard's keys start, mute and end a call (docs/keyboard.md), from any tab while one is on.
+    /// A keyboard's keys start, mute and end a call (docs/keyboard.md), with focus in no field, from any tab while one is on.
     private func callFromKeys() async throws {
         try await pressPhoneKey("c", modifiers: [.command, .option], in: app)
         callIsOn()

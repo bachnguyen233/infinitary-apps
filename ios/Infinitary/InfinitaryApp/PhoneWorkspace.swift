@@ -116,8 +116,6 @@ extension EnvironmentValues {
     /// INF-2820 piece 2: the project the phone is focused on, which every message and card reply says to the first
     /// mate as a window's focus does; nil at All projects, which says nothing.
     var projectFocus: String?
-    /// The message box, and the call's row in it, is out of sight, so the chip stands for the call.
-    var callCovered = false
     /// The card a call with the first mate is about: the one the captain looks at now.
     var cardInFront: String? { fields["visibleCardId"] }
     var fields: [String: String] {
@@ -280,10 +278,12 @@ struct PhoneWorkspace<Tasks: View, Composer: View>: View {
         PhoneLayout.composerOnTop(pages, pencil: messageContext.pencil.top, chosen: appearance?.pencilTop ?? true,
                                   folds: window.folds, composerUnderPanel: composerUnderPanel)
     }
+    /// The message box, and the call's row in it, is out of sight, so the chip stands for the call.
     /// On an iPhone on its side a card's keyboard leaves no room for the chip, so it waits for the keyboard to close.
     private var callCovered: Bool {
         shown != .home || maximized || pages.homeWaits || (messageContext.composerAside && !phoneOnItsSide(verticalSize))
     }
+    private func dial() { session.call.dial(card: messageContext.cardInFront) }
     private var offersPanelToggle: Bool {
         shown == .home && openDuo && messageContext.cardShown && !messageContext.keyboardUp && !maximized
     }
@@ -442,8 +442,10 @@ struct PhoneWorkspace<Tasks: View, Composer: View>: View {
         // The first reading is the layout the workspace opens in, so the bar starts there.
         .onChange(of: paged, initial: true) { old, paged in if old == paged { wideBar = paged } else { settle(paged) } }
         .onChange(of: shown == .home, initial: true) { _, visible in messageContext.cardsVisible = visible }
-        .onChange(of: callCovered, initial: true) { _, covered in messageContext.callCovered = covered }
         .onChange(of: messageContext.cardInFront) { _, card in session.call.show(card: card) }
+        .background {
+            PhoneCallKeys(call: session.call, start: session.offersCall && !callCovered ? dial : nil).frame(width: 0, height: 0)
+        }
         // A phone left on the table during a call stays awake, as it does on a phone call with the loudspeaker on.
         .onChange(of: session.call.on) { _, on in UIApplication.shared.isIdleTimerDisabled = on }
         .onDisappear { UIApplication.shared.isIdleTimerDisabled = false }
