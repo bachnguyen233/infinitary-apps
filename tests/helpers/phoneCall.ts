@@ -1,11 +1,16 @@
 import { GrokVoiceStandIn } from "@core/call/grokVoiceStandIn";
+import type { ContractChangeName } from "@core/connection/contractChanges";
 import type { Core } from "@core/index";
+import { CHOICE_ATTACHMENTS } from "@shared/choiceCarried";
 import {
   DEFAULT_LIVE_VOICE,
   GROK_VOICE_MODEL,
   LIVE_VOICE_APPROVAL_VERSION,
 } from "@shared/liveVoice";
 import { seedGrokVoicePicked } from "./liveVoiceHome";
+
+/** The changes a computer from before calls leaves out of its welcome, with the choice attachments that came before them. */
+export const BEFORE_CALLS: readonly ContractChangeName[] = [CHOICE_ATTACHMENTS, "live-voice-calls"];
 
 /**
  * The computer's side of the call part (scripts/phone-test-plan.ts; docs/live-voice.md, "From a phone"): the voice a

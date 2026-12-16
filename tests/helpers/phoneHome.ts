@@ -26,7 +26,6 @@ import {
   type CardMessage,
   PAST_CARD_WORDS_LEAD,
 } from "@shared/cards";
-import { CHOICE_ATTACHMENTS } from "@shared/choiceCarried";
 import {
   FOLDED_INTO_16_SINCE,
   MESSAGES_WHILE_READING,
@@ -62,7 +61,7 @@ import { disposableCustody } from "./disposableCustody";
 import { standInDnsSd } from "./dnsSdStandIn";
 import { raiseAskedCard, raiseAskedOriginCards } from "./phoneAskedCards";
 import { phoneBackgroundWaits } from "./phoneBackgroundWaits";
-import { startPhoneCall } from "./phoneCall";
+import { BEFORE_CALLS, startPhoneCall } from "./phoneCall";
 import { keepHarbourCardFiles } from "./phoneCardFiles";
 import { phoneCardReadControls } from "./phoneCardReads";
 import { carriedHeard, raiseCarriedCard, showCarriedPast } from "./phoneCarried";
@@ -2014,7 +2013,7 @@ export async function startPhoneHome(
         // A computer from before both changes: this build's home whose welcome leaves choice-attachments and calls out.
         case "POST carried-older-home":
           await connection.close();
-          connection = connect(undefined, true, undefined, [CHOICE_ATTACHMENTS, "live-voice-calls"]);
+          connection = connect(PROTOCOL_VERSION, true, undefined, BEFORE_CALLS);
           await connection.settled();
           result = { ok: true };
           break;
