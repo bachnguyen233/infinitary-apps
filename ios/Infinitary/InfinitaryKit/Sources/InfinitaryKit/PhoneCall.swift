@@ -308,8 +308,10 @@ struct PhoneCallCaptions {
         if opening !== current { tellCard(current) }
     }
 
-    /// A message opened a round in the conversation, which takes the caption's place.
-    func round(spoken: Bool) { if on { captions.round(spoken: spoken) } }
+    /// The last turn moved. A message that opened a round in the conversation takes the caption's place.
+    func turned(from before: PhoneLastTurn?, to now: PhoneLastTurn?) {
+        if on, let now, PhoneConversation.opened(after: before, now) { captions.round(spoken: now.spoken == true) }
+    }
 
     public func dismissProblem() { if problem != nil { problem = nil } }
 

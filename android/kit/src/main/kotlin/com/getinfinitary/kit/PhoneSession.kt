@@ -169,7 +169,7 @@ class PhoneSession(
     /** The call with the first mate this phone holds, if any (docs/live-voice.md, "From a phone"). */
     val call = PhoneCall(scope, PhoneSessionCallLink(::ask), now)
     private val strip = PhoneSessionStrip(scope, { contact }, { generation }, { channel, args -> read(channel, args) },
-        { spoken -> call.round(spoken) })
+        call::turned)
     /**
      * INF-6366, the iPhone's `stripRounds`: the message area's rounds, newest first, from the conversation's newest page
      * with each message's reply taken from the last turn (`PhoneConversation.strip`); the last turn's two messages alone

@@ -332,8 +332,10 @@ class PhoneCall internal constructor(
         if (opening !== call) tellCard(call)
     }
 
-    /** A message opened a round in the conversation, which takes the caption's place. */
-    internal fun round(spoken: Boolean) { if (on) caption { round(spoken) } }
+    /** The last turn moved. A message that opened a round in the conversation takes the caption's place. */
+    internal fun turned(before: PhoneLastTurn?, now: PhoneLastTurn?) {
+        if (on && now != null && PhoneConversation.opened(before, now)) caption { round(now.spoken == true) }
+    }
 
     fun dismissProblem() { if (_shown.value.problem != null) show { copy(problem = null) } }
 

@@ -219,6 +219,27 @@ class PhoneCallTest {
         assertEquals(PhoneCallCaption("And the next?", ""), captions.shown)
     }
 
+    @Test fun onlyAMessageSaidOnTheCallTakesTheWordsHeardAfterIt() {
+        fun turn(json: String) = PhoneLastTurn.read(PhoneJson.parse(json))
+        val typed = turn("""{"you":"Typed","askId":"a","reply":null}""")
+        val said = turn("""{"you":"Start it","askId":"b","reply":null,"spoken":true,"previous":{"you":"Typed","reply":null}}""")
+        val answered = turn("""{"you":"Start it","askId":"b","reply":{"text":"Started."},"spoken":true,"previous":{"you":"Typed","reply":null}}""")
+        val bench = Bench()
+        bench.connect()
+        bench.push(PhoneCallLive.Heard("Start"))
+        bench.call.turned(null, typed)
+        assertNull(bench.call.shown.value.caption)
+        bench.push(PhoneCallLive.Heard("Start it"))
+        assertEquals(PhoneCallCaption("Start it", ""), bench.call.shown.value.caption)
+        bench.call.turned(typed, said)
+        bench.push(PhoneCallLive.Heard("Start it"))
+        assertNull(bench.call.shown.value.caption)
+        bench.push(PhoneCallLive.Said("Started."))
+        bench.push(PhoneCallLive.Heard("Thanks"))
+        bench.call.turned(said, answered)
+        assertEquals(PhoneCallCaption("Thanks", ""), bench.call.shown.value.caption)
+    }
+
     /** The frames as `src/shared/liveVoice.ts` writes them. */
     @Test fun readsWhatTheHomeSaysOnACall() {
         fun read(json: String) = PhoneCallLive.read(PhoneJson.parse(json))?.second

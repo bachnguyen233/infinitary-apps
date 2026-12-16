@@ -51,7 +51,7 @@ import Observation
     /// Whether the bar offers Filter, apart from the pills' counts, which change far more often.
     public var projectFilterShown: Bool { homeReadings.projectFilterShown }
     public private(set) var lastTurn: PhoneLastTurn? {
-        didSet { if let turn = lastTurn, PhoneConversation.opened(after: oldValue, turn) { call.round(spoken: turn.spoken == true) } }
+        didSet { call.turned(from: oldValue, to: lastTurn) }
     }
     public private(set) var firstRun: PhoneFirstRun?
     /// INF-6366: the conversation's newest rounds for the strip, nil before the first read and while the computer

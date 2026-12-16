@@ -220,6 +220,27 @@ import Testing
         #expect(captions.shown == PhoneCallCaption(you: "And the next?", mate: ""))
     }
 
+    @Test func onlyAMessageSaidOnTheCallTakesTheWordsHeardAfterIt() async throws {
+        func turn(_ json: String) throws -> PhoneLastTurn { try JSONDecoder().decode(PhoneLastTurn.self, from: Data(json.utf8)) }
+        let typed = try turn(#"{"you":"Typed","askId":"a","reply":null}"#)
+        let said = try turn(#"{"you":"Start it","askId":"b","reply":null,"spoken":true,"previous":{"you":"Typed","reply":null}}"#)
+        let answered = try turn(#"{"you":"Start it","askId":"b","reply":{"text":"Started."},"spoken":true,"previous":{"you":"Typed","reply":null}}"#)
+        let bench = Bench()
+        await bench.connect()
+        bench.push(.heard("Start"))
+        bench.call.turned(from: nil, to: typed)
+        #expect(bench.call.caption == nil)
+        bench.push(.heard("Start it"))
+        #expect(bench.call.caption == PhoneCallCaption(you: "Start it", mate: ""))
+        bench.call.turned(from: typed, to: said)
+        bench.push(.heard("Start it"))
+        #expect(bench.call.caption == nil)
+        bench.push(.said("Started."))
+        bench.push(.heard("Thanks"))
+        bench.call.turned(from: said, to: answered)
+        #expect(bench.call.caption == PhoneCallCaption(you: "Thanks", mate: ""))
+    }
+
     /// The frames as `src/shared/liveVoice.ts` writes them.
     @Test func readsWhatTheHomeSaysOnACall() throws {
         func read(_ json: String) throws -> PhoneCallLive? {
