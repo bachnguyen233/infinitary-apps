@@ -62,8 +62,8 @@ private struct PhoneCallMute: View {
     }
 }
 
-/// Option-Command-C calls the first mate and ends the call, and Option-Command-U mutes it, as `call.toggle` and
-/// `call.mute` do on the Mac. A SwiftUI shortcut on the message box's own buttons reaches the keyboard only while the
+/// Option-Command-C calls the first mate and ends the call, as `call.toggle` does on the Mac. Option-Command-U mutes it
+/// and is the phones' own key: the Mac mutes with its dictation key, and `call.mute` has none there. A SwiftUI shortcut on the message box's own buttons reaches the keyboard only while the
 /// box holds focus, and repeats while held, which would hang up the call it just started; so these are UIKit key
 /// commands on the window's root view controller that never repeat (iOS 26 and later), as the pager's are
 /// (`PhonePagerKeys`). Both chords stay registered while the workspace shows, and a press that has nothing to do does
