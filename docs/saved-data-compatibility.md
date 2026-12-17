@@ -897,6 +897,9 @@ Such an ask is saved already taken, so an older build ignores the field and neve
 An integration ask among a task's `writeAsks` may carry an optional `account`, who its connection was signed in as when it was asked, kept only while another connection reached the same service (`docs/integrations.md`, "Several accounts"); it rides the existing JSON and adds no migration.
 An older build ignores it and draws the card without the account line, and an ask kept before it has none.
 
+Each panel manifest entry's tie to its connection lives in its own file, `panel-pins.json`, in the integrations folder: panel key, then the entry's name in its compared form, to the connection's reference (`docs/integrations.md`, "Several accounts").
+A home without it ties each entry on its first reach to the connection its name reached before, so it needs no migration; an unreadable file reads as empty and ties again the same way, and an older build never reads it and finds the connection by name as before.
+
 ## Google's question about a call
 
 An integration ask among a task's `writeAsks` may carry an optional `confirm`: a place's own question about that call, its choices and the state that answers it (`docs/integrations.md`, "Google"); it rides the existing JSON and adds no migration.

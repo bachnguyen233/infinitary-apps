@@ -1,3 +1,6 @@
+import { existsSync, readFileSync } from "node:fs";
+import { join } from "node:path";
+import { SLACK_MCP_ADDRESS } from "@shared/slack";
 import type { IntegrationAsk } from "@shared/writeAsk";
 import { afterEach, describe, expect, it, vi } from "vitest";
 import { z } from "zod";
@@ -352,5 +355,77 @@ describe("the lookup rule over every case up to its bound", () => {
             }
           }
     expect(cases).toBeGreaterThan(900);
+  });
+});
+
+/**
+ * A panel grant stays on its exact connection (the captain's pick on
+ * INF-14551's review, "Tie each panel grant to its exact connection, saved
+ * ones included"): a grant naming Slack keeps reaching the workspace it
+ * reached, saved grants included, when a second workspace arrives, while an
+ * agent's call by Slack is refused.
+ */
+describe("a panel grant on a service that gains a second connection", () => {
+  const SLACK_SEND: IntegrationActionSpec = { ...SEND, effect: "reads" };
+  function slackHome(workspaces: string[]) {
+    const root = scratchDir("infinitary-panel-pins-");
+    const binding: IntegrationBinding = {
+      kind: "mcp",
+      connections: () =>
+        workspaces.map((name, index) => ({
+          id: index === 0 ? "mcp-slack" : `mcp-slack-${index + 1}`,
+          name,
+          runs: SLACK_MCP_ADDRESS,
+          service: mcpService(SLACK_MCP_ADDRESS),
+          account: null,
+          health: "ok" as const,
+          actions: [SLACK_SEND],
+        })),
+      check: async () => {},
+      remove: () => {},
+      call: async () => ({ text: "Sent." }),
+    };
+    const service = new IntegrationsService({
+      bindings: [binding],
+      store: new IntegrationSettingsStore(root),
+    });
+    const panel = service.forPanel({
+      key: "workspace:rehearsals",
+      title: "Rehearsals",
+      uses: [{ integration: "Slack", actions: ["send_message"], why: "Posts the rehearsal time." }],
+    });
+    const refOf = (name: string) =>
+      service.roster().find((entry) => entry.name === name)?.connection as string;
+    return { root, service, panel, workspaces, refOf };
+  }
+
+  it("keeps reaching the workspace it reached before the second arrived", () => {
+    const home = slackHome(["Slack"]);
+    expect(home.panel.show("Slack")).toMatchObject({ connection: home.refOf("Slack") });
+    home.workspaces.push("Slack Harbour");
+    expect(home.panel.show("Slack")).toMatchObject({ connection: home.refOf("Slack") });
+    expect(home.panel.list().map((entry) => entry.name)).toEqual(["Slack"]);
+    expect(home.service.show("Slack")).toMatchObject({ refused: "invalid" });
+  });
+
+  it("ties a grant saved before, first reached with two workspaces, to the one whose own name it is", () => {
+    const home = slackHome(["Slack", "Slack Harbour"]);
+    expect(existsSync(join(home.root, "panel-pins.json"))).toBe(false);
+    expect(home.panel.show("Slack")).toMatchObject({ connection: home.refOf("Slack") });
+    expect(JSON.parse(readFileSync(join(home.root, "panel-pins.json"), "utf8"))).toEqual({
+      "workspace:rehearsals": { slack: home.refOf("Slack") },
+    });
+  });
+
+  it("stays on its connection after the person renames it", () => {
+    const home = slackHome(["Slack"]);
+    const ref = home.refOf("Slack");
+    home.panel.show("Slack");
+    home.service.configure("mcp-slack", { name: "Studio Slack" });
+    home.workspaces.push("Slack");
+    expect(home.panel.show("Slack")).toMatchObject({
+      connection: ref,
+      integration: "Studio Slack",
+    });
   });
 });
