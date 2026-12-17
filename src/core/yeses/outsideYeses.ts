@@ -238,13 +238,27 @@ const NEEDS_REVIEW = Symbol("needs review");
 /**
  * The one entry: whether this write goes without the captain's click, and
  * why not. A write the reviewer would read first asks, since this answer
- * cannot wait for the reviewer; `coverReviewed` asks it.
+ * cannot wait for the reviewer; `coverReviewed` asks it. Asking ahead runs
+ * nothing, so it reads the unasked reviewer as `allow` (`unreviewed`): the
+ * later call still meets the reviewer.
  */
-export function cover(request: ActionWrite, caller: OutsideCaller): ActionCover;
-export function cover(request: ApiWrite, caller: OutsideCaller): ApiCover;
-export function cover(request: OutsideWrite, caller: OutsideCaller): Cover {
+export function cover(
+  request: ActionWrite,
+  caller: OutsideCaller,
+  unreviewed?: ReviewVerdict,
+): ActionCover;
+export function cover(
+  request: ApiWrite,
+  caller: OutsideCaller,
+  unreviewed?: ReviewVerdict,
+): ApiCover;
+export function cover(
+  request: OutsideWrite,
+  caller: OutsideCaller,
+  unreviewed: ReviewVerdict = "failed",
+): Cover {
   const answer = order(request, caller, "unasked");
-  return answer === NEEDS_REVIEW ? (order(request, caller, "failed") as Cover) : answer;
+  return answer === NEEDS_REVIEW ? (order(request, caller, unreviewed) as Cover) : answer;
 }
 
 /**

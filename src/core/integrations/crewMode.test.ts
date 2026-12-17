@@ -103,6 +103,8 @@ async function fixture(mode: ApprovalMode, verdict: ReviewVerdict = "allow") {
       take: (taskId, askId) => tasks.delivery.takeWriteAsk(taskId, askId),
       record: (taskId, askId, outcome) =>
         tasks.delivery.recordWriteAskOutcome(taskId, askId, outcome),
+      allow: (taskId, allowance) => tasks.delivery.allowIntegration(taskId, allowance),
+      allowances: (taskId) => tasks.get(taskId)?.delivery?.integrationAllowances ?? [],
     },
     crew: {
       mode: () => mode,
@@ -126,7 +128,13 @@ async function fixture(mode: ApprovalMode, verdict: ReviewVerdict = "allow") {
     (tasks.get("task-1")?.delivery?.writeAsks ?? []).filter(
       (ask): ask is IntegrationAsk => ask.kind === "integration",
     );
-  return { api, integrations, reviews, create, search, asks };
+  const ahead = () => {
+    if (!task.ahead) throw new Error("this reach cannot ask ahead");
+    return task.ahead([
+      { name: "linear", action: "create", input: { title: "Crash" }, reason: REASON },
+    ]);
+  };
+  return { api, integrations, reviews, create, search, asks, ahead };
 }
 
 describe("the crew's mode on an integration call", () => {
@@ -200,6 +208,24 @@ describe("the crew's mode on an integration call", () => {
     expect((await create()).refused).toBeUndefined();
     expect(reviews).toHaveLength(1);
     expect(api.seen).toEqual([{ method: "POST", url: "/issues" }]);
+  });
+
+  // The review of INF-14373 (finding ask-ahead-auto-review): asking ahead
+  // under Automatic review answers a row its yes covers allowed, as under
+  // Full access and docs/integrations.md "Asking ahead"; the later call
+  // still meets the reviewer.
+  it("under Automatic review answers a change asked ahead allowed when its Always allow rule covers it", async () => {
+    const { api, reviews, create, asks, ahead } = await fixture("auto", "block-data");
+    const answer = await ahead();
+    expect(answer.refused).toBeUndefined();
+    expect(answer.data?.rows).toMatchObject([{ state: "allowed" }]);
+    expect(reviews).toEqual([]);
+    expect(asks()).toEqual([]);
+    expect(api.seen).toEqual([]);
+
+    expect((await create()).refused).toBe("refused");
+    expect(reviews).toHaveLength(1);
+    expect(api.seen).toEqual([]);
   });
 
   it("under Automatic review keeps and sends nothing on the reviewer's hard deny", async () => {

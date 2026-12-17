@@ -347,6 +347,37 @@ describe("a crewmate's integration approval card (INF-2993)", () => {
     expect(heard[0]).toContain('{"opened":"statuses"}');
   });
 
+  // The review of INF-14373 (finding sweep-runs-once-ask), from the plan's
+  // R9: under Ask first no outside change or send goes without the
+  // captain's click on it, so an allowance given on another card leaves a
+  // call kept under Ask first waiting on its own card.
+  it("leaves a waiting call kept under Ask first on its own card when an allowance on another card covers it", async () => {
+    const send = sendTaken();
+    const { h, crewmate, taskId } = await started(send);
+    const task = { id: taskId, title: "Open the proof pull request" };
+    const kept = {
+      ...integrationAsk("statuses", "/repos/octo/queue-proof-4ca5/statuses/0be4f05"),
+      once: true as const,
+    };
+    for (const ask of [integrationAsk("pulls", "/repos/octo/queue-proof-4ca5/pulls"), kept]) {
+      h.tasks.delivery.keepWriteAsk(taskId, ask);
+      h.supervisor.cards.put(integrationApprovalCard(ask, task));
+    }
+    await endTurn(crewmate, taskId, "The proof pull request waits on the captain's click.");
+
+    h.supervisor.cardActions.act("integration-ask-pulls", "task", "chrome", undefined, {
+      id: "gesture-0001",
+      offerId: h.supervisor.cards.get("integration-ask-pulls")?.offerId,
+    });
+    await tick();
+    await tick();
+
+    expect(ran(send)).toEqual(["pulls task"]);
+    expect(
+      h.supervisor.cards.get("integration-ask-statuses")?.actions.map((action) => action.id),
+    ).toEqual(["deny", "once"]);
+  });
+
   it("folds the asks that arrive while the card waits into it, and a row the captain unticks is refused while the allowed ones run", async () => {
     const send = sendTaken();
     const { h, crewmate, taskId } = await started(send);

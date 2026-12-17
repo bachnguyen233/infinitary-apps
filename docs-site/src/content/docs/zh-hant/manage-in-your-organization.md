@@ -9,7 +9,7 @@ source:
   "#ask-the-person-before-another-device-drives-a-computer":
     "afd182ab4ca0e4e3"
   "#approval-modes-and-automatic-review":
-    "66c1a478bc69b9e8"
+    "ef33f09f6cd2c46b"
   "#the-reviewers-rules":
     "e5a1fb566fedc593"
   "#run-your-organizations-hooks":
@@ -149,6 +149,7 @@ description: 給管理員看的。透過 Mac 設定描述檔、Windows 群組原
 
 讀取檔案，以及在船員自己的專案副本中編輯，在每種模式下都會執行。
 這個模式適用於船員使用的每個模型，不論由哪個供應商執行。
+整合的呼叫和 GitHub 寫入會在應用程式自己的同意檢查中遵循模式：它們的讀取在每種模式下都會執行；在**自動審查**下，審查者會在任何先前的同意放行之前檢查每項變更或傳送；在**先問過你**下，每項變更或傳送只有在本人於其專屬卡片上同意一次後才會執行。
 
 在沒有任何位置設定 `allowedApprovalModes` 時，每種模式都允許，預設為 **完整存取**。
 一旦有位置設定了它，只有每個設定它的位置都列出的模式才會保持允許。

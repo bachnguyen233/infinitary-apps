@@ -146,11 +146,13 @@ export class CardWriteAsks {
     // The waiting asks of the same task inside a new allowance run on the
     // same click (INF-2993), their cards revised or taken down. An ask
     // whose card its crewmate withdrew no longer waits, so it never runs
-    // (INF-3307 audit).
+    // (INF-3307 audit). An ask kept under Ask first runs only on a click on
+    // its own card, so no allowance sweeps it.
     const covered = waitingIntegrationAsks(
       this.core.options.tasks.get(taskId)?.delivery?.writeAsks,
     ).filter(
       (ask) =>
+        !ask.once &&
         this.core.cards.get(ask.card ?? `integration-ask-${ask.id}`) !== undefined &&
         allowances.some((allowance) => allowanceCovers(allowance, ask)),
     );

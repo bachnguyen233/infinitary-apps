@@ -617,7 +617,7 @@ export class IntegrationsService {
         const checked = await this.checked(caller, one.name, one.action, one.input);
         if (!("spec" in checked)) return { refused: checked };
         const { row, view, spec, parsed } = checked;
-        const covered = this.consent.cover(this.consent.outside(caller), row, spec, parsed);
+        const covered = this.consent.ahead(caller, row, spec, parsed);
         if ("goes" in covered) return { covered: scopeOf(spec, parsed).words };
         // Under Ask first no yes lets a change or send go, so none is kept ahead.
         if ("once" in covered)

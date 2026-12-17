@@ -75,6 +75,20 @@ export class CallConsent {
   }
 
   /**
+   * The one check on a row asked ahead, which runs nothing: under Automatic
+   * review it reads as if the reviewer allowed, so a row a yes covers is
+   * answered allowed, and the later call still meets the reviewer.
+   */
+  ahead(
+    caller: IntegrationCaller,
+    row: Row,
+    spec: IntegrationActionSpec,
+    input: unknown,
+  ): ActionCover {
+    return cover(this.write(row, spec, input), this.outside(caller), "allow");
+  }
+
+  /**
    * The action gate's reviewer on a crewmate's call, named as the command
    * that asks it with its exact input; only a task's call is ever reviewed.
    */

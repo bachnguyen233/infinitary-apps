@@ -146,7 +146,8 @@ export type GateVerdict = z.infer<typeof gateVerdictSchema>;
  * `data.actionGate`), for the record and an audit export.
  */
 export type GateRecord = {
-  runtime: GateRuntime;
+  /** Absent on an outside write's review, which the one consent check asks with no runtime's call in hand. */
+  runtime?: GateRuntime;
   tool: string;
   key: string;
   run: boolean;

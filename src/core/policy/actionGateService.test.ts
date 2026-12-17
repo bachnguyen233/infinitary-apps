@@ -175,6 +175,41 @@ describe("Automatic review", () => {
     expect(asked).toEqual([]);
   });
 
+  // The review of INF-14373 (finding review-verdict-unrecorded), from
+  // docs/action-gate.md "The record": each review that decided something is
+  // a timeline line, never with the input a consent card could name.
+  it("records its verdict on an outside write the one consent check asks about, without the input", async () => {
+    const call = {
+      tool: "infinitary-integrations-axi call",
+      input: JSON.stringify({
+        name: "Linear",
+        action: "create",
+        input: { title: "Crash on open" },
+        reason: "File the crash the reporter described.",
+      }),
+    };
+    const blocked = harness("auto", { value: "block-data" });
+    expect(await blocked.gate.reviewWrite(TASK.id, "local", call)).toBe("block-data");
+    expect(blocked.records).toHaveLength(1);
+    const record = blocked.records[0]?.record;
+    expect(record).toMatchObject({
+      tool: "infinitary-integrations-axi call",
+      run: false,
+      step: "reviewer",
+      mode: "auto",
+      review: "block-data",
+      source: "m/1",
+      version: "ar1-x",
+    });
+    expect(record?.input).toBeUndefined();
+    expect(record?.runtime).toBeUndefined();
+    expect(blocked.records[0]?.text).toContain("the reviewer answered block-data");
+
+    const allowed = harness("auto");
+    expect(await allowed.gate.reviewWrite(TASK.id, "local", call)).toBe("allow");
+    expect(allowed.records[0]?.record).toMatchObject({ run: true, review: "allow" });
+  });
+
   it("asks no reviewer of its own when the model's own reviewer decides", async () => {
     const { gate, asked, records } = harness("auto");
     const reviewed = { ...PUSH, runtimeReviews: true as const };

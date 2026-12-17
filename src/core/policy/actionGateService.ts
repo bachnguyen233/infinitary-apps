@@ -11,7 +11,7 @@ import {
 } from "../decisions/actionReview";
 import type { TaskEvent } from "../storage/taskEventStore";
 import type { TaskRecord } from "../storage/taskRecords";
-import { actionKey, gateOrder, recordsStep, verdictOf } from "./actionOrder";
+import { actionKey, gateOrder, keyOf, recordsStep, verdictOf } from "./actionOrder";
 import { stricterApproval } from "./sessionPolicy";
 
 /**
@@ -99,6 +99,20 @@ export function verdictLine(record: GateRecord): string {
   };
   // i18n-exempt: a timeline row's words, like the app's other record rows, kept in English with typed data
   return `Action gate: ${ran} ${record.tool} (${record.key}): ${why[record.step]}.`;
+}
+
+/**
+ * A timeline line for the reviewer's verdict on an outside write, which the
+ * one consent check asked: an allow lets the write go on to the captain's
+ * yeses, so it may still wait for a click.
+ */
+export function writeReviewLine(record: GateRecord): string {
+  const read = record.cut
+    ? "too long for the reviewer to read"
+    : `the reviewer answered ${record.review ?? "failed"}`;
+  const next = record.run ? "it goes on to the captain's yeses" : "it does not go without a click";
+  // i18n-exempt: a timeline row's words, like the app's other record rows, kept in English with typed data
+  return `Action gate: reviewed the outside write ${record.tool} (${record.key}): ${read}; ${next}.`;
 }
 
 /** Whether the captain's yes can lift a stop: every stop but an administrator's refusal, a hard deny and a hook's stop. */
@@ -234,9 +248,27 @@ export class ActionGate {
     signal?: AbortSignal,
   ): Promise<ReviewVerdict> {
     const task = this.options.task(taskId);
-    if (!task || call.input.length > GATE_INPUT_MAX) return "failed";
+    if (!task) return "failed";
     const approval = this.options.approval(machineId);
-    return (await this.review(task, call, approval, signal)).verdict;
+    const cut = call.input.length > GATE_INPUT_MAX;
+    const answer: ReviewAnswer = cut
+      ? { verdict: "failed" }
+      : await this.review(task, call, approval, signal);
+    // Never the input: no consent card may name this key, since the
+    // captain's yes on the write is its own approval card.
+    const record: GateRecord = {
+      tool: call.tool,
+      key: keyOf(call.tool, call.input),
+      run: answer.verdict === "allow",
+      step: "reviewer",
+      mode: approval.mode,
+      review: answer.verdict,
+      ...(cut ? { cut: true } : {}),
+      ...(answer.source ? { source: answer.source } : {}),
+      ...(answer.version ? { version: answer.version } : {}),
+    };
+    this.options.record(taskId, record, writeReviewLine(record));
+    return answer.verdict;
   }
 
   private async review(

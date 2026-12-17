@@ -700,9 +700,11 @@ So the action gate passes a bare integrations command ([action gate](action-gate
 
 - A read runs in every mode, on the same yeses as under Full access.
 - Under Ask first a change or send asks on its approval card, which offers Not now and Only this time alone and says why (`IntegrationAsk.once`).
-  No Settings rule, Always allow here, Allow for this task or yes in words lets it go, a click of a lasting choice is refused, and a change or send asked ahead is refused on its row.
+  No Settings rule, Always allow here, Allow for this task or yes in words lets it go, a click of a lasting choice is refused, a change or send asked ahead is refused on its row, and an allowance given on another card never runs it.
 - Under Automatic review the action gate's reviewer reads the call before any yes, named `infinitary-integrations-axi call` with its integration, action, input and reason (`ActionGate.reviewWrite`).
   Its allow leaves the yeses to decide as under Full access, its block asks on the ordinary card, and its `hard-deny` refuses with nothing kept.
+  Each verdict is a line on the task's timeline ([action gate](action-gate.md), "The record").
+  A row asked ahead runs nothing, so it is checked as if the reviewer allowed: a row a yes covers is answered allowed, and its later call still meets the reviewer.
 - Full access is unchanged.
 
 A `github_write` gets the same answer: under Ask first a yes in words passes nothing, and under Automatic review the reviewer reads the write once before a yes in words lets it go, an answer the connection's call it then asks through reuses.

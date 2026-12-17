@@ -9,7 +9,7 @@ source:
   "#ask-the-person-before-another-device-drives-a-computer":
     "afd182ab4ca0e4e3"
   "#approval-modes-and-automatic-review":
-    "66c1a478bc69b9e8"
+    "ef33f09f6cd2c46b"
   "#the-reviewers-rules":
     "e5a1fb566fedc593"
   "#run-your-organizations-hooks":
@@ -149,6 +149,7 @@ Mỗi người chọn **Thao tác của thủy thủ đoàn** trong Cài đặt 
 
 Việc đọc tệp, và chỉnh sửa bên trong bản sao dự án riêng của thủy thủ, đều chạy ở mọi chế độ.
 Chế độ áp dụng cho mọi mô hình thủy thủ đoàn dùng, bất kể nhà cung cấp nào chạy mô hình đó.
+Các lệnh gọi của tích hợp và thao tác ghi lên GitHub tuân theo chế độ bên trong bước kiểm tra đồng ý của chính ứng dụng: thao tác đọc chạy ở mọi chế độ, ở **Rà soát tự động** trình rà soát kiểm tra từng thay đổi hoặc gửi đi trước khi một lần đồng ý trước đó cho nó chạy, và ở **Hỏi trước** mỗi thay đổi hoặc gửi đi chỉ chạy sau khi người dùng đồng ý trên thẻ riêng của nó, một lần.
 
 Khi chưa nơi nào đặt `allowedApprovalModes`, mọi chế độ đều được phép và **Toàn quyền** là mặc định.
 Khi đã có nơi đặt nó, một chế độ chỉ còn được phép khi mọi nơi đặt khóa đó đều liệt kê chế độ ấy.

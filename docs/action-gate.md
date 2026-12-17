@@ -126,6 +126,7 @@ A crewmate's instructions name the mode when it is not Full access and say the s
 Each verdict that decided something - an administrator's refusal, a hook's stop or ask, a review, a yes, Ask first, a held call - is a line on the task's timeline, `Action gate: Ran|Stopped <tool> (<key>): <why>.`, with its facts as data: runtime, tool, key, step, mode and the reviewer's verdict, source and question version (`GateRecord`, `src/shared/actionGate.ts`).
 A stop the captain's yes can lift also keeps the call's whole input, which its consent card shows, or `uncarried` for a call too long to carry.
 An after-call hook that failed a call's result adds a line too, with step `hook` and answer `fail-result`.
+The reviewer's verdict on an outside write, which the one consent check asks under Automatic review ([integrations](integrations.md), "The crew's mode"), adds a line `Action gate: reviewed the outside write <tool> (<key>): <why>; <next>.` with step `reviewer`, no runtime and never the input, since that write's own approval card is the captain's yes on it.
 A pass, Full access and a call the model's own reviewer decides add no line.
 
 ## Repeated stops

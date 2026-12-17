@@ -9,7 +9,7 @@ source:
   "#ask-the-person-before-another-device-drives-a-computer":
     "afd182ab4ca0e4e3"
   "#approval-modes-and-automatic-review":
-    "66c1a478bc69b9e8"
+    "ef33f09f6cd2c46b"
   "#the-reviewers-rules":
     "e5a1fb566fedc593"
   "#run-your-organizations-hooks":
@@ -149,6 +149,7 @@ description: 面向管理员。通过 Mac 配置描述文件、Windows 组策略
 
 读取文件，以及在船员自己的项目副本中编辑，在每种模式下都会运行。
 这个模式适用于船员使用的每个模型，无论由哪个服务商运行。
+集成的调用和 GitHub 写入在应用自己的同意检查中遵循模式：它们的读取在每种模式下都会运行；在“**自动审查**”下，审查者会在任何先前的同意放行之前检查每项更改或发送；在“**先询问**”下，每项更改或发送只有在本人于其专属卡片上同意一次后才会运行。
 
 在没有任何位置设置 `allowedApprovalModes` 时，每种模式都允许，默认为“**完全访问**”。
 一旦有位置设置了它，只有每个设置它的位置都列出的模式才保持允许。
