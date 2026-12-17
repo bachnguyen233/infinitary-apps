@@ -53,6 +53,7 @@ describe("the first mate's read of a runbook's crew part", () => {
       { care: ["quick"] },
       { care: ["standard", "reviewed"] },
       { care: ["reviewed"] },
+      { care: ["quick", "standard", "reviewed"] },
       { kind: ["review"] },
     ]);
     expect(value.sections[0].text).toBe(

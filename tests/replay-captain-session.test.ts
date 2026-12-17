@@ -223,6 +223,7 @@ describe("the fixtures replay against the current code", () => {
         "oct22-program": oct22Program.metrics,
         "answer-finding": answerFinding.metrics,
         "plan-needs": planNeeds.metrics,
+        "radar-care": radarCare.metrics,
       },
       readBaseline(BASELINE).sessions,
     );
@@ -409,6 +410,11 @@ describe("standing directions that read the risk radar", () => {
         ["r1100002", "standard", "d:d-meter-low"],
       ]);
       expect(reviews.mock.calls.map((call) => call[1])).toEqual(["r1100001"]);
+      // The review started under the raised task, never only asked for.
+      await expect(reviews.mock.results[0]?.value).resolves.toMatchObject({
+        review: expect.anything(),
+      });
+      expect(report.metrics.spawn_start_failures.value).toBe(0);
       expect(
         report.details.escalations.map((escalation) => [
           escalation.wake.match(/task (r11000\d\d)/)?.[1],

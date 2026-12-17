@@ -297,14 +297,15 @@ export const CREWMATE_TEST_DEFAULT = testingGuide.trim();
  * every repository ships by default; a task with no gate takes none.
  */
 export function careGuideFor(procedure?: CrewmateProcedureFacts): string[] {
+  const radar = renderAppToolMentions(careRadarGuide.trim());
   switch (procedure?.rigor) {
     case undefined:
     case "standard":
-      return [careDefaultGuide.trim(), careRadarGuide];
+      return [careDefaultGuide.trim(), radar];
     case "reviewed":
-      return [careDefaultGuide.trim(), careCarefulGuide.trim(), careRadarGuide];
+      return [careDefaultGuide.trim(), careCarefulGuide.trim(), radar];
     case "quick":
-      return [careQuickGuide.trim(), careRadarGuide];
+      return [careQuickGuide.trim(), radar];
     case "none":
       return [];
   }

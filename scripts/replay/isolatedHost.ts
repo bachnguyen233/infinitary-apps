@@ -1,4 +1,5 @@
 /** Shared model-free host wiring for replay and developer evaluations. */
+import { createHash } from "node:crypto";
 import { join } from "node:path";
 import { CrewSupervisor } from "../../src/core/orchestrator/crewSupervisor.ts";
 import type { CrewSupervisorOptions } from "../../src/core/orchestrator/crewSupervisorOptions.ts";
@@ -36,6 +37,18 @@ export function isolatedWorkspace(paths: AppPaths, allowReplayMerge = false): Wo
     ensureDefaultRepo: async () => paths.defaultWorkspaceDir,
     installDependencies: async () => ({ outcome: "skipped" as const }),
     listTaskBranches: async () => [] as { branch: string; taskId: string }[],
+    // A review of recorded work reads a version no git here holds: one fixed per branch, with
+    // nothing read from it, so a recorded review_of starts its review as the live host would.
+    branchHead: async (dir: string, branch: string) =>
+      createHash("sha1").update(`${dir}\0${branch}`).digest("hex"),
+    taskReviewBase: async () => undefined,
+    builtOnAt: async () => undefined,
+    reviewChangedFiles: async () => null,
+    reviewChangeReading: async () => null,
+    filesTree: async () => null,
+    changeLines: async () => null,
+    sinceRead: async () => null,
+    workingReviewBase: async () => "main",
   } as unknown as WorkspaceService;
 }
 
