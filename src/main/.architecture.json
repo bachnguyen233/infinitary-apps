@@ -106,7 +106,7 @@
     {
       "from": "host",
       "to": "the system",
-      "why": "uses the Keychain, notifications, the login item and the concealed clipboard"
+      "why": "uses the Keychain, notifications, the login item, the concealed clipboard and the idle-sleep hold"
     },
     {
       "from": "view",

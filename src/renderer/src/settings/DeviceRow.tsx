@@ -47,6 +47,7 @@ import {
 } from "./devicesWords";
 import { tailnetStanding } from "./deviceTailnet";
 import { LocalTailscaleRow } from "./LocalTailscaleRow";
+import { awakeWords } from "./ownComputerNames";
 import { PhoneApprovals } from "./PhoneApprovals";
 import { PhoneTailscaleRow } from "./PhoneTailscaleRow";
 import { StandbyLine } from "./Standby";
@@ -327,6 +328,11 @@ export function DeviceRow({
         {!saving && workLine && (
           <span className="fm-devices-summary" role="status" data-device-update-resuming="">
             {here(workLine)}
+          </span>
+        )}
+        {device.awake && (
+          <span className="fm-devices-summary" data-device-awake="" title={device.awake.direction}>
+            {awakeWords(device.awake)}
           </span>
         )}
         {versions && !behind && !updatingHere && (

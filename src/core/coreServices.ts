@@ -1,3 +1,4 @@
+import type { AwakeLine } from "@shared/awake";
 import type { AccountBudget } from "@shared/budget";
 import type { ClaudeCrewMode } from "@shared/claudeCrewMode";
 import type { AppCostLimitView, CostLimit } from "@shared/costLimit";
@@ -283,6 +284,8 @@ export type CoreServices = {
   devices: DevicePairing;
   /** This computer's own name, as its system gives it, under any name the person chose (`PairingNames.own`). */
   ownComputerName: string;
+  /** This computer's line about staying awake while its crew works, for its own row (`startHomeAwake`). */
+  ownAwakeLine: () => AwakeLine | undefined;
   /**
    * The wait before a merge, a push, a secret use or a computer's kept
    * events, which the copies on other computers follow while they run

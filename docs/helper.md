@@ -413,6 +413,31 @@ So the work mode on Linux draws on a display of its own, as Orca's windowless mo
   With no X session's display to draw on instead, the work mode says "Xvfb is installed on this computer, but it would not start, and Infinitary needs it to run with no screen.", then why: "Xvfb said:" and Xvfb's last line, which is the fatal error an X server ends on, or what the system said when it could not run Xvfb at all, such as a library it could not load; "Xvfb stopped without saying why." when it said nothing; or "Xvfb was still starting when Infinitary stopped waiting for it." after those 10 seconds.
   It ends with "Fix what keeps Xvfb from starting, then run this again." and exits 1.
 
+## Staying awake while it works
+
+While a crewmate's turn runs on a computer, Infinitary keeps that computer from going to sleep when it is idle, so work left running overnight is not stopped by idle sleep.
+The display may still sleep, and closing a laptop's lid still sleeps it.
+
+- **The hold.**
+  `AwakeHold` (`src/core/placed/stayAwake.ts`) is on exactly while work runs on that computer and its rule allows, and is let go when the last turn there ends and when Infinitary or its work mode quits.
+  On a Mac and a Windows PC it is Electron's `prevent-app-suspension` blocker, which macOS lists under `pmset -g assertions` as PreventUserIdleSystemSleep and Windows under `powercfg /requests` as SYSTEM; the system lets it go if the process ends, a crash included.
+  On Linux it is `systemd-inhibit --what=idle:sleep` around a `cat` that reads Infinitary's pipe, so the hold ends with the process; a computer without `systemd-inhibit`, or where it ended on its own, cannot hold, and its row says so (`src/main/awakeHold.ts`).
+  A system that refuses the hold leaves it off until the next start, end, rule or power change.
+- **Where work runs.**
+  The home follows its own task records: a task whose turn is starting or running on this computer holds here (`TaskService.workingDevices`).
+  A computer that runs work holds on its own turns, which its `SessionHost` hears start and end (`onWorking`), so it keeps holding while the home is out of reach.
+- **The rule.**
+  By default a computer stays awake while it works only while it is plugged in, and sleeps as usual on battery.
+  Standing directions can say otherwise: the home asks the awake question (`docs/decision-models.md`, "The uses") for a computer when work starts there, reading the local time, whether that computer is plugged in or on battery, and every current standing direction, and the answer covers both power sources, so a power change follows the kept answer without asking again.
+  An answer is asked again at each local quarter hour while work runs anywhere, unless the answer says the directions do not depend on the time; that one is kept until the directions change.
+  No direction, an unsure answer, a failure or the use turned off keeps the default.
+  The home holds its own rule and sends each computer that runs work its rule with `inf:computer:awake` (`src/shared/contract-changes/computer-awake.md`), which answers that computer's power source and whether it can hold; a computer that never heard a rule, such as one older than the order, follows the default.
+- **The row.**
+  Settings -> Devices shows one line on each computer's row: "Stays awake while it works", "Sleeps as usual: on battery", the direction that decided, quoted, or "Infinitary cannot keep it awake" (`docs/devices.md`, "Staying awake while it works").
+  A helper's line is read when work starts there and each quarter hour while work runs, so its power source may be up to a quarter hour old.
+- **In a test.**
+  `INFINITARY_STAND_IN_POWER` (`plugged` or `battery`) stands in for the power source outside the packaged app.
+
 ## A Mac that also controls
 
 A Mac (`mac`) is one device on its home's list with one key, and two halves: its work, which runs from this folder with no window, and Infinitary opened there with its window, which controls the home (`docs/view.md`, "A Mac that runs work").

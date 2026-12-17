@@ -1223,6 +1223,26 @@ export class TaskStore {
   }
 
   /**
+   * Where each crewmate turn runs now: one entry per active task starting or
+   * running a turn, its device id, or null on this computer. Read without
+   * composing a record, as staying awake reads it after every task write
+   * (`followWorkingComputers`).
+   */
+  workingDevices(): (string | null)[] {
+    if (!this.execution.exists())
+      return this.listByStatus("active")
+        .filter((record) => record.activity === "starting" || record.activity === "running")
+        .map((record) => record.deviceId ?? null);
+    return prepared(
+      this.db,
+      `SELECT x.device_id FROM tasks t LEFT JOIN task_execution x ON x.task_id = t.id
+       WHERE t.status = 'active' AND t.activity IN ('starting', 'running')`,
+    )
+      .pluck()
+      .all() as (string | null)[];
+  }
+
+  /**
    * How many active rows each computer that runs work holds, by its device
    * id, read from `task_execution` without composing a record: Settings ->
    * Devices counts them again after every task write (`Computers.list`).

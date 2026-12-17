@@ -1,0 +1,18 @@
+{
+  "entries": [
+    {
+      "id": "stay-awake-while-working",
+      "kind": "feature",
+      "area": "devices",
+      "title": "Computers stay awake while your crew works",
+      "body": "While your crew works on a computer, Infinitary keeps it from going to sleep when idle while it is plugged in; on battery it sleeps as usual. The display can still sleep, and closing a laptop's lid still sleeps it. Each computer's row in Settings → Devices says what it does, and a standing direction such as \"Let my MacBook sleep after 10 PM\" changes it.",
+      "docsSite": ["your-other-computers"],
+      "picture": {
+        "dark": "stay-awake-while-working-dark.webp",
+        "light": "stay-awake-while-working-light.webp",
+        "alt": "Settings, Devices, with a computer's row reading Stays awake while it works."
+      },
+      "provenance": { "origin": "change" }
+    }
+  ]
+}

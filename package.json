@@ -46,6 +46,7 @@
     "check:account-models": "node scripts/check-account-models.ts",
     "measure:sessions": "node scripts/measure-session-footprint.ts",
     "score:action-review": "node scripts/score-action-review.ts",
+    "score:awake": "node scripts/score-awake.ts",
     "score:computers": "node scripts/score-computer-choice.ts",
     "score:inside-job": "node scripts/score-inside-job.ts",
     "score:kinds": "node scripts/score-kind-classifier.ts",

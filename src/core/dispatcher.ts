@@ -595,7 +595,11 @@ export function createCoreDispatcher(options: CoreDispatcherOptions): CoreDispat
     "inf:devices:list": () => services.computers.list(),
     "inf:devices:invite": (request) => services.inviteDevice(request),
     "inf:devices:remove": (deviceId, when) => services.computers.remove(deviceId, when),
-    "inf:devices:own-name": () => services.devices.names.ownNames(services.ownComputerName),
+    "inf:devices:own-name": () => {
+      const names = services.devices.names.ownNames(services.ownComputerName);
+      const awake = services.ownAwakeLine();
+      return awake ? { ...names, awake } : names;
+    },
     "inf:devices:rename": (...a) => services.devices.rename(...a, services.ownComputerName),
     "inf:devices:set-ability": (deviceId, ability, on) =>
       setDeviceAbility(services, deviceId, ability, on, askingView()),

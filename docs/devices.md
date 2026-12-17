@@ -113,6 +113,13 @@ A home whose window lists no `device-add-abilities` refuses nothing new; a windo
 (`src/main/view/viewBackend.ts`).
 An older Infinitary reads a link with `can` as damaged, since its link reader refuses parts it does not know, so a computer added with one switch off needs this version.
 
+### Staying awake while it works
+
+Each computer's row in Settings -> Devices has one line on whether it stays awake while it works, with no switch: standing directions change it (`docs/helper.md`, "Staying awake while it works").
+It reads "Stays awake while it works" by default while plugged in, "Sleeps as usual: on battery" on battery, the standing direction that decided, quoted and cut to 80 characters with the whole in the line's tooltip, or "Infinitary cannot keep it awake" on a Linux computer without `systemd-inhibit`.
+The device view carries it as `awake` (`awakeLineSchema`, `src/shared/awake.ts`), and this computer's row reads it from `inf:devices:own-name`; an older view never receives it, and a computer that runs work shows none until it answers the awake order.
+The phone apps show no list of computers, so they show no line.
+
 ## Keys
 
 Each side has an ECDSA P-256 key and a self-signed certificate that carries it (`src/core/devices/identity.ts`), and each shows its certificate in the TLS 1.3 handshake: the home as the server, the device as the client.

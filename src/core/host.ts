@@ -884,6 +884,11 @@ export type HostCapabilities = {
   readonly recordProcess?: HostChildSpawner;
   readonly diskDiscovery?: import("./placed/diskVolumes").DiskDiscovery;
   /**
+   * This computer's own way to stay awake while its crew works (docs/helper.md,
+   * "Staying awake while it works"); absent where nothing holds, as in a test.
+   */
+  readonly awake?: import("./placed/stayAwake").AwakePort;
+  /**
    * Starts the process that runs one task command (`infinitary-browser-axi`,
    * src/core/axi/axiProcess.ts): axi-sdk-js writes `process.exitCode`, so
    * each command runs in a process of its own. Electron spawns a utility

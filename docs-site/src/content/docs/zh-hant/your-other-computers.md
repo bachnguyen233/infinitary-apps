@@ -18,6 +18,8 @@ source:
     "5984b9c3f468ad3f"
   "#a-computer-that-runs-work":
     "4d15d2c5c879f1e9"
+  "#keep-a-computer-awake-while-it-works":
+    "1cf4600036079f6b"
   "#disk-space-on-a-computer-that-runs-work":
     "3f75e051c41b4c21"
   "#move-a-task-to-another-computer":
@@ -208,6 +210,15 @@ Infinitary 不得不用密碼放入自己金鑰的電腦不在其中。
 此時，「裝置」會顯示該電腦正在執行自己的 Infinitary 副本。
 套件和 `infinitary` 指令會維持在已安裝的版本。移除電腦會刪除副本，但保留套件。
 如果電腦無法保留自己的副本，更新 Ubuntu 套件仍需要點按並輸入帳號密碼。
+
+## 工作時讓電腦保持喚醒 {#keep-a-computer-awake-while-it-works}
+
+你的船員在一台電腦上工作時，只要它接著電源，Infinitary 就會阻止這台電腦在閒置時睡眠。
+使用電池時，它照常睡眠。
+顯示器仍可能熄滅，闔上筆電的蓋子仍會讓它睡眠。
+設定 → **裝置** 中每台電腦的那一列會說明它的做法，例如 **工作時保持喚醒** 或 **照常睡眠：使用電池**，並引用做出決定的指引（如果有）。
+要更改，就告訴大副，例如「晚上 10 點後讓我的 MacBook 睡眠」或「即使用電池也讓 Mac mini 保持喚醒」，並把它儲存為指引。
+沒有 `systemd-inhibit` 的 Linux 電腦無法保持喚醒，它的那一列會這樣說明。
 
 ## 執行任務的電腦上的磁碟空間 {#disk-space-on-a-computer-that-runs-work}
 

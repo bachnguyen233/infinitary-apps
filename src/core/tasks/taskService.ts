@@ -573,6 +573,11 @@ export class TaskService {
     return this.writer.store.countActiveByDevice();
   }
 
+  /** Where each running crewmate turn runs: a device id, or null on this computer (`TaskRecords.workingDevices`). */
+  workingDevices(): (string | null)[] {
+    return this.writer.store.workingDevices();
+  }
+
   /** How many active independent reviews each computer holds, counted without composing task records. */
   activeReviewCountsByDevice(): Map<string, number> {
     return this.writer.store.countActiveReviewsByDevice();

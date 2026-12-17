@@ -1,6 +1,7 @@
 import { appendFileSync, existsSync } from "node:fs";
 import { homedir, type NetworkInterfaceInfo } from "node:os";
 import { dirname, join } from "node:path";
+import { AWAKE_ORDER } from "@shared/awake";
 import { CONNECTION_PORT } from "@shared/connection";
 import { COMPUTER } from "@shared/deviceNames";
 import { type DeviceGrant, PAIRING_LINK_ALSO_MAX } from "@shared/devices";
@@ -90,6 +91,7 @@ import { workLoadLine } from "../placed/loadLine";
 import { answerPlacementFacts } from "../placed/placementFacts";
 import { readProcessPass } from "../placed/processResources";
 import { ResourceSampler } from "../placed/resourceSampler";
+import { AwakeHold, answerAwakeOrder } from "../placed/stayAwake";
 import { hostPlatform } from "../platform";
 import { gateHomeOrder } from "../policy/localYesOrders";
 import { createManagedPolicy } from "../policy/managedPolicy";
@@ -532,6 +534,9 @@ export function startHelper(options: StartHelperOptions): StartHelperOutcome {
     onCopy: (what) => peers.copyChanged(what),
   });
   const standbyLock = new StandbyLockKeeper(options.standbyLock, log);
+  // Held while one of this computer's turns runs and the home's rule allows
+  // (docs/helper.md, "Staying awake while it works").
+  const awake = options.awake ? new AwakeHold(options.awake) : undefined;
   let takeOver: TakeOverHere | undefined;
   // A move's reach check listens with the key this computer joined with, whose pin the home keeps.
   const moveFirewall = options.homeFirewall ?? ownFirewallLook();
@@ -677,6 +682,7 @@ export function startHelper(options: StartHelperOptions): StartHelperOutcome {
       )
       .then((held) => {
         conversationsHeld = held;
+        if (awake) held.host.onWorking((working) => awake.setWorking(working));
         taskKeyOf = (task) => held.host.taskKeyOf(task);
         if (stopped) held.host.stopping();
         else if (link.state().contact === "in-reach") held.host.reached();
@@ -715,6 +721,7 @@ export function startHelper(options: StartHelperOptions): StartHelperOutcome {
     stopLocalYes();
     clearInterval(alive);
     resources.dispose();
+    awake?.dispose();
     takeOver?.dispose();
     moveReach.close();
     loadLine.dispose();
@@ -964,6 +971,7 @@ export function startHelper(options: StartHelperOptions): StartHelperOutcome {
       // The home's pass over the working files kept apart here (docs/helper.md, "Kept working files").
       if (channel === KEPT_FILES_ORDER) return placedTasks.kept.pass(args);
       if (channel === STANDBY_LOCK_ORDER) return standbyLock.answer(args);
+      if (channel === AWAKE_ORDER) return answerAwakeOrder(awake, args);
       if (isStandbyOrderChannel(channel)) return standby.answer(channel, args);
       if (isStandbyPeersOrderChannel(channel)) return peers.answer(channel, args);
       if (channel === DISK_ORDER) {

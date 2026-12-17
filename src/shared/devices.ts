@@ -1,5 +1,6 @@
 import { z } from "zod";
 import { appFollowReportSchema } from "./appFollow";
+import { awakeLineSchema } from "./awake";
 import { shortCommit } from "./buildIdentity";
 import {
   abilityGrantSchema,
@@ -903,6 +904,12 @@ export const deviceViewSchema = z.strictObject({
    * not said.
    */
   workSetup: deviceWorkSetupSchema.optional(),
+  /**
+   * Whether it stays awake while it works, from the last time the home told
+   * it (`computer-awake.md`); absent before then, and on a computer without
+   * the change.
+   */
+  awake: awakeLineSchema.optional(),
 });
 export type DeviceView = z.infer<typeof deviceViewSchema>;
 
@@ -1159,6 +1166,8 @@ export function wordedDeviceLabel(device: LabelledDevice): string {
 export const ownComputerNamesSchema = z.strictObject({
   name: z.string().min(1).max(256),
   chosen: deviceNameSchema.optional(),
+  /** Whether this computer stays awake while its crew works (`computer-awake.md`). */
+  awake: awakeLineSchema.optional(),
 });
 export type OwnComputerNames = z.infer<typeof ownComputerNamesSchema>;
 

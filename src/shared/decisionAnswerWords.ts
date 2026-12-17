@@ -82,6 +82,29 @@ const USE_ANSWERS: Record<DecisionUseId, (answers: readonly Answer[]) => (string
       unsure,
     }),
   }),
+  awake: byQuestion({
+    plugged: options({
+      keep: m.settingsDecisionsAnswerAwakeKeep,
+      sleep: m.settingsDecisionsAnswerAwakeSleep,
+      usual: m.settingsDecisionsAnswerAwakeUsual,
+      unsure,
+    }),
+    battery: options({
+      keep: m.settingsDecisionsAnswerAwakeKeep,
+      sleep: m.settingsDecisionsAnswerAwakeSleep,
+      usual: m.settingsDecisionsAnswerAwakeUsual,
+      unsure,
+    }),
+    clock: options({
+      yes: m.settingsDecisionsAnswerAwakeTimed,
+      no: m.settingsDecisionsAnswerAwakeAnyTime,
+      unsure,
+    }),
+    which: options(
+      { none: m.settingsDecisionsAnswerAwakeNone, unsure },
+      m.settingsDecisionsAnswerAwakeNamed,
+    ),
+  }),
   reviewer: byQuestion({
     reviewer: options(
       { usual: m.settingsDecisionsAnswerUsualPick, unsure },

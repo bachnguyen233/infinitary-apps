@@ -18,6 +18,8 @@ source:
     "5984b9c3f468ad3f"
   "#a-computer-that-runs-work":
     "4d15d2c5c879f1e9"
+  "#keep-a-computer-awake-while-it-works":
+    "1cf4600036079f6b"
   "#disk-space-on-a-computer-that-runs-work":
     "3f75e051c41b4c21"
   "#move-a-task-to-another-computer":
@@ -210,6 +212,15 @@ Infinitary가 비밀번호로 자기 키를 등록해야 했던 컴퓨터는 여
 그러면 기기에 자체 Infinitary 사본을 실행 중이라고 표시됩니다.
 패키지와 `infinitary` 명령은 설치된 버전 그대로입니다. 컴퓨터를 제거하면 사본만 삭제되고 패키지는 남습니다.
 자체 사본을 유지할 수 없는 컴퓨터에서 Ubuntu 패키지를 업데이트하려면 여전히 클릭하고 계정 비밀번호를 입력해야 합니다.
+
+## 작업하는 동안 컴퓨터를 깨어 있게 하기 {#keep-a-computer-awake-while-it-works}
+
+크루가 컴퓨터에서 작업하는 동안, Infinitary는 전원에 연결되어 있는 한 그 컴퓨터가 유휴 상태에서 잠자기에 들어가지 않게 해요.
+배터리를 사용할 때는 평소대로 잠자기에 들어가요.
+디스플레이는 여전히 꺼질 수 있고, 노트북 덮개를 닫으면 여전히 잠자기에 들어가요.
+설정 → **기기**의 각 컴퓨터 행에 **작업 중에는 깨어 있어요**나 **평소대로 잠자기: 배터리 사용 중**처럼 어떻게 하는지 나오고, 결정한 지침이 있으면 인용해요.
+바꾸려면 일등항해사에게 "오후 10시 이후에는 MacBook을 잠자게 해"나 "배터리여도 Mac mini를 깨어 있게 해"처럼 말하고, 지침으로 남기세요.
+`systemd-inhibit`가 없는 Linux 컴퓨터는 깨어 있게 할 수 없고, 그 행에 그렇게 나와요.
 
 ## 작업을 실행하는 컴퓨터의 디스크 공간 {#disk-space-on-a-computer-that-runs-work}
 

@@ -387,6 +387,22 @@ describe("a conversation held on a computer that runs work", () => {
     await expect.poll(() => readFileSync(outbox, "utf8")).toBe(`${JSON.stringify(newest)}\n`);
   });
 
+  // INF-14680, from INF-14670's approved plan: a computer that runs work
+  // stays awake from a turn's start to its end, which is what it hears here.
+  it("says work runs here from a turn's start to its end, and nothing between turns", async () => {
+    const at = await placed();
+    await at.open();
+    const heard: boolean[] = [];
+    at.host().onWorking((working) => heard.push(working));
+    model([{ text: "Done." }]);
+    await at.order("inf:session:prompt", [{ orderId: "awake:1", task: TASK, text: "Do it." }]);
+    await at.ended(1);
+    model([{ text: "Done again." }]);
+    await at.order("inf:session:prompt", [{ orderId: "awake:2", task: TASK, text: "Again." }]);
+    await at.ended(2);
+    expect(heard).toEqual([false, true, false, true, false]);
+  });
+
   it("answers an order it already applied as it did, without doing it again", async () => {
     const at = await placed();
     const opened = await at.open();

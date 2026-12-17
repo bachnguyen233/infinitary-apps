@@ -153,6 +153,19 @@ export class StandingDirections {
   }
 
   /**
+   * Every current direction's words, whatever its scope or project: what the
+   * awake question reads, since a computer's sleep belongs to no one project
+   * (`awakeChoice.ts`).
+   */
+  every(): string[] {
+    return this.handle
+      .open()
+      .directions()
+      .filter((row) => !row.retired)
+      .map((row) => this.row(row).text);
+  }
+
+  /**
    * The directions that apply to one project's work, First mate only ones
    * included: what the computer question reads (`computerChoice.ts`). The
    * First mate only ones otherwise reach only the first mate.

@@ -18,6 +18,8 @@ source:
     "5984b9c3f468ad3f"
   "#a-computer-that-runs-work":
     "4d15d2c5c879f1e9"
+  "#keep-a-computer-awake-while-it-works":
+    "1cf4600036079f6b"
   "#disk-space-on-a-computer-that-runs-work":
     "3f75e051c41b4c21"
   "#move-a-task-to-another-computer":
@@ -208,6 +210,15 @@ Un ordinateur Linux associé qui exécute Infinitary depuis un paquet peut se me
 Appareils indique alors qu’il exécute sa propre copie d’Infinitary.
 Le paquet et la commande `infinitary` restent à la version installée. Retirer l’ordinateur supprime la copie, mais conserve le paquet.
 Si l’ordinateur ne peut pas garder sa propre copie, la mise à jour du paquet Ubuntu exige toujours un clic et le mot de passe du compte.
+
+## Garder un ordinateur éveillé pendant qu’il travaille {#keep-a-computer-awake-while-it-works}
+
+Pendant que votre équipage travaille sur un ordinateur, Infinitary empêche cet ordinateur de se mettre en veille quand il est inactif, tant qu’il est branché.
+Sur batterie, il se met en veille comme d’habitude.
+L’écran peut quand même s’éteindre, et fermer le capot d’un portable le met toujours en veille.
+La ligne de chaque ordinateur dans Réglages → **Appareils** dit ce qu’il fait, par exemple **Reste éveillé pendant qu’il travaille** ou **Se met en veille comme d’habitude : sur batterie**, et cite la consigne qui l’a décidé, s’il y en a une.
+Pour le changer, dites-le à votre second, par exemple « Laisse mon MacBook se mettre en veille après 22 h » ou « Garde le Mac mini éveillé même sur batterie », et gardez-le comme consigne.
+Un ordinateur Linux sans `systemd-inhibit` ne peut pas être gardé éveillé, et sa ligne le dit.
 
 ## Espace disque sur un ordinateur qui exécute des tâches {#disk-space-on-a-computer-that-runs-work}
 

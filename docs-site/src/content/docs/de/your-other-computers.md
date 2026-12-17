@@ -18,6 +18,8 @@ source:
     "5984b9c3f468ad3f"
   "#a-computer-that-runs-work":
     "4d15d2c5c879f1e9"
+  "#keep-a-computer-awake-while-it-works":
+    "1cf4600036079f6b"
   "#disk-space-on-a-computer-that-runs-work":
     "3f75e051c41b4c21"
   "#move-a-task-to-another-computer":
@@ -208,6 +210,15 @@ Ein verbundenes Linux-Gerät, auf dem Infinitary aus einem Paket läuft, kann si
 Unter Geräte steht dann, dass es eine eigene Kopie von Infinitary verwendet.
 Das Paket und der Befehl `infinitary` bleiben auf der installierten Version. Beim Entfernen des Geräts wird die Kopie gelöscht, das Paket bleibt installiert.
 Kann das Gerät keine eigene Kopie behalten, benötigt das Update des Ubuntu-Pakets weiterhin einen Klick und das Passwort des Kontos.
+
+## Einen Computer wach halten, während er arbeitet {#keep-a-computer-awake-while-it-works}
+
+Während deine Crew auf einem Computer arbeitet, hält Infinitary diesen Computer davon ab, im Leerlauf in den Ruhezustand zu gehen, solange er am Strom hängt.
+Im Akkubetrieb schläft er wie üblich.
+Der Bildschirm kann trotzdem ausgehen, und ein zugeklappter Laptop geht trotzdem in den Ruhezustand.
+Die Zeile jedes Computers unter Einstellungen → **Geräte** sagt, was er tut, etwa **Bleibt wach, während er arbeitet** oder **Schläft wie üblich: im Akkubetrieb**, und zitiert die Vorgabe, die es entschieden hat, falls es eine gab.
+Um das zu ändern, sag es deinem ersten Offizier, zum Beispiel „Lass mein MacBook nach 22 Uhr schlafen“ oder „Halte den Mac mini auch im Akkubetrieb wach“, und behalte das als Vorgabe.
+Ein Linux-Computer ohne `systemd-inhibit` kann nicht wach gehalten werden, und seine Zeile sagt das.
 
 ## Speicherplatz auf einem Computer, der Aufgaben ausführt {#disk-space-on-a-computer-that-runs-work}
 

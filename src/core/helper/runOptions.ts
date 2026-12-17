@@ -18,6 +18,7 @@ import type { MediaProbe, TypefaceProbe } from "../pi/cardImages";
 import type { DiskDiscovery } from "../placed/diskVolumes";
 import type { LoadLine } from "../placed/loadLine";
 import type { ShellGroups } from "../placed/shellGroups";
+import type { AwakePort } from "../placed/stayAwake";
 import type { ManagedPolicyOwner } from "../policy/managedPolicy";
 import type { SessionFactories } from "../session/session";
 import type { StandbyLockHost } from "../standby/lock";
@@ -246,6 +247,11 @@ export type StartHelperOptions = {
    * and its own confirmation of the person; absent, it keeps no secrets.
    */
   standbyLock?: StandbyLockHost;
+  /**
+   * This computer's own way to stay awake while one of its turns runs
+   * (docs/helper.md, "Staying awake while it works"); absent, it never holds.
+   */
+  awake?: AwakePort;
   /** Where notes about the work go; the folder's own `work.log` unless a test stands in its own. */
   log?: (line: string) => void;
   /**

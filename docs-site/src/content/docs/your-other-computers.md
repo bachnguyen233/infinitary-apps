@@ -170,6 +170,15 @@ A computer where Infinitary had to let its own key in with a password is not amo
 On one of them, it uses Settings actions such as updating or restarting first.
 For a step no action covers, such as reading a log there, it starts a task on the computer where it lives, which does that one step over your SSH and leaves everything else there alone.
 
+## Keep a computer awake while it works
+
+While your crew works on a computer, Infinitary keeps that computer from going to sleep when it is idle, as long as it is plugged in.
+On battery it sleeps as usual.
+The display can still sleep, and closing a laptop's lid still puts it to sleep.
+Each computer's row in Settings → **Devices** says what it does, such as **Stays awake while it works** or **Sleeps as usual: on battery**, and quotes the standing direction that decided, if one did.
+To change it, tell your first mate, for example "Let my MacBook sleep after 10 PM" or "Keep the Mac mini awake even on battery", and keep that as a standing direction.
+A Linux computer without `systemd-inhibit` cannot be kept awake, and its row says so.
+
 ## Disk space on a computer that runs work
 
 Activity warns once when a disk is filling fast enough to run out within two hours or has less than 20 GiB free, even while the crew is idle.

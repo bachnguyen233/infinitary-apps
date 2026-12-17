@@ -42,6 +42,7 @@ export const DECISION_USE_IDS = [
   "kind",
   "reply-checks",
   "computer",
+  "awake",
   "reviewer",
   "event-screen",
   "card-reader",
@@ -89,6 +90,15 @@ export const DECISION_USES: readonly DecisionUse[] = [
     reads: englishOf(said("settingsDecisionUseComputerReads")),
     // On like reply checks: it reaches only the person's own models, or a
     // decision model whose approval covers every listed use (INF-1729).
+    kind: "default-on",
+    approval: DECISION_APPROVAL_VERSION,
+  },
+  {
+    id: "awake",
+    name: englishOf(said("settingsDecisionUseAwakeName")),
+    reads: englishOf(said("settingsDecisionUseAwakeReads")),
+    // On like the computer use, whose kind of facts it reads, as the plan's
+    // answer kept the default to staying awake while plugged in (INF-14670).
     kind: "default-on",
     approval: DECISION_APPROVAL_VERSION,
   },

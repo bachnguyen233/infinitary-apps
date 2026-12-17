@@ -207,7 +207,7 @@
     {
       "from": "main",
       "to": "the system",
-      "why": "keeps secrets, notifies and starts at login"
+      "why": "keeps secrets, notifies, starts at login and keeps a working computer from idle sleep"
     },
     {
       "from": "main",
