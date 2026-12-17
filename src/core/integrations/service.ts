@@ -61,7 +61,13 @@ import {
   takenApproval,
 } from "./callAudit";
 import { IntegrationConnectionNames, type IntegrationRow as Row } from "./connectionNames";
-import { checkGrant, commandRevision, reconcileRows, replaceCommand } from "./connectionRows";
+import {
+  checkGrant,
+  commandRevision,
+  reconcileRows,
+  replaceCommand,
+  sendingRef,
+} from "./connectionRows";
 import { saveDeliveredFile } from "./deliveredFile";
 import { eventShown, eventView } from "./eventViews";
 import { DENIED_TOOL_WORDS, heldFacts } from "./heldWords";
@@ -429,18 +435,9 @@ export class IntegrationsService {
       : answer;
   }
 
-  /**
-   * The reference of the connection that calls through the sign-in store's
-   * key `signIn` (`IntegrationConnection.forgeSignIn`) and has a write
-   * action, where a task's kept github_write asks (docs/forge.md, "One tool
-   * rule and one approval card"); none where no such row is set up.
-   */
+  /** Where a task's kept github_write asks (`sendingRef`). */
   connectionSending(signIn: string): string | undefined {
-    return this.rows().find(
-      (row) =>
-        row.connection.forgeSignIn === signIn &&
-        row.connection.actions.some((spec) => spec.name === "write"),
-    )?.ref;
+    return sendingRef(this.rows(), signIn);
   }
 
   /**

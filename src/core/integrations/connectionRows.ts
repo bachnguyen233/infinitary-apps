@@ -104,6 +104,20 @@ export function commandRevision(row: ConnectionRow): string {
     .digest("hex");
 }
 
+/**
+ * The reference of the connection that calls through the sign-in store's
+ * key `signIn` (`IntegrationConnection.forgeSignIn`) and has a write action,
+ * where a task's kept github_write asks (docs/forge.md, "One tool rule and
+ * one approval card"); none where no such row is set up.
+ */
+export function sendingRef(rows: readonly ConnectionRow[], signIn: string): string | undefined {
+  return rows.find(
+    (row) =>
+      row.connection.forgeSignIn === signIn &&
+      row.connection.actions.some((spec) => spec.name === "write"),
+  )?.ref;
+}
+
 export function checkGrant(row: ConnectionRow, expected: string | undefined): void {
   if (!row.connection.canEditRuns) return;
   if (expected === undefined) throw new IntegrationRefusal(m.integrationsMcpGrantUpdateView());
