@@ -32,6 +32,12 @@ A new made-up number is a move its pull request explains, as a moved replay numb
 The ledger cannot see a bound with no limit word in its name, such as a literal in a condition, a retry count or a task's demand on a computer.
 The weekly audit reads the week's changes for those.
 
+## A crewmate's git
+
+A crewmate's git reaches a code host through the app's git endpoint (`docs/forge.md`, "Crew git through the app"), which refuses only on a typed fact or the person's consent, and says what passes.
+A push to the default branch or a working branch waits for the merge card, a tag for a write the person approves, and another task's branch for a new branch or the app's open change; every other branch the task owns passes, and fetches pass as before.
+The endpoint never judges what a push holds.
+
 ## The override counts
 
 The captain's words pass a soft hold through one recorded override (`docs/delivery-rigor.md`, "The holds").

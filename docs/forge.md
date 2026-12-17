@@ -251,11 +251,9 @@ GitHub, each GitLab host and each GitHub Enterprise host are shown in Settings -
   When a first-mate card's `open` effect with `signIn` targets a forge host and that host's sign-in reaches `ok` or renews with no waiting project setup resumed, `CardActions` wakes the first mate once with a typed `forge-sign-in` wake naming the card and host.
   A crewmate's `open_change` and `check_change` answer the same fact as its blocker to report - it never signs in.
   The crewmate is told that once, in its prompt (`tests/crewmate-fixed-context.test.ts`); the tools do not repeat it.
-- **Git that never prompts** (`src/core/hostEnv.ts`): every child the core starts - host git, a crewmate's shell, Claude's client - carries `GIT_TERMINAL_PROMPT=0`, `GIT_ASKPASS` naming the shipped helper `resources/git-askpass` (extraResources, executable, outside the archive; the release contract and `scripts/verify-app.sh` pin it) and `INFINITARY_GIT_SIGNIN_DIR`.
-  The helper answers the stored sign-in for an `https://` host with a sign-in here, with the user name its file names (`gitUser`) or `x-access-token`, and nothing for any other.
+- **Git that never prompts** (`src/core/hostEnv.ts`): every child the core starts - host git, a crewmate's shell, Claude's client - carries `GIT_TERMINAL_PROMPT=0`, and reaches a host the app signs in to only through the app's git endpoint ("Crew git through the app" below), which adds the sign-in in the app's own process.
   `GIT_CONFIG_PARAMETERS` empties the credential helpers for each host git answers with the app's sign-in alone (`ForgeSignIns.gitHosts`), read at each spawn: on this Mac `https://github.com`, `https://gitlab.com`, `https://bitbucket.org` and each host on the person's own server with a sign-in here, and on a computer that runs work github.com and each other host only once it holds a sign-in for it ("Hosts on the person's own server, there") - so neither the keychain's helper nor another program's sign-in ever answers for them under the app, while a plain host keeps the person's own helpers - and an SSH origin is the person's own agent, untouched.
-  The username `x-access-token` is the plan's choice; the helper's answer is proven against a local HTTPS host (`hostEnv.gitSignIn.test.ts`), and it is NOT yet verified against a private repository on github.com with a real sign-in (the plan's open item; no real sign-in exists on the machines that built this).
-- **Dispatch-time sign-in refusal** (`src/core/workspace/forgeAuth.ts`): before a task starts, a failed `origin` fetch on an HTTPS remote of a host the app signs in to - github.com, or a known host on the person's own server - is held only when Git reports the askpass username prompt could not be answered or explicitly reports authentication failure (`ForgeAuthRequiredError`, carrying the host and its name).
+- **Dispatch-time sign-in refusal** (`src/core/workspace/forgeAuth.ts`): before a task starts, a failed `origin` fetch on an HTTPS remote of a host the app signs in to - github.com, or a known host on the person's own server - is held only when Git reports it could not read a user name with prompts disabled, or explicitly reports authentication failure, at the host's address or the git endpoint's for it (`ForgeAuthRequiredError`, carrying the host and its name).
   The worktree is not created and the task returns to the queue behind `forge-sign-in:<host>`; a host card opens Integrations with that host's sign-in started.
   When the host's existing sign-in reports `ok`, the gate is cleared and the task is dispatched again, re-fetching its base.
   DNS, connection, SSH, other-host and unstructured text failures continue through the ordinary stale-ref fallback; they never trigger GitHub sign-in.
@@ -272,6 +270,38 @@ GitHub, each GitLab host and each GitHub Enterprise host are shown in Settings -
 - **Where it shows**: all this computer's host sign-ins in Settings -> Integrations (`src/renderer/src/settings/IntegrationsTab.tsx`; design skill `components/integrations/IntegrationRow`), one row per host.
   Each other computer's own GitHub, GitHub Enterprise and GitLab sign-ins are rows there too ("A computer's own sign-in" below), and Projects holds no sign-in; with no integrations and no such row, the tab shows its quiet line and connect chips.
   The first launch never shows it.
+
+## Crew git through the app
+
+No crewmate holds a code host's sign-in: every child the app starts, a crewmate's shell on any client, the first mate's tools and the app's own git, reaches a host the app signs in to over `https://` through the app's git endpoint, which adds the sign-in in the app's own process (`src/core/forge/gitEndpoint/`).
+
+- **What it is** (`gitEndpoint.ts`): a git smart-HTTP server on `127.0.0.1` at a port chosen at each start, one per core: the home and each computer that runs work open their own over their own sign-ins (`openGitRoute`).
+  It answers only a request git makes: one naming its own address as `Host`, with no `Origin`, so a web page cannot reach it.
+- **How git gets there** (`gitRouteParameters` in `src/core/hostEnv.ts`, read at each spawn): for each host with a sign-in here, `url.<endpoint>/forge/<host>/.insteadOf https://<host>/`; `http.<endpoint>/.proxy` empty, so a proxy the person set does not catch the loopback route; every credential helper emptied for the endpoint, then the shipped helper `resources/git-credential-infinitary` as its only one.
+  The helper prints the user name `infinitary` and the key in the file `INFINITARY_GIT_KEY` names, and nothing else; a shell without a key gets nothing, and git fails at once.
+  `CARGO_NET_GIT_FETCH_WITH_CLI=true` sends Cargo's git dependencies through git, and so through the endpoint.
+  No child carries `GIT_ASKPASS` for a sign-in or the sign-ins' folder.
+- **Keys** (`keys.ts`): 32 random bytes in a 0600 file in the endpoint's 0700 folder, which each start empties.
+  A task's key is made when its shell is (`withTaskGitKey`, inside `withTaskShell`, so every crewmate client gets it) and opens nothing once the task is done, dropped or gone.
+  The app's own git gets a key for one operation (`gitOperationKey`, `appOperation.ts`), which may push only the refs that one command names and closes when the command ends: crew processes can write the hooks and settings of the repositories the app's git runs in, so the app's git holds no sign-in either.
+  A program the person runs themselves, such as a terminal a step opens, gets the person's own git without the route (`personEnv`).
+- **Which sign-in** (`signInServing` in `openGitRoute.ts`): the one function the endpoint asks for the sign-in that serves a key's owner on a host; today each host has one sign-in on each computer.
+- **What passes**: git's own requests (`info/refs` for fetch and push, `git-upload-pack`, `git-receive-pack`) and Git LFS's (`info/lfs/objects/batch`, its lock calls, and transfer links the endpoint issued), byte for byte both ways, unknown headers and protocol versions included.
+  Every other path on the host is refused with a 403 and a line in the code-host health log: GitLab serves its API at `/api/v4` and GitHub Enterprise at `/api/v3` on the same host as git, and a crewmate reaches those only through the app's own tools.
+- **The four edits**, and no other:
+  1. Every request: the key comes out and the sign-in goes in.
+  2. Every request: the destination is the host; a redirect on the same host comes back through the endpoint, and one to another host is refused.
+  3. Pushes: the push advertisement offers only the features the endpoint reads (`pktLine.ts`), and every ref command is read before the pack and judged by the push rule below; a push the endpoint cannot read is refused.
+  4. Git LFS batch replies: a link on the host itself comes back as an endpoint link, its headers kept by the endpoint and replaced by the shell's own key, since GitLab's batch reply carries a project LFS token there, or the request's own Authorization header (`lfs.ts`).
+  A reply whose headers or LFS reply would carry the sign-in is refused, and no log line or error names it.
+- **The push rule** (`refRule.ts`): a crewmate's push may create, update, force or delete only branches its task owns - its recorded branch, a branch it opened a change from through the app, or one it created through the endpoint in that repository - and may create a branch that does not exist yet.
+  It never moves the default branch (read from the host before the push), a project's working branch, a tag, or a ref outside `refs/heads/`, and a key that only fetches pushes nothing.
+  A push moves nothing unless every ref it names may: git prints `! [remote rejected]` for each refused ref with the way that passes - the merge card for the default and working branches, a write the person approves for a tag, a new branch or the app's open change for someone else's - and "another ref in this push was refused" for the rest.
+  On a computer that runs work, a task owns the branch its working copy was made on; that computer knows no working branches, and the default branch is still refused.
+- **Fetch**: a task fetches any repository the sign-in can read, as before.
+- **Health**: each refusal and failure is a line in the code-host health log, and a host's 401 asks for a health read as an API refusal does.
+- **What it does not cover**: SSH origins stay the person's own agent and keys; hosts without an app sign-in keep the person's own helpers; a tool with its own git library (libgit2) does not read git's `insteadOf`; and GitHub CLI's own sign-in ("GitHub CLI's sign-in" above) and the person's other stores stay readable to a crewmate's command, which only a fenced shell closes.
+- **Tests**: `refRule.test.ts` checks the push rule over every push of up to three refs; `gitEndpoint.integration.test.ts` runs each operation crews use with real git, once straight to a local `git http-backend` and once through the endpoint, and requires the host and git to see the same bytes apart from the four edits, with Git LFS, the refusals, the app's own push and an API path; `tests/e2e/crew-git-through-app.spec.ts` reads a crewmate's shell in the running app.
 
 ## Hosts on your own server
 
@@ -296,7 +326,7 @@ The app's OAuth App lives on github.com alone and does not exist there, so such 
   The first mate's `lives` fact reads `github (signed in as mona)` for it like github.com's.
 - **Its API** (`githubApiBaseFor`): `api.<name>.ghe.com` for GitHub Enterprise Cloud, `https://<host>/api/v3` (GraphQL at `/api/graphql`, `githubGraphqlUrl`) for a server.
   Every GitHub read and write - the listing and lookup, pull requests, checks, merges, workflow logs and artifacts, the open-changes panel and the gateway - goes there with that host's sign-in; the gateway's `nextPath` stays under the API's own path.
-- **Its git**: the helper answers the host's name from the file (`resources/git-askpass` reads `gitUser`, else `x-access-token`), and the credential helpers are emptied for each such host with a sign-in on file, read at each spawn (`ForgeSignIns.gitHosts`), so only the app's key answers it.
+- **Its git**: the git endpoint adds the host's sign-in with the user name the file names (`gitUser`, else `x-access-token`; `ForgeSignIns.gitSignIn`), and the credential helpers are emptied for each such host with a sign-in on file, read at each spawn (`ForgeSignIns.gitHosts`), so only the app's sign-in answers it.
   One the app holds no key for keeps the person's own helpers, as before the app knew it.
 - **A refused fetch** waits for that host's sign-in (`forgeAuthRequired`, below), keyed `forge-sign-in:<host>`.
   Automatic's project read (`git ls-remote` in `readPlacementFacts`) classifies the same refusal: that computer's project access reads unavailable with the host it needs (`projectSignIn`), and a task no computer took waits the same way when a computer refused only for that sign-in would take it (`signInHold`), this computer first, another computer behind its own `forge-sign-in:<host>@<device>`.
@@ -340,7 +370,8 @@ It is a third way inside the one sign-in store, so everything above `ForgeSignIn
   The health log dates it (`signed in through GitHub CLI, answered 200`).
 - **The token** (`ForgeSignIns.token`): asked of the program the file names at the moment a sign-in is needed, kept `GITHUB_CLI_KEPT_MS` (a minute) so a burst of requests asks once, and dropped on a refused request.
   GitHub CLI refreshes an expiring token of its own before it prints it, so nothing here renews it.
-- **Its git**: the helper reads `way` and runs the named program for the host's token each time git asks (`resources/git-askpass`); the credential helpers stay emptied for the host, so only the app's helper answers it.
+- **Its git**: the git endpoint asks the named program for the host's token in the app's own process (`ForgeSignIns.gitSignIn`), kept a minute as `token` keeps it; the credential helpers stay emptied for the host, so only the app's sign-in answers it.
+  GitHub CLI's own sign-in stays where GitHub CLI keeps it, for the person's own use, so a crewmate's command can still read it; its open row in Settings -> Integrations says so.
 - **Its health and card**: the health read asks GitHub CLI afresh, then the host.
   GitHub CLI holding no sign-in, or the host's 401, is `needs_reauth`; a program gone from its path is `unknown`; one that could not be asked is `unavailable`.
   Only the person signs GitHub CLI in again, so the row reads "Sign in to GitHub CLI again, then Check now." with a Check now button, and the host card names GitHub CLI and opens Integrations without starting a code (`forgeCliRefusedText`).

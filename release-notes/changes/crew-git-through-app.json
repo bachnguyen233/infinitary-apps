@@ -1,0 +1,15 @@
+{
+  "entries": [
+    {
+      "id": "crew-git-through-app",
+      "kind": "improvement",
+      "area": "crewmates",
+      "title": "Crewmates' git no longer holds your GitHub, GitLab or Bitbucket sign-in",
+      "body": "A crewmate's git now reaches GitHub, GitLab and Bitbucket through Infinitary, which adds your sign-in itself, so no command a crewmate runs can read it. A crewmate's push moves only its own task's branches: a push to the main branch, a working branch or a tag is refused with the way that passes, such as the merge card. Fetches work as before, Git LFS included. GitHub CLI keeps its own sign-in for your use, so crewmates' commands can still read that one, and its row in Settings → Integrations says so.",
+      "noPicture": "Only one line in GitHub CLI's open row changes on screen; the rest happens in a crewmate's git.",
+      "noDocsSite": "The Projects page already says your sign-in stays on the computer where your first mate lives, which still holds; no page describes what a crewmate's commands can read.",
+      "provenance": { "origin": "change" }
+    }
+  ],
+  "exclusions": []
+}
