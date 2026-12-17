@@ -118,7 +118,9 @@ export function riskRadarFact(risk: RiskDeclaration | undefined): string {
     Object.fromEntries(
       levels.map((level) => [
         level,
-        RISK_DIMENSIONS.filter((dimension) => (risk?.[dimension].level ?? "not assessed") === level),
+        RISK_DIMENSIONS.filter(
+          (dimension) => (risk?.[dimension].level ?? "not assessed") === level,
+        ),
       ]),
     ),
   );

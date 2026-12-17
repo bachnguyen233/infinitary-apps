@@ -1,7 +1,7 @@
 import { RISK_DIMENSIONS, RISK_LEVELS, type RiskDeclaration } from "@shared/cards";
 import type { DecisionAnswer } from "@shared/decisions";
 import { expect, it } from "vitest";
-import { type MergeDirection, type RadarReading, mergeChoice } from "./mergeQuestion";
+import { type MergeDirection, mergeChoice, type RadarReading } from "./mergeQuestion";
 
 const READINGS: RadarReading[] = [
   "none",
@@ -98,7 +98,9 @@ it("merges only when the declared ratings meet the merge direction's reading, ac
           cases++;
           const want = (expected: string | undefined) => {
             if (choice !== expected)
-              wrong.push(`${JSON.stringify({ risk, reading, otherReading, answer })} gave ${choice}, not ${expected}`);
+              wrong.push(
+                `${JSON.stringify({ risk, reading, otherReading, answer })} gave ${choice}, not ${expected}`,
+              );
           };
           if (reading && asksAt(reading, risk)) {
             want("ask:d:d-radar");

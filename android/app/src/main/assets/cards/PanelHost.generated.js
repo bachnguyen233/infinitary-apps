@@ -92705,6 +92705,205 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     }
     return `This task's branch has newer commits that were not pushed. Merge returns when the crewmate pushes them and shows this card again.`;
   }
+  function mergeReadingAllLow() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `يدمج التوجيه التغيير فقط عندما تكون كل المخاطر منخفضة.`;
+      case "de":
+        return `Eine Anweisung führt eine Änderung nur zusammen, wenn jedes Risiko niedrig bewertet ist.`;
+      case "es":
+        return `Una directriz fusiona un cambio solo cuando todos los riesgos son bajos.`;
+      case "fr":
+        return `Une directive fusionne une modification seulement si chaque risque est faible.`;
+      case "ja":
+        return `指示は、すべてのリスクが低のときだけ変更をマージします。`;
+      case "ko":
+        return `지침은 모든 위험이 낮음일 때만 변경을 병합합니다.`;
+      case "pl":
+        return `Wytyczna scala zmianę tylko wtedy, gdy każde ryzyko jest niskie.`;
+      case "pt-BR":
+        return `Uma diretriz mescla uma mudança só quando todos os riscos são baixos.`;
+      case "ru":
+        return `Указание сливает изменение, только когда каждый риск низкий.`;
+      case "vi":
+        return `Chỉ dẫn chỉ hợp nhất thay đổi khi mọi rủi ro đều thấp.`;
+      case "zh-Hans":
+        return `指示仅在每项风险都为低时合并更改。`;
+      case "zh-Hant":
+        return `指示僅在每項風險都為低時合併變更。`;
+      case "en-XA":
+        return `[Å ðîŕéçţîöñ ɱéŕĝéš á çĥáñĝé öñļý ŵĥéñ éṽéŕý ŕîšķ îš ŕáţéð ļöŵ. ~~~~~~~~~~~~~~~~~~~~~]`;
+      case "ar-XB":
+        return `‮A direction merges a change only when every risk is rated low.‬`;
+    }
+    return `A direction merges a change only when every risk is rated low.`;
+  }
+  function mergeReadingAskAnyHigh() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `يترك التوجيه لك قرار أي تغيير فيه خطر عالٍ.`;
+      case "de":
+        return `Eine Anweisung überlässt dir eine Änderung mit einem hoch bewerteten Risiko.`;
+      case "es":
+        return `Una directriz te reserva un cambio con algún riesgo alto.`;
+      case "fr":
+        return `Une directive vous réserve une modification dont un risque est élevé.`;
+      case "ja":
+        return `指示により、高のリスクがある変更はあなたが判断します。`;
+      case "ko":
+        return `지침에 따라 위험이 하나라도 높음인 변경은 직접 결정합니다.`;
+      case "pl":
+        return `Wytyczna zostawia tobie zmianę z jakimkolwiek wysokim ryzykiem.`;
+      case "pt-BR":
+        return `Uma diretriz deixa a seu critério uma mudança com algum risco alto.`;
+      case "ru":
+        return `По указанию решение об изменении с высоким риском принимаете вы.`;
+      case "vi":
+        return `Theo chỉ dẫn, bạn quyết định thay đổi có rủi ro cao.`;
+      case "zh-Hans":
+        return `根据指示，任何风险为高的更改由你决定。`;
+      case "zh-Hant":
+        return `根據指示，任何風險為高的變更由你決定。`;
+      case "en-XA":
+        return `[Å ðîŕéçţîöñ ļéáṽéš á çĥáñĝé ŵîţĥ áñý ŕîšķ ŕáţéð ĥîĝĥ ţö ýöû. ~~~~~~~~~~~~~~~~~~~~]`;
+      case "ar-XB":
+        return `‮A direction leaves a change with any risk rated high to you.‬`;
+    }
+    return `A direction leaves a change with any risk rated high to you.`;
+  }
+  function mergeReadingAskHigh(input2) {
+    const dimension = input2.dimension;
+    switch (currentLanguage()) {
+      case "ar":
+        return `يترك التوجيه لك قرار التغيير المقيَّم عاليًا في ${dimension}.`;
+      case "de":
+        return `Eine Anweisung überlässt dir eine Änderung, die bei ${dimension} hoch bewertet ist.`;
+      case "es":
+        return `Una directriz te reserva un cambio valorado alto en ${dimension}.`;
+      case "fr":
+        return `Une directive vous réserve une modification évaluée élevée en ${dimension}.`;
+      case "ja":
+        return `指示により、${dimension} が高の変更はあなたが判断します。`;
+      case "ko":
+        return `지침에 따라 ${dimension}이(가) 높음인 변경은 직접 결정합니다.`;
+      case "pl":
+        return `Wytyczna zostawia tobie zmianę ocenioną wysoko w kategorii ${dimension}.`;
+      case "pt-BR":
+        return `Uma diretriz deixa a seu critério uma mudança avaliada como alta em ${dimension}.`;
+      case "ru":
+        return `По указанию решение об изменении с высокой оценкой по критерию «${dimension}» принимаете вы.`;
+      case "vi":
+        return `Theo chỉ dẫn, bạn quyết định thay đổi được đánh giá cao ở ${dimension}.`;
+      case "zh-Hans":
+        return `根据指示，${dimension} 为高的更改由你决定。`;
+      case "zh-Hant":
+        return `根據指示，${dimension} 為高的變更由你決定。`;
+      case "en-XA":
+        return `[Å ðîŕéçţîöñ ļéáṽéš á çĥáñĝé ŕáţéð ĥîĝĥ öñ ${dimension} ţö ýöû. ~~~~~~~~~~~~~~~~~]`;
+      case "ar-XB":
+        return `‮A direction leaves a change rated high on ‬${dimension}‮ to you.‬`;
+    }
+    return `A direction leaves a change rated high on ${dimension} to you.`;
+  }
+  function mergeReadingAskNotAllLow() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `يترك التوجيه لك قرار التغيير ما لم تكن كل المخاطر منخفضة.`;
+      case "de":
+        return `Eine Anweisung überlässt dir eine Änderung, außer jedes Risiko ist niedrig bewertet.`;
+      case "es":
+        return `Una directriz te reserva un cambio salvo que todos los riesgos sean bajos.`;
+      case "fr":
+        return `Une directive vous réserve une modification sauf si chaque risque est faible.`;
+      case "ja":
+        return `指示により、すべてのリスクが低でない変更はあなたが判断します。`;
+      case "ko":
+        return `지침에 따라 모든 위험이 낮음이 아닌 변경은 직접 결정합니다.`;
+      case "pl":
+        return `Wytyczna zostawia tobie zmianę, chyba że każde ryzyko jest niskie.`;
+      case "pt-BR":
+        return `Uma diretriz deixa uma mudança a seu critério, a menos que todos os riscos sejam baixos.`;
+      case "ru":
+        return `По указанию решение об изменении принимаете вы, если не каждый риск низкий.`;
+      case "vi":
+        return `Theo chỉ dẫn, bạn quyết định thay đổi trừ khi mọi rủi ro đều thấp.`;
+      case "zh-Hans":
+        return `根据指示，除非每项风险都为低，更改由你决定。`;
+      case "zh-Hant":
+        return `根據指示，除非每項風險都為低，變更由你決定。`;
+      case "en-XA":
+        return `[Å ðîŕéçţîöñ ļéáṽéš á çĥáñĝé ţö ýöû ûñļéšš éṽéŕý ŕîšķ îš ŕáţéð ļöŵ. ~~~~~~~~~~~~~~~~~~~~~~]`;
+      case "ar-XB":
+        return `‮A direction leaves a change to you unless every risk is rated low.‬`;
+    }
+    return `A direction leaves a change to you unless every risk is rated low.`;
+  }
+  function mergeReadingNoHigh() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `يدمج التوجيه التغيير فقط عندما لا يكون أي خطر عاليًا.`;
+      case "de":
+        return `Eine Anweisung führt eine Änderung nur zusammen, wenn kein Risiko hoch bewertet ist.`;
+      case "es":
+        return `Una directriz fusiona un cambio solo cuando ningún riesgo es alto.`;
+      case "fr":
+        return `Une directive fusionne une modification seulement si aucun risque n'est élevé.`;
+      case "ja":
+        return `指示は、高のリスクがないときだけ変更をマージします。`;
+      case "ko":
+        return `지침은 높음인 위험이 없을 때만 변경을 병합합니다.`;
+      case "pl":
+        return `Wytyczna scala zmianę tylko wtedy, gdy żadne ryzyko nie jest wysokie.`;
+      case "pt-BR":
+        return `Uma diretriz mescla uma mudança só quando nenhum risco é alto.`;
+      case "ru":
+        return `Указание сливает изменение, только когда ни один риск не высокий.`;
+      case "vi":
+        return `Chỉ dẫn chỉ hợp nhất thay đổi khi không rủi ro nào cao.`;
+      case "zh-Hans":
+        return `指示仅在没有风险为高时合并更改。`;
+      case "zh-Hant":
+        return `指示僅在沒有風險為高時合併變更。`;
+      case "en-XA":
+        return `[Å ðîŕéçţîöñ ɱéŕĝéš á çĥáñĝé öñļý ŵĥéñ ñö ŕîšķ îš ŕáţéð ĥîĝĥ. ~~~~~~~~~~~~~~~~~~~~]`;
+      case "ar-XB":
+        return `‮A direction merges a change only when no risk is rated high.‬`;
+    }
+    return `A direction merges a change only when no risk is rated high.`;
+  }
+  function mergeReadingNone() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `لا يذكر التوجيه أي تقييم للمخاطر.`;
+      case "de":
+        return `Eine Anweisung nennt keine Risikobewertung.`;
+      case "es":
+        return `Una directriz no nombra ninguna valoración de riesgo.`;
+      case "fr":
+        return `Une directive ne nomme aucune évaluation de risque.`;
+      case "ja":
+        return `指示はリスク評価を挙げていません。`;
+      case "ko":
+        return `지침에 위험 평가가 없습니다.`;
+      case "pl":
+        return `Wytyczna nie wymienia żadnej oceny ryzyka.`;
+      case "pt-BR":
+        return `Uma diretriz não cita nenhuma avaliação de risco.`;
+      case "ru":
+        return `Указание не называет оценку риска.`;
+      case "vi":
+        return `Chỉ dẫn không nêu mức rủi ro nào.`;
+      case "zh-Hans":
+        return `指示没有提到风险评级。`;
+      case "zh-Hant":
+        return `指示沒有提到風險評級。`;
+      case "en-XA":
+        return `[Å ðîŕéçţîöñ ñáɱéš ñö ŕîšķ ŕáţîñĝ. ~~~~~~~~~~~]`;
+      case "ar-XB":
+        return `‮A direction names no risk rating.‬`;
+    }
+    return `A direction names no risk rating.`;
+  }
   function mergeRecheckAsk(input2) {
     const changes2 = input2.changes;
     const id2 = input2.id;
@@ -244968,6 +245167,12 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     mergeHeldOther,
     mergeHeldPushed,
     mergeHeldUnpushed,
+    mergeReadingAllLow,
+    mergeReadingAskAnyHigh,
+    mergeReadingAskHigh,
+    mergeReadingAskNotAllLow,
+    mergeReadingNoHigh,
+    mergeReadingNone,
     mergeRecheckAsk,
     mergeRecheckDirectionAdded,
     mergeRecheckDirectionChanged,
@@ -251520,6 +251725,12 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     "mergeHeldOther": [],
     "mergeHeldPushed": [],
     "mergeHeldUnpushed": [],
+    "mergeReadingAllLow": [],
+    "mergeReadingAskAnyHigh": [],
+    "mergeReadingAskHigh": ["dimension"],
+    "mergeReadingAskNotAllLow": [],
+    "mergeReadingNoHigh": [],
+    "mergeReadingNone": [],
     "mergeRecheckAsk": ["changes", "id"],
     "mergeRecheckDirectionAdded": ["id"],
     "mergeRecheckDirectionChanged": ["id"],
