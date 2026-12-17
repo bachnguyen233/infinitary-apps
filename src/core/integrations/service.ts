@@ -73,6 +73,7 @@ import { eventShown, eventView } from "./eventViews";
 import { DENIED_TOOL_WORDS, heldFacts } from "./heldWords";
 import { type AskedCall, confirmAgain, keepAsk, keepConfirm, withRan } from "./keptAsks";
 import { mcpRefusal, mcpToolDenied } from "./mcpLimits";
+import { assertNameFree, CONNECTION_REF, unknownName } from "./nameRefusals";
 import { keptOutsideKinds, legacyOutsideCalls } from "./outsideDataInventory";
 import { FIRSTMATE_READER } from "./outsideReads";
 import { chooseAsks, placeAsks, placeAsksWords, reasonRefusal } from "./placeAsks";
@@ -120,9 +121,6 @@ function yesRow(row: Row): YesRow {
 
 /** A placed call (`IntegrationsService.insideJob`) with its connection and action as checked again. */
 type Placed = PlacedCall & { row: Row; view: IntegrationView; spec: IntegrationActionSpec };
-
-/** A connection's reference as `reconcileRows` gives it. */
-const CONNECTION_REF = /^c-[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/;
 
 /** A fence's random value: 64 bits, which nobody who wrote the fenced words could guess. */
 const FENCE_VALUE_BYTES = 8;
@@ -1253,7 +1251,7 @@ Do not repeat this call; read ${name} to check what happened first.`
       );
     // The name and the id are held before the place is asked, so an addition
     // or a sign-in that overlaps this one cannot take either (INF-948).
-    this.assertNameFree(input.name);
+    assertNameFree(this.names, input.name);
     const by = Symbol(kind);
     this.names.claim(input.name, kind, by);
     // Only Settings' own form signs in, in the person's browser; the first
@@ -1598,7 +1596,7 @@ Do not repeat this call; read ${name} to check what happened first.`
     if (patch.name !== undefined) {
       // A reset is a rename to the default name, checked the same way (INF-938).
       const name = patch.name ?? this.names.defaultName(row);
-      this.assertNameFree(name, id);
+      assertNameFree(this.names, name, id);
       if (name === this.names.defaultName(row)) delete next.name;
       else next.name = name;
       delete next.renamed;
@@ -1747,31 +1745,6 @@ Do not repeat this call; read ${name} to check what happened first.`
     };
   }
 
-  /** Two holders never share a name: a name is how the crew and the first mate reach one. */
-  private assertNameFree(name: string, except?: string): void {
-    if (CONNECTION_REF.test(name.trim()))
-      throw new IntegrationRefusal(
-        `${name.trim()} reads as a connection's reference, which the app gives. Choose another name.`,
-      );
-    const holder = this.names.holder(name, { id: except });
-    if (!holder) return;
-    if ("row" in holder)
-      throw new IntegrationRefusal(
-        `An integration is already named ${this.viewOf(holder.row).name}. Choose another name.`,
-      );
-    if ("claim" in holder)
-      throw new IntegrationRefusal(
-        `An integration named ${name.trim()} is being added. Choose another name.`,
-      );
-    if ("app" in holder)
-      throw new IntegrationRefusal(
-        `${name.trim()} names the app's own ${holder.app} events. Choose another name.`,
-      );
-    throw new IntegrationRefusal(
-      `${name.trim()} belongs to your ${holder.reserved} connection${holder.signedOut ? ", even while signed out" : ""}. Choose another name.`,
-    );
-  }
-
   /**
    * The row a caller means (docs/integrations.md, "Names"). A connection's
    * reference reaches only that connection, and one removed or replaced is
@@ -1793,7 +1766,7 @@ Do not repeat this call; read ${name} to check what happened first.`
       (row) => row.connection.id === key || this.names.nameKey(this.names.rowName(row)) === key,
     );
     const [only, ...more] = matches;
-    if (!only) return this.unknown(name, rows);
+    if (!only) return unknownName(this.names, name, rows);
     if (more.length === 0) return only;
     return {
       text: `"${wanted}" could mean ${matches.map((row) => `${this.viewOf(row).name} (connection ${row.ref})`).join(" or ")}. Use one's connection.`,
@@ -1808,18 +1781,7 @@ Do not repeat this call; read ${name} to check what happened first.`
 
   private byId(id: string, rows: Row[] = this.rows()): Row {
     const row = rows.find((entry) => entry.connection.id === id);
-    if (!row) throw new IntegrationRefusal(this.unknown(id).text);
+    if (!row) throw new IntegrationRefusal(unknownName(this.names, id, this.rows()).text);
     return row;
-  }
-
-  private unknown(name: string, rows: Row[] = this.rows()): IntegrationAnswer {
-    const names = rows.map((row) => this.names.rowName(row));
-    return {
-      text:
-        names.length > 0
-          ? `No integration named "${name}". Connected: ${names.join(", ")}.`
-          : `No integration named "${name}": nothing is connected. The captain connects one in Settings → Integrations.`,
-      refused: "invalid",
-    };
   }
 }
