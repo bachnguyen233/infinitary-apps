@@ -433,6 +433,7 @@
         "!src/core/forge/signIns.test.ts",
         "!src/core/forge/signInResume.test.ts",
         "!src/core/hostEnv.gitSignIn.test.ts",
+        "!src/core/forge/gitEndpoint/gitEndpoint.integration.test.ts",
         "!src/core/hostEnv.test.ts",
         "!src/core/jobs/jobManager.test.ts",
         "!src/core/jobs/jobStop.integration.test.ts",
