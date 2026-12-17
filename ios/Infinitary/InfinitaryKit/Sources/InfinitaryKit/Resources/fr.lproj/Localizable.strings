@@ -4793,6 +4793,8 @@
 "settingsCrewActionsRunsAs" = "Votre équipage travaille en « %1$@ », le mode le plus proche que votre organisation autorise.";
 "settingsDecisionUseActionReviewName" = "Vérifier les actions de l’équipage";
 "settingsDecisionUseActionReviewReads" = "En Revue automatique, chaque commande, requête web ou modification hors de la copie de travail qu’un équipier s’apprête à faire est vérifiée avant de s’exécuter, et une action risquée est arrêtée. Elle lit l’action, l’objectif de la tâche, vos mots, le travail récent de l’équipier et les règles de revue de votre organisation.";
+"settingsDecisionUseAwakeName" = "Garder un ordinateur éveillé pendant qu’il travaille";
+"settingsDecisionUseAwakeReads" = "Pendant que votre équipage travaille sur un ordinateur, celui-ci reste éveillé tant qu’il est branché, sauf si vos consignes permanentes disent autre chose. Pour cela, il lit vos consignes permanentes, l’heure locale et si cet ordinateur est branché ou sur batterie.";
 "settingsDecisionUseCardReaderChoice" = "L’équipier voit quelles lectures n’ont pas réussi et décide s’il réécrit la carte ; une carte n’est jamais retenue. Désactivez-le à tout moment.";
 "settingsDecisionUseCardReaderCost" = "Deux courtes questions par carte. Si vos propres modèles répondent, cela prend chaque fois quelques secondes et un peu de l’allocation de votre forfait.";
 "settingsDecisionUseCardReaderName" = "Vérification de lecture des cartes";
@@ -4828,6 +4830,13 @@
 "settingsDecisionsAnswerActionHardDeny" = "arrêtée : une règle de refus strict";
 "settingsDecisionsAnswerActionSignIn" = "arrêtée : une étape de connexion";
 "settingsDecisionsAnswerActionSoftDeny" = "arrêtée : une règle de refus souple";
+"settingsDecisionsAnswerAwakeAnyTime" = "à toute heure";
+"settingsDecisionsAnswerAwakeKeep" = "le garder éveillé";
+"settingsDecisionsAnswerAwakeNamed" = "une consigne décide";
+"settingsDecisionsAnswerAwakeNone" = "aucune consigne";
+"settingsDecisionsAnswerAwakeSleep" = "le laisser se mettre en veille";
+"settingsDecisionsAnswerAwakeTimed" = "dépend de l’heure";
+"settingsDecisionsAnswerAwakeUsual" = "comme d’habitude";
 "settingsDecisionsAnswerComputerKeep" = "y rester s’il est occupé";
 "settingsDecisionsAnswerComputerNamed" = "un ordinateur précis";
 "settingsDecisionsAnswerComputerOther" = "un autre ordinateur s’il est occupé";
@@ -4969,6 +4978,11 @@
 "settingsDevicesAddressSay" = "Celle que vous utilisez avec SSH. %1$@";
 "settingsDevicesAddressTitle" = "Adresse";
 "settingsDevicesAnotherUserHere" = "un autre utilisateur de cet ordinateur";
+"settingsDevicesAwakeBattery" = "Se met en veille comme d’habitude : sur batterie";
+"settingsDevicesAwakeCannot" = "Infinitary ne peut pas le garder éveillé";
+"settingsDevicesAwakeKeeps" = "Reste éveillé pendant qu’il travaille";
+"settingsDevicesAwakeKeepsDirection" = "Reste éveillé pendant qu’il travaille : « %1$@ »";
+"settingsDevicesAwakeSleepsDirection" = "Se met en veille comme d’habitude : « %1$@ »";
 "settingsDevicesBringingWork" = "Rapatriement de son travail non fusionné sur cet ordinateur…";
 "settingsDevicesBringingWorkOf" = "Rapatriement du travail non fusionné de %1$@ sur cet ordinateur…";
 "settingsDevicesCancel" = "Annuler";

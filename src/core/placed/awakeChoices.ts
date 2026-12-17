@@ -129,6 +129,7 @@ export class AwakeChoices {
       return;
     }
     const reading = await this.options.tell(computerId, rule).catch((error: unknown) => {
+      // i18n-exempt: a log line
       this.options.log?.(`could not tell ${computerId} whether to stay awake: ${String(error)}`);
       return undefined;
     });

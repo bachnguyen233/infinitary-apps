@@ -4793,6 +4793,8 @@
 "settingsCrewActionsRunsAs" = "Twoja załoga działa w trybie %1$@, najbliższym, na jaki pozwala twoja organizacja.";
 "settingsDecisionUseActionReviewName" = "Recenzja działań załogi";
 "settingsDecisionUseActionReviewReads" = "W trybie „Automatyczna recenzja” każde polecenie, żądanie sieciowe lub edycja poza kopią roboczą, które członek załogi zamierza wykonać, są sprawdzane przed wykonaniem, a ryzykowne działanie jest zatrzymywane. Odczytuje działanie, cel zadania, twoje słowa, ostatnią pracę członka załogi i reguły recenzji twojej organizacji.";
+"settingsDecisionUseAwakeName" = "Nie usypiaj komputera, gdy pracuje";
+"settingsDecisionUseAwakeReads" = "Gdy twoja załoga pracuje na komputerze, nie usypia on, jeśli jest podłączony do zasilania, chyba że twoje stałe wytyczne mówią inaczej. Odczytuje twoje stałe wytyczne, czas lokalny i to, czy komputer jest podłączony do zasilania, czy działa na baterii.";
 "settingsDecisionUseCardReaderChoice" = "Członek załogi widzi, które sprawdzenia nie wypadły pomyślnie, i decyduje, czy napisać kartę od nowa; karta nigdy nie jest wstrzymywana. Możesz to wyłączyć w każdej chwili.";
 "settingsDecisionUseCardReaderCost" = "Dwa krótkie pytania na kartę. Gdy odpowiadają twoje własne modele, zajmuje to za każdym razem kilka sekund i zużywa odrobinę limitu twojego planu.";
 "settingsDecisionUseCardReaderName" = "Sprawdzanie czytelności kart";
@@ -4828,6 +4830,13 @@
 "settingsDecisionsAnswerActionHardDeny" = "zablokowane: twarda reguła odmowy";
 "settingsDecisionsAnswerActionSignIn" = "zablokowane: krok logowania";
 "settingsDecisionsAnswerActionSoftDeny" = "zablokowane: miękka reguła odmowy";
+"settingsDecisionsAnswerAwakeAnyTime" = "o każdej porze";
+"settingsDecisionsAnswerAwakeKeep" = "nie usypiaj";
+"settingsDecisionsAnswerAwakeNamed" = "decyduje wytyczna";
+"settingsDecisionsAnswerAwakeNone" = "brak wytycznej";
+"settingsDecisionsAnswerAwakeSleep" = "pozwól uśpić";
+"settingsDecisionsAnswerAwakeTimed" = "zależy od pory";
+"settingsDecisionsAnswerAwakeUsual" = "jak zwykle";
 "settingsDecisionsAnswerComputerKeep" = "zostaw je tam, gdy jest zajęty";
 "settingsDecisionsAnswerComputerNamed" = "wskazany komputer";
 "settingsDecisionsAnswerComputerOther" = "inny komputer, gdy jest zajęty";
@@ -4969,6 +4978,11 @@
 "settingsDevicesAddressSay" = "Ten, którego używasz z SSH. %1$@";
 "settingsDevicesAddressTitle" = "Adres";
 "settingsDevicesAnotherUserHere" = "inny użytkownik na tym komputerze";
+"settingsDevicesAwakeBattery" = "Usypia jak zwykle: na baterii";
+"settingsDevicesAwakeCannot" = "Infinitary nie może zapobiec uśpieniu";
+"settingsDevicesAwakeKeeps" = "Nie usypia, gdy pracuje";
+"settingsDevicesAwakeKeepsDirection" = "Nie usypia, gdy pracuje: „%1$@”";
+"settingsDevicesAwakeSleepsDirection" = "Usypia jak zwykle: „%1$@”";
 "settingsDevicesBringingWork" = "Przenoszenie jego niescalonej pracy na ten komputer…";
 "settingsDevicesBringingWorkOf" = "Przenoszenie na ten komputer niescalonej pracy z: %1$@…";
 "settingsDevicesCancel" = "Anuluj";

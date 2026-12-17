@@ -139016,6 +139016,72 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     }
     return `Under Automatic review, each command, web request or outside edit a crewmate is about to make is checked before it runs, and a risky one is stopped. It reads the action, the task's goal, your words, the crewmate's recent work and your organization's review rules.`;
   }
+  function settingsDecisionUseAwakeName() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `إبقاء الحاسوب مستيقظًا أثناء عمله`;
+      case "de":
+        return `Einen Computer wach halten, während er arbeitet`;
+      case "es":
+        return `Mantener una computadora despierta mientras trabaja`;
+      case "fr":
+        return `Garder un ordinateur éveillé pendant qu’il travaille`;
+      case "ja":
+        return `作業中はコンピューターをスリープさせない`;
+      case "ko":
+        return `작업 중에는 컴퓨터를 깨어 있게 하기`;
+      case "pl":
+        return `Nie usypiaj komputera, gdy pracuje`;
+      case "pt-BR":
+        return `Manter um computador acordado enquanto trabalha`;
+      case "ru":
+        return `Не давать компьютеру уснуть, пока он работает`;
+      case "vi":
+        return `Giữ máy tính thức khi đang làm việc`;
+      case "zh-Hans":
+        return `工作时让电脑保持唤醒`;
+      case "zh-Hant":
+        return `工作時讓電腦保持喚醒`;
+      case "en-XA":
+        return `[Ķééþ á çöɱþûţéŕ áŵáķé ŵĥîļé îţ ŵöŕķš ~~~~~~~~~~~~]`;
+      case "ar-XB":
+        return `‮Keep a computer awake while it works‬`;
+    }
+    return `Keep a computer awake while it works`;
+  }
+  function settingsDecisionUseAwakeReads() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `أثناء عمل طاقمك على حاسوب، يبقى مستيقظًا ما دام موصولًا بالكهرباء، ما لم تقل توجيهاتك الدائمة غير ذلك. ويقرأ لذلك توجيهاتك الدائمة والوقت المحلي وما إذا كان ذلك الحاسوب موصولًا بالكهرباء أو يعمل على البطارية.`;
+      case "de":
+        return `Während deine Crew auf einem Computer arbeitet, bleibt er am Netzteil wach, sofern deine dauerhaften Vorgaben nichts anderes sagen. Gelesen werden deine dauerhaften Vorgaben, die Ortszeit und ob der Computer am Netzteil oder im Akkubetrieb läuft.`;
+      case "es":
+        return `Mientras tu tripulación trabaja en una computadora, esta se mantiene despierta si está enchufada, salvo que tus directrices permanentes digan otra cosa. Para ello, lee tus directrices permanentes, la hora local y si esa computadora está enchufada o usa la batería.`;
+      case "fr":
+        return `Pendant que votre équipage travaille sur un ordinateur, celui-ci reste éveillé tant qu’il est branché, sauf si vos consignes permanentes disent autre chose. Pour cela, il lit vos consignes permanentes, l’heure locale et si cet ordinateur est branché ou sur batterie.`;
+      case "ja":
+        return `乗組員がコンピューターで作業している間、電源につながっていればスリープさせません。方針で別の指示があればそれに従います。あなたの方針、現地の時刻、そのコンピューターが電源につながっているかバッテリーで動いているかを読み取ります。`;
+      case "ko":
+        return `선원들이 컴퓨터에서 작업하는 동안 전원에 연결되어 있으면 깨어 있게 해요. 지침이 다르게 말하면 그에 따라요. 지침, 현지 시간, 그 컴퓨터가 전원에 연결되어 있는지 배터리로 동작하는지를 읽어요.`;
+      case "pl":
+        return `Gdy twoja załoga pracuje na komputerze, nie usypia on, jeśli jest podłączony do zasilania, chyba że twoje stałe wytyczne mówią inaczej. Odczytuje twoje stałe wytyczne, czas lokalny i to, czy komputer jest podłączony do zasilania, czy działa na baterii.`;
+      case "pt-BR":
+        return `Enquanto sua tripulação trabalha em um computador, ele fica acordado se estiver na tomada, a menos que suas diretrizes permanentes digam outra coisa. Para isso, lê suas diretrizes permanentes, o horário local e se esse computador está na tomada ou na bateria.`;
+      case "ru":
+        return `Пока экипаж работает на компьютере, тот не засыпает, если подключён к сети, если только ваши постоянные указания не говорят иначе. Читает ваши постоянные указания, местное время и то, подключён ли компьютер к сети или работает от батареи.`;
+      case "vi":
+        return `Khi thủy thủ đoàn làm việc trên một máy tính, máy sẽ được giữ thức nếu đang cắm sạc, trừ khi các chỉ dẫn của bạn nói khác. Nó đọc các chỉ dẫn của bạn, giờ địa phương và việc máy tính đó đang cắm sạc hay chạy pin.`;
+      case "zh-Hans":
+        return `船员们在某台电脑上工作时，只要接通电源，它就会保持唤醒，除非你的长期指引另有说明。它会读取你的长期指引、当地时间，以及那台电脑是接通电源还是使用电池。`;
+      case "zh-Hant":
+        return `船員在某台電腦上工作時，只要接上電源，它就會保持喚醒，除非你的長期指引另有說明。它會讀取你的長期指引、當地時間，以及那台電腦是接上電源還是使用電池。`;
+      case "en-XA":
+        return `[Ŵĥîļé ýöûŕ çŕéŵ ŵöŕķš öñ á çöɱþûţéŕ, îţ šţáýš áŵáķé ŵĥîļé þļûĝĝéð îñ, ûñļéšš ýöûŕ šţáñðîñĝ ðîŕéçţîöñš šáý öţĥéŕŵîšé. Îţ ŕéáðš ýöûŕ šţáñðîñĝ ðîŕéçţîöñš, ţĥé ļöçáļ ţîɱé, áñð ŵĥéţĥéŕ ţĥáţ çöɱþûţéŕ îš þļûĝĝéð îñ öŕ öñ ƀáţţéŕý. ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~]`;
+      case "ar-XB":
+        return `‮While your crew works on a computer, it stays awake while plugged in, unless your standing directions say otherwise. It reads your standing directions, the local time, and whether that computer is plugged in or on battery.‬`;
+    }
+    return `While your crew works on a computer, it stays awake while plugged in, unless your standing directions say otherwise. It reads your standing directions, the local time, and whether that computer is plugged in or on battery.`;
+  }
   function settingsDecisionUseCardReaderChoice() {
     switch (currentLanguage()) {
       case "ar":
@@ -140170,6 +140236,237 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
         return `‮blocked: a soft deny rule‬`;
     }
     return `blocked: a soft deny rule`;
+  }
+  function settingsDecisionsAnswerAwakeAnyTime() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `في أي وقت`;
+      case "de":
+        return `zu jeder Zeit`;
+      case "es":
+        return `a cualquier hora`;
+      case "fr":
+        return `à toute heure`;
+      case "ja":
+        return `いつでも`;
+      case "ko":
+        return `언제나`;
+      case "pl":
+        return `o każdej porze`;
+      case "pt-BR":
+        return `a qualquer hora`;
+      case "ru":
+        return `в любое время`;
+      case "vi":
+        return `bất cứ lúc nào`;
+      case "zh-Hans":
+        return `任何时间`;
+      case "zh-Hant":
+        return `任何時間`;
+      case "en-XA":
+        return `[áţ áñý ţîɱé ~~~~]`;
+      case "ar-XB":
+        return `‮at any time‬`;
+    }
+    return `at any time`;
+  }
+  function settingsDecisionsAnswerAwakeKeep() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `إبقاؤه مستيقظًا`;
+      case "de":
+        return `wach halten`;
+      case "es":
+        return `mantenerla despierta`;
+      case "fr":
+        return `le garder éveillé`;
+      case "ja":
+        return `スリープさせない`;
+      case "ko":
+        return `깨어 있게 하기`;
+      case "pl":
+        return `nie usypiaj`;
+      case "pt-BR":
+        return `mantê-lo acordado`;
+      case "ru":
+        return `не давать уснуть`;
+      case "vi":
+        return `giữ máy thức`;
+      case "zh-Hans":
+        return `保持唤醒`;
+      case "zh-Hant":
+        return `保持喚醒`;
+      case "en-XA":
+        return `[ķééþ îţ áŵáķé ~~~~~]`;
+      case "ar-XB":
+        return `‮keep it awake‬`;
+    }
+    return `keep it awake`;
+  }
+  function settingsDecisionsAnswerAwakeNamed() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `يقرره توجيه`;
+      case "de":
+        return `eine Vorgabe entscheidet`;
+      case "es":
+        return `lo decide una directriz`;
+      case "fr":
+        return `une consigne décide`;
+      case "ja":
+        return `方針が決める`;
+      case "ko":
+        return `지침이 정함`;
+      case "pl":
+        return `decyduje wytyczna`;
+      case "pt-BR":
+        return `uma diretriz decide`;
+      case "ru":
+        return `решает указание`;
+      case "vi":
+        return `một chỉ dẫn quyết định`;
+      case "zh-Hans":
+        return `由一条指引决定`;
+      case "zh-Hant":
+        return `由一條指引決定`;
+      case "en-XA":
+        return `[á ðîŕéçţîöñ ðéçîðéš ~~~~~~~]`;
+      case "ar-XB":
+        return `‮a direction decides‬`;
+    }
+    return `a direction decides`;
+  }
+  function settingsDecisionsAnswerAwakeNone() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `لا توجيه`;
+      case "de":
+        return `keine Vorgabe`;
+      case "es":
+        return `ninguna directriz`;
+      case "fr":
+        return `aucune consigne`;
+      case "ja":
+        return `方針なし`;
+      case "ko":
+        return `지침 없음`;
+      case "pl":
+        return `brak wytycznej`;
+      case "pt-BR":
+        return `nenhuma diretriz`;
+      case "ru":
+        return `указания нет`;
+      case "vi":
+        return `không có chỉ dẫn`;
+      case "zh-Hans":
+        return `没有指引`;
+      case "zh-Hant":
+        return `沒有指引`;
+      case "en-XA":
+        return `[ñö ðîŕéçţîöñ ~~~~]`;
+      case "ar-XB":
+        return `‮no direction‬`;
+    }
+    return `no direction`;
+  }
+  function settingsDecisionsAnswerAwakeSleep() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `تركه ينام`;
+      case "de":
+        return `schlafen lassen`;
+      case "es":
+        return `dejarla dormir`;
+      case "fr":
+        return `le laisser se mettre en veille`;
+      case "ja":
+        return `スリープを許す`;
+      case "ko":
+        return `잠자기 허용`;
+      case "pl":
+        return `pozwól uśpić`;
+      case "pt-BR":
+        return `deixá-lo dormir`;
+      case "ru":
+        return `дать уснуть`;
+      case "vi":
+        return `để máy ngủ`;
+      case "zh-Hans":
+        return `让它睡眠`;
+      case "zh-Hant":
+        return `讓它睡眠`;
+      case "en-XA":
+        return `[ļéţ îţ šļééþ ~~~~]`;
+      case "ar-XB":
+        return `‮let it sleep‬`;
+    }
+    return `let it sleep`;
+  }
+  function settingsDecisionsAnswerAwakeTimed() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `يتوقف على الوقت`;
+      case "de":
+        return `hängt von der Uhrzeit ab`;
+      case "es":
+        return `depende de la hora`;
+      case "fr":
+        return `dépend de l’heure`;
+      case "ja":
+        return `時刻による`;
+      case "ko":
+        return `시간에 따라 달라짐`;
+      case "pl":
+        return `zależy od pory`;
+      case "pt-BR":
+        return `depende do horário`;
+      case "ru":
+        return `зависит от времени`;
+      case "vi":
+        return `tùy theo giờ`;
+      case "zh-Hans":
+        return `取决于时间`;
+      case "zh-Hant":
+        return `取決於時間`;
+      case "en-XA":
+        return `[ðéþéñðš öñ ţĥé ţîɱé ~~~~~~~]`;
+      case "ar-XB":
+        return `‮depends on the time‬`;
+    }
+    return `depends on the time`;
+  }
+  function settingsDecisionsAnswerAwakeUsual() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `كالمعتاد`;
+      case "de":
+        return `wie üblich`;
+      case "es":
+        return `como siempre`;
+      case "fr":
+        return `comme d’habitude`;
+      case "ja":
+        return `いつもどおり`;
+      case "ko":
+        return `평소대로`;
+      case "pl":
+        return `jak zwykle`;
+      case "pt-BR":
+        return `como sempre`;
+      case "ru":
+        return `как обычно`;
+      case "vi":
+        return `như thường lệ`;
+      case "zh-Hans":
+        return `照常`;
+      case "zh-Hant":
+        return `照常`;
+      case "en-XA":
+        return `[áš ûšûáļ ~~~]`;
+      case "ar-XB":
+        return `‮as usual‬`;
+    }
+    return `as usual`;
   }
   function settingsDecisionsAnswerComputerKeep() {
     switch (currentLanguage()) {
@@ -145013,6 +145310,173 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
         return `‮another user on this computer‬`;
     }
     return `another user on this computer`;
+  }
+  function settingsDevicesAwakeBattery() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `ينام كالمعتاد: يعمل على البطارية`;
+      case "de":
+        return `Schläft wie üblich: im Akkubetrieb`;
+      case "es":
+        return `Duerme como siempre: con batería`;
+      case "fr":
+        return `Se met en veille comme d’habitude : sur batterie`;
+      case "ja":
+        return `通常どおりスリープ：バッテリー駆動`;
+      case "ko":
+        return `평소대로 잠자기: 배터리 사용 중`;
+      case "pl":
+        return `Usypia jak zwykle: na baterii`;
+      case "pt-BR":
+        return `Dorme como sempre: na bateria`;
+      case "ru":
+        return `Засыпает как обычно: от батареи`;
+      case "vi":
+        return `Ngủ như thường lệ: đang chạy pin`;
+      case "zh-Hans":
+        return `照常睡眠：使用电池`;
+      case "zh-Hant":
+        return `照常睡眠：使用電池`;
+      case "en-XA":
+        return `[Šļééþš áš ûšûáļ: öñ ƀáţţéŕý ~~~~~~~~~]`;
+      case "ar-XB":
+        return `‮Sleeps as usual: on battery‬`;
+    }
+    return `Sleeps as usual: on battery`;
+  }
+  function settingsDevicesAwakeCannot() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `لا يستطيع Infinitary إبقاءه مستيقظًا`;
+      case "de":
+        return `Infinitary kann ihn nicht wach halten`;
+      case "es":
+        return `Infinitary no puede mantenerla despierta`;
+      case "fr":
+        return `Infinitary ne peut pas le garder éveillé`;
+      case "ja":
+        return `Infinitary はスリープを止められません`;
+      case "ko":
+        return `Infinitary가 깨어 있게 할 수 없어요`;
+      case "pl":
+        return `Infinitary nie może zapobiec uśpieniu`;
+      case "pt-BR":
+        return `O Infinitary não consegue mantê-lo acordado`;
+      case "ru":
+        return `Infinitary не может не дать ему уснуть`;
+      case "vi":
+        return `Infinitary không thể giữ máy thức`;
+      case "zh-Hans":
+        return `Infinitary 无法让它保持唤醒`;
+      case "zh-Hant":
+        return `Infinitary 無法讓它保持喚醒`;
+      case "en-XA":
+        return `[Îñƒîñîţáŕý çáññöţ ķééþ îţ áŵáķé ~~~~~~~~~~~]`;
+      case "ar-XB":
+        return `‮Infinitary cannot keep it awake‬`;
+    }
+    return `Infinitary cannot keep it awake`;
+  }
+  function settingsDevicesAwakeKeeps() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `يبقى مستيقظًا أثناء عمله`;
+      case "de":
+        return `Bleibt wach, während er arbeitet`;
+      case "es":
+        return `Se mantiene despierta mientras trabaja`;
+      case "fr":
+        return `Reste éveillé pendant qu’il travaille`;
+      case "ja":
+        return `作業中はスリープしません`;
+      case "ko":
+        return `작업 중에는 깨어 있어요`;
+      case "pl":
+        return `Nie usypia, gdy pracuje`;
+      case "pt-BR":
+        return `Fica acordado enquanto trabalha`;
+      case "ru":
+        return `Не засыпает, пока работает`;
+      case "vi":
+        return `Luôn thức khi đang làm việc`;
+      case "zh-Hans":
+        return `工作时保持唤醒`;
+      case "zh-Hant":
+        return `工作時保持喚醒`;
+      case "en-XA":
+        return `[Šţáýš áŵáķé ŵĥîļé îţ ŵöŕķš ~~~~~~~~~]`;
+      case "ar-XB":
+        return `‮Stays awake while it works‬`;
+    }
+    return `Stays awake while it works`;
+  }
+  function settingsDevicesAwakeKeepsDirection(input2) {
+    const direction = input2.direction;
+    switch (currentLanguage()) {
+      case "ar":
+        return `يبقى مستيقظًا أثناء عمله: «${direction}»`;
+      case "de":
+        return `Bleibt wach, während er arbeitet: „${direction}“`;
+      case "es":
+        return `Se mantiene despierta mientras trabaja: «${direction}»`;
+      case "fr":
+        return `Reste éveillé pendant qu’il travaille : « ${direction} »`;
+      case "ja":
+        return `作業中はスリープしません：「${direction}」`;
+      case "ko":
+        return `작업 중에는 깨어 있어요: “${direction}”`;
+      case "pl":
+        return `Nie usypia, gdy pracuje: „${direction}”`;
+      case "pt-BR":
+        return `Fica acordado enquanto trabalha: “${direction}”`;
+      case "ru":
+        return `Не засыпает, пока работает: «${direction}»`;
+      case "vi":
+        return `Luôn thức khi đang làm việc: “${direction}”`;
+      case "zh-Hans":
+        return `工作时保持唤醒：“${direction}”`;
+      case "zh-Hant":
+        return `工作時保持喚醒：「${direction}」`;
+      case "en-XA":
+        return `[Šţáýš áŵáķé ŵĥîļé îţ ŵöŕķš: “${direction}” ~~~~~~~~~~]`;
+      case "ar-XB":
+        return `‮Stays awake while it works: “‬${direction}‮”‬`;
+    }
+    return `Stays awake while it works: “${direction}”`;
+  }
+  function settingsDevicesAwakeSleepsDirection(input2) {
+    const direction = input2.direction;
+    switch (currentLanguage()) {
+      case "ar":
+        return `ينام كالمعتاد: «${direction}»`;
+      case "de":
+        return `Schläft wie üblich: „${direction}“`;
+      case "es":
+        return `Duerme como siempre: «${direction}»`;
+      case "fr":
+        return `Se met en veille comme d’habitude : « ${direction} »`;
+      case "ja":
+        return `通常どおりスリープ：「${direction}」`;
+      case "ko":
+        return `평소대로 잠자기: “${direction}”`;
+      case "pl":
+        return `Usypia jak zwykle: „${direction}”`;
+      case "pt-BR":
+        return `Dorme como sempre: “${direction}”`;
+      case "ru":
+        return `Засыпает как обычно: «${direction}»`;
+      case "vi":
+        return `Ngủ như thường lệ: “${direction}”`;
+      case "zh-Hans":
+        return `照常睡眠：“${direction}”`;
+      case "zh-Hant":
+        return `照常睡眠：「${direction}」`;
+      case "en-XA":
+        return `[Šļééþš áš ûšûáļ: “${direction}” ~~~~~~~]`;
+      case "ar-XB":
+        return `‮Sleeps as usual: “‬${direction}‮”‬`;
+    }
+    return `Sleeps as usual: “${direction}”`;
   }
   function settingsDevicesBringingWork() {
     switch (currentLanguage()) {
@@ -245989,6 +246453,8 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     settingsCrewActionsRunsAs,
     settingsDecisionUseActionReviewName,
     settingsDecisionUseActionReviewReads,
+    settingsDecisionUseAwakeName,
+    settingsDecisionUseAwakeReads,
     settingsDecisionUseCardReaderChoice,
     settingsDecisionUseCardReaderCost,
     settingsDecisionUseCardReaderName,
@@ -246024,6 +246490,13 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     settingsDecisionsAnswerActionHardDeny,
     settingsDecisionsAnswerActionSignIn,
     settingsDecisionsAnswerActionSoftDeny,
+    settingsDecisionsAnswerAwakeAnyTime,
+    settingsDecisionsAnswerAwakeKeep,
+    settingsDecisionsAnswerAwakeNamed,
+    settingsDecisionsAnswerAwakeNone,
+    settingsDecisionsAnswerAwakeSleep,
+    settingsDecisionsAnswerAwakeTimed,
+    settingsDecisionsAnswerAwakeUsual,
     settingsDecisionsAnswerComputerKeep,
     settingsDecisionsAnswerComputerNamed,
     settingsDecisionsAnswerComputerOther,
@@ -246166,6 +246639,11 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     settingsDevicesAddressSay,
     settingsDevicesAddressTitle,
     settingsDevicesAnotherUserHere,
+    settingsDevicesAwakeBattery,
+    settingsDevicesAwakeCannot,
+    settingsDevicesAwakeKeeps,
+    settingsDevicesAwakeKeepsDirection,
+    settingsDevicesAwakeSleepsDirection,
     settingsDevicesBringingWork,
     settingsDevicesBringingWorkOf,
     settingsDevicesCancel,
@@ -252541,6 +253019,8 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     "settingsCrewActionsRunsAs": ["mode"],
     "settingsDecisionUseActionReviewName": [],
     "settingsDecisionUseActionReviewReads": [],
+    "settingsDecisionUseAwakeName": [],
+    "settingsDecisionUseAwakeReads": [],
     "settingsDecisionUseCardReaderChoice": [],
     "settingsDecisionUseCardReaderCost": [],
     "settingsDecisionUseCardReaderName": [],
@@ -252576,6 +253056,13 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     "settingsDecisionsAnswerActionHardDeny": [],
     "settingsDecisionsAnswerActionSignIn": [],
     "settingsDecisionsAnswerActionSoftDeny": [],
+    "settingsDecisionsAnswerAwakeAnyTime": [],
+    "settingsDecisionsAnswerAwakeKeep": [],
+    "settingsDecisionsAnswerAwakeNamed": [],
+    "settingsDecisionsAnswerAwakeNone": [],
+    "settingsDecisionsAnswerAwakeSleep": [],
+    "settingsDecisionsAnswerAwakeTimed": [],
+    "settingsDecisionsAnswerAwakeUsual": [],
     "settingsDecisionsAnswerComputerKeep": [],
     "settingsDecisionsAnswerComputerNamed": [],
     "settingsDecisionsAnswerComputerOther": [],
@@ -252718,6 +253205,11 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     "settingsDevicesAddressSay": ["sshOn"],
     "settingsDevicesAddressTitle": [],
     "settingsDevicesAnotherUserHere": [],
+    "settingsDevicesAwakeBattery": [],
+    "settingsDevicesAwakeCannot": [],
+    "settingsDevicesAwakeKeeps": [],
+    "settingsDevicesAwakeKeepsDirection": ["direction"],
+    "settingsDevicesAwakeSleepsDirection": ["direction"],
     "settingsDevicesBringingWork": [],
     "settingsDevicesBringingWorkOf": ["projects"],
     "settingsDevicesCancel": [],
@@ -269956,6 +270448,32 @@ ${startersHtml()}`;
     pressed: literal(true).optional()
   });
   strictObject({ deviceId: string().min(1).max(64) });
+  const AWAKE_SAYS = ["keep", "sleep", "usual"];
+  const awakeSaySchema = _enum(AWAKE_SAYS);
+  const awakePowerSchema = _enum(["plugged", "battery"]);
+  const AWAKE_DIRECTION_MAX = 500;
+  const awakeRuleSchema = strictObject({
+    plugged: awakeSaySchema,
+    battery: awakeSaySchema,
+    /** The standing direction that decided, whole or cut to its first words. */
+    direction: string().min(1).max(AWAKE_DIRECTION_MAX).optional()
+  });
+  const awakeLineSchema = strictObject({
+    keeps: boolean(),
+    power: awakePowerSchema,
+    can: boolean(),
+    direction: string().min(1).max(AWAKE_DIRECTION_MAX).optional()
+  });
+  strictObject({
+    power: awakePowerSchema,
+    can: boolean()
+  });
+  const AWAKE_ORDER = "inf:computer:awake";
+  ({
+    [AWAKE_ORDER]: {
+      request: tuple([awakeRuleSchema])
+    }
+  });
   const buildIdentitySchema = object({
     /** The commit the build was made from: a release's source index's, or a source run's. */
     commit: string().regex(/^[a-f0-9]{40,64}$/).optional(),
@@ -270879,7 +271397,13 @@ ${startersHtml()}`;
      * finished setting up"). Absent otherwise, and for a Mac whose window has
      * not said.
      */
-    workSetup: deviceWorkSetupSchema.optional()
+    workSetup: deviceWorkSetupSchema.optional(),
+    /**
+     * Whether it stays awake while it works, from the last time the home told
+     * it (`computer-awake.md`); absent before then, and on a computer without
+     * the change.
+     */
+    awake: awakeLineSchema.optional()
   });
   strictObject({
     moving: number().int().nonnegative(),
@@ -270956,7 +271480,9 @@ ${startersHtml()}`;
   });
   strictObject({
     name: string().min(1).max(256),
-    chosen: deviceNameSchema.optional()
+    chosen: deviceNameSchema.optional(),
+    /** Whether this computer stays awake while its crew works (`computer-awake.md`). */
+    awake: awakeLineSchema.optional()
   });
   const REPLY_EMOTES = ["nod", "salute", "tick", "tuck", "aww"];
   const FIRSTMATE_EMOTES = [

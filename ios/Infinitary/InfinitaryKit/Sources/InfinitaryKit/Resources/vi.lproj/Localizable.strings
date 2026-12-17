@@ -4793,6 +4793,8 @@
 "settingsCrewActionsRunsAs" = "Thủy thủ đoàn của bạn chạy ở chế độ “%1$@”, chế độ gần nhất mà tổ chức của bạn cho phép.";
 "settingsDecisionUseActionReviewName" = "Rà soát thao tác của thủy thủ đoàn";
 "settingsDecisionUseActionReviewReads" = "Khi bật Rà soát tự động, mỗi lệnh, yêu cầu web hay chỉnh sửa ngoài bản làm việc mà một thủy thủ sắp thực hiện đều được kiểm tra trước khi chạy, và thao tác rủi ro sẽ bị chặn. Nó đọc thao tác, mục tiêu của tác vụ, lời của bạn, công việc gần đây của thủy thủ và quy tắc rà soát của tổ chức bạn.";
+"settingsDecisionUseAwakeName" = "Giữ máy tính thức khi đang làm việc";
+"settingsDecisionUseAwakeReads" = "Khi thủy thủ đoàn làm việc trên một máy tính, máy sẽ được giữ thức nếu đang cắm sạc, trừ khi các chỉ dẫn của bạn nói khác. Nó đọc các chỉ dẫn của bạn, giờ địa phương và việc máy tính đó đang cắm sạc hay chạy pin.";
 "settingsDecisionUseCardReaderChoice" = "Thủy thủ sẽ thấy những mục đọc nào chưa đạt và quyết định có viết lại thẻ hay không; thẻ không bao giờ bị giữ lại. Bạn có thể tắt bất cứ lúc nào.";
 "settingsDecisionUseCardReaderCost" = "Hai câu hỏi ngắn cho mỗi thẻ. Khi dùng chính mô hình của bạn để trả lời, mỗi lần tốn vài giây và một ít hạn mức gói của bạn.";
 "settingsDecisionUseCardReaderName" = "Kiểm tra độ rõ ràng trên thẻ";
@@ -4828,6 +4830,13 @@
 "settingsDecisionsAnswerActionHardDeny" = "bị chặn: quy tắc từ chối cứng";
 "settingsDecisionsAnswerActionSignIn" = "bị chặn: một bước đăng nhập";
 "settingsDecisionsAnswerActionSoftDeny" = "bị chặn: quy tắc từ chối mềm";
+"settingsDecisionsAnswerAwakeAnyTime" = "bất cứ lúc nào";
+"settingsDecisionsAnswerAwakeKeep" = "giữ máy thức";
+"settingsDecisionsAnswerAwakeNamed" = "một chỉ dẫn quyết định";
+"settingsDecisionsAnswerAwakeNone" = "không có chỉ dẫn";
+"settingsDecisionsAnswerAwakeSleep" = "để máy ngủ";
+"settingsDecisionsAnswerAwakeTimed" = "tùy theo giờ";
+"settingsDecisionsAnswerAwakeUsual" = "như thường lệ";
 "settingsDecisionsAnswerComputerKeep" = "giữ ở đó khi máy bận";
 "settingsDecisionsAnswerComputerNamed" = "một máy tính cụ thể";
 "settingsDecisionsAnswerComputerOther" = "dùng máy khác khi máy bận";
@@ -4969,6 +4978,11 @@
 "settingsDevicesAddressSay" = "Địa chỉ bạn dùng với SSH. %1$@";
 "settingsDevicesAddressTitle" = "Địa chỉ";
 "settingsDevicesAnotherUserHere" = "một người dùng khác trên máy tính này";
+"settingsDevicesAwakeBattery" = "Ngủ như thường lệ: đang chạy pin";
+"settingsDevicesAwakeCannot" = "Infinitary không thể giữ máy thức";
+"settingsDevicesAwakeKeeps" = "Luôn thức khi đang làm việc";
+"settingsDevicesAwakeKeepsDirection" = "Luôn thức khi đang làm việc: “%1$@”";
+"settingsDevicesAwakeSleepsDirection" = "Ngủ như thường lệ: “%1$@”";
 "settingsDevicesBringingWork" = "Đang đưa công việc chưa gộp của máy này về máy tính này…";
 "settingsDevicesBringingWorkOf" = "Đang đưa công việc chưa gộp của %1$@ về máy tính này…";
 "settingsDevicesCancel" = "Hủy";

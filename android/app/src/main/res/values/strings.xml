@@ -5592,6 +5592,8 @@
     <string name="settingsCrewActionsRunsAs">Your crew runs under %1$s, the nearest mode your organization allows.</string>
     <string name="settingsDecisionUseActionReviewName">Review crew actions</string>
     <string name="settingsDecisionUseActionReviewReads">Under Automatic review, each command, web request or outside edit a crewmate is about to make is checked before it runs, and a risky one is stopped. It reads the action, the task\'s goal, your words, the crewmate\'s recent work and your organization\'s review rules.</string>
+    <string name="settingsDecisionUseAwakeName">Keep a computer awake while it works</string>
+    <string name="settingsDecisionUseAwakeReads">While your crew works on a computer, it stays awake while plugged in, unless your standing directions say otherwise. It reads your standing directions, the local time, and whether that computer is plugged in or on battery.</string>
     <string name="settingsDecisionUseCardReaderChoice">The crewmate sees which readings did not pass and decides whether to rewrite the card; a card is never held back. Turn this off at any time.</string>
     <string name="settingsDecisionUseCardReaderCost">Two short questions per card. With your own models answering, that takes a few seconds and a little of your plan\'s allowance each time.</string>
     <string name="settingsDecisionUseCardReaderName">Reader check on cards</string>
@@ -5627,6 +5629,13 @@
     <string name="settingsDecisionsAnswerActionHardDeny">blocked: a hard deny rule</string>
     <string name="settingsDecisionsAnswerActionSignIn">blocked: a sign-in step</string>
     <string name="settingsDecisionsAnswerActionSoftDeny">blocked: a soft deny rule</string>
+    <string name="settingsDecisionsAnswerAwakeAnyTime">at any time</string>
+    <string name="settingsDecisionsAnswerAwakeKeep">keep it awake</string>
+    <string name="settingsDecisionsAnswerAwakeNamed">a direction decides</string>
+    <string name="settingsDecisionsAnswerAwakeNone">no direction</string>
+    <string name="settingsDecisionsAnswerAwakeSleep">let it sleep</string>
+    <string name="settingsDecisionsAnswerAwakeTimed">depends on the time</string>
+    <string name="settingsDecisionsAnswerAwakeUsual">as usual</string>
     <string name="settingsDecisionsAnswerComputerKeep">keep it there when busy</string>
     <string name="settingsDecisionsAnswerComputerNamed">a named computer</string>
     <string name="settingsDecisionsAnswerComputerOther">another computer when busy</string>
@@ -5772,6 +5781,11 @@
     <string name="settingsDevicesAddressSay">The one you use with SSH. %1$s</string>
     <string name="settingsDevicesAddressTitle">Address</string>
     <string name="settingsDevicesAnotherUserHere">another user on this computer</string>
+    <string name="settingsDevicesAwakeBattery">Sleeps as usual: on battery</string>
+    <string name="settingsDevicesAwakeCannot">Infinitary cannot keep it awake</string>
+    <string name="settingsDevicesAwakeKeeps">Stays awake while it works</string>
+    <string name="settingsDevicesAwakeKeepsDirection">Stays awake while it works: “%1$s”</string>
+    <string name="settingsDevicesAwakeSleepsDirection">Sleeps as usual: “%1$s”</string>
     <string name="settingsDevicesBringingWork">Bringing its unmerged work to this computer…</string>
     <string name="settingsDevicesBringingWorkOf">Bringing %1$s\'s unmerged work to this computer…</string>
     <string name="settingsDevicesCancel">Cancel</string>

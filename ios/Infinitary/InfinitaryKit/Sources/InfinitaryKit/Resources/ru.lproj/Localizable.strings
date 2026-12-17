@@ -4793,6 +4793,8 @@
 "settingsCrewActionsRunsAs" = "Ваш экипаж работает в режиме «%1$@» — ближайшем, который разрешает ваша организация.";
 "settingsDecisionUseActionReviewName" = "Проверять действия экипажа";
 "settingsDecisionUseActionReviewReads" = "При автоматическом ревью каждая команда, веб-запрос или правка вне рабочей копии, которую собирается сделать член экипажа, проверяется до запуска, а рискованная останавливается. Читает действие, цель задачи, ваши слова, недавнюю работу члена экипажа и правила ревью вашей организации.";
+"settingsDecisionUseAwakeName" = "Не давать компьютеру уснуть, пока он работает";
+"settingsDecisionUseAwakeReads" = "Пока экипаж работает на компьютере, тот не засыпает, если подключён к сети, если только ваши постоянные указания не говорят иначе. Читает ваши постоянные указания, местное время и то, подключён ли компьютер к сети или работает от батареи.";
 "settingsDecisionUseCardReaderChoice" = "Член экипажа видит, какие проверки читаемости не пройдены, и сам решает, переписывать ли карточку; карточку никогда не задерживают. Это можно выключить в любой момент.";
 "settingsDecisionUseCardReaderCost" = "Два коротких вопроса на карточку. Когда отвечают ваши модели, каждый раз это занимает несколько секунд и немного лимита вашего тарифа.";
 "settingsDecisionUseCardReaderName" = "Проверка читаемости карточек";
@@ -4828,6 +4830,13 @@
 "settingsDecisionsAnswerActionHardDeny" = "остановлено: правило жёсткого запрета";
 "settingsDecisionsAnswerActionSignIn" = "остановлено: шаг входа";
 "settingsDecisionsAnswerActionSoftDeny" = "остановлено: правило мягкого запрета";
+"settingsDecisionsAnswerAwakeAnyTime" = "в любое время";
+"settingsDecisionsAnswerAwakeKeep" = "не давать уснуть";
+"settingsDecisionsAnswerAwakeNamed" = "решает указание";
+"settingsDecisionsAnswerAwakeNone" = "указания нет";
+"settingsDecisionsAnswerAwakeSleep" = "дать уснуть";
+"settingsDecisionsAnswerAwakeTimed" = "зависит от времени";
+"settingsDecisionsAnswerAwakeUsual" = "как обычно";
 "settingsDecisionsAnswerComputerKeep" = "оставить там, если занят";
 "settingsDecisionsAnswerComputerNamed" = "конкретный компьютер";
 "settingsDecisionsAnswerComputerOther" = "другой компьютер, если занят";
@@ -4969,6 +4978,11 @@
 "settingsDevicesAddressSay" = "Тот, что вы используете в SSH. %1$@";
 "settingsDevicesAddressTitle" = "Адрес";
 "settingsDevicesAnotherUserHere" = "другой пользователь этого компьютера";
+"settingsDevicesAwakeBattery" = "Засыпает как обычно: от батареи";
+"settingsDevicesAwakeCannot" = "Infinitary не может не дать ему уснуть";
+"settingsDevicesAwakeKeeps" = "Не засыпает, пока работает";
+"settingsDevicesAwakeKeepsDirection" = "Не засыпает, пока работает: «%1$@»";
+"settingsDevicesAwakeSleepsDirection" = "Засыпает как обычно: «%1$@»";
 "settingsDevicesBringingWork" = "Перенос его неслитой работы на этот компьютер…";
 "settingsDevicesBringingWorkOf" = "Перенос неслитой работы над %1$@ на этот компьютер…";
 "settingsDevicesCancel" = "Отмена";

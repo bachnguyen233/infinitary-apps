@@ -1235,6 +1235,7 @@ export class TaskStore {
         .map((record) => record.deviceId ?? null);
     return prepared(
       this.db,
+      // i18n-exempt: a query, not words
       `SELECT x.device_id FROM tasks t LEFT JOIN task_execution x ON x.task_id = t.id
        WHERE t.status = 'active' AND t.activity IN ('starting', 'running')`,
     )

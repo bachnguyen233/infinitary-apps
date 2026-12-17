@@ -5,6 +5,7 @@ import { join } from "node:path";
 import { expect, type Page, test } from "@playwright/test";
 import { KnowledgeStore } from "../../src/core/storage/knowledgeStore";
 import { DECISION_APPROVAL_VERSION } from "../../src/shared/decisionUses";
+import * as m from "../../src/shared/i18n/messages.generated";
 import { scratchDir } from "../helpers/scratchDirs";
 import { launchClaudeCrew } from "./claudeCrew";
 import { CLAUDE_CREW_PROMPT_MARKER } from "./crewScripts";
@@ -22,11 +23,15 @@ import { MAC_ONLY_TAG } from "./tags";
  * assertions`) is what the system obeys, so this journey reads it.
  */
 
-/** The app's PreventUserIdleSystemSleep holds, as macOS lists them for its main process. */
+/**
+ * The app's idle sleep holds as macOS lists them for its main process: each is
+ * a NoIdleSleepAssertion, which the system-wide count adds to
+ * PreventUserIdleSystemSleep.
+ */
 function sleepHolds(pid: number): string[] {
   return execFileSync("pmset", ["-g", "assertions"], { encoding: "utf8" })
     .split("\n")
-    .filter((line) => line.includes(`pid ${pid}(`) && line.includes("PreventUserIdleSystemSleep"));
+    .filter((line) => line.includes(`pid ${pid}(`) && line.includes("NoIdleSleepAssertion"));
 }
 
 async function startHeldTurn(launched: LaunchedApp, title: string): Promise<string> {
@@ -52,6 +57,10 @@ const ownAwakeLine = (page: Page) =>
   page.locator('[data-device-row="this-mac"] [data-device-awake]');
 
 test.describe("staying awake while the crew works", { tag: MAC_ONLY_TAG }, () => {
+  test.skip(
+    process.platform !== "darwin",
+    "pmset, which lists the holds macOS obeys, is the Mac's own.",
+  );
   test("holds idle sleep plugged in from a turn's start to its stop, again for the next, and lets go at quit", async () => {
     test.setTimeout(180_000);
     const launched = await launchClaudeCrew({ env: { INFINITARY_STAND_IN_POWER: "plugged" } });
@@ -64,9 +73,9 @@ test.describe("staying awake while the crew works", { tag: MAC_ONLY_TAG }, () =>
       const first = await startHeldTurn(launched, `count the rivets ${CLAUDE_CREW_PROMPT_MARKER}`);
       await expect.poll(() => sleepHolds(pid).length, { timeout: 15_000 }).toBe(1);
       await openDevices(page);
-      await expect(ownAwakeLine(page)).toHaveText("Stays awake while it works");
+      await expect(ownAwakeLine(page)).toHaveText(m.settingsDevicesAwakeKeeps());
 
-      await page.evaluate((id) => window.infinitary.tasks.interrupt(id), first);
+      await page.evaluate((id) => window.infinitary.task.interrupt(id), first);
       await expect.poll(() => mockProvider?.heldRequests(), { timeout: 30_000 }).toBe(0);
       await expect.poll(() => sleepHolds(pid).length, { timeout: 15_000 }).toBe(0);
 
@@ -89,7 +98,7 @@ test.describe("staying awake while the crew works", { tag: MAC_ONLY_TAG }, () =>
       const { page } = launched;
       await startHeldTurn(launched, `count the rivets ${CLAUDE_CREW_PROMPT_MARKER}`);
       await openDevices(page);
-      await expect(ownAwakeLine(page)).toHaveText("Sleeps as usual: on battery");
+      await expect(ownAwakeLine(page)).toHaveText(m.settingsDevicesAwakeBattery());
       expect(sleepHolds(pid)).toEqual([]);
     } finally {
       await launched.close();
@@ -139,7 +148,9 @@ test.describe("staying awake while the crew works", { tag: MAC_ONLY_TAG }, () =>
       await expect.poll(() => jev.asked.length, { timeout: 30_000 }).toBeGreaterThan(0);
       expect(jev.asked[0]?.standing_directions).toBe(`da: ${NEVER_AWAKE}`);
       await openDevices(page);
-      await expect(ownAwakeLine(page)).toHaveText(`Sleeps as usual: “${NEVER_AWAKE}”`);
+      await expect(ownAwakeLine(page)).toHaveText(
+        m.settingsDevicesAwakeSleepsDirection({ direction: NEVER_AWAKE }),
+      );
       await expect.poll(() => sleepHolds(pid).length, { timeout: 15_000 }).toBe(0);
     } finally {
       await launched.close();

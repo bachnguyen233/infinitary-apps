@@ -5393,6 +5393,8 @@
     <string name="settingsCrewActionsRunsAs">乗組員は、組織が許可するモードのうち最も近い「%1$s」で動きます。</string>
     <string name="settingsDecisionUseActionReviewName">乗組員の操作をレビュー</string>
     <string name="settingsDecisionUseActionReviewReads">自動レビューでは、乗組員が実行しようとするコマンド、ウェブリクエスト、作業コピー外の編集を実行前に一つずつ確かめ、危険なものを止めます。その操作、タスクの目標、あなたの言葉、乗組員の最近の作業、組織のレビュールールを読み取ります。</string>
+    <string name="settingsDecisionUseAwakeName">作業中はコンピューターをスリープさせない</string>
+    <string name="settingsDecisionUseAwakeReads">乗組員がコンピューターで作業している間、電源につながっていればスリープさせません。方針で別の指示があればそれに従います。あなたの方針、現地の時刻、そのコンピューターが電源につながっているかバッテリーで動いているかを読み取ります。</string>
     <string name="settingsDecisionUseCardReaderChoice">乗組員はどの確認が通らなかったかを見て、カードを書き直すかどうかを決めます。カードが止められることはありません。いつでもオフにできます。</string>
     <string name="settingsDecisionUseCardReaderCost">カードごとに短い質問を2つ行います。あなた自身のモデルが答える場合、毎回数秒とプランの利用枠を少し使います。</string>
     <string name="settingsDecisionUseCardReaderName">カードの読みやすさの確認</string>
@@ -5428,6 +5430,13 @@
     <string name="settingsDecisionsAnswerActionHardDeny">停止：ハード拒否ルール</string>
     <string name="settingsDecisionsAnswerActionSignIn">停止：サインインの手順</string>
     <string name="settingsDecisionsAnswerActionSoftDeny">停止：ソフト拒否ルール</string>
+    <string name="settingsDecisionsAnswerAwakeAnyTime">いつでも</string>
+    <string name="settingsDecisionsAnswerAwakeKeep">スリープさせない</string>
+    <string name="settingsDecisionsAnswerAwakeNamed">方針が決める</string>
+    <string name="settingsDecisionsAnswerAwakeNone">方針なし</string>
+    <string name="settingsDecisionsAnswerAwakeSleep">スリープを許す</string>
+    <string name="settingsDecisionsAnswerAwakeTimed">時刻による</string>
+    <string name="settingsDecisionsAnswerAwakeUsual">いつもどおり</string>
     <string name="settingsDecisionsAnswerComputerKeep">忙しくてもそのまま</string>
     <string name="settingsDecisionsAnswerComputerNamed">指定のコンピューター</string>
     <string name="settingsDecisionsAnswerComputerOther">忙しければ別のコンピューター</string>
@@ -5572,6 +5581,11 @@
     <string name="settingsDevicesAddressSay">SSH で使うアドレスです。%1$s</string>
     <string name="settingsDevicesAddressTitle">アドレス</string>
     <string name="settingsDevicesAnotherUserHere">このコンピューターの別のユーザー</string>
+    <string name="settingsDevicesAwakeBattery">通常どおりスリープ：バッテリー駆動</string>
+    <string name="settingsDevicesAwakeCannot">Infinitary はスリープを止められません</string>
+    <string name="settingsDevicesAwakeKeeps">作業中はスリープしません</string>
+    <string name="settingsDevicesAwakeKeepsDirection">作業中はスリープしません：「%1$s」</string>
+    <string name="settingsDevicesAwakeSleepsDirection">通常どおりスリープ：「%1$s」</string>
     <string name="settingsDevicesBringingWork">マージされていない作業をこのコンピューターに移しています…</string>
     <string name="settingsDevicesBringingWorkOf">%1$s のマージされていない作業をこのコンピューターに移しています…</string>
     <string name="settingsDevicesCancel">キャンセル</string>

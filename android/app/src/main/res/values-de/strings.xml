@@ -5592,6 +5592,8 @@
     <string name="settingsCrewActionsRunsAs">Deine Crew arbeitet unter „%1$s“, dem nächstgelegenen Modus, den deine Organisation erlaubt.</string>
     <string name="settingsDecisionUseActionReviewName">Crew-Aktionen prüfen</string>
     <string name="settingsDecisionUseActionReviewReads">Beim Automatischen Review wird jeder Befehl, jede Webanfrage und jede Änderung außerhalb der Arbeitskopie eines Crewmitglieds geprüft, bevor sie läuft, und eine riskante wird gestoppt. Gelesen werden die Aktion, das Ziel der Aufgabe, deine Worte, die letzte Arbeit des Crewmitglieds und die Review-Regeln deiner Organisation.</string>
+    <string name="settingsDecisionUseAwakeName">Einen Computer wach halten, während er arbeitet</string>
+    <string name="settingsDecisionUseAwakeReads">Während deine Crew auf einem Computer arbeitet, bleibt er am Netzteil wach, sofern deine dauerhaften Vorgaben nichts anderes sagen. Gelesen werden deine dauerhaften Vorgaben, die Ortszeit und ob der Computer am Netzteil oder im Akkubetrieb läuft.</string>
     <string name="settingsDecisionUseCardReaderChoice">Das Crewmitglied sieht, welche Prüfungen nicht bestanden haben, und entscheidet, ob es die Karte umschreibt; eine Karte wird nie zurückgehalten. Schalte das jederzeit aus.</string>
     <string name="settingsDecisionUseCardReaderCost">Zwei kurze Fragen pro Karte. Wenn deine eigenen Modelle antworten, dauert das jedes Mal ein paar Sekunden und kostet etwas vom Kontingent deines Tarifs.</string>
     <string name="settingsDecisionUseCardReaderName">Leseprüfung für Karten</string>
@@ -5627,6 +5629,13 @@
     <string name="settingsDecisionsAnswerActionHardDeny">gestoppt: eine Regel für hartes Ablehnen</string>
     <string name="settingsDecisionsAnswerActionSignIn">gestoppt: ein Anmeldeschritt</string>
     <string name="settingsDecisionsAnswerActionSoftDeny">gestoppt: eine Regel für weiches Ablehnen</string>
+    <string name="settingsDecisionsAnswerAwakeAnyTime">zu jeder Zeit</string>
+    <string name="settingsDecisionsAnswerAwakeKeep">wach halten</string>
+    <string name="settingsDecisionsAnswerAwakeNamed">eine Vorgabe entscheidet</string>
+    <string name="settingsDecisionsAnswerAwakeNone">keine Vorgabe</string>
+    <string name="settingsDecisionsAnswerAwakeSleep">schlafen lassen</string>
+    <string name="settingsDecisionsAnswerAwakeTimed">hängt von der Uhrzeit ab</string>
+    <string name="settingsDecisionsAnswerAwakeUsual">wie üblich</string>
     <string name="settingsDecisionsAnswerComputerKeep">dort bleiben, wenn er ausgelastet ist</string>
     <string name="settingsDecisionsAnswerComputerNamed">ein bestimmter Computer</string>
     <string name="settingsDecisionsAnswerComputerOther">ein anderer Computer, wenn er ausgelastet ist</string>
@@ -5772,6 +5781,11 @@
     <string name="settingsDevicesAddressSay">Die, die du mit SSH nutzt. %1$s</string>
     <string name="settingsDevicesAddressTitle">Adresse</string>
     <string name="settingsDevicesAnotherUserHere">ein anderer Benutzer auf diesem Computer</string>
+    <string name="settingsDevicesAwakeBattery">Schläft wie üblich: im Akkubetrieb</string>
+    <string name="settingsDevicesAwakeCannot">Infinitary kann ihn nicht wach halten</string>
+    <string name="settingsDevicesAwakeKeeps">Bleibt wach, während er arbeitet</string>
+    <string name="settingsDevicesAwakeKeepsDirection">Bleibt wach, während er arbeitet: „%1$s“</string>
+    <string name="settingsDevicesAwakeSleepsDirection">Schläft wie üblich: „%1$s“</string>
     <string name="settingsDevicesBringingWork">Seine nicht zusammengeführte Arbeit kommt auf diesen Computer …</string>
     <string name="settingsDevicesBringingWorkOf">Die nicht zusammengeführte Arbeit von %1$s kommt auf diesen Computer …</string>
     <string name="settingsDevicesCancel">Abbrechen</string>

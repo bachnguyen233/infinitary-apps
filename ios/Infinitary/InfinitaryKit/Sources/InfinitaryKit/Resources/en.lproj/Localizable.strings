@@ -4793,6 +4793,8 @@
 "settingsCrewActionsRunsAs" = "Your crew runs under %1$@, the nearest mode your organization allows.";
 "settingsDecisionUseActionReviewName" = "Review crew actions";
 "settingsDecisionUseActionReviewReads" = "Under Automatic review, each command, web request or outside edit a crewmate is about to make is checked before it runs, and a risky one is stopped. It reads the action, the task's goal, your words, the crewmate's recent work and your organization's review rules.";
+"settingsDecisionUseAwakeName" = "Keep a computer awake while it works";
+"settingsDecisionUseAwakeReads" = "While your crew works on a computer, it stays awake while plugged in, unless your standing directions say otherwise. It reads your standing directions, the local time, and whether that computer is plugged in or on battery.";
 "settingsDecisionUseCardReaderChoice" = "The crewmate sees which readings did not pass and decides whether to rewrite the card; a card is never held back. Turn this off at any time.";
 "settingsDecisionUseCardReaderCost" = "Two short questions per card. With your own models answering, that takes a few seconds and a little of your plan's allowance each time.";
 "settingsDecisionUseCardReaderName" = "Reader check on cards";
@@ -4828,6 +4830,13 @@
 "settingsDecisionsAnswerActionHardDeny" = "blocked: a hard deny rule";
 "settingsDecisionsAnswerActionSignIn" = "blocked: a sign-in step";
 "settingsDecisionsAnswerActionSoftDeny" = "blocked: a soft deny rule";
+"settingsDecisionsAnswerAwakeAnyTime" = "at any time";
+"settingsDecisionsAnswerAwakeKeep" = "keep it awake";
+"settingsDecisionsAnswerAwakeNamed" = "a direction decides";
+"settingsDecisionsAnswerAwakeNone" = "no direction";
+"settingsDecisionsAnswerAwakeSleep" = "let it sleep";
+"settingsDecisionsAnswerAwakeTimed" = "depends on the time";
+"settingsDecisionsAnswerAwakeUsual" = "as usual";
 "settingsDecisionsAnswerComputerKeep" = "keep it there when busy";
 "settingsDecisionsAnswerComputerNamed" = "a named computer";
 "settingsDecisionsAnswerComputerOther" = "another computer when busy";
@@ -4969,6 +4978,11 @@
 "settingsDevicesAddressSay" = "The one you use with SSH. %1$@";
 "settingsDevicesAddressTitle" = "Address";
 "settingsDevicesAnotherUserHere" = "another user on this computer";
+"settingsDevicesAwakeBattery" = "Sleeps as usual: on battery";
+"settingsDevicesAwakeCannot" = "Infinitary cannot keep it awake";
+"settingsDevicesAwakeKeeps" = "Stays awake while it works";
+"settingsDevicesAwakeKeepsDirection" = "Stays awake while it works: “%1$@”";
+"settingsDevicesAwakeSleepsDirection" = "Sleeps as usual: “%1$@”";
 "settingsDevicesBringingWork" = "Bringing its unmerged work to this computer…";
 "settingsDevicesBringingWorkOf" = "Bringing %1$@'s unmerged work to this computer…";
 "settingsDevicesCancel" = "Cancel";

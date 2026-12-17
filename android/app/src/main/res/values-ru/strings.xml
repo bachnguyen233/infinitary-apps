@@ -5990,6 +5990,8 @@
     <string name="settingsCrewActionsRunsAs">Ваш экипаж работает в режиме «%1$s» — ближайшем, который разрешает ваша организация.</string>
     <string name="settingsDecisionUseActionReviewName">Проверять действия экипажа</string>
     <string name="settingsDecisionUseActionReviewReads">При автоматическом ревью каждая команда, веб-запрос или правка вне рабочей копии, которую собирается сделать член экипажа, проверяется до запуска, а рискованная останавливается. Читает действие, цель задачи, ваши слова, недавнюю работу члена экипажа и правила ревью вашей организации.</string>
+    <string name="settingsDecisionUseAwakeName">Не давать компьютеру уснуть, пока он работает</string>
+    <string name="settingsDecisionUseAwakeReads">Пока экипаж работает на компьютере, тот не засыпает, если подключён к сети, если только ваши постоянные указания не говорят иначе. Читает ваши постоянные указания, местное время и то, подключён ли компьютер к сети или работает от батареи.</string>
     <string name="settingsDecisionUseCardReaderChoice">Член экипажа видит, какие проверки читаемости не пройдены, и сам решает, переписывать ли карточку; карточку никогда не задерживают. Это можно выключить в любой момент.</string>
     <string name="settingsDecisionUseCardReaderCost">Два коротких вопроса на карточку. Когда отвечают ваши модели, каждый раз это занимает несколько секунд и немного лимита вашего тарифа.</string>
     <string name="settingsDecisionUseCardReaderName">Проверка читаемости карточек</string>
@@ -6025,6 +6027,13 @@
     <string name="settingsDecisionsAnswerActionHardDeny">остановлено: правило жёсткого запрета</string>
     <string name="settingsDecisionsAnswerActionSignIn">остановлено: шаг входа</string>
     <string name="settingsDecisionsAnswerActionSoftDeny">остановлено: правило мягкого запрета</string>
+    <string name="settingsDecisionsAnswerAwakeAnyTime">в любое время</string>
+    <string name="settingsDecisionsAnswerAwakeKeep">не давать уснуть</string>
+    <string name="settingsDecisionsAnswerAwakeNamed">решает указание</string>
+    <string name="settingsDecisionsAnswerAwakeNone">указания нет</string>
+    <string name="settingsDecisionsAnswerAwakeSleep">дать уснуть</string>
+    <string name="settingsDecisionsAnswerAwakeTimed">зависит от времени</string>
+    <string name="settingsDecisionsAnswerAwakeUsual">как обычно</string>
     <string name="settingsDecisionsAnswerComputerKeep">оставить там, если занят</string>
     <string name="settingsDecisionsAnswerComputerNamed">конкретный компьютер</string>
     <string name="settingsDecisionsAnswerComputerOther">другой компьютер, если занят</string>
@@ -6172,6 +6181,11 @@
     <string name="settingsDevicesAddressSay">Тот, что вы используете в SSH. %1$s</string>
     <string name="settingsDevicesAddressTitle">Адрес</string>
     <string name="settingsDevicesAnotherUserHere">другой пользователь этого компьютера</string>
+    <string name="settingsDevicesAwakeBattery">Засыпает как обычно: от батареи</string>
+    <string name="settingsDevicesAwakeCannot">Infinitary не может не дать ему уснуть</string>
+    <string name="settingsDevicesAwakeKeeps">Не засыпает, пока работает</string>
+    <string name="settingsDevicesAwakeKeepsDirection">Не засыпает, пока работает: «%1$s»</string>
+    <string name="settingsDevicesAwakeSleepsDirection">Засыпает как обычно: «%1$s»</string>
     <string name="settingsDevicesBringingWork">Перенос его неслитой работы на этот компьютер…</string>
     <string name="settingsDevicesBringingWorkOf">Перенос неслитой работы над %1$s на этот компьютер…</string>
     <string name="settingsDevicesCancel">Отмена</string>

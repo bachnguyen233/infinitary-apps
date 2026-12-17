@@ -4997,6 +4997,8 @@ public enum PhoneMessages {
     public static func `settingsCrewActionsRunsAs`(`mode`: String) -> String { PhoneWords.format("settingsCrewActionsRunsAs", [`mode`]) }
     public static func `settingsDecisionUseActionReviewName`() -> String { PhoneWords.format("settingsDecisionUseActionReviewName", []) }
     public static func `settingsDecisionUseActionReviewReads`() -> String { PhoneWords.format("settingsDecisionUseActionReviewReads", []) }
+    public static func `settingsDecisionUseAwakeName`() -> String { PhoneWords.format("settingsDecisionUseAwakeName", []) }
+    public static func `settingsDecisionUseAwakeReads`() -> String { PhoneWords.format("settingsDecisionUseAwakeReads", []) }
     public static func `settingsDecisionUseCardReaderChoice`() -> String { PhoneWords.format("settingsDecisionUseCardReaderChoice", []) }
     public static func `settingsDecisionUseCardReaderCost`() -> String { PhoneWords.format("settingsDecisionUseCardReaderCost", []) }
     public static func `settingsDecisionUseCardReaderName`() -> String { PhoneWords.format("settingsDecisionUseCardReaderName", []) }
@@ -5032,6 +5034,13 @@ public enum PhoneMessages {
     public static func `settingsDecisionsAnswerActionHardDeny`() -> String { PhoneWords.format("settingsDecisionsAnswerActionHardDeny", []) }
     public static func `settingsDecisionsAnswerActionSignIn`() -> String { PhoneWords.format("settingsDecisionsAnswerActionSignIn", []) }
     public static func `settingsDecisionsAnswerActionSoftDeny`() -> String { PhoneWords.format("settingsDecisionsAnswerActionSoftDeny", []) }
+    public static func `settingsDecisionsAnswerAwakeAnyTime`() -> String { PhoneWords.format("settingsDecisionsAnswerAwakeAnyTime", []) }
+    public static func `settingsDecisionsAnswerAwakeKeep`() -> String { PhoneWords.format("settingsDecisionsAnswerAwakeKeep", []) }
+    public static func `settingsDecisionsAnswerAwakeNamed`() -> String { PhoneWords.format("settingsDecisionsAnswerAwakeNamed", []) }
+    public static func `settingsDecisionsAnswerAwakeNone`() -> String { PhoneWords.format("settingsDecisionsAnswerAwakeNone", []) }
+    public static func `settingsDecisionsAnswerAwakeSleep`() -> String { PhoneWords.format("settingsDecisionsAnswerAwakeSleep", []) }
+    public static func `settingsDecisionsAnswerAwakeTimed`() -> String { PhoneWords.format("settingsDecisionsAnswerAwakeTimed", []) }
+    public static func `settingsDecisionsAnswerAwakeUsual`() -> String { PhoneWords.format("settingsDecisionsAnswerAwakeUsual", []) }
     public static func `settingsDecisionsAnswerComputerKeep`() -> String { PhoneWords.format("settingsDecisionsAnswerComputerKeep", []) }
     public static func `settingsDecisionsAnswerComputerNamed`() -> String { PhoneWords.format("settingsDecisionsAnswerComputerNamed", []) }
     public static func `settingsDecisionsAnswerComputerOther`() -> String { PhoneWords.format("settingsDecisionsAnswerComputerOther", []) }
@@ -5174,6 +5183,11 @@ public enum PhoneMessages {
     public static func `settingsDevicesAddressSay`(`sshOn`: String) -> String { PhoneWords.format("settingsDevicesAddressSay", [`sshOn`]) }
     public static func `settingsDevicesAddressTitle`() -> String { PhoneWords.format("settingsDevicesAddressTitle", []) }
     public static func `settingsDevicesAnotherUserHere`() -> String { PhoneWords.format("settingsDevicesAnotherUserHere", []) }
+    public static func `settingsDevicesAwakeBattery`() -> String { PhoneWords.format("settingsDevicesAwakeBattery", []) }
+    public static func `settingsDevicesAwakeCannot`() -> String { PhoneWords.format("settingsDevicesAwakeCannot", []) }
+    public static func `settingsDevicesAwakeKeeps`() -> String { PhoneWords.format("settingsDevicesAwakeKeeps", []) }
+    public static func `settingsDevicesAwakeKeepsDirection`(`direction`: String) -> String { PhoneWords.format("settingsDevicesAwakeKeepsDirection", [`direction`]) }
+    public static func `settingsDevicesAwakeSleepsDirection`(`direction`: String) -> String { PhoneWords.format("settingsDevicesAwakeSleepsDirection", [`direction`]) }
     public static func `settingsDevicesBringingWork`() -> String { PhoneWords.format("settingsDevicesBringingWork", []) }
     public static func `settingsDevicesBringingWorkOf`(`projects`: String) -> String { PhoneWords.format("settingsDevicesBringingWorkOf", [`projects`]) }
     public static func `settingsDevicesCancel`() -> String { PhoneWords.format("settingsDevicesCancel", []) }
@@ -12908,6 +12922,8 @@ extension PhoneWords {
         "settingsCrewActionsRunsAs": ["mode"],
         "settingsDecisionUseActionReviewName": [],
         "settingsDecisionUseActionReviewReads": [],
+        "settingsDecisionUseAwakeName": [],
+        "settingsDecisionUseAwakeReads": [],
         "settingsDecisionUseCardReaderChoice": [],
         "settingsDecisionUseCardReaderCost": [],
         "settingsDecisionUseCardReaderName": [],
@@ -12943,6 +12959,13 @@ extension PhoneWords {
         "settingsDecisionsAnswerActionHardDeny": [],
         "settingsDecisionsAnswerActionSignIn": [],
         "settingsDecisionsAnswerActionSoftDeny": [],
+        "settingsDecisionsAnswerAwakeAnyTime": [],
+        "settingsDecisionsAnswerAwakeKeep": [],
+        "settingsDecisionsAnswerAwakeNamed": [],
+        "settingsDecisionsAnswerAwakeNone": [],
+        "settingsDecisionsAnswerAwakeSleep": [],
+        "settingsDecisionsAnswerAwakeTimed": [],
+        "settingsDecisionsAnswerAwakeUsual": [],
         "settingsDecisionsAnswerComputerKeep": [],
         "settingsDecisionsAnswerComputerNamed": [],
         "settingsDecisionsAnswerComputerOther": [],
@@ -13085,6 +13108,11 @@ extension PhoneWords {
         "settingsDevicesAddressSay": ["sshOn"],
         "settingsDevicesAddressTitle": [],
         "settingsDevicesAnotherUserHere": [],
+        "settingsDevicesAwakeBattery": [],
+        "settingsDevicesAwakeCannot": [],
+        "settingsDevicesAwakeKeeps": [],
+        "settingsDevicesAwakeKeepsDirection": ["direction"],
+        "settingsDevicesAwakeSleepsDirection": ["direction"],
         "settingsDevicesBringingWork": [],
         "settingsDevicesBringingWorkOf": ["projects"],
         "settingsDevicesCancel": [],

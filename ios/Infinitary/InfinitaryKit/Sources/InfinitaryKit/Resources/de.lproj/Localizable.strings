@@ -4793,6 +4793,8 @@
 "settingsCrewActionsRunsAs" = "Deine Crew arbeitet unter „%1$@“, dem nächstgelegenen Modus, den deine Organisation erlaubt.";
 "settingsDecisionUseActionReviewName" = "Crew-Aktionen prüfen";
 "settingsDecisionUseActionReviewReads" = "Beim Automatischen Review wird jeder Befehl, jede Webanfrage und jede Änderung außerhalb der Arbeitskopie eines Crewmitglieds geprüft, bevor sie läuft, und eine riskante wird gestoppt. Gelesen werden die Aktion, das Ziel der Aufgabe, deine Worte, die letzte Arbeit des Crewmitglieds und die Review-Regeln deiner Organisation.";
+"settingsDecisionUseAwakeName" = "Einen Computer wach halten, während er arbeitet";
+"settingsDecisionUseAwakeReads" = "Während deine Crew auf einem Computer arbeitet, bleibt er am Netzteil wach, sofern deine dauerhaften Vorgaben nichts anderes sagen. Gelesen werden deine dauerhaften Vorgaben, die Ortszeit und ob der Computer am Netzteil oder im Akkubetrieb läuft.";
 "settingsDecisionUseCardReaderChoice" = "Das Crewmitglied sieht, welche Prüfungen nicht bestanden haben, und entscheidet, ob es die Karte umschreibt; eine Karte wird nie zurückgehalten. Schalte das jederzeit aus.";
 "settingsDecisionUseCardReaderCost" = "Zwei kurze Fragen pro Karte. Wenn deine eigenen Modelle antworten, dauert das jedes Mal ein paar Sekunden und kostet etwas vom Kontingent deines Tarifs.";
 "settingsDecisionUseCardReaderName" = "Leseprüfung für Karten";
@@ -4828,6 +4830,13 @@
 "settingsDecisionsAnswerActionHardDeny" = "gestoppt: eine Regel für hartes Ablehnen";
 "settingsDecisionsAnswerActionSignIn" = "gestoppt: ein Anmeldeschritt";
 "settingsDecisionsAnswerActionSoftDeny" = "gestoppt: eine Regel für weiches Ablehnen";
+"settingsDecisionsAnswerAwakeAnyTime" = "zu jeder Zeit";
+"settingsDecisionsAnswerAwakeKeep" = "wach halten";
+"settingsDecisionsAnswerAwakeNamed" = "eine Vorgabe entscheidet";
+"settingsDecisionsAnswerAwakeNone" = "keine Vorgabe";
+"settingsDecisionsAnswerAwakeSleep" = "schlafen lassen";
+"settingsDecisionsAnswerAwakeTimed" = "hängt von der Uhrzeit ab";
+"settingsDecisionsAnswerAwakeUsual" = "wie üblich";
 "settingsDecisionsAnswerComputerKeep" = "dort bleiben, wenn er ausgelastet ist";
 "settingsDecisionsAnswerComputerNamed" = "ein bestimmter Computer";
 "settingsDecisionsAnswerComputerOther" = "ein anderer Computer, wenn er ausgelastet ist";
@@ -4969,6 +4978,11 @@
 "settingsDevicesAddressSay" = "Die, die du mit SSH nutzt. %1$@";
 "settingsDevicesAddressTitle" = "Adresse";
 "settingsDevicesAnotherUserHere" = "ein anderer Benutzer auf diesem Computer";
+"settingsDevicesAwakeBattery" = "Schläft wie üblich: im Akkubetrieb";
+"settingsDevicesAwakeCannot" = "Infinitary kann ihn nicht wach halten";
+"settingsDevicesAwakeKeeps" = "Bleibt wach, während er arbeitet";
+"settingsDevicesAwakeKeepsDirection" = "Bleibt wach, während er arbeitet: „%1$@“";
+"settingsDevicesAwakeSleepsDirection" = "Schläft wie üblich: „%1$@“";
 "settingsDevicesBringingWork" = "Seine nicht zusammengeführte Arbeit kommt auf diesen Computer …";
 "settingsDevicesBringingWorkOf" = "Die nicht zusammengeführte Arbeit von %1$@ kommt auf diesen Computer …";
 "settingsDevicesCancel" = "Abbrechen";

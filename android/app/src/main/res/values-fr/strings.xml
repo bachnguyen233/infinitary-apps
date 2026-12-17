@@ -5791,6 +5791,8 @@
     <string name="settingsCrewActionsRunsAs">Votre équipage travaille en « %1$s », le mode le plus proche que votre organisation autorise.</string>
     <string name="settingsDecisionUseActionReviewName">Vérifier les actions de l’équipage</string>
     <string name="settingsDecisionUseActionReviewReads">En Revue automatique, chaque commande, requête web ou modification hors de la copie de travail qu’un équipier s’apprête à faire est vérifiée avant de s’exécuter, et une action risquée est arrêtée. Elle lit l’action, l’objectif de la tâche, vos mots, le travail récent de l’équipier et les règles de revue de votre organisation.</string>
+    <string name="settingsDecisionUseAwakeName">Garder un ordinateur éveillé pendant qu’il travaille</string>
+    <string name="settingsDecisionUseAwakeReads">Pendant que votre équipage travaille sur un ordinateur, celui-ci reste éveillé tant qu’il est branché, sauf si vos consignes permanentes disent autre chose. Pour cela, il lit vos consignes permanentes, l’heure locale et si cet ordinateur est branché ou sur batterie.</string>
     <string name="settingsDecisionUseCardReaderChoice">L’équipier voit quelles lectures n’ont pas réussi et décide s’il réécrit la carte ; une carte n’est jamais retenue. Désactivez-le à tout moment.</string>
     <string name="settingsDecisionUseCardReaderCost">Deux courtes questions par carte. Si vos propres modèles répondent, cela prend chaque fois quelques secondes et un peu de l’allocation de votre forfait.</string>
     <string name="settingsDecisionUseCardReaderName">Vérification de lecture des cartes</string>
@@ -5826,6 +5828,13 @@
     <string name="settingsDecisionsAnswerActionHardDeny">arrêtée : une règle de refus strict</string>
     <string name="settingsDecisionsAnswerActionSignIn">arrêtée : une étape de connexion</string>
     <string name="settingsDecisionsAnswerActionSoftDeny">arrêtée : une règle de refus souple</string>
+    <string name="settingsDecisionsAnswerAwakeAnyTime">à toute heure</string>
+    <string name="settingsDecisionsAnswerAwakeKeep">le garder éveillé</string>
+    <string name="settingsDecisionsAnswerAwakeNamed">une consigne décide</string>
+    <string name="settingsDecisionsAnswerAwakeNone">aucune consigne</string>
+    <string name="settingsDecisionsAnswerAwakeSleep">le laisser se mettre en veille</string>
+    <string name="settingsDecisionsAnswerAwakeTimed">dépend de l’heure</string>
+    <string name="settingsDecisionsAnswerAwakeUsual">comme d’habitude</string>
     <string name="settingsDecisionsAnswerComputerKeep">y rester s’il est occupé</string>
     <string name="settingsDecisionsAnswerComputerNamed">un ordinateur précis</string>
     <string name="settingsDecisionsAnswerComputerOther">un autre ordinateur s’il est occupé</string>
@@ -5972,6 +5981,11 @@
     <string name="settingsDevicesAddressSay">Celle que vous utilisez avec SSH. %1$s</string>
     <string name="settingsDevicesAddressTitle">Adresse</string>
     <string name="settingsDevicesAnotherUserHere">un autre utilisateur de cet ordinateur</string>
+    <string name="settingsDevicesAwakeBattery">Se met en veille comme d’habitude : sur batterie</string>
+    <string name="settingsDevicesAwakeCannot">Infinitary ne peut pas le garder éveillé</string>
+    <string name="settingsDevicesAwakeKeeps">Reste éveillé pendant qu’il travaille</string>
+    <string name="settingsDevicesAwakeKeepsDirection">Reste éveillé pendant qu’il travaille : « %1$s »</string>
+    <string name="settingsDevicesAwakeSleepsDirection">Se met en veille comme d’habitude : « %1$s »</string>
     <string name="settingsDevicesBringingWork">Rapatriement de son travail non fusionné sur cet ordinateur…</string>
     <string name="settingsDevicesBringingWorkOf">Rapatriement du travail non fusionné de %1$s sur cet ordinateur…</string>
     <string name="settingsDevicesCancel">Annuler</string>

@@ -4793,6 +4793,8 @@
 "settingsCrewActionsRunsAs" = "你的船员以“%1$@”运行，这是你的组织允许的最接近的模式。";
 "settingsDecisionUseActionReviewName" = "审查船员操作";
 "settingsDecisionUseActionReviewReads" = "在自动审查下，船员即将执行的每条命令、网络请求或工作副本之外的编辑都会在运行前检查，有风险的会被拦下。它读取该操作、任务目标、你的原话、船员最近的工作以及你所在组织的审查规则。";
+"settingsDecisionUseAwakeName" = "工作时让电脑保持唤醒";
+"settingsDecisionUseAwakeReads" = "船员们在某台电脑上工作时，只要接通电源，它就会保持唤醒，除非你的长期指引另有说明。它会读取你的长期指引、当地时间，以及那台电脑是接通电源还是使用电池。";
 "settingsDecisionUseCardReaderChoice" = "船员会看到哪些检查没有通过，并决定是否改写卡片；卡片从不会被扣下。你随时可以关闭它。";
 "settingsDecisionUseCardReaderCost" = "每张卡片两个简短问题。由你自己的模型回答时，每次需要几秒钟和少量套餐额度。";
 "settingsDecisionUseCardReaderName" = "卡片读者检查";
@@ -4828,6 +4830,13 @@
 "settingsDecisionsAnswerActionHardDeny" = "已拦下：硬拒绝规则";
 "settingsDecisionsAnswerActionSignIn" = "已拦下：登录步骤";
 "settingsDecisionsAnswerActionSoftDeny" = "已拦下：软拒绝规则";
+"settingsDecisionsAnswerAwakeAnyTime" = "任何时间";
+"settingsDecisionsAnswerAwakeKeep" = "保持唤醒";
+"settingsDecisionsAnswerAwakeNamed" = "由一条指引决定";
+"settingsDecisionsAnswerAwakeNone" = "没有指引";
+"settingsDecisionsAnswerAwakeSleep" = "让它睡眠";
+"settingsDecisionsAnswerAwakeTimed" = "取决于时间";
+"settingsDecisionsAnswerAwakeUsual" = "照常";
 "settingsDecisionsAnswerComputerKeep" = "忙时仍留在那台电脑";
 "settingsDecisionsAnswerComputerNamed" = "一台指定的电脑";
 "settingsDecisionsAnswerComputerOther" = "忙时换一台电脑";
@@ -4969,6 +4978,11 @@
 "settingsDevicesAddressSay" = "你用 SSH 连接时使用的地址。%1$@";
 "settingsDevicesAddressTitle" = "地址";
 "settingsDevicesAnotherUserHere" = "这台电脑上的另一个用户";
+"settingsDevicesAwakeBattery" = "照常睡眠：使用电池";
+"settingsDevicesAwakeCannot" = "Infinitary 无法让它保持唤醒";
+"settingsDevicesAwakeKeeps" = "工作时保持唤醒";
+"settingsDevicesAwakeKeepsDirection" = "工作时保持唤醒：“%1$@”";
+"settingsDevicesAwakeSleepsDirection" = "照常睡眠：“%1$@”";
 "settingsDevicesBringingWork" = "正在把它未合并的工作转到这台电脑…";
 "settingsDevicesBringingWorkOf" = "正在把 %1$@ 未合并的工作转到这台电脑…";
 "settingsDevicesCancel" = "取消";

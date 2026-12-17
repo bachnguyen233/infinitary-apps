@@ -4793,6 +4793,8 @@
 "settingsCrewActionsRunsAs" = "يعمل طاقمك وفق «%1$@»، وهو أقرب وضع تسمح به مؤسستك.";
 "settingsDecisionUseActionReviewName" = "مراجعة إجراءات الطاقم";
 "settingsDecisionUseActionReviewReads" = "في المراجعة التلقائية، يُفحص كل أمر أو طلب ويب أو تعديل خارج نسخة العمل يوشك فرد الطاقم على تنفيذه قبل أن يعمل، ويُوقَف الخطِر منها. ويقرأ لذلك الإجراء وهدف المهمة وكلماتك وعمل فرد الطاقم الأخير وقواعد المراجعة في مؤسستك.";
+"settingsDecisionUseAwakeName" = "إبقاء الحاسوب مستيقظًا أثناء عمله";
+"settingsDecisionUseAwakeReads" = "أثناء عمل طاقمك على حاسوب، يبقى مستيقظًا ما دام موصولًا بالكهرباء، ما لم تقل توجيهاتك الدائمة غير ذلك. ويقرأ لذلك توجيهاتك الدائمة والوقت المحلي وما إذا كان ذلك الحاسوب موصولًا بالكهرباء أو يعمل على البطارية.";
 "settingsDecisionUseCardReaderChoice" = "يرى فرد الطاقم أي القراءات لم تنجح ويقرر هل يعيد كتابة البطاقة؛ ولا تُحجب بطاقة أبدًا. أوقف هذا متى شئت.";
 "settingsDecisionUseCardReaderCost" = "سؤالان قصيران لكل بطاقة. وحين تجيب نماذجك أنت، يستغرق ذلك بضع ثوانٍ وقدرًا قليلًا من رصيد باقتك في كل مرة.";
 "settingsDecisionUseCardReaderName" = "فحص قراءة البطاقات";
@@ -4828,6 +4830,13 @@
 "settingsDecisionsAnswerActionHardDeny" = "أُوقف: قاعدة رفض قاطع";
 "settingsDecisionsAnswerActionSignIn" = "أُوقف: خطوة تسجيل دخول";
 "settingsDecisionsAnswerActionSoftDeny" = "أُوقف: قاعدة رفض مرن";
+"settingsDecisionsAnswerAwakeAnyTime" = "في أي وقت";
+"settingsDecisionsAnswerAwakeKeep" = "إبقاؤه مستيقظًا";
+"settingsDecisionsAnswerAwakeNamed" = "يقرره توجيه";
+"settingsDecisionsAnswerAwakeNone" = "لا توجيه";
+"settingsDecisionsAnswerAwakeSleep" = "تركه ينام";
+"settingsDecisionsAnswerAwakeTimed" = "يتوقف على الوقت";
+"settingsDecisionsAnswerAwakeUsual" = "كالمعتاد";
 "settingsDecisionsAnswerComputerKeep" = "البقاء عليه إن كان مشغولًا";
 "settingsDecisionsAnswerComputerNamed" = "حاسوب محدد";
 "settingsDecisionsAnswerComputerOther" = "حاسوب آخر إن كان مشغولًا";
@@ -4969,6 +4978,11 @@
 "settingsDevicesAddressSay" = "العنوان الذي تستخدمه مع SSH. %1$@";
 "settingsDevicesAddressTitle" = "العنوان";
 "settingsDevicesAnotherUserHere" = "مستخدم آخر على هذا الحاسوب";
+"settingsDevicesAwakeBattery" = "ينام كالمعتاد: يعمل على البطارية";
+"settingsDevicesAwakeCannot" = "لا يستطيع Infinitary إبقاءه مستيقظًا";
+"settingsDevicesAwakeKeeps" = "يبقى مستيقظًا أثناء عمله";
+"settingsDevicesAwakeKeepsDirection" = "يبقى مستيقظًا أثناء عمله: «%1$@»";
+"settingsDevicesAwakeSleepsDirection" = "ينام كالمعتاد: «%1$@»";
 "settingsDevicesBringingWork" = "جارٍ نقل عمله غير المدموج إلى هذا الحاسوب…";
 "settingsDevicesBringingWorkOf" = "جارٍ نقل عمل %1$@ غير المدموج إلى هذا الحاسوب…";
 "settingsDevicesCancel" = "إلغاء";

@@ -420,7 +420,7 @@ The display may still sleep, and closing a laptop's lid still sleeps it.
 
 - **The hold.**
   `AwakeHold` (`src/core/placed/stayAwake.ts`) is on exactly while work runs on that computer and its rule allows, and is let go when the last turn there ends and when Infinitary or its work mode quits.
-  On a Mac and a Windows PC it is Electron's `prevent-app-suspension` blocker, which macOS lists under `pmset -g assertions` as PreventUserIdleSystemSleep and Windows under `powercfg /requests` as SYSTEM; the system lets it go if the process ends, a crash included.
+  On a Mac and a Windows PC it is Electron's `prevent-app-suspension` blocker, which macOS lists under `pmset -g assertions` as the app's NoIdleSleepAssertion, counted under PreventUserIdleSystemSleep, and Windows under `powercfg /requests` as SYSTEM; the system lets it go if the process ends, a crash included.
   On Linux it is `systemd-inhibit --what=idle:sleep` around a `cat` that reads Infinitary's pipe, so the hold ends with the process; a computer without `systemd-inhibit`, or where it ended on its own, cannot hold, and its row says so (`src/main/awakeHold.ts`).
   A system that refuses the hold leaves it off until the next start, end, rule or power change.
 - **Where work runs.**

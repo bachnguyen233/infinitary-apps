@@ -4793,6 +4793,8 @@
 "settingsCrewActionsRunsAs" = "乗組員は、組織が許可するモードのうち最も近い「%1$@」で動きます。";
 "settingsDecisionUseActionReviewName" = "乗組員の操作をレビュー";
 "settingsDecisionUseActionReviewReads" = "自動レビューでは、乗組員が実行しようとするコマンド、ウェブリクエスト、作業コピー外の編集を実行前に一つずつ確かめ、危険なものを止めます。その操作、タスクの目標、あなたの言葉、乗組員の最近の作業、組織のレビュールールを読み取ります。";
+"settingsDecisionUseAwakeName" = "作業中はコンピューターをスリープさせない";
+"settingsDecisionUseAwakeReads" = "乗組員がコンピューターで作業している間、電源につながっていればスリープさせません。方針で別の指示があればそれに従います。あなたの方針、現地の時刻、そのコンピューターが電源につながっているかバッテリーで動いているかを読み取ります。";
 "settingsDecisionUseCardReaderChoice" = "乗組員はどの確認が通らなかったかを見て、カードを書き直すかどうかを決めます。カードが止められることはありません。いつでもオフにできます。";
 "settingsDecisionUseCardReaderCost" = "カードごとに短い質問を2つ行います。あなた自身のモデルが答える場合、毎回数秒とプランの利用枠を少し使います。";
 "settingsDecisionUseCardReaderName" = "カードの読みやすさの確認";
@@ -4828,6 +4830,13 @@
 "settingsDecisionsAnswerActionHardDeny" = "停止：ハード拒否ルール";
 "settingsDecisionsAnswerActionSignIn" = "停止：サインインの手順";
 "settingsDecisionsAnswerActionSoftDeny" = "停止：ソフト拒否ルール";
+"settingsDecisionsAnswerAwakeAnyTime" = "いつでも";
+"settingsDecisionsAnswerAwakeKeep" = "スリープさせない";
+"settingsDecisionsAnswerAwakeNamed" = "方針が決める";
+"settingsDecisionsAnswerAwakeNone" = "方針なし";
+"settingsDecisionsAnswerAwakeSleep" = "スリープを許す";
+"settingsDecisionsAnswerAwakeTimed" = "時刻による";
+"settingsDecisionsAnswerAwakeUsual" = "いつもどおり";
 "settingsDecisionsAnswerComputerKeep" = "忙しくてもそのまま";
 "settingsDecisionsAnswerComputerNamed" = "指定のコンピューター";
 "settingsDecisionsAnswerComputerOther" = "忙しければ別のコンピューター";
@@ -4969,6 +4978,11 @@
 "settingsDevicesAddressSay" = "SSH で使うアドレスです。%1$@";
 "settingsDevicesAddressTitle" = "アドレス";
 "settingsDevicesAnotherUserHere" = "このコンピューターの別のユーザー";
+"settingsDevicesAwakeBattery" = "通常どおりスリープ：バッテリー駆動";
+"settingsDevicesAwakeCannot" = "Infinitary はスリープを止められません";
+"settingsDevicesAwakeKeeps" = "作業中はスリープしません";
+"settingsDevicesAwakeKeepsDirection" = "作業中はスリープしません：「%1$@」";
+"settingsDevicesAwakeSleepsDirection" = "通常どおりスリープ：「%1$@」";
 "settingsDevicesBringingWork" = "マージされていない作業をこのコンピューターに移しています…";
 "settingsDevicesBringingWorkOf" = "%1$@ のマージされていない作業をこのコンピューターに移しています…";
 "settingsDevicesCancel" = "キャンセル";

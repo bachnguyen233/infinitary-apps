@@ -6388,6 +6388,8 @@
     <string name="settingsCrewActionsRunsAs">يعمل طاقمك وفق «%1$s»، وهو أقرب وضع تسمح به مؤسستك.</string>
     <string name="settingsDecisionUseActionReviewName">مراجعة إجراءات الطاقم</string>
     <string name="settingsDecisionUseActionReviewReads">في المراجعة التلقائية، يُفحص كل أمر أو طلب ويب أو تعديل خارج نسخة العمل يوشك فرد الطاقم على تنفيذه قبل أن يعمل، ويُوقَف الخطِر منها. ويقرأ لذلك الإجراء وهدف المهمة وكلماتك وعمل فرد الطاقم الأخير وقواعد المراجعة في مؤسستك.</string>
+    <string name="settingsDecisionUseAwakeName">إبقاء الحاسوب مستيقظًا أثناء عمله</string>
+    <string name="settingsDecisionUseAwakeReads">أثناء عمل طاقمك على حاسوب، يبقى مستيقظًا ما دام موصولًا بالكهرباء، ما لم تقل توجيهاتك الدائمة غير ذلك. ويقرأ لذلك توجيهاتك الدائمة والوقت المحلي وما إذا كان ذلك الحاسوب موصولًا بالكهرباء أو يعمل على البطارية.</string>
     <string name="settingsDecisionUseCardReaderChoice">يرى فرد الطاقم أي القراءات لم تنجح ويقرر هل يعيد كتابة البطاقة؛ ولا تُحجب بطاقة أبدًا. أوقف هذا متى شئت.</string>
     <string name="settingsDecisionUseCardReaderCost">سؤالان قصيران لكل بطاقة. وحين تجيب نماذجك أنت، يستغرق ذلك بضع ثوانٍ وقدرًا قليلًا من رصيد باقتك في كل مرة.</string>
     <string name="settingsDecisionUseCardReaderName">فحص قراءة البطاقات</string>
@@ -6423,6 +6425,13 @@
     <string name="settingsDecisionsAnswerActionHardDeny">أُوقف: قاعدة رفض قاطع</string>
     <string name="settingsDecisionsAnswerActionSignIn">أُوقف: خطوة تسجيل دخول</string>
     <string name="settingsDecisionsAnswerActionSoftDeny">أُوقف: قاعدة رفض مرن</string>
+    <string name="settingsDecisionsAnswerAwakeAnyTime">في أي وقت</string>
+    <string name="settingsDecisionsAnswerAwakeKeep">إبقاؤه مستيقظًا</string>
+    <string name="settingsDecisionsAnswerAwakeNamed">يقرره توجيه</string>
+    <string name="settingsDecisionsAnswerAwakeNone">لا توجيه</string>
+    <string name="settingsDecisionsAnswerAwakeSleep">تركه ينام</string>
+    <string name="settingsDecisionsAnswerAwakeTimed">يتوقف على الوقت</string>
+    <string name="settingsDecisionsAnswerAwakeUsual">كالمعتاد</string>
     <string name="settingsDecisionsAnswerComputerKeep">البقاء عليه إن كان مشغولًا</string>
     <string name="settingsDecisionsAnswerComputerNamed">حاسوب محدد</string>
     <string name="settingsDecisionsAnswerComputerOther">حاسوب آخر إن كان مشغولًا</string>
@@ -6572,6 +6581,11 @@
     <string name="settingsDevicesAddressSay">العنوان الذي تستخدمه مع SSH. %1$s</string>
     <string name="settingsDevicesAddressTitle">العنوان</string>
     <string name="settingsDevicesAnotherUserHere">مستخدم آخر على هذا الحاسوب</string>
+    <string name="settingsDevicesAwakeBattery">ينام كالمعتاد: يعمل على البطارية</string>
+    <string name="settingsDevicesAwakeCannot">لا يستطيع Infinitary إبقاءه مستيقظًا</string>
+    <string name="settingsDevicesAwakeKeeps">يبقى مستيقظًا أثناء عمله</string>
+    <string name="settingsDevicesAwakeKeepsDirection">يبقى مستيقظًا أثناء عمله: «%1$s»</string>
+    <string name="settingsDevicesAwakeSleepsDirection">ينام كالمعتاد: «%1$s»</string>
     <string name="settingsDevicesBringingWork">جارٍ نقل عمله غير المدموج إلى هذا الحاسوب…</string>
     <string name="settingsDevicesBringingWorkOf">جارٍ نقل عمل %1$s غير المدموج إلى هذا الحاسوب…</string>
     <string name="settingsDevicesCancel">إلغاء</string>

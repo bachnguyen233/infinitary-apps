@@ -5393,6 +5393,8 @@
     <string name="settingsCrewActionsRunsAs">선원들은 조직에서 허용하는 가장 가까운 모드인 ‘%1$s’로 일해요.</string>
     <string name="settingsDecisionUseActionReviewName">선원들의 동작 검토</string>
     <string name="settingsDecisionUseActionReviewReads">자동 검토에서는 선원이 실행하려는 명령, 웹 요청, 작업 사본 밖의 편집을 실행 전에 하나씩 확인하고 위험한 것은 멈춰요. 그 작업, 작업의 목표, 내 말, 선원의 최근 작업, 조직의 검토 규칙을 읽어요.</string>
+    <string name="settingsDecisionUseAwakeName">작업 중에는 컴퓨터를 깨어 있게 하기</string>
+    <string name="settingsDecisionUseAwakeReads">선원들이 컴퓨터에서 작업하는 동안 전원에 연결되어 있으면 깨어 있게 해요. 지침이 다르게 말하면 그에 따라요. 지침, 현지 시간, 그 컴퓨터가 전원에 연결되어 있는지 배터리로 동작하는지를 읽어요.</string>
     <string name="settingsDecisionUseCardReaderChoice">선원은 어떤 확인이 통과하지 못했는지 보고 카드를 고쳐 쓸지 정해요. 카드가 보류되는 일은 없어요. 언제든 끌 수 있어요.</string>
     <string name="settingsDecisionUseCardReaderCost">카드마다 짧은 질문 두 개를 해요. 내 모델이 답하면 매번 몇 초와 사용 한도를 조금 써요.</string>
     <string name="settingsDecisionUseCardReaderName">카드 읽기 확인</string>
@@ -5428,6 +5430,13 @@
     <string name="settingsDecisionsAnswerActionHardDeny">멈춤: 강한 거부 규칙</string>
     <string name="settingsDecisionsAnswerActionSignIn">멈춤: 로그인 단계</string>
     <string name="settingsDecisionsAnswerActionSoftDeny">멈춤: 약한 거부 규칙</string>
+    <string name="settingsDecisionsAnswerAwakeAnyTime">언제나</string>
+    <string name="settingsDecisionsAnswerAwakeKeep">깨어 있게 하기</string>
+    <string name="settingsDecisionsAnswerAwakeNamed">지침이 정함</string>
+    <string name="settingsDecisionsAnswerAwakeNone">지침 없음</string>
+    <string name="settingsDecisionsAnswerAwakeSleep">잠자기 허용</string>
+    <string name="settingsDecisionsAnswerAwakeTimed">시간에 따라 달라짐</string>
+    <string name="settingsDecisionsAnswerAwakeUsual">평소대로</string>
     <string name="settingsDecisionsAnswerComputerKeep">바빠도 그 컴퓨터에 유지</string>
     <string name="settingsDecisionsAnswerComputerNamed">지정된 컴퓨터</string>
     <string name="settingsDecisionsAnswerComputerOther">바쁘면 다른 컴퓨터</string>
@@ -5572,6 +5581,11 @@
     <string name="settingsDevicesAddressSay">SSH로 접속할 때 쓰는 주소예요. %1$s</string>
     <string name="settingsDevicesAddressTitle">주소</string>
     <string name="settingsDevicesAnotherUserHere">이 컴퓨터의 다른 사용자</string>
+    <string name="settingsDevicesAwakeBattery">평소대로 잠자기: 배터리 사용 중</string>
+    <string name="settingsDevicesAwakeCannot">Infinitary가 깨어 있게 할 수 없어요</string>
+    <string name="settingsDevicesAwakeKeeps">작업 중에는 깨어 있어요</string>
+    <string name="settingsDevicesAwakeKeepsDirection">작업 중에는 깨어 있어요: “%1$s”</string>
+    <string name="settingsDevicesAwakeSleepsDirection">평소대로 잠자기: “%1$s”</string>
     <string name="settingsDevicesBringingWork">병합되지 않은 작업을 이 컴퓨터로 가져오는 중…</string>
     <string name="settingsDevicesBringingWorkOf">%1$s의 병합되지 않은 작업을 이 컴퓨터로 가져오는 중…</string>
     <string name="settingsDevicesCancel">취소</string>

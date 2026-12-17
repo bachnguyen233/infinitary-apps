@@ -5791,6 +5791,8 @@
     <string name="settingsCrewActionsRunsAs">Sua tripulação trabalha em “%1$s”, o modo mais próximo que a sua organização permite.</string>
     <string name="settingsDecisionUseActionReviewName">Revisar ações da tripulação</string>
     <string name="settingsDecisionUseActionReviewReads">Na Revisão automática, cada comando, requisição web ou edição fora da cópia de trabalho que um tripulante vai fazer é verificado antes de rodar, e um arriscado é interrompido. Lê a ação, o objetivo da tarefa, suas palavras, o trabalho recente do tripulante e as regras de revisão da sua organização.</string>
+    <string name="settingsDecisionUseAwakeName">Manter um computador acordado enquanto trabalha</string>
+    <string name="settingsDecisionUseAwakeReads">Enquanto sua tripulação trabalha em um computador, ele fica acordado se estiver na tomada, a menos que suas diretrizes permanentes digam outra coisa. Para isso, lê suas diretrizes permanentes, o horário local e se esse computador está na tomada ou na bateria.</string>
     <string name="settingsDecisionUseCardReaderChoice">O tripulante vê quais leituras não passaram e decide se reescreve o cartão; um cartão nunca é retido. Desative quando quiser.</string>
     <string name="settingsDecisionUseCardReaderCost">Duas perguntas curtas por cartão. Com seus próprios modelos respondendo, isso leva alguns segundos e um pouco da franquia do seu plano a cada vez.</string>
     <string name="settingsDecisionUseCardReaderName">Verificação de leitura nos cartões</string>
@@ -5826,6 +5828,13 @@
     <string name="settingsDecisionsAnswerActionHardDeny">interrompida: uma regra de negação rígida</string>
     <string name="settingsDecisionsAnswerActionSignIn">interrompida: uma etapa de login</string>
     <string name="settingsDecisionsAnswerActionSoftDeny">interrompida: uma regra de negação branda</string>
+    <string name="settingsDecisionsAnswerAwakeAnyTime">a qualquer hora</string>
+    <string name="settingsDecisionsAnswerAwakeKeep">mantê-lo acordado</string>
+    <string name="settingsDecisionsAnswerAwakeNamed">uma diretriz decide</string>
+    <string name="settingsDecisionsAnswerAwakeNone">nenhuma diretriz</string>
+    <string name="settingsDecisionsAnswerAwakeSleep">deixá-lo dormir</string>
+    <string name="settingsDecisionsAnswerAwakeTimed">depende do horário</string>
+    <string name="settingsDecisionsAnswerAwakeUsual">como sempre</string>
     <string name="settingsDecisionsAnswerComputerKeep">ficar nele se estiver ocupado</string>
     <string name="settingsDecisionsAnswerComputerNamed">um computador específico</string>
     <string name="settingsDecisionsAnswerComputerOther">outro computador se estiver ocupado</string>
@@ -5972,6 +5981,11 @@
     <string name="settingsDevicesAddressSay">O que você usa com SSH. %1$s</string>
     <string name="settingsDevicesAddressTitle">Endereço</string>
     <string name="settingsDevicesAnotherUserHere">outro usuário neste computador</string>
+    <string name="settingsDevicesAwakeBattery">Dorme como sempre: na bateria</string>
+    <string name="settingsDevicesAwakeCannot">O Infinitary não consegue mantê-lo acordado</string>
+    <string name="settingsDevicesAwakeKeeps">Fica acordado enquanto trabalha</string>
+    <string name="settingsDevicesAwakeKeepsDirection">Fica acordado enquanto trabalha: “%1$s”</string>
+    <string name="settingsDevicesAwakeSleepsDirection">Dorme como sempre: “%1$s”</string>
     <string name="settingsDevicesBringingWork">Trazendo o trabalho não mesclado dele para este computador…</string>
     <string name="settingsDevicesBringingWorkOf">Trazendo o trabalho não mesclado de %1$s para este computador…</string>
     <string name="settingsDevicesCancel">Cancelar</string>

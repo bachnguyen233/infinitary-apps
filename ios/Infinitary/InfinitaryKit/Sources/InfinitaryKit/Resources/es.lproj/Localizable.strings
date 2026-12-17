@@ -4793,6 +4793,8 @@
 "settingsCrewActionsRunsAs" = "Tu tripulación trabaja en «%1$@», el modo más cercano que permite tu organización.";
 "settingsDecisionUseActionReviewName" = "Revisar las acciones de la tripulación";
 "settingsDecisionUseActionReviewReads" = "Con Revisión automática, cada comando, solicitud web o edición fuera de la copia de trabajo que un tripulante va a hacer se comprueba antes de ejecutarse, y se detiene si es arriesgado. Lee la acción, el objetivo de la tarea, tus palabras, el trabajo reciente del tripulante y las reglas de revisión de tu organización.";
+"settingsDecisionUseAwakeName" = "Mantener una computadora despierta mientras trabaja";
+"settingsDecisionUseAwakeReads" = "Mientras tu tripulación trabaja en una computadora, esta se mantiene despierta si está enchufada, salvo que tus directrices permanentes digan otra cosa. Para ello, lee tus directrices permanentes, la hora local y si esa computadora está enchufada o usa la batería.";
 "settingsDecisionUseCardReaderChoice" = "El tripulante ve qué lecturas no pasaron y decide si reescribe la tarjeta; nunca se retiene una tarjeta. Desactívalo cuando quieras.";
 "settingsDecisionUseCardReaderCost" = "Dos preguntas breves por tarjeta. Si responden tus propios modelos, cada vez tarda unos segundos y gasta un poco de la asignación de tu plan.";
 "settingsDecisionUseCardReaderName" = "Revisión de lectura en las tarjetas";
@@ -4828,6 +4830,13 @@
 "settingsDecisionsAnswerActionHardDeny" = "detenida: una regla de denegación estricta";
 "settingsDecisionsAnswerActionSignIn" = "detenida: un paso de inicio de sesión";
 "settingsDecisionsAnswerActionSoftDeny" = "detenida: una regla de denegación suave";
+"settingsDecisionsAnswerAwakeAnyTime" = "a cualquier hora";
+"settingsDecisionsAnswerAwakeKeep" = "mantenerla despierta";
+"settingsDecisionsAnswerAwakeNamed" = "lo decide una directriz";
+"settingsDecisionsAnswerAwakeNone" = "ninguna directriz";
+"settingsDecisionsAnswerAwakeSleep" = "dejarla dormir";
+"settingsDecisionsAnswerAwakeTimed" = "depende de la hora";
+"settingsDecisionsAnswerAwakeUsual" = "como siempre";
 "settingsDecisionsAnswerComputerKeep" = "quedarse ahí si está ocupada";
 "settingsDecisionsAnswerComputerNamed" = "una computadora concreta";
 "settingsDecisionsAnswerComputerOther" = "otra computadora si está ocupada";
@@ -4969,6 +4978,11 @@
 "settingsDevicesAddressSay" = "La que usas con SSH. %1$@";
 "settingsDevicesAddressTitle" = "Dirección";
 "settingsDevicesAnotherUserHere" = "otro usuario en esta computadora";
+"settingsDevicesAwakeBattery" = "Duerme como siempre: con batería";
+"settingsDevicesAwakeCannot" = "Infinitary no puede mantenerla despierta";
+"settingsDevicesAwakeKeeps" = "Se mantiene despierta mientras trabaja";
+"settingsDevicesAwakeKeepsDirection" = "Se mantiene despierta mientras trabaja: «%1$@»";
+"settingsDevicesAwakeSleepsDirection" = "Duerme como siempre: «%1$@»";
 "settingsDevicesBringingWork" = "Trayendo su trabajo sin fusionar a esta computadora…";
 "settingsDevicesBringingWorkOf" = "Trayendo a esta computadora el trabajo sin fusionar de %1$@…";
 "settingsDevicesCancel" = "Cancelar";

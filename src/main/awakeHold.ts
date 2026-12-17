@@ -11,9 +11,9 @@ type Electron = Pick<typeof import("electron"), "powerSaveBlocker" | "powerMonit
  * while it works"), for the app and for work mode alike.
  *
  * On a Mac and a Windows PC it is Electron's `prevent-app-suspension`
- * blocker: macOS lists it under `pmset -g assertions` as
- * PreventUserIdleSystemSleep and Windows under `powercfg /requests` as
- * SYSTEM, and neither keeps the display on nor stops a closed lid's sleep.
+ * blocker: macOS lists it under `pmset -g assertions` as the process's
+ * NoIdleSleepAssertion (counted under PreventUserIdleSystemSleep) and Windows
+ * under `powercfg /requests` as SYSTEM, and neither keeps the display on nor stops a closed lid's sleep.
  *
  * On Linux, Chromium's blocker asks the desktop session over D-Bus, which a
  * computer running work with no one signed in to its screen does not have,
@@ -105,6 +105,7 @@ export function electronAwakePort(options: {
         [
           "--what=idle:sleep",
           "--who=Infinitary",
+          // i18n-exempt: the system's own list of holds shows it, which reads no catalog
           "--why=Your crew is working on this computer",
           "--mode=block",
           "cat",
@@ -122,6 +123,7 @@ export function electronAwakePort(options: {
         child = undefined;
         // Ended while still wanted: logind refused it or is not running here.
         failed = true;
+        // i18n-exempt: a log line
         options.log?.(`systemd-inhibit ended (${why}) while holding: ${said.trim() || "no word"}`);
         tell();
       };

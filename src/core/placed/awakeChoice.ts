@@ -58,9 +58,10 @@ const SETTING =
 const WHICH_COUNT =
   "Only directions about the computer sleeping, staying awake, its power or battery, or when it may be left running decide this. Directions about which computer runs which work, merging, models or anything else do not.";
 
-// i18n-exempt: served only to the decision model, never shown to a person
 function powerQuestion(name: string, power: AwakePower): DecisionQuestion {
+  // i18n-exempt: served only to the decision model, never shown to a person
   const on = power === "plugged" ? "plugged in" : "on battery power";
+  // i18n-exempt: served only to the decision model, never shown to a person
   return {
     type: "choice",
     version: AWAKE_QUESTION_VERSION,
@@ -126,9 +127,9 @@ export function awakeQuestions(input: AwakeChoiceInput): Record<string, Decision
   };
 }
 
-// i18n-exempt: served only to the decision model, never shown to a person
 export function awakeState(input: AwakeChoiceInput): DecisionState {
   const { kept, leftOut } = directionsThatFit(input.directions);
+  // i18n-exempt: served only to the decision model, never shown to a person
   return {
     facts: {
       computer: `${input.computer.name} (${input.computer.here ? "this computer, the one Infinitary's window runs on" : "another computer of the person's"})`,
