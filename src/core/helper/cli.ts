@@ -121,7 +121,7 @@ export type CliContext = Pick<
     appGit?: BundledGitApp;
     /** This computer's own lock for the secrets kept with its copy (`HelperOptions.standbyLock`). */
     standbyLock?: StandbyLockHost;
-    /** This computer's own way to stay awake while its turns run (`StartHelperOptions.awake`). */
+    /** This computer's own way to stay awake while work runs there (`StartHelperOptions.awake`). */
     awake?: AwakePort;
     /**
      * This computer's browser engine, the process a task's command runs in

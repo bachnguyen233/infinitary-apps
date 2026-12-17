@@ -248,7 +248,7 @@ export type StartHelperOptions = {
    */
   standbyLock?: StandbyLockHost;
   /**
-   * This computer's own way to stay awake while one of its turns runs
+   * This computer's own way to stay awake while work runs there
    * (docs/helper.md, "Staying awake while it works"); absent, it never holds.
    */
   awake?: AwakePort;

@@ -3,9 +3,10 @@ import { z } from "zod";
 /**
  * Staying awake while work runs (docs/helper.md, "Staying awake while it
  * works"): while a crewmate's turn or background run continues on a computer,
- * Infinitary keeps that computer from idle sleep when its rule allows. The display may still
- * sleep, and a closed lid still sleeps the computer: the hold only stops the
- * system's own idle sleep.
+ * Infinitary keeps that computer from idle sleep when its rule allows. The
+ * display may still sleep, and a closed lid still sleeps the computer. The
+ * hold asks to stop idle sleep alone; that page names the Linux desktops
+ * that then refuse the person's own Suspend too.
  *
  * The rule says, for each power source, whether to keep the computer awake.
  * `usual` is the default the person chose with the plan (keep it awake while

@@ -1,4 +1,5 @@
 import { execFileSync } from "node:child_process";
+import { existsSync, writeFileSync } from "node:fs";
 import { createServer, type Server } from "node:http";
 import type { AddressInfo } from "node:net";
 import { join } from "node:path";
@@ -10,9 +11,17 @@ import { scratchDir } from "../helpers/scratchDirs";
 import { launchClaudeCrew } from "./claudeCrew";
 import { CLAUDE_CREW_PROMPT_MARKER } from "./crewScripts";
 import { openDevices } from "./deviceFixtures";
-import type { LaunchedApp } from "./launch";
+import { type LaunchedApp, launchApp } from "./launch";
 import { SPAWN_PROMPT_MARKER } from "./mockProvider";
+import { promptInput } from "./prompt";
 import { taskKey } from "./rails";
+import { readSavedData } from "./savedData";
+import {
+  RESOURCE_USE_MARKER,
+  RESOURCE_USE_READY,
+  RESOURCE_USE_RELEASE,
+  resourceUse,
+} from "./scenarios/resourceUse";
 import { MAC_ONLY_TAG } from "./tags";
 
 /**
@@ -87,6 +96,62 @@ test.describe("staying awake while the crew works", { tag: MAC_ONLY_TAG }, () =>
       expect(sleepHolds(pid)).toEqual([]);
     } finally {
       if (!closed) await launched.close();
+    }
+  });
+
+  // INF-14680, the captain's answer: "Also hold while background runs continue".
+  test("keeps holding while a command the crewmate left running outlives its turn, and lets go when the command ends", async () => {
+    test.setTimeout(180_000);
+    const launched = await launchApp({
+      scenarios: [resourceUse],
+      withMockProvider: true,
+      env: { INFINITARY_STAND_IN_POWER: "plugged" },
+    });
+    const pid = launched.app.process().pid ?? 0;
+    let release: string | undefined;
+    try {
+      const { page } = launched;
+      expect(sleepHolds(pid)).toEqual([]);
+      const input = promptInput(page);
+      await input.fill(`${SPAWN_PROMPT_MARKER} ${RESOURCE_USE_MARKER}`);
+      await input.press("Enter");
+      const key = await taskKey(page, RESOURCE_USE_MARKER);
+      const task = () =>
+        page.evaluate(
+          async (wanted) =>
+            (await window.infinitary.tasks.board()).tasks.find((each) => each.key === wanted),
+          key,
+        );
+      // The turn is over and its command alone goes on.
+      await expect
+        .poll(
+          async () => {
+            const now = await task();
+            return { activity: now?.activity, work: now?.workPosture };
+          },
+          { timeout: 30_000 },
+        )
+        .toEqual({ activity: "idle", work: { state: "active", reason: "job" } });
+      const id = (await task())?.id ?? "";
+      const folder = readSavedData(
+        launched.userDataDir,
+        (db) =>
+          (
+            db.prepare("SELECT worktree_dir AS dir FROM tasks WHERE id = ?").get(id) as {
+              dir: string;
+            }
+          ).dir,
+      );
+      release = join(folder, RESOURCE_USE_RELEASE);
+      await expect.poll(() => existsSync(join(folder, RESOURCE_USE_READY))).toBe(true);
+      expect(sleepHolds(pid)).toHaveLength(1);
+
+      writeFileSync(release, "done");
+      release = undefined;
+      await expect.poll(() => sleepHolds(pid).length, { timeout: 15_000 }).toBe(0);
+    } finally {
+      if (release) writeFileSync(release, "done");
+      await launched.close();
     }
   });
 

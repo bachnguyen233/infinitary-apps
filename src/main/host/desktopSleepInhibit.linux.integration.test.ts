@@ -90,7 +90,7 @@ async function startDesktop(
           "org.freedesktop.DBus.NameHasOwner",
           name,
         ),
-      { timeout: 10_000 },
+      { timeout: 4_000 },
     )
     .toBe("(true,)");
   return desktop;
@@ -150,7 +150,7 @@ describe.skipIf(!runsOnLinux(ready))("staying awake on a real Linux desktop", ()
     expect(systemdHolds()).toEqual([]);
     awake.stop();
     await expect.poll(() => inhibited(4)).toBe("(false,)");
-  }, 20_000);
+  });
 
   it("asks Xfce's power service, and goes to systemd's idle lock once the desktop has ended", async () => {
     vi.useFakeTimers({ toFake: ["setInterval", "clearInterval"] });
@@ -175,7 +175,7 @@ describe.skipIf(!runsOnLinux(ready))("staying awake on a real Linux desktop", ()
     await expect.poll(() => systemdHolds().length).toBe(1);
     awake.stop();
     await expect.poll(systemdHolds).toEqual([]);
-  }, 20_000);
+  });
 
   it("holds idle sleep alone in systemd's list where no one is signed in", async () => {
     const { env } = await signedOut();
