@@ -2,6 +2,7 @@ import { execFileSync } from "node:child_process";
 import { writeFileSync } from "node:fs";
 import { join } from "node:path";
 import { expect, type Page, test } from "@playwright/test";
+import type { ApprovalMode } from "@shared/approvalMode";
 import { KnowledgeService } from "../../src/core/knowledge/knowledgeService";
 import {
   notStandingWords,
@@ -11,6 +12,7 @@ import {
 import { FIRSTMATE_PERSONA } from "../../src/core/pi/piResources";
 import { openDatabase } from "../../src/core/storage/db";
 import { TaskStore } from "../../src/core/storage/taskRecords";
+import { MODE_WORDS } from "../../src/core/yeses/outsideYeses";
 import * as m from "../../src/shared/i18n/messages.generated";
 import { cardReaderWritesTitle, cardStandingYes } from "../../src/shared/i18n/messages.generated";
 import { INTEGRATION_APPROVAL_WORDS, INTEGRATION_ASK_WORDS } from "../../src/shared/integrations";
@@ -18,6 +20,7 @@ import type { WriteAsk } from "../../src/shared/writeAsk";
 import { scratchDir } from "../helpers/scratchDirs";
 import { cardBody } from "./frames";
 import { type GitHubStub, STUB_OPEN_ISSUE, seedGitHubSignIn, startGitHubStub } from "./githubStub";
+import { answerDecisionsWithJev, type JevStandIn, startJevStandIn } from "./jevStandIn";
 import { browser } from "./knowledgeBrowser";
 import { type LaunchedApp, launchApp } from "./launch";
 import { resizeWindow } from "./layout";
@@ -94,11 +97,14 @@ const METERLAB = { id: "repo-meterlab", name: "meterlab" };
 
 let launched: LaunchedApp | undefined;
 let github: GitHubStub | undefined;
+let jev: JevStandIn | undefined;
 test.afterEach(async () => {
   await launched?.close();
   launched = undefined;
   await github?.close();
   github = undefined;
+  await jev?.close();
+  jev = undefined;
 });
 
 /**
@@ -156,7 +162,7 @@ function arrange(prefix: string, direction?: "heard" | "unheard"): string {
   return userDataDir;
 }
 
-async function launch(userDataDir: string): Promise<LaunchedApp> {
+async function launch(userDataDir: string, env: Record<string, string> = {}): Promise<LaunchedApp> {
   github = await startGitHubStub();
   github.setProjects([
     { fullName: "octo/meterlab", private: true, updatedAt: "2026-09-22T10:00:00Z" },
@@ -166,7 +172,7 @@ async function launch(userDataDir: string): Promise<LaunchedApp> {
     withMockProvider: true,
     scenarios: [keptWriteFirstmate, keptWriteCrew, elsewhereCrew],
     userDataDir,
-    env: github.env,
+    env: { ...github.env, ...env },
   });
   await resizeWindow(launched.app, launched.page, { width: 1100, height: 860 });
   return launched;
@@ -319,6 +325,74 @@ test("a side-effect task's reply that names no yes waits on the app's approval c
     .poll(async () => (await detail())?.outcome ?? "", { timeout: 45_000 })
     .toContain(KEPT_REPLY_OUTCOME);
   expect(github?.requests().filter((entry) => entry === REPLY_CALL)).toEqual([REPLY_CALL]);
+});
+
+/**
+ * The crew's mode inside the one consent check (INF-8232's plan, part 6; the
+ * captain's pick: "the mode works inside the one check; one card per
+ * write"): under Ask first no yes in words lets a write go, so the reply that
+ * names the heard direction asks once on the app's approval card; under
+ * Automatic review the reviewer reads it before the direction lets it go,
+ * once, and its block asks the captain.
+ */
+async function sendUnderMode(mode: ApprovalMode, env: Record<string, string> = {}) {
+  const userDataDir = arrange(`infinitary-kept-write-${mode}-`, "heard");
+  const { page } = await launch(userDataDir, env);
+  if (env.INFINITARY_JEV_URL) await answerDecisionsWithJev(page);
+  await page.evaluate((picked) => window.infinitary.settings.setCrewActions(picked), mode);
+  await send(page, SEND_ON_DIRECTION.ask);
+  const row = await rowTitled(page, SEND_ON_DIRECTION.title);
+  const detail = () => page.evaluate((taskId) => window.infinitary.tasks.detail(taskId), row.id);
+  return { page, detail };
+}
+
+test("under Ask first a side-effect task's reply that names a heard direction asks once on the app's approval card, and Only this time sends it once", async () => {
+  test.setTimeout(4 * 60_000);
+  const { page, detail } = await sendUnderMode("ask");
+  const card = await approvalCard(page);
+  await expect
+    .poll(async () => (await detail())?.outcome ?? "", { timeout: 45_000 })
+    .toContain(MODE_WORDS.passedNothing(SEND_ON_DIRECTION.allowance, { once: true }));
+  expect(github?.requests()).not.toContain(REPLY_CALL);
+  const body = cardBody(page, APPROVAL_TITLE);
+  await expect(body.locator("[data-inf-ask-first]")).toHaveText(INTEGRATION_ASK_WORDS.askFirst);
+  await expect(card.getByRole("button", { name: INTEGRATION_APPROVAL_WORDS.task })).toHaveCount(0);
+
+  await pressKey(
+    card.getByRole("button", { name: INTEGRATION_APPROVAL_WORDS.once, exact: true }),
+    "Enter",
+  );
+  await expect
+    .poll(() => github?.commentsOn(STUB_OPEN_ISSUE), { timeout: 30_000 })
+    .toEqual([KEPT_REPLY]);
+  expect(github?.requests().filter((entry) => entry === REPLY_CALL)).toEqual([REPLY_CALL]);
+});
+
+test("under Automatic review the reviewer reads a side-effect task's reply that names a heard direction once, and its block asks on the app's approval card", async () => {
+  test.setTimeout(4 * 60_000);
+  jev = await startJevStandIn((id) => (id === "review" ? "block-data" : undefined));
+  const { page, detail } = await sendUnderMode("auto", { INFINITARY_JEV_URL: jev.url });
+  const card = await approvalCard(page);
+  await expect
+    .poll(async () => (await detail())?.outcome ?? "", { timeout: 45_000 })
+    .toContain(MODE_WORDS.passedNothing(SEND_ON_DIRECTION.allowance, { review: "block-data" }));
+  expect(github?.requests()).not.toContain(REPLY_CALL);
+  expect(github?.commentsOn(STUB_OPEN_ISSUE)).toEqual([]);
+  // The reviewer read the github_write itself, once: the approval card's
+  // write carries its answer and asks it no second time.
+  const reviewed = (jev?.asked ?? []).flatMap((one) =>
+    one.id === "review" ? [String(one.state.action_input ?? "")] : [],
+  );
+  expect(reviewed).toHaveLength(1);
+  expect(JSON.parse(reviewed[0] ?? "{}")).toMatchObject({
+    method: KEPT_REPLY_WRITE.method,
+    path: KEPT_REPLY_WRITE.path,
+    allowance: SEND_ON_DIRECTION.allowance,
+  });
+  await expect(
+    card.getByRole("button", { name: INTEGRATION_APPROVAL_WORDS.task, exact: true }),
+  ).toHaveCount(1);
+  await expect(cardBody(page, APPROVAL_TITLE).locator("[data-inf-ask-first]")).toHaveCount(0);
 });
 
 /** An unheard direction is no yes (INF-6987, A1 tests; piece P: a direction saved on the first mate's own judgment). */
