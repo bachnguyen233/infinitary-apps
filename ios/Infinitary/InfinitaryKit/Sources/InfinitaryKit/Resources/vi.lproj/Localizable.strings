@@ -2664,6 +2664,12 @@
 "mergeHeldOther" = "Một pull request khác đã trở thành thay đổi hiện tại của tác vụ này sau khi thẻ này xuất hiện. Nút Gộp sẽ trở lại khi thẻ này hiển thị pull request đó.";
 "mergeHeldPushed" = "Một phiên bản mới hơn đã được đẩy lên sau khi thẻ này xuất hiện. Nút Gộp sẽ trở lại khi thẻ này hiển thị phiên bản mới hơn đó.";
 "mergeHeldUnpushed" = "Nhánh của tác vụ này có các commit mới hơn chưa được đẩy lên. Nút Gộp sẽ trở lại khi thủy thủ đẩy chúng lên và hiển thị lại thẻ này.";
+"mergeReadingAllLow" = "Chỉ dẫn chỉ hợp nhất thay đổi khi mọi rủi ro đều thấp.";
+"mergeReadingAskAnyHigh" = "Theo chỉ dẫn, bạn quyết định thay đổi có rủi ro cao.";
+"mergeReadingAskHigh" = "Theo chỉ dẫn, bạn quyết định thay đổi được đánh giá cao ở %1$@.";
+"mergeReadingAskNotAllLow" = "Theo chỉ dẫn, bạn quyết định thay đổi trừ khi mọi rủi ro đều thấp.";
+"mergeReadingNoHigh" = "Chỉ dẫn chỉ hợp nhất thay đổi khi không rủi ro nào cao.";
+"mergeReadingNone" = "Chỉ dẫn không nêu mức rủi ro nào.";
 "mergeRecheckAsk" = "%1$@, và khi đọc lại ở phiên bản này, theo chỉ dẫn %2$@, bạn quyết định lần hợp nhất này";
 "mergeRecheckDirectionAdded" = "chỉ dẫn %1$@ đã được thêm";
 "mergeRecheckDirectionChanged" = "chỉ dẫn %1$@ đã thay đổi";

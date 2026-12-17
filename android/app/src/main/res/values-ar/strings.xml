@@ -3515,6 +3515,12 @@
     <string name="mergeHeldOther">أصبح طلب سحب آخر هو التغيير الحالي لهذه المهمة بعد ظهور هذه البطاقة. يعود الدمج عندما تعرضه البطاقة.</string>
     <string name="mergeHeldPushed">دُفعت نسخة أحدث بعد ظهور هذه البطاقة. يعود الدمج عندما تعرض البطاقة النسخة الأحدث.</string>
     <string name="mergeHeldUnpushed">يحتوي فرع هذه المهمة على إيداعات أحدث لم تُدفع. يعود الدمج عندما يدفعها فرد الطاقم ويعرض هذه البطاقة من جديد.</string>
+    <string name="mergeReadingAllLow">يدمج التوجيه التغيير فقط عندما تكون كل المخاطر منخفضة.</string>
+    <string name="mergeReadingAskAnyHigh">يترك التوجيه لك قرار أي تغيير فيه خطر عالٍ.</string>
+    <string name="mergeReadingAskHigh">يترك التوجيه لك قرار التغيير المقيَّم عاليًا في %1$s.</string>
+    <string name="mergeReadingAskNotAllLow">يترك التوجيه لك قرار التغيير ما لم تكن كل المخاطر منخفضة.</string>
+    <string name="mergeReadingNoHigh">يدمج التوجيه التغيير فقط عندما لا يكون أي خطر عاليًا.</string>
+    <string name="mergeReadingNone">لا يذكر التوجيه أي تقييم للمخاطر.</string>
     <string name="mergeRecheckAsk">%1$s، وعند إعادة قراءتها لهذا الإصدار يترك توجيهك %2$s قرار هذا الدمج لك</string>
     <string name="mergeRecheckDirectionAdded">أُضيف التوجيه %1$s</string>
     <string name="mergeRecheckDirectionChanged">تغيّر التوجيه %1$s</string>

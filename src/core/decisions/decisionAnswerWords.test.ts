@@ -19,7 +19,7 @@ import { ACTION_REVIEW_QUESTION } from "./actionReview";
 import { CARD_READINGS } from "./cardReader";
 import { CORRECTION_QUESTION } from "./correctionQuestion";
 import { EVENT_SCREEN_QUESTION } from "./eventScreen";
-import { mergeQuestion } from "./mergeQuestion";
+import { mergeQuestion, readingQuestions } from "./mergeQuestion";
 import { tagQuestions } from "./tagQuestion";
 
 /**
@@ -85,6 +85,16 @@ const ASKED: Record<DecisionUseId, Record<string, DecisionQuestion>[]> = {
         },
       ]),
     },
+    readingQuestions([
+      {
+        id: "d-radar-low",
+        origin: "captain-turn",
+        heard: { from: "turn" },
+        revision: 1,
+        scope: "everywhere",
+        text: "A change rated low on every risk dimension merges on its own once its checks pass.",
+      },
+    ]),
   ],
   tags: [
     tagQuestions([

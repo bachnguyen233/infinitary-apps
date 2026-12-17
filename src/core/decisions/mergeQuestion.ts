@@ -1,9 +1,10 @@
 import { randomBytes } from "node:crypto";
-import { RISK_DIMENSIONS, type RiskDeclaration } from "@shared/cards";
+import { RISK_DIMENSIONS, type RiskDeclaration, type RiskDimension } from "@shared/cards";
 import type { ChangeFileStat } from "@shared/changeFileStat";
 import type { DecisionAnswer, DecisionQuestion, DecisionState } from "@shared/decisions";
 import type { KnowledgeDirectionRow } from "@shared/knowledge";
 import { fenced } from "@shared/outsideData";
+import { RISK_WORDS } from "@shared/risk";
 import type { EventScreenModels } from "./eventScreen";
 
 export const MERGE_QUESTION_VERSION = "merge2";
@@ -123,16 +124,128 @@ export function riskRadarFact(risk: RiskDeclaration | undefined): string {
   );
 }
 
+export const READING_QUESTION_VERSION = "reading1";
+
+/**
+ * The risk radar reading one direction's words name as its condition, as the
+ * decision model classifies it. The model reads the words; comparing a reading
+ * with the declared ratings is code (`radarMet`), since held-out scoring showed
+ * the low-tier model merging two medium ratings or no reading when it compared
+ * them itself.
+ */
+export type RadarReading =
+  | "none"
+  | "merge-all-low"
+  | "merge-no-high"
+  | "ask-any-high"
+  | "ask-not-all-low"
+  | `ask-high-${RiskDimension}`
+  | "unsure";
+
+export function readingQuestions(
+  directions: readonly MergeDirection[],
+): Record<string, DecisionQuestion> {
+  return Object.fromEntries(
+    directions.map((d, i) => {
+      const id = `d:${d.id}`;
+      // i18n-exempt: the options and instructions served to the decision model
+      const criteria: Record<string, string> = {
+        none: `The words of ${id} name no risk radar reading.`,
+        "merge-all-low": `${id} permits merging only a change rated low on every risk dimension.`,
+        "merge-no-high": `${id} permits merging only a change with no risk dimension rated high.`,
+        "ask-any-high": `${id} requires asking the person before merging a change with any risk dimension rated high.`,
+        "ask-not-all-low": `${id} requires asking the person before merging a change not rated low on every risk dimension.`,
+        ...Object.fromEntries(
+          RISK_DIMENSIONS.map((dimension) => [
+            `ask-high-${dimension}`,
+            `${id} requires asking the person before merging a change rated high on ${RISK_WORDS[dimension].label}.`,
+          ]),
+        ),
+        unsure: `The words of ${id} name a reading no other option states exactly, or leave it unclear which one.`,
+      };
+      return [
+        `reading_${i + 1}`,
+        {
+          type: "choice",
+          version: READING_QUESTION_VERSION,
+          criteria,
+          abstain: "unsure",
+          explicitAbstention: true,
+          // i18n-exempt: the instructions served to the decision model
+          instructions: [
+            `Classify which risk radar reading the words of standing direction ${id} name as a condition for merging a change, if any. Its seven dimensions are ${RISK_DIMENSIONS.map((dimension) => RISK_WORDS[dimension].label).join(", ")}, each rated low, medium or high.`,
+            "Judge only the direction's words, never what any change is rated. A direction that names a level to merge on and also says it asks otherwise is a merge reading.",
+            "Return exactly one listed option as plain text on one line. Do not explain your reasoning.",
+          ].join("\n"),
+        } satisfies DecisionQuestion,
+      ];
+    }),
+  );
+}
+
+export function readingState(directions: readonly MergeDirection[]): DecisionState {
+  return {
+    facts: {
+      directions: JSON.stringify(directions.map((d) => ({ id: `d:${d.id}`, text: d.text }))),
+    },
+  };
+}
+
+/** Each direction's reading by its id; absent where the model gave no answer. */
+export function readingsOf(
+  answers: Record<string, DecisionAnswer | undefined>,
+  directions: readonly MergeDirection[],
+): Record<string, RadarReading> {
+  const readings: Record<string, RadarReading> = {};
+  directions.forEach((d, i) => {
+    const answer = answers[`reading_${i + 1}`];
+    if (answer?.outcome === "answered") readings[d.id] = answer.value as RadarReading;
+  });
+  return readings;
+}
+
+/**
+ * Whether the declared ratings meet a reading's condition. A missing
+ * declaration meets every ask condition and no merge condition, so a missing
+ * reading can only lead to asking.
+ */
+export function radarMet(reading: RadarReading, risk: RiskDeclaration | undefined): boolean {
+  if (reading === "none" || reading === "unsure") return false;
+  if (!risk) return reading.startsWith("ask-");
+  const levels = RISK_DIMENSIONS.map((dimension) => risk[dimension].level);
+  if (reading === "merge-all-low") return levels.every((level) => level === "low");
+  if (reading === "merge-no-high") return levels.every((level) => level !== "high");
+  if (reading === "ask-any-high") return levels.includes("high");
+  if (reading === "ask-not-all-low") return levels.some((level) => level !== "low");
+  return risk[reading.slice("ask-high-".length) as RiskDimension].level === "high";
+}
+
+/**
+ * The model's merge answer, made safer by the declared ratings and never less
+ * safe: a direction whose reading asks at these ratings turns any answer into
+ * its ask; a merge stands only when its direction's reading is none or met by
+ * the ratings, and is unsure otherwise, including when its reading is missing.
+ */
 export function mergeChoice(
   answer: DecisionAnswer | undefined,
   directions: readonly MergeDirection[],
+  risk: RiskDeclaration | undefined,
+  readings: Readonly<Record<string, RadarReading>>,
 ): MergeChoice {
+  for (const d of directions) {
+    const reading = readings[d.id];
+    if (reading?.startsWith("ask-") && radarMet(reading, risk)) return `ask:d:${d.id}`;
+  }
   if (answer?.outcome !== "answered") return "unsure";
   if (answer.value === "none") return "none";
   for (const d of directions) {
     if (answer.value === `ask:d:${d.id}`) return `ask:d:${d.id}`;
-    if (d.origin === "captain-turn" && d.heard && answer.value === `merge:d:${d.id}`)
-      return `merge:d:${d.id}`;
+    if (d.origin === "captain-turn" && d.heard && answer.value === `merge:d:${d.id}`) {
+      const reading = readings[d.id];
+      if (reading === "none" || (reading?.startsWith("merge-") && radarMet(reading, risk)))
+        return `merge:d:${d.id}`;
+      return "unsure";
+    }
   }
   return "unsure";
 }
@@ -144,16 +257,28 @@ export async function readMergeQuestion(
   signal: AbortSignal,
 ) {
   const state = mergeState(input);
-  const answer = (
-    await models.decide(
+  const [answers, readingAnswers] = await Promise.all([
+    models.decide(
       { purpose: "merge", taskId, use: "merge" },
       state,
       { merge: mergeQuestion(input.directions) },
       signal,
-    )
-  ).merge;
+    ),
+    input.directions.length
+      ? models.decide(
+          { purpose: "merge-reading", taskId, use: "merge", together: true },
+          readingState(input.directions),
+          readingQuestions(input.directions),
+          signal,
+        )
+      : {},
+  ]);
+  const answer = answers.merge;
+  const readings = readingsOf(readingAnswers, input.directions);
   return {
-    choice: mergeChoice(answer, input.directions),
+    choice: mergeChoice(answer, input.directions, input.risk, readings),
+    answer,
+    readings,
     outcome: answer?.outcome ?? "failed",
     version: answer?.version ?? MERGE_QUESTION_VERSION,
     model: answer?.source,

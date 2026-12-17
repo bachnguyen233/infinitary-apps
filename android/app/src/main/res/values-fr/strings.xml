@@ -3197,6 +3197,12 @@
     <string name="mergeHeldOther">Une autre demande de tirage est devenue le changement actuel de cette tâche après l’apparition de cette carte. Fusionner revient quand la carte l’affiche.</string>
     <string name="mergeHeldPushed">Une version plus récente a été poussée après l’apparition de cette carte. Fusionner revient quand la carte affiche la version plus récente.</string>
     <string name="mergeHeldUnpushed">La branche de cette tâche a des commits plus récents qui n’ont pas été poussés. Fusionner revient quand l’équipier les pousse et affiche à nouveau cette carte.</string>
+    <string name="mergeReadingAllLow">Une directive fusionne une modification seulement si chaque risque est faible.</string>
+    <string name="mergeReadingAskAnyHigh">Une directive vous réserve une modification dont un risque est élevé.</string>
+    <string name="mergeReadingAskHigh">Une directive vous réserve une modification évaluée élevée en %1$s.</string>
+    <string name="mergeReadingAskNotAllLow">Une directive vous réserve une modification sauf si chaque risque est faible.</string>
+    <string name="mergeReadingNoHigh">Une directive fusionne une modification seulement si aucun risque n\'est élevé.</string>
+    <string name="mergeReadingNone">Une directive ne nomme aucune évaluation de risque.</string>
     <string name="mergeRecheckAsk">%1$s, et à la relecture de cette version, votre directive %2$s vous réserve cette fusion</string>
     <string name="mergeRecheckDirectionAdded">la directive %1$s a été ajoutée</string>
     <string name="mergeRecheckDirectionChanged">la directive %1$s a changé</string>

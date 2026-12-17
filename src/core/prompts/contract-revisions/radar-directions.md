@@ -14,7 +14,7 @@ What changed for a crewmate, outside the first mate's contract but on the same c
 - A new Rigor levels crew section, `radar.md`, served at every care, says how to read standing directions against the declared reading: a careful review below Careful means commit, no pull request, a needs_firstmate report naming the direction and the matching dimensions; a lower care is reported the same way, unless the captain asked for that task's care or another direction set it; a direction leaving the change to the person means `asks_first`; one making the merge wait for findings or comments means a merge card only once a review passed at the offered version and every comment is answered.
 - The merge card's `risk` parameter adds one sentence pointing at that section.
 
-The merge question the app asks at a merge offer now also reads the declared reading as a typed fact, `risk_radar`, each dimension not assessed saying so; that question is served to a decision model, not to the first mate.
+The merge question the app asks at a merge offer now also reads the declared reading as a typed fact, `risk_radar`, each dimension listed under its declared level or "none declared"; beside it a new question asks which reading each direction's words name, and code compares that reading with the declared levels. Both are served to a decision model, not to the first mate.
 
 Homes: the guide index line and the Rigor levels guide for the first mate; `radar.md` and the `risk` parameter for a crewmate.
 The first mate's fixed context grows by about 9 tokens (the index line, characters / 4); the guide is read only when its moment comes.

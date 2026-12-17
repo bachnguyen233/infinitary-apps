@@ -3091,6 +3091,12 @@
     <string name="mergeHeldOther">Another pull request became this task\'s current change after this card went up. Merge returns when this card shows it.</string>
     <string name="mergeHeldPushed">A newer version was pushed after this card went up. Merge returns when this card shows the newer version.</string>
     <string name="mergeHeldUnpushed">This task\'s branch has newer commits that were not pushed. Merge returns when the crewmate pushes them and shows this card again.</string>
+    <string name="mergeReadingAllLow">A direction merges a change only when every risk is rated low.</string>
+    <string name="mergeReadingAskAnyHigh">A direction leaves a change with any risk rated high to you.</string>
+    <string name="mergeReadingAskHigh">A direction leaves a change rated high on %1$s to you.</string>
+    <string name="mergeReadingAskNotAllLow">A direction leaves a change to you unless every risk is rated low.</string>
+    <string name="mergeReadingNoHigh">A direction merges a change only when no risk is rated high.</string>
+    <string name="mergeReadingNone">A direction names no risk rating.</string>
     <string name="mergeRecheckAsk">%1$s, and read again at this version, direction %2$s leaves this merge to you</string>
     <string name="mergeRecheckDirectionAdded">direction %1$s was added</string>
     <string name="mergeRecheckDirectionChanged">direction %1$s changed</string>

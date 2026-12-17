@@ -2664,6 +2664,12 @@
 "mergeHeldOther" = "Outra solicitação de pull virou a mudança atual desta tarefa depois que este cartão apareceu. Mesclar volta quando o cartão mostrá-la.";
 "mergeHeldPushed" = "Uma versão mais recente recebeu push depois que este cartão apareceu. Mesclar volta quando o cartão mostrar a versão mais recente.";
 "mergeHeldUnpushed" = "O branch desta tarefa tem commits mais recentes que não receberam push. Mesclar volta quando o tripulante fizer push deles e mostrar este cartão de novo.";
+"mergeReadingAllLow" = "Uma diretriz mescla uma mudança só quando todos os riscos são baixos.";
+"mergeReadingAskAnyHigh" = "Uma diretriz deixa a seu critério uma mudança com algum risco alto.";
+"mergeReadingAskHigh" = "Uma diretriz deixa a seu critério uma mudança avaliada como alta em %1$@.";
+"mergeReadingAskNotAllLow" = "Uma diretriz deixa uma mudança a seu critério, a menos que todos os riscos sejam baixos.";
+"mergeReadingNoHigh" = "Uma diretriz mescla uma mudança só quando nenhum risco é alto.";
+"mergeReadingNone" = "Uma diretriz não cita nenhuma avaliação de risco.";
 "mergeRecheckAsk" = "%1$@, e ao relê-las nesta versão, sua diretriz %2$@ deixa esta mesclagem a seu critério";
 "mergeRecheckDirectionAdded" = "a diretriz %1$@ foi adicionada";
 "mergeRecheckDirectionChanged" = "a diretriz %1$@ mudou";

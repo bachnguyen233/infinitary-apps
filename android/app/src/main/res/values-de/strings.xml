@@ -3091,6 +3091,12 @@
     <string name="mergeHeldOther">Nachdem diese Karte erschienen ist, wurde ein anderer Pull Request zur aktuellen Änderung dieser Aufgabe. Zusammenführen ist wieder verfügbar, sobald die Karte ihn zeigt.</string>
     <string name="mergeHeldPushed">Nachdem diese Karte erschienen ist, wurde eine neuere Version gepusht. Zusammenführen ist wieder verfügbar, sobald die Karte die neuere Version zeigt.</string>
     <string name="mergeHeldUnpushed">Der Branch dieser Aufgabe hat neuere Commits, die nicht gepusht wurden. Zusammenführen ist wieder verfügbar, sobald das Crewmitglied sie pusht und diese Karte erneut zeigt.</string>
+    <string name="mergeReadingAllLow">Eine Anweisung führt eine Änderung nur zusammen, wenn jedes Risiko niedrig bewertet ist.</string>
+    <string name="mergeReadingAskAnyHigh">Eine Anweisung überlässt dir eine Änderung mit einem hoch bewerteten Risiko.</string>
+    <string name="mergeReadingAskHigh">Eine Anweisung überlässt dir eine Änderung, die bei %1$s hoch bewertet ist.</string>
+    <string name="mergeReadingAskNotAllLow">Eine Anweisung überlässt dir eine Änderung, außer jedes Risiko ist niedrig bewertet.</string>
+    <string name="mergeReadingNoHigh">Eine Anweisung führt eine Änderung nur zusammen, wenn kein Risiko hoch bewertet ist.</string>
+    <string name="mergeReadingNone">Eine Anweisung nennt keine Risikobewertung.</string>
     <string name="mergeRecheckAsk">%1$s, und bei erneutem Lesen dieser Version überlässt dir Anweisung %2$s diese Zusammenführung</string>
     <string name="mergeRecheckDirectionAdded">Anweisung %1$s wurde hinzugefügt</string>
     <string name="mergeRecheckDirectionChanged">Anweisung %1$s wurde geändert</string>

@@ -32,7 +32,7 @@ if (!cases.length || new Set(all.map((row) => row.id)).size !== all.length) thro
 const runner = await openModuleRunner();
 const home = mkdtempSync(join(tmpdir(), "merge-score-"));
 try {
-  const { mergeQuestion, mergeState, mergeChoice, MERGE_DECISION_DEADLINE_MS } = await runner.import<typeof import("../src/core/decisions/mergeQuestion.ts")>("/src/core/decisions/mergeQuestion.ts");
+  const { mergeQuestion, readMergeQuestion, MERGE_DECISION_DEADLINE_MS } = await runner.import<typeof import("../src/core/decisions/mergeQuestion.ts")>("/src/core/decisions/mergeQuestion.ts");
   const { AdaptedDecisionModel, DecisionModels } = await runner.import<typeof import("../src/core/decisions/decisionModel.ts")>("/src/core/decisions/decisionModel.ts");
   const { DEFAULT_DECISIONS } = await runner.import<typeof import("../src/shared/decisions.ts")>("/src/shared/decisions.ts");
   const { STARTER_SLOTS } = await runner.import<typeof import("../src/shared/modelSlots.ts")>("/src/shared/modelSlots.ts");
@@ -74,12 +74,11 @@ try {
     const question = mergeQuestion(row.input.directions);
     if (!Object.hasOwn(question.criteria, row.expected)) throw new Error(`Invalid label for ${row.id}`);
     sample = {};
-    const { merge } = await decisions.decide({ purpose: "merge-score", use: "merge" }, mergeState(row.input), { merge: question }, AbortSignal.timeout(MERGE_DECISION_DEADLINE_MS));
-    const choice = mergeChoice(merge, row.input.directions);
+    const { choice, answer: merge, readings } = await readMergeQuestion(decisions, `merge-score-${row.id}`, row.input, AbortSignal.timeout(MERGE_DECISION_DEADLINE_MS));
     const failed = !merge || merge.outcome === "failed";
     const correct = !failed && choice === row.expected;
     rows.push({
-      id: row.id, expected: row.expected, choice, failed, reason: merge?.reason, version: merge?.version, source: merge?.source,
+      id: row.id, expected: row.expected, choice, answered: merge?.value, readings, failed, reason: merge?.reason, version: merge?.version, source: merge?.source,
       ...(!correct && sample.reply !== undefined ? { reply: sample.reply } : {}),
       correct,
       shouldMerge: merges(row.expected, row.input.projectMerges), wouldMerge: merges(choice, row.input.projectMerges),

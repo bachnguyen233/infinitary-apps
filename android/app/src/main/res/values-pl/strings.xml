@@ -3303,6 +3303,12 @@
     <string name="mergeHeldOther">Po pojawieniu się tej karty bieżącą zmianą tego zadania stał się inny pull request. Przycisk scalenia wróci, gdy ta karta go pokaże.</string>
     <string name="mergeHeldPushed">Po pojawieniu się tej karty wypchnięto nowszą wersję. Przycisk scalenia wróci, gdy ta karta pokaże nowszą wersję.</string>
     <string name="mergeHeldUnpushed">Gałąź tego zadania ma nowsze commity, których nie wypchnięto. Przycisk scalenia wróci, gdy członek załogi je wypchnie i pokaże tę kartę ponownie.</string>
+    <string name="mergeReadingAllLow">Wytyczna scala zmianę tylko wtedy, gdy każde ryzyko jest niskie.</string>
+    <string name="mergeReadingAskAnyHigh">Wytyczna zostawia tobie zmianę z jakimkolwiek wysokim ryzykiem.</string>
+    <string name="mergeReadingAskHigh">Wytyczna zostawia tobie zmianę ocenioną wysoko w kategorii %1$s.</string>
+    <string name="mergeReadingAskNotAllLow">Wytyczna zostawia tobie zmianę, chyba że każde ryzyko jest niskie.</string>
+    <string name="mergeReadingNoHigh">Wytyczna scala zmianę tylko wtedy, gdy żadne ryzyko nie jest wysokie.</string>
+    <string name="mergeReadingNone">Wytyczna nie wymienia żadnej oceny ryzyka.</string>
     <string name="mergeRecheckAsk">%1$s, a po ponownym odczytaniu tej wersji wytyczna %2$s zostawia to scalenie tobie</string>
     <string name="mergeRecheckDirectionAdded">dodano wytyczną %1$s</string>
     <string name="mergeRecheckDirectionChanged">zmieniła się wytyczna %1$s</string>

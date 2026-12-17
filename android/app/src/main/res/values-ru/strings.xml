@@ -3303,6 +3303,12 @@
     <string name="mergeHeldOther">После появления этой карточки текущим изменением задачи стал другой пул-реквест. Слияние снова станет доступно, когда карточка покажет его.</string>
     <string name="mergeHeldPushed">После появления этой карточки была отправлена более новая версия. Слияние снова станет доступно, когда карточка покажет более новую версию.</string>
     <string name="mergeHeldUnpushed">В ветке этой задачи есть более новые коммиты, которые не были отправлены. Слияние снова станет доступно, когда член экипажа отправит их и снова покажет эту карточку.</string>
+    <string name="mergeReadingAllLow">Указание сливает изменение, только когда каждый риск низкий.</string>
+    <string name="mergeReadingAskAnyHigh">По указанию решение об изменении с высоким риском принимаете вы.</string>
+    <string name="mergeReadingAskHigh">По указанию решение об изменении с высокой оценкой по критерию «%1$s» принимаете вы.</string>
+    <string name="mergeReadingAskNotAllLow">По указанию решение об изменении принимаете вы, если не каждый риск низкий.</string>
+    <string name="mergeReadingNoHigh">Указание сливает изменение, только когда ни один риск не высокий.</string>
+    <string name="mergeReadingNone">Указание не называет оценку риска.</string>
     <string name="mergeRecheckAsk">%1$s, и при повторном прочтении для этой версии, согласно указанию %2$s, решение об этом слиянии принимаете вы</string>
     <string name="mergeRecheckDirectionAdded">добавлено указание %1$s</string>
     <string name="mergeRecheckDirectionChanged">указание %1$s изменилось</string>

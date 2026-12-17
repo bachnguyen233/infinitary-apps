@@ -2775,6 +2775,12 @@ public enum PhoneMessages {
     public static func `mergeHeldOther`() -> String { PhoneWords.format("mergeHeldOther", []) }
     public static func `mergeHeldPushed`() -> String { PhoneWords.format("mergeHeldPushed", []) }
     public static func `mergeHeldUnpushed`() -> String { PhoneWords.format("mergeHeldUnpushed", []) }
+    public static func `mergeReadingAllLow`() -> String { PhoneWords.format("mergeReadingAllLow", []) }
+    public static func `mergeReadingAskAnyHigh`() -> String { PhoneWords.format("mergeReadingAskAnyHigh", []) }
+    public static func `mergeReadingAskHigh`(`dimension`: String) -> String { PhoneWords.format("mergeReadingAskHigh", [`dimension`]) }
+    public static func `mergeReadingAskNotAllLow`() -> String { PhoneWords.format("mergeReadingAskNotAllLow", []) }
+    public static func `mergeReadingNoHigh`() -> String { PhoneWords.format("mergeReadingNoHigh", []) }
+    public static func `mergeReadingNone`() -> String { PhoneWords.format("mergeReadingNone", []) }
     public static func `mergeRecheckAsk`(`changes`: String, `id`: String) -> String { PhoneWords.format("mergeRecheckAsk", [`changes`, `id`]) }
     public static func `mergeRecheckDirectionAdded`(`id`: String) -> String { PhoneWords.format("mergeRecheckDirectionAdded", [`id`]) }
     public static func `mergeRecheckDirectionChanged`(`id`: String) -> String { PhoneWords.format("mergeRecheckDirectionChanged", [`id`]) }
@@ -10686,6 +10692,12 @@ extension PhoneWords {
         "mergeHeldOther": [],
         "mergeHeldPushed": [],
         "mergeHeldUnpushed": [],
+        "mergeReadingAllLow": [],
+        "mergeReadingAskAnyHigh": [],
+        "mergeReadingAskHigh": ["dimension"],
+        "mergeReadingAskNotAllLow": [],
+        "mergeReadingNoHigh": [],
+        "mergeReadingNone": [],
         "mergeRecheckAsk": ["changes", "id"],
         "mergeRecheckDirectionAdded": ["id"],
         "mergeRecheckDirectionChanged": ["id"],

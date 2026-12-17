@@ -2664,6 +2664,12 @@
 "mergeHeldOther" = "Otra solicitud de incorporación de cambios pasó a ser el cambio actual de esta tarea después de que apareciera esta tarjeta. Fusionar vuelve cuando la tarjeta la muestre.";
 "mergeHeldPushed" = "Se insertó una versión más reciente después de que apareciera esta tarjeta. Fusionar vuelve cuando la tarjeta muestre la versión más reciente.";
 "mergeHeldUnpushed" = "La rama de esta tarea tiene commits más recientes que no se insertaron. Fusionar vuelve cuando el tripulante los inserte y muestre esta tarjeta de nuevo.";
+"mergeReadingAllLow" = "Una directriz fusiona un cambio solo cuando todos los riesgos son bajos.";
+"mergeReadingAskAnyHigh" = "Una directriz te reserva un cambio con algún riesgo alto.";
+"mergeReadingAskHigh" = "Una directriz te reserva un cambio valorado alto en %1$@.";
+"mergeReadingAskNotAllLow" = "Una directriz te reserva un cambio salvo que todos los riesgos sean bajos.";
+"mergeReadingNoHigh" = "Una directriz fusiona un cambio solo cuando ningún riesgo es alto.";
+"mergeReadingNone" = "Una directriz no nombra ninguna valoración de riesgo.";
 "mergeRecheckAsk" = "%1$@, y al volver a leerlas en esta versión, la directriz %2$@ te reserva esta fusión";
 "mergeRecheckDirectionAdded" = "se añadió la directriz %1$@";
 "mergeRecheckDirectionChanged" = "cambió la directriz %1$@";

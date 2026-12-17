@@ -2985,6 +2985,12 @@
     <string name="mergeHeldOther">このカードの表示後に、別のプルリクエストがこのタスクの現在の変更になりました。カードがそれを表示すると、マージが戻ります。</string>
     <string name="mergeHeldPushed">このカードの表示後に新しいバージョンがプッシュされました。カードが新しいバージョンを表示すると、マージが戻ります。</string>
     <string name="mergeHeldUnpushed">このタスクのブランチに、プッシュされていない新しいコミットがあります。乗組員がそれをプッシュしてこのカードをもう一度表示すると、マージが戻ります。</string>
+    <string name="mergeReadingAllLow">指示は、すべてのリスクが低のときだけ変更をマージします。</string>
+    <string name="mergeReadingAskAnyHigh">指示により、高のリスクがある変更はあなたが判断します。</string>
+    <string name="mergeReadingAskHigh">指示により、%1$s が高の変更はあなたが判断します。</string>
+    <string name="mergeReadingAskNotAllLow">指示により、すべてのリスクが低でない変更はあなたが判断します。</string>
+    <string name="mergeReadingNoHigh">指示は、高のリスクがないときだけ変更をマージします。</string>
+    <string name="mergeReadingNone">指示はリスク評価を挙げていません。</string>
     <string name="mergeRecheckAsk">%1$s。このバージョンで読み直したところ、指示 %2$s により、このマージはあなたが判断します</string>
     <string name="mergeRecheckDirectionAdded">指示 %1$s が追加されました</string>
     <string name="mergeRecheckDirectionChanged">指示 %1$s が変更されました</string>

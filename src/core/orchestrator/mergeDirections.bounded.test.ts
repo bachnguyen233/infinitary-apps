@@ -58,6 +58,8 @@ it("checks both project modes across answer, provenance, exact version, card ask
                   const choice = mergeChoice(
                     { value: answer, outcome: "answered", version: "merge1" },
                     [d],
+                    undefined,
+                    { [d.id]: "none" },
                   );
                   const row = {
                     row: 1,

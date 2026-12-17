@@ -3197,6 +3197,12 @@
     <string name="mergeHeldOther">Otra solicitud de incorporación de cambios pasó a ser el cambio actual de esta tarea después de que apareciera esta tarjeta. Fusionar vuelve cuando la tarjeta la muestre.</string>
     <string name="mergeHeldPushed">Se insertó una versión más reciente después de que apareciera esta tarjeta. Fusionar vuelve cuando la tarjeta muestre la versión más reciente.</string>
     <string name="mergeHeldUnpushed">La rama de esta tarea tiene commits más recientes que no se insertaron. Fusionar vuelve cuando el tripulante los inserte y muestre esta tarjeta de nuevo.</string>
+    <string name="mergeReadingAllLow">Una directriz fusiona un cambio solo cuando todos los riesgos son bajos.</string>
+    <string name="mergeReadingAskAnyHigh">Una directriz te reserva un cambio con algún riesgo alto.</string>
+    <string name="mergeReadingAskHigh">Una directriz te reserva un cambio valorado alto en %1$s.</string>
+    <string name="mergeReadingAskNotAllLow">Una directriz te reserva un cambio salvo que todos los riesgos sean bajos.</string>
+    <string name="mergeReadingNoHigh">Una directriz fusiona un cambio solo cuando ningún riesgo es alto.</string>
+    <string name="mergeReadingNone">Una directriz no nombra ninguna valoración de riesgo.</string>
     <string name="mergeRecheckAsk">%1$s, y al volver a leerlas en esta versión, la directriz %2$s te reserva esta fusión</string>
     <string name="mergeRecheckDirectionAdded">se añadió la directriz %1$s</string>
     <string name="mergeRecheckDirectionChanged">cambió la directriz %1$s</string>

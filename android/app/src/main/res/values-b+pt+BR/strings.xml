@@ -3197,6 +3197,12 @@
     <string name="mergeHeldOther">Outra solicitação de pull virou a mudança atual desta tarefa depois que este cartão apareceu. Mesclar volta quando o cartão mostrá-la.</string>
     <string name="mergeHeldPushed">Uma versão mais recente recebeu push depois que este cartão apareceu. Mesclar volta quando o cartão mostrar a versão mais recente.</string>
     <string name="mergeHeldUnpushed">O branch desta tarefa tem commits mais recentes que não receberam push. Mesclar volta quando o tripulante fizer push deles e mostrar este cartão de novo.</string>
+    <string name="mergeReadingAllLow">Uma diretriz mescla uma mudança só quando todos os riscos são baixos.</string>
+    <string name="mergeReadingAskAnyHigh">Uma diretriz deixa a seu critério uma mudança com algum risco alto.</string>
+    <string name="mergeReadingAskHigh">Uma diretriz deixa a seu critério uma mudança avaliada como alta em %1$s.</string>
+    <string name="mergeReadingAskNotAllLow">Uma diretriz deixa uma mudança a seu critério, a menos que todos os riscos sejam baixos.</string>
+    <string name="mergeReadingNoHigh">Uma diretriz mescla uma mudança só quando nenhum risco é alto.</string>
+    <string name="mergeReadingNone">Uma diretriz não cita nenhuma avaliação de risco.</string>
     <string name="mergeRecheckAsk">%1$s, e ao relê-las nesta versão, sua diretriz %2$s deixa esta mesclagem a seu critério</string>
     <string name="mergeRecheckDirectionAdded">a diretriz %1$s foi adicionada</string>
     <string name="mergeRecheckDirectionChanged">a diretriz %1$s mudou</string>

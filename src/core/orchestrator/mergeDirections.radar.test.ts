@@ -28,11 +28,11 @@ const READING: RiskDeclaration = {
  * INF-11293, the captain's written-in answer: "user should also be able to
  * set direction based on risk radar that affects whether the PR can merge
  * without asking or not". The existing merge question reads the risk radar
- * the crewmate declared on the offered card as its own fact, and a
- * dimension not assessed never reads as low; a question asked again at the
+ * the crewmate declared on the offered card as its own fact, grouped by
+ * level, and says none declared without one; a question asked again at the
  * same version reads the same reading.
  */
-it("serves the declared risk radar to the merge question, says not assessed without one, and keeps it when asked again", async () => {
+it("serves the declared risk radar to the merge question, says none declared without one, and keeps it when asked again", async () => {
   const h = setup(fakeCrewmate());
   const project = seedProject(h.db, {
     id: "meter",
@@ -77,11 +77,26 @@ it("serves the declared risk radar to the merge question, says not assessed with
         allowsUse: () => true,
         switchMark: () => 0,
         decide: async (_caller, state, questions) => {
-          states.push(state);
           const serving = nativeServing(questions, "meter-decision-model");
+          if (!questions.merge)
+            return Object.fromEntries(
+              Object.entries(questions).map(([id, question]) => [
+                id,
+                {
+                  value: question.instructions.includes(`d:${undo.id} `)
+                    ? "ask-high-undo"
+                    : "merge-all-low",
+                  outcome: "answered" as const,
+                  version: serving.versions[id] ?? "",
+                },
+              ]),
+            );
+          states.push(state);
+          // The model misreads the Undo direction as a permission; the
+          // declared Undo rating, compared in code, still asks.
           return {
             merge: {
-              value: "ask:d:d-meter-undo",
+              value: "merge:d:d-meter-undo",
               outcome: "answered",
               version: serving.versions.merge ?? "",
             },
@@ -121,13 +136,9 @@ it("serves the declared risk radar to the merge question, says not assessed with
     card: { risk: READING },
   });
 
-  await owner.offer(offerOn("export-undeclared"), undefined, card);
-  expect(JSON.parse(String(states.at(-1)?.facts.risk_radar))).toEqual({
-    low: [],
-    medium: [],
-    high: [],
-    "not assessed": ["blast", "behavior", "undo", "evidence", "sensitivity", "novelty", "deps"],
-  });
+  const undeclared = await owner.offer(offerOn("export-undeclared"), undefined, card);
+  expect(states.at(-1)?.facts.risk_radar).toBe("none declared");
+  expect(undeclared).toMatchObject({ choice: "ask:d:d-meter-undo" });
 
   // A direction recorded after the answer: the question is asked again at
   // the same version, with the card and reading it read the first time.

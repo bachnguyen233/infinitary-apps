@@ -1,8 +1,10 @@
+import type { RiskDimension } from "./cards";
 import type { DecisionLastAnswer } from "./decisions";
 import type { DecisionUseId } from "./decisionUses";
 import { formatList, formatNumber } from "./i18n/format";
 import * as m from "./i18n/messages.generated";
 import { workKindWord } from "./modelWhy";
+import { RISK_LABELS } from "./risk";
 
 /**
  * The Decisions row's last answer in words (docs/decision-models.md, "The
@@ -51,17 +53,36 @@ function tagWords(answers: readonly Answer[]): (string | null)[] {
  * options they offer; `decisionAnswerWords.test.ts` holds every option of
  * every use's real questions to words.
  */
+/** The risk radar reading a merge offer's model names for one direction, asked as `reading_<n>`. */
+function readingWords(value: string): string | null {
+  const dimension = value.startsWith("ask-high-") ? value.slice("ask-high-".length) : "";
+  if (Object.hasOwn(RISK_LABELS, dimension))
+    return m.mergeReadingAskHigh({ dimension: RISK_LABELS[dimension as RiskDimension].label });
+  return options({
+    none: m.mergeReadingNone,
+    "merge-all-low": m.mergeReadingAllLow,
+    "merge-no-high": m.mergeReadingNoHigh,
+    "ask-any-high": m.mergeReadingAskAnyHigh,
+    "ask-not-all-low": m.mergeReadingAskNotAllLow,
+    unsure,
+  })(value);
+}
+
+function mergeWords(answers: readonly Answer[]): (string | null)[] {
+  return answers.map(({ question, value }) => {
+    if (/^reading_\d+$/.test(question)) return readingWords(value);
+    if (question !== "merge") return null;
+    if (value === "none") return m.mergeDirectionNone();
+    if (value === "unsure") return m.mergeDirectionUnsure();
+    if (value.startsWith("merge:d:")) return m.mergeDirectionPermit({ id: value.slice(6) });
+    if (value.startsWith("ask:d:")) return m.mergeDirectionAsk({ id: value.slice(4) });
+    return null;
+  });
+}
+
 const USE_ANSWERS: Record<DecisionUseId, (answers: readonly Answer[]) => (string | null)[]> = {
   kind: byQuestion({ kind: workKindWord }),
-  merge: byQuestion({
-    merge: (value) => {
-      if (value === "none") return m.mergeDirectionNone();
-      if (value === "unsure") return m.mergeDirectionUnsure();
-      if (value.startsWith("merge:d:")) return m.mergeDirectionPermit({ id: value.slice(6) });
-      if (value.startsWith("ask:d:")) return m.mergeDirectionAsk({ id: value.slice(4) });
-      return null;
-    },
-  }),
+  merge: mergeWords,
   "reply-checks": byQuestion({
     correction: options({
       review: m.settingsDecisionsAnswerProposeWorth,
