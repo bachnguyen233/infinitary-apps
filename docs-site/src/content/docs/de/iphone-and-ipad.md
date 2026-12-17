@@ -28,8 +28,6 @@ source:
     "9259d8f54a0ee6a1"
   "#talk-to-your-first-mate":
     "0732e025768f9ecd"
-  "#call-your-first-mate":
-    "b154bb28cf193459"
   "#infinitary-on-your-home-screen":
     "b204efba7410bbd9"
   "#shortcuts-and-siri":
@@ -189,16 +187,6 @@ Tipp auf ein Foto, das aufs Senden wartet, um es im Vollbild zu sehen und dort d
 **Aus der Nachricht entfernen** oder das Kreuz an der Ecke des Fotos nimmt ein Foto heraus.
 Mit einer Tastatur drückst du im Feld Tab, um zu den Fotos zu kommen, Return, um eines zu öffnen, und Esc, um es zu schließen.
 Deine letzten Nachrichten und die Antworten deines ersten Offiziers erscheinen über dem Feld.
-
-### Deinen ersten Offizier anrufen {#call-your-first-mate}
-
-Solange das Nachrichtenfeld leer ist, drück das Telefonsymbol darin, um mit deinem ersten Offizier zu sprechen, wie bei einem Telefonanruf.
-Er spricht mit dem Live-Sprachmodell, das du auf deinem Computer ausgewählt hast, unter **Live-Sprache** in [Einstellungen → Intelligenz](/de/subscriptions-and-quota/#live-voice).
-Beim ersten Mal fragt dein Telefon, ob Infinitary das Mikrofon benutzen darf.
-Dein erster Offizier weiß, welche Karte du auf dem Telefon gerade vor dir hast.
-**Stummschalten** schließt das Mikrofon, bis du es noch einmal drückst, und das rote Telefonsymbol beendet den Anruf.
-Auch wenn du die App verlässt oder eine andere App den Ton übernimmt, endet der Anruf.
-Deine Worte kommen als Text in deine Unterhaltung. Der Ton selbst wird nie gespeichert.
 
 ## Infinitary auf deinem Home-Bildschirm {#infinitary-on-your-home-screen}
 

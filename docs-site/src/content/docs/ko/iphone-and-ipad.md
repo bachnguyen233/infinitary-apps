@@ -28,8 +28,6 @@ source:
     "9259d8f54a0ee6a1"
   "#talk-to-your-first-mate":
     "0732e025768f9ecd"
-  "#call-your-first-mate":
-    "b154bb28cf193459"
   "#infinitary-on-your-home-screen":
     "b204efba7410bbd9"
   "#shortcuts-and-siri":
@@ -189,16 +187,6 @@ iPhone이나 iPad의 설정 → 모양 → **선원 애니메이션 묶기**는 
 **메시지에서 제거**나 사진 모서리의 X로 사진을 뺄 수 있어요.
 키보드로는 상자에서 Tab을 눌러 사진으로 가고, Return으로 열고, Esc로 닫으세요.
 최근 메시지와 일등항해사의 답장이 상자 위에 보여요.
-
-### 일등항해사에게 전화하기 {#call-your-first-mate}
-
-메시지 상자가 비어 있을 때 상자 안의 전화 아이콘을 누르면 전화 통화처럼 일등항해사와 이야기할 수 있어요.
-일등항해사는 컴퓨터의 [설정 → 지능](/ko/subscriptions-and-quota/#live-voice)에 있는 **실시간 음성**에서 고른 실시간 음성 모델로 말해요.
-처음에는 Infinitary가 마이크를 써도 되는지 휴대폰이 물어봐요.
-일등항해사는 휴대폰에서 지금 앞에 있는 카드가 무엇인지 알아요.
-**음소거**를 누르면 다시 누를 때까지 마이크가 닫히고, 빨간 전화 아이콘을 누르면 통화가 끝나요.
-앱을 나가거나 다른 앱이 소리를 가져가도 통화가 끝나요.
-하신 말은 텍스트로 대화에 들어가요. 소리 자체는 절대 남지 않아요.
 
 ## 홈 화면의 Infinitary {#infinitary-on-your-home-screen}
 
