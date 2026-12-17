@@ -19,7 +19,7 @@ source:
   "#a-computer-that-runs-work":
     "4d15d2c5c879f1e9"
   "#keep-a-computer-awake-while-it-works":
-    "1cf4600036079f6b"
+    "b15bd2620c0aef19"
   "#disk-space-on-a-computer-that-runs-work":
     "3f75e051c41b4c21"
   "#move-a-task-to-another-computer":
@@ -214,11 +214,12 @@ Se o computador não puder manter sua própria cópia, atualizar o pacote do Ubu
 ## Manter um computador acordado enquanto trabalha {#keep-a-computer-awake-while-it-works}
 
 Enquanto sua tripulação trabalha em um computador, o Infinitary impede que esse computador durma quando está ocioso, desde que esteja na tomada.
+Isso inclui um comando que sua tripulação deixou rodando em segundo plano, até ele terminar.
 Na bateria, ele dorme como sempre.
 A tela ainda pode apagar, e fechar a tampa de um notebook ainda o faz dormir.
 A linha de cada computador em Ajustes → **Dispositivos** diz o que ele faz, como **Fica acordado enquanto trabalha** ou **Dorme como sempre: na bateria**, e cita a diretriz que decidiu, se houver.
 Para mudar, diga ao seu imediato, por exemplo "Deixe meu MacBook dormir depois das 22h" ou "Mantenha o Mac mini acordado mesmo na bateria", e guarde isso como diretriz.
-Um computador Linux sem `systemd-inhibit` não pode ser mantido acordado, e a linha dele diz isso.
+Um computador Linux cuja área de trabalho não oferece um modo de impedir o sono, e que não tem `systemd-inhibit`, não pode ser mantido acordado, e a linha dele diz isso.
 
 ## Espaço em disco em um computador que executa tarefas {#disk-space-on-a-computer-that-runs-work}
 

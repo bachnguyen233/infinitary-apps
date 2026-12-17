@@ -207,7 +207,21 @@ export const PROBES = [
   {
     why: "Secrets custody on a real Linux Secret Service: a private session bus and gnome-keyring, which the probe installs on a throwaway GitHub-hosted runner",
     files: ["src/main/host/linuxSecretCustody.test.ts"],
-    paths: ["src/core/secrets/", "src/main/host/linuxSecretCustody.ts"],
+    paths: [
+      "src/core/secrets/",
+      "src/main/host/linuxSecretCustody.ts",
+      "tests/helpers/linuxSession.ts",
+    ],
+  },
+  {
+    why: "staying awake on real Linux services: GNOME's session manager and Xfce's power service, which the probe installs on a throwaway GitHub-hosted runner, and the machine's own systemd",
+    files: ["src/main/host/desktopSleepInhibit.linux.integration.test.ts"],
+    paths: [
+      "src/main/host/desktopSleepInhibit.ts",
+      "src/main/linuxAwakeHold.ts",
+      "src/main/awakeHold.ts",
+      "tests/helpers/linuxSession.ts",
+    ],
   },
   {
     why: "the Claude client against a stand-in API, under the Firstmate's seat",

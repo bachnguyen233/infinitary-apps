@@ -836,7 +836,7 @@
     {
       "from": "helper",
       "to": "placed",
-      "why": "measures its load and disk space, can pause a disk writer offline, answers placement facts and stays awake while its turns run"
+      "why": "measures its load and disk space, can pause a disk writer offline, answers placement facts and stays awake while its turns and background runs continue"
     },
     {
       "from": "helper",

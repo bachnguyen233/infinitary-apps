@@ -415,18 +415,29 @@ So the work mode on Linux draws on a display of its own, as Orca's windowless mo
 
 ## Staying awake while it works
 
-While a crewmate's turn runs on a computer, one a crewmate carried on by itself included, Infinitary keeps that computer from going to sleep when it is idle, so work left running overnight is not stopped by idle sleep.
+While a crewmate works on a computer, Infinitary keeps that computer from going to sleep when it is idle, so work left running overnight is not stopped by idle sleep.
+A crewmate works while its turn runs, one it carried on by itself included, and while a command or subagent it left running in the background continues after its turn.
 The display may still sleep, and closing a laptop's lid still sleeps it.
 
 - **The hold.**
-  `AwakeHold` (`src/core/placed/stayAwake.ts`) is on exactly while work runs on that computer and its rule allows, and is let go when the last turn there ends and when Infinitary or its work mode quits.
+  `AwakeHold` (`src/core/placed/stayAwake.ts`) is on exactly while work runs on that computer and its rule allows, and is let go when the last turn and the last background run there end and when Infinitary or its work mode quits.
   On a Mac and a Windows PC it is Electron's `prevent-app-suspension` blocker, which macOS lists under `pmset -g assertions` as the app's NoIdleSleepAssertion, counted under PreventUserIdleSystemSleep, and Windows under `powercfg /requests` as EXECUTION; the system lets it go if the process ends, a crash included.
   Windows documents an execution request as holding off idle sleep only on a PC that sleeps by S3, so a Modern Standby laptop may still go to sleep when idle.
-  On Linux it is `systemd-inhibit --what=idle:sleep` around a `cat` that reads Infinitary's pipe, so the hold ends with the process; a computer without `systemd-inhibit`, or where it ended on its own, cannot hold, and its row says so (`src/main/awakeHold.ts`).
+  On Linux it is the desktop's own block on idle sleep, asked over the session bus: GNOME's session manager, with its suspend flag alone, or the freedesktop power service that KDE and Xfce answer (`src/main/host/desktopSleepInhibit.ts`).
+  Electron's own blocker is not used there, since on Linux it also keeps the display on and does not say whether a desktop took it.
+  Where no desktop answers, as on a computer working with no one signed in to its screen, it is `systemd-inhibit --what=idle` around a `cat` that reads Infinitary's pipe.
+  Each ends with the process, and the two are never held together (`src/main/linuxAwakeHold.ts`).
+  The idle lock never refuses the person's own Suspend.
+  GNOME's session manager takes systemd's lock on sleep itself while it keeps any app's block, and from systemd 257 a lock of the kind GNOME up to 49 takes also refuses the person's own Suspend until the work ends.
+  The hold looks again each minute, so it follows a person signing in to the desktop or out of it.
+  The idle lock stops only logind's own idle sleep: a sign-in screen or a desktop that suspends by itself and answers neither service may still sleep.
+  A computer with neither way cannot hold, and its row says so.
   A system that refuses the hold leaves it off until the next start, end, rule or power change.
 - **Where work runs.**
-  The home follows its own task records: a task whose turn is starting or running on this computer holds here (`TaskService.workingDevices`).
-  A computer that runs work holds on its own turns, its crewmates' own continuations included, which its `SessionHost` hears start and end (`onWorking`), so it keeps holding while the home is out of reach.
+  The home follows its own task records for turns (`TaskService.workingDevices`), its job list for commands crewmates left running on it, and the crew's facts for the runs an agent's own client keeps (`startHomeAwake`, `src/core/placed/homeAwake.ts`).
+  A computer that runs work holds on its own turns and background runs, its crewmates' own continuations included, which its `SessionHost` hears start and end (`onWorking`), so it keeps holding while the home is out of reach.
+  A background run counts until it ends, so a program a crewmate forgot to stop keeps its computer awake until it stops.
+  The first mate's own turns and background runs never count.
 - **The rule.**
   By default a computer stays awake while it works only while it is plugged in, and sleeps as usual on battery.
   Standing directions can say otherwise: the home asks the awake question (`docs/decision-models.md`, "The uses") for a computer when work starts there, reading the local time, whether that computer is plugged in or on battery, and every current standing direction, and the answer covers both power sources, so a power change follows the kept answer without asking again.

@@ -361,6 +361,7 @@ export class SessionHost {
 
   jobsChanged(): void {
     if (this.stopped) return;
+    this.tellWorking();
     for (const held of this.held.values()) this.recordJobs(held);
   }
 
@@ -1031,6 +1032,7 @@ export class SessionHost {
               // A client that ended (`count` unknown) took what it ran with it.
               if (event.count === undefined) this.jobEnds.clientEnded(held.task);
               else if (!held.state.closed) this.jobEnds.clientNamed(held.task, event.tasks);
+              this.tellWorking();
               return;
             }
             this.record(held, event);
@@ -1205,6 +1207,7 @@ export class SessionHost {
     held.backend = null;
     if (!session) return;
     this.jobEnds.clientEnded(held.task);
+    this.tellWorking();
     session.dispose();
     await session.closed().catch(() => undefined);
     held.releasePersonal?.();
@@ -1346,6 +1349,7 @@ export class SessionHost {
     this.options.killJobs?.(held.task);
     // Its client's background tasks end with it, and nobody waits on them.
     this.jobEnds.clientClosed(held.task);
+    this.tellWorking();
     // Its browser goes with it, copying a saved sign-in back as any stop
     // does, and its commands answer nothing more.
     this.options.commands?.close(held.task);
@@ -1637,8 +1641,10 @@ export class SessionHost {
   }
 
   /**
-   * Hears whether any turn runs here, at once and as it changes: what this
-   * computer's hold follows (docs/helper.md, "Staying awake while it works").
+   * Hears whether any work runs here, at once and as it changes: a turn, a
+   * crewmate's own continuation, or a background run it left going after
+   * either. This computer's hold follows it (docs/helper.md, "Staying awake
+   * while it works").
    */
   onWorking(listener: (working: boolean) => void): () => void {
     this.workingListeners.add(listener);
@@ -1650,7 +1656,11 @@ export class SessionHost {
 
   private tellWorking(): void {
     const working = [...this.held.values()].some(
-      (each) => each.state.running !== undefined || each.state.continuing === true,
+      (each) =>
+        each.state.running !== undefined ||
+        each.state.continuing === true ||
+        (this.options.runningJobCount?.(each.task) ?? 0) > 0 ||
+        this.jobEnds.clientTasks(each.task).size > 0,
     );
     if (working === this.workingNow) return;
     this.workingNow = working;

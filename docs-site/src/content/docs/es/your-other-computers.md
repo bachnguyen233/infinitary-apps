@@ -19,7 +19,7 @@ source:
   "#a-computer-that-runs-work":
     "4d15d2c5c879f1e9"
   "#keep-a-computer-awake-while-it-works":
-    "1cf4600036079f6b"
+    "b15bd2620c0aef19"
   "#disk-space-on-a-computer-that-runs-work":
     "3f75e051c41b4c21"
   "#move-a-task-to-another-computer":
@@ -214,11 +214,12 @@ Si el ordenador no puede guardar su propia copia, actualizar el paquete de Ubunt
 ## Mantener una computadora despierta mientras trabaja {#keep-a-computer-awake-while-it-works}
 
 Mientras tu tripulación trabaja en una computadora, Infinitary evita que esa computadora se duerma cuando está inactiva, siempre que esté enchufada.
+Esto incluye un comando que tu tripulación dejó ejecutándose en segundo plano, hasta que termine.
 Con batería duerme como siempre.
 La pantalla puede apagarse igualmente, y cerrar la tapa de una laptop la sigue durmiendo.
 La fila de cada computadora en Configuración → **Dispositivos** dice qué hace, como **Se mantiene despierta mientras trabaja** o **Duerme como siempre: con batería**, y cita la directriz que lo decidió, si la hubo.
 Para cambiarlo, díselo a tu primer oficial, por ejemplo "Deja dormir mi MacBook después de las 10 PM" o "Mantén el Mac mini despierto incluso con batería", y guárdalo como directriz.
-Una computadora Linux sin `systemd-inhibit` no se puede mantener despierta, y su fila lo dice.
+Una computadora Linux cuyo escritorio no ofrece una forma de evitar la suspensión, y que no tiene `systemd-inhibit`, no se puede mantener despierta, y su fila lo dice.
 
 ## Espacio en disco en un equipo que ejecuta tareas {#disk-space-on-a-computer-that-runs-work}
 

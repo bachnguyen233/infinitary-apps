@@ -165,24 +165,37 @@ export class AwakeChoices {
 }
 
 /**
- * Follows where crewmate turns run (`TaskService.workingDevices`) and tells
- * `setWorking` each computer whose work started or ended: read again on
- * every task write, as a turn's start and end are written to its task.
+ * Follows where crewmates work - a turn (`TaskService.workingDevices`), or a
+ * background run that goes on after it - and tells `setWorking` each
+ * computer whose first work started or last work ended. It reads again on
+ * every task write, as a turn's start and end are written to its task, and
+ * at each `read`, as a background run's are not.
  */
 export function followWorkingComputers(
-  tasks: {
-    workingDevices(): (string | null)[];
+  work: {
+    /** Where each piece of work runs now: a device id, or null on this computer. */
+    devices(): (string | null)[];
     onChange(listener: () => void): () => void;
   },
   setWorking: (computerId: string | null, working: boolean) => void,
-): () => void {
+): { read: () => void; stop: () => void } {
   let was = new Set<string | null>();
+  let stopped = false;
   const read = () => {
-    const now = new Set(tasks.workingDevices());
+    // A quit ends the background runs after the task record is closed.
+    if (stopped) return;
+    const now = new Set(work.devices());
     for (const computer of was) if (!now.has(computer)) setWorking(computer, false);
     for (const computer of now) if (!was.has(computer)) setWorking(computer, true);
     was = now;
   };
   read();
-  return tasks.onChange(read);
+  const stopHearing = work.onChange(read);
+  return {
+    read,
+    stop: () => {
+      stopped = true;
+      stopHearing();
+    },
+  };
 }

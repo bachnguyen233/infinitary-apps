@@ -12,8 +12,8 @@ import {
 
 /**
  * One computer's own way to keep itself from idle sleep: Electron's
- * `powerSaveBlocker` on a Mac or a Windows PC, `systemd-inhibit` on Linux
- * (`src/main/awakeHold.ts`). A test hands a stand-in.
+ * `powerSaveBlocker` on a Mac or a Windows PC, the desktop's own block or
+ * `systemd-inhibit` on Linux (`src/main/awakeHold.ts`). A test hands a stand-in.
  */
 export type AwakePort = {
   /** Whether this computer offers a way to hold at all; false keeps every start off. */
@@ -112,7 +112,7 @@ export class AwakeHold {
 }
 
 /**
- * A computer that runs work answers its home's awake order: its turns follow
+ * A computer that runs work answers its home's awake order: its work follows
  * the rule from now on, and the home reads back its power and whether it can
  * hold. Work mode with no way to hold at all, such as a test, says it cannot.
  */

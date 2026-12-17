@@ -1,8 +1,12 @@
-import { type ChildProcess, spawn } from "node:child_process";
 import type { AwakePort } from "@core/placed/stayAwake";
-import { findOnPath } from "@core/userBin";
 import type { AwakePower } from "@shared/awake";
 import { settingFrom } from "@shared/envSettings";
+import { type DesktopInhibitor, desktopInhibitor } from "./host/desktopSleepInhibit";
+import { LinuxHold } from "./linuxAwakeHold";
+
+/** What a Linux computer's list of holds shows, which reads no catalog. */
+// i18n-exempt: the system's own list of holds
+const HOLD_WORDS = { app: "Infinitary", reason: "Your crew is working on this computer" };
 
 type Electron = Pick<typeof import("electron"), "powerSaveBlocker" | "powerMonitor">;
 
@@ -18,12 +22,8 @@ type Electron = Pick<typeof import("electron"), "powerSaveBlocker" | "powerMonit
  * holding off idle sleep only where the PC sleeps by S3, so a Modern Standby
  * laptop may still sleep.
  *
- * On Linux, Chromium's blocker asks the desktop session over D-Bus, which a
- * computer running work with no one signed in to its screen does not have,
- * so the hold is `systemd-inhibit --what=idle:sleep` around a `cat` reading
- * this process's pipe: when this process ends, crash included, the pipe
- * closes, `cat` ends and logind lets the hold go. Without `systemd-inhibit`,
- * or once it could not hold, this computer cannot hold.
+ * On Linux it is the desktop's own block on idle sleep, or `systemd-inhibit`
+ * where no desktop offers one (`LinuxHold`).
  *
  * `INFINITARY_STAND_IN_POWER` (`plugged` or `battery`) stands in for the
  * power source in a run that is not the packaged app, so a journey on a
@@ -43,8 +43,8 @@ export function electronAwakePort(options: {
    * plugged in before.
    */
   ready?: Promise<unknown>;
-  /** A test's stand-in for starting the Linux hold. */
-  spawnInhibit?: (command: string, args: string[], env: NodeJS.ProcessEnv) => ChildProcess;
+  /** A test's stand-in for the Linux desktop's own block; absent asks the session bus. */
+  desktop?: DesktopInhibitor;
 }): AwakePort {
   const { electron, platform } = options;
   const listeners = new Set<() => void>();
@@ -92,54 +92,17 @@ export function electronAwakePort(options: {
     };
   }
 
-  const inhibit = findOnPath("systemd-inhibit", options.childEnv());
-  let failed = false;
-  let child: ChildProcess | undefined;
-  const spawnInhibit =
-    options.spawnInhibit ??
-    ((command: string, args: string[], env: NodeJS.ProcessEnv) =>
-      spawn(command, args, { env, stdio: ["pipe", "ignore", "pipe"] }));
+  const hold = new LinuxHold({
+    desktop: options.desktop ?? desktopInhibitor(options.env, HOLD_WORDS),
+    childEnv: options.childEnv,
+    words: HOLD_WORDS,
+    changed: tell,
+    ...(options.log ? { log: options.log } : {}),
+  });
   return {
-    can: () => inhibit !== undefined && !failed,
-    start: () => {
-      if (!inhibit || failed) return false;
-      const started = spawnInhibit(
-        inhibit,
-        [
-          "--what=idle:sleep",
-          "--who=Infinitary",
-          // i18n-exempt: the system's own list of holds shows it, which reads no catalog
-          "--why=Your crew is working on this computer",
-          "--mode=block",
-          "cat",
-        ],
-        options.childEnv(),
-      );
-      child = started;
-      let said = "";
-      started.stderr?.on("data", (chunk: Buffer) => {
-        said = `${said}${chunk.toString()}`.slice(-2_000);
-      });
-      // A spawn that fails emits only "error"; one that starts and ends emits "exit".
-      const ended = (why: string) => {
-        if (child !== started) return;
-        child = undefined;
-        // Ended while still wanted: logind refused it or is not running here.
-        failed = true;
-        // i18n-exempt: a log line
-        options.log?.(`systemd-inhibit ended (${why}) while holding: ${said.trim() || "no word"}`);
-        tell();
-      };
-      started.on("error", (error) => ended(error.message));
-      started.on("exit", (code, signal) => ended(String(signal ?? code)));
-      return true;
-    },
-    stop: () => {
-      const held = child;
-      child = undefined;
-      held?.stdin?.end();
-      held?.kill();
-    },
+    can: () => hold.can(),
+    start: () => hold.start(),
+    stop: () => hold.stop(),
     power,
     onPower: hearing,
   };

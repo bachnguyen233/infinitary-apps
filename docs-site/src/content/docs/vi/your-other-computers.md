@@ -19,7 +19,7 @@ source:
   "#a-computer-that-runs-work":
     "4d15d2c5c879f1e9"
   "#keep-a-computer-awake-while-it-works":
-    "1cf4600036079f6b"
+    "b15bd2620c0aef19"
   "#disk-space-on-a-computer-that-runs-work":
     "3f75e051c41b4c21"
   "#move-a-task-to-another-computer":
@@ -214,11 +214,12 @@ Với một bước không có thao tác nào đảm nhận, chẳng hạn đọ
 ## Giữ máy tính thức khi đang làm việc {#keep-a-computer-awake-while-it-works}
 
 Khi đội của bạn làm việc trên một máy tính, Infinitary giữ máy tính đó không ngủ khi rảnh, miễn là nó đang cắm sạc.
+Điều này gồm cả một lệnh mà đội của bạn để chạy nền, cho đến khi lệnh đó kết thúc.
 Khi chạy pin, nó ngủ như thường lệ.
 Màn hình vẫn có thể tắt, và gập nắp máy xách tay vẫn khiến nó ngủ.
 Hàng của mỗi máy tính trong Cài đặt → **Thiết bị** cho biết nó làm gì, như **Luôn thức khi đang làm việc** hoặc **Ngủ như thường lệ: đang chạy pin**, và trích chỉ dẫn cố định đã quyết định, nếu có.
 Để thay đổi, hãy nói với thuyền phó của bạn, ví dụ "Cho MacBook của tôi ngủ sau 10 giờ tối" hoặc "Giữ Mac mini thức kể cả khi chạy pin", và giữ điều đó làm chỉ dẫn cố định.
-Một máy tính Linux không có `systemd-inhibit` không thể được giữ thức, và hàng của nó nói vậy.
+Một máy tính Linux có màn hình nền không cho cách nào để ngăn ngủ và cũng không có `systemd-inhibit` thì không thể được giữ thức, và hàng của nó nói vậy.
 
 ## Dung lượng đĩa trên một máy tính chạy công việc {#disk-space-on-a-computer-that-runs-work}
 

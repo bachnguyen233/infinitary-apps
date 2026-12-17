@@ -267,14 +267,14 @@ describe("asking for each working computer", () => {
   });
 });
 
-describe("following where turns run", () => {
+describe("following where crewmates work", () => {
   it("names each computer whose work started or ended, once", () => {
     let working: (string | null)[] = [];
     let listener = () => {};
     const said: string[] = [];
-    const stop = followWorkingComputers(
+    const { stop } = followWorkingComputers(
       {
-        workingDevices: () => working,
+        devices: () => working,
         onChange: (heard) => {
           listener = heard;
           return () => {};

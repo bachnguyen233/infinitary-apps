@@ -19,7 +19,7 @@ source:
   "#a-computer-that-runs-work":
     "4d15d2c5c879f1e9"
   "#keep-a-computer-awake-while-it-works":
-    "1cf4600036079f6b"
+    "b15bd2620c0aef19"
   "#disk-space-on-a-computer-that-runs-work":
     "3f75e051c41b4c21"
   "#move-a-task-to-another-computer":
@@ -214,11 +214,12 @@ Kann das Gerät keine eigene Kopie behalten, benötigt das Update des Ubuntu-Pak
 ## Einen Computer wach halten, während er arbeitet {#keep-a-computer-awake-while-it-works}
 
 Während deine Crew auf einem Computer arbeitet, hält Infinitary diesen Computer davon ab, im Leerlauf in den Ruhezustand zu gehen, solange er am Strom hängt.
+Das gilt auch für einen Befehl, den deine Crew im Hintergrund weiterlaufen lässt, bis er endet.
 Im Akkubetrieb schläft er wie üblich.
 Der Bildschirm kann trotzdem ausgehen, und ein zugeklappter Laptop geht trotzdem in den Ruhezustand.
 Die Zeile jedes Computers unter Einstellungen → **Geräte** sagt, was er tut, etwa **Bleibt wach, während er arbeitet** oder **Schläft wie üblich: im Akkubetrieb**, und zitiert die Vorgabe, die es entschieden hat, falls es eine gab.
 Um das zu ändern, sag es deinem ersten Offizier, zum Beispiel „Lass mein MacBook nach 22 Uhr schlafen“ oder „Halte den Mac mini auch im Akkubetrieb wach“, und behalte das als Vorgabe.
-Ein Linux-Computer ohne `systemd-inhibit` kann nicht wach gehalten werden, und seine Zeile sagt das.
+Ein Linux-Computer, dessen Desktop keine Möglichkeit bietet, den Ruhezustand aufzuhalten, und der kein `systemd-inhibit` hat, kann nicht wach gehalten werden, und seine Zeile sagt das.
 
 ## Speicherplatz auf einem Computer, der Aufgaben ausführt {#disk-space-on-a-computer-that-runs-work}
 

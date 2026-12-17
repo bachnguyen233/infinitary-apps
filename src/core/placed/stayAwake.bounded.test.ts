@@ -15,8 +15,8 @@ import { AwakeHold, type AwakePort } from "./stayAwake";
  * events alone.
  *
  * Its scope is the hold controller alone: work is one on/off input here.
- * `awakeChoices.test.ts` holds what turns that input on and off at the home,
- * and `sessionHost.test.ts` a helper's turns and continuations.
+ * `homeAwake.bounded.test.ts` holds what turns that input on and off at the
+ * home, and `sessionHost.awake.bounded.test.ts` on a computer that runs work.
  */
 const SAYS: readonly AwakeSay[] = ["keep", "sleep", "usual"];
 

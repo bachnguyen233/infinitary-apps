@@ -1155,6 +1155,17 @@ export class CrewFacts {
     else this.core.options.broadcastEvent({ type: "crew_counts", ...this.crewCounts() });
   }
 
+  /**
+   * Where a crewmate's background work runs now out of this home's own job
+   * list, as its Claude client or the computer running it last counted it:
+   * a device id, or null on this computer.
+   */
+  clientWorkDevices(): (string | null)[] {
+    return [...this.core.tasks.values()]
+      .filter((task) => task.session && (task.clientJobs ?? 0) > 0)
+      .map((task) => this.core.options.tasks.get(task.id)?.deviceId ?? null);
+  }
+
   /** When the crewmate's running turn began; null while none runs (the Crewmate tab's clock). */
   turnStartedAt(taskId: string): number | null {
     const task = this.core.tasks.get(taskId);

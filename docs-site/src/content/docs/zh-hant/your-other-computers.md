@@ -19,7 +19,7 @@ source:
   "#a-computer-that-runs-work":
     "4d15d2c5c879f1e9"
   "#keep-a-computer-awake-while-it-works":
-    "1cf4600036079f6b"
+    "b15bd2620c0aef19"
   "#disk-space-on-a-computer-that-runs-work":
     "3f75e051c41b4c21"
   "#move-a-task-to-another-computer":
@@ -214,11 +214,12 @@ Infinitary 不得不用密碼放入自己金鑰的電腦不在其中。
 ## 工作時讓電腦保持喚醒 {#keep-a-computer-awake-while-it-works}
 
 你的船員在一台電腦上工作時，只要它接著電源，Infinitary 就會阻止這台電腦在閒置時睡眠。
+這也包括船員留在背景執行的命令，直到它結束。
 使用電池時，它照常睡眠。
 顯示器仍可能熄滅，闔上筆電的蓋子仍會讓它睡眠。
 設定 → **裝置** 中每台電腦的那一列會說明它的做法，例如 **工作時保持喚醒** 或 **照常睡眠：使用電池**，並引用做出決定的指引（如果有）。
 要更改，就告訴大副，例如「晚上 10 點後讓我的 MacBook 睡眠」或「即使用電池也讓 Mac mini 保持喚醒」，並把它儲存為指引。
-沒有 `systemd-inhibit` 的 Linux 電腦無法保持喚醒，它的那一列會這樣說明。
+如果 Linux 電腦的桌面不提供阻止睡眠的方式，也沒有 `systemd-inhibit`，就無法保持喚醒，它的那一列會這樣說明。
 
 ## 執行任務的電腦上的磁碟空間 {#disk-space-on-a-computer-that-runs-work}
 

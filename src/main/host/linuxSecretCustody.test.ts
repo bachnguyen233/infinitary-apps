@@ -1,9 +1,18 @@
-import { type ChildProcess, execFileSync, spawn, spawnSync } from "node:child_process";
-import { mkdirSync, readdirSync, readFileSync, realpathSync, writeFileSync } from "node:fs";
+import { type ChildProcess, execFileSync, spawn } from "node:child_process";
+import { readdirSync, readFileSync, writeFileSync } from "node:fs";
 import { join } from "node:path";
 import { createInterface } from "node:readline";
 import { pathToFileURL } from "node:url";
-import { afterAll, afterEach, beforeAll, describe, expect, it } from "vitest";
+import { afterEach, describe, expect, it } from "vitest";
+import {
+  endSession,
+  installed,
+  installsHere,
+  runsOnLinux,
+  scratchSession,
+  sessionBus,
+  sessionProcesses,
+} from "../../../tests/helpers/linuxSession";
 import { scratchDir } from "../../../tests/helpers/scratchDirs";
 import { hostEnv } from "../../core/hostEnv";
 import type { CustodyRead, CustodyWrite, SecretCustody } from "../../core/secrets/custody";
@@ -23,25 +32,11 @@ import { SecretRequests } from "../../core/secrets/requests";
  * itself first, and there it never skips.
  */
 const ADAPTER = join(import.meta.dirname, "linuxSecretCustody.ts");
-const APT_INSTALL = join(import.meta.dirname, "..", "..", "..", "scripts", "apt-install.sh");
 const KEYRING_PASSWORD = "infinitary-scratch-keyring";
 
-function installed(command: string): boolean {
-  try {
-    execFileSync("/bin/sh", ["-c", `command -v ${command}`], { env: hostEnv(), stdio: "ignore" });
-    return true;
-  } catch {
-    return false;
-  }
-}
-
 const PACKAGES = ["gnome-keyring", "dbus-daemon", "libsecret-1-0", "libglib2.0-bin"];
-const onLinux = process.platform === "linux";
 const daemons = () => installed("gnome-keyring-daemon") && installed("dbus-daemon");
-// A machine GitHub makes for one job and throws away: the probe may install there.
-const throwaway =
-  process.env.GITHUB_ACTIONS === "true" && process.env.RUNNER_ENVIRONMENT === "github-hosted";
-const runs = onLinux && (throwaway || daemons());
+const runs = runsOnLinux(daemons);
 
 /** The custody child: answers one JSON line per request, on the bus its environment names. */
 const CHILD = `
@@ -83,34 +78,12 @@ type Session = {
 const children: ChildProcess[] = [];
 let sessionHome = "";
 
-/** Every process still running with this scratch HOME: the bus, the keyring, the children. */
-function sessionProcesses(home: string): number[] {
-  const marker = `HOME=${home}\0`;
-  return readdirSync("/proc")
-    .filter((name) => /^\d+$/.test(name))
-    .filter((pid) => {
-      try {
-        return readFileSync(`/proc/${pid}/environ`, "utf8").includes(marker);
-      } catch {
-        return false;
-      }
-    })
-    .map(Number);
-}
-
 afterEach(async () => {
   for (const child of children.splice(0)) child.stdin?.end();
   if (!sessionHome) return;
   const home = sessionHome;
   sessionHome = "";
-  for (const pid of sessionProcesses(home)) {
-    try {
-      process.kill(pid, "SIGTERM");
-    } catch {
-      // Already gone.
-    }
-  }
-  await expect.poll(() => sessionProcesses(home)).toEqual([]);
+  await endSession(home);
 });
 
 /**
@@ -119,31 +92,10 @@ afterEach(async () => {
  * as a server's first start leaves it.
  */
 async function session(bus: boolean, empty = false): Promise<Session> {
-  const root = realpathSync(scratchDir("secrets-secret-service-"));
-  const home = join(root, "home");
-  const runtime = join(root, "run");
-  mkdirSync(home, { recursive: true });
-  mkdirSync(runtime, { mode: 0o700 });
+  const { root, home, env } = scratchSession("secrets-secret-service-");
   sessionHome = home;
-  const env: NodeJS.ProcessEnv = {
-    PATH: hostEnv().PATH,
-    HOME: home,
-    XDG_DATA_HOME: join(home, ".local", "share"),
-    XDG_CONFIG_HOME: join(home, ".config"),
-    XDG_CACHE_HOME: join(home, ".cache"),
-    XDG_RUNTIME_DIR: runtime,
-    LANG: "C.UTF-8",
-  };
   if (bus) {
-    const daemon = spawn("dbus-daemon", ["--session", "--nofork", "--print-address=1"], {
-      env,
-      stdio: ["ignore", "pipe", "inherit"],
-    });
-    const lines = createInterface({ input: daemon.stdout });
-    const [address] = await new Promise<string[]>((resolve) =>
-      lines.once("line", (line) => resolve([line.trim()])),
-    );
-    env.DBUS_SESSION_BUS_ADDRESS = address;
+    await sessionBus(env);
     // It answers once its Secret Service is on the bus and, with a password
     // on its standard input, the login keyring is unlocked.
     const keyring = spawn(
@@ -276,55 +228,8 @@ function secretService(env: NodeJS.ProcessEnv) {
   return { locked, lock };
 }
 
-/** The package install while it runs: its helper, and its end as status and signal. */
-let installing:
-  | { child: ChildProcess; ended: Promise<[number | null, NodeJS.Signals | null]> }
-  | undefined;
-
 describe.skipIf(!runs)("Linux Secret Service custody", () => {
-  // Every install on a runner machine goes through scripts/apt-install.sh
-  // (docs/testing.md, "The runner's automatic updates"), which ends a list
-  // refresh that stalls on a slow mirror and starts it again. The hook awaits
-  // it as a child, never synchronously: a synchronous child holds the
-  // worker's event loop, so the hook's limit can never fire, and a stalled
-  // refresh holds a whole CI test group until the job's own limit, with no
-  // failed test file to name. Its output comes through pipes, so a
-  // process the hook leaves behind never holds the job's own output open.
-  beforeAll(async () => {
-    if (daemons() || !throwaway) return;
-    const child = spawn(APT_INSTALL, ["--no-install-recommends", ...PACKAGES], {
-      env: hostEnv(),
-      stdio: ["ignore", "pipe", "pipe"],
-      detached: true,
-    });
-    child.stdout.pipe(process.stdout, { end: false });
-    child.stderr.pipe(process.stderr, { end: false });
-    const ended = new Promise<[number | null, NodeJS.Signals | null]>((resolve, reject) => {
-      child.once("error", reject);
-      child.once("exit", (code, signal) => resolve([code, signal]));
-    });
-    installing = { child, ended };
-    const [code, signal] = await ended;
-    installing = undefined;
-    if (code !== 0)
-      throw new Error(
-        `scripts/apt-install.sh ended with ${signal ?? `status ${code}`} before installing ${PACKAGES.join(", ")}; its lines above say why`,
-      );
-  }, 450_000);
-
-  // The install's limit passed while it still ran: end its process group,
-  // apt under it included. apt runs as root under sudo, so only root may
-  // signal it; the wait for the helper's end is what shows the group ended.
-  afterAll(async () => {
-    const running = installing;
-    installing = undefined;
-    if (!running) return;
-    spawnSync("sudo", ["-n", "kill", "-TERM", "--", `-${running.child.pid}`], {
-      env: hostEnv(),
-      stdio: "inherit",
-    });
-    await running.ended;
-  });
+  installsHere(PACKAGES, daemons);
 
   it("keeps each slot in the unlocked login keyring, encrypted at rest, and serves a protected owner", async () => {
     expect(daemons()).toBe(true);

@@ -1226,7 +1226,7 @@ export class TaskStore {
    * Where each crewmate turn runs now: one entry per active task starting or
    * running a turn, its device id, or null on this computer. Read without
    * composing a record, as staying awake reads it after every task write
-   * (`followWorkingComputers`).
+   * (`startHomeAwake`).
    */
   workingDevices(): (string | null)[] {
     if (!this.execution.exists())

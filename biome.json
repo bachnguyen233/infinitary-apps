@@ -716,6 +716,7 @@
         "!src/main/host/darwinSecretCustody.scratch.test.ts",
         "!src/main/host/darwinFreshAuthentication.test.ts",
         "!src/main/host/linuxSecretCustody.test.ts",
+        "!src/main/host/desktopSleepInhibit.linux.integration.test.ts",
         "!src/main/host/chrome/chromeEngine.integration.test.ts",
         "!src/main/host/chrome/installedBrowserPolicy.integration.test.ts",
         "!src/main/host/linuxSecretCustody.thread.test.ts",

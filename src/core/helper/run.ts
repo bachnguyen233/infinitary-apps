@@ -534,7 +534,7 @@ export function startHelper(options: StartHelperOptions): StartHelperOutcome {
     onCopy: (what) => peers.copyChanged(what),
   });
   const standbyLock = new StandbyLockKeeper(options.standbyLock, log);
-  // Held while one of this computer's turns runs and the home's rule allows
+  // Held while work runs on this computer and the home's rule allows
   // (docs/helper.md, "Staying awake while it works").
   const awake = options.awake ? new AwakeHold(options.awake) : undefined;
   let takeOver: TakeOverHere | undefined;

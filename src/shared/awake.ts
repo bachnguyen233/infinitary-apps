@@ -2,8 +2,8 @@ import { z } from "zod";
 
 /**
  * Staying awake while work runs (docs/helper.md, "Staying awake while it
- * works"): while a crewmate's turn runs on a computer, Infinitary keeps that
- * computer from idle sleep when its rule allows. The display may still
+ * works"): while a crewmate's turn or background run continues on a computer,
+ * Infinitary keeps that computer from idle sleep when its rule allows. The display may still
  * sleep, and a closed lid still sleeps the computer: the hold only stops the
  * system's own idle sleep.
  *
@@ -44,8 +44,8 @@ export function awakeKeeps(rule: AwakeRule, power: AwakePower): boolean {
  * The one line a computer's row in Settings -> Devices shows: whether it
  * stays awake while it works now, on the power it last read, and the
  * direction that decided when one did. `can` is false where this computer
- * offers Infinitary no way to keep it awake (a Linux computer without
- * systemd-inhibit).
+ * offers Infinitary no way to keep it awake (a Linux computer where no
+ * desktop and no systemd-inhibit takes the hold).
  */
 export const awakeLineSchema = z.strictObject({
   keeps: z.boolean(),
@@ -73,7 +73,7 @@ export const awakeReadingSchema = z.strictObject({
 export type AwakeReading = z.infer<typeof awakeReadingSchema>;
 
 /**
- * The home tells a computer that runs work the rule its own turns follow
+ * The home tells a computer that runs work the rule its own work follows
  * (`computer-awake.md`); the answer is that computer's power and whether it
  * can hold. A computer that never heard one follows `USUAL_AWAKE_RULE`.
  */

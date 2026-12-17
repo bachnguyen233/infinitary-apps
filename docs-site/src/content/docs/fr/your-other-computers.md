@@ -19,7 +19,7 @@ source:
   "#a-computer-that-runs-work":
     "4d15d2c5c879f1e9"
   "#keep-a-computer-awake-while-it-works":
-    "1cf4600036079f6b"
+    "b15bd2620c0aef19"
   "#disk-space-on-a-computer-that-runs-work":
     "3f75e051c41b4c21"
   "#move-a-task-to-another-computer":
@@ -214,11 +214,12 @@ Si l’ordinateur ne peut pas garder sa propre copie, la mise à jour du paquet 
 ## Garder un ordinateur éveillé pendant qu’il travaille {#keep-a-computer-awake-while-it-works}
 
 Pendant que votre équipage travaille sur un ordinateur, Infinitary empêche cet ordinateur de se mettre en veille quand il est inactif, tant qu’il est branché.
+Cela vaut aussi pour une commande que votre équipage a laissée tourner en arrière-plan, jusqu’à ce qu’elle se termine.
 Sur batterie, il se met en veille comme d’habitude.
 L’écran peut quand même s’éteindre, et fermer le capot d’un portable le met toujours en veille.
 La ligne de chaque ordinateur dans Réglages → **Appareils** dit ce qu’il fait, par exemple **Reste éveillé pendant qu’il travaille** ou **Se met en veille comme d’habitude : sur batterie**, et cite la consigne qui l’a décidé, s’il y en a une.
 Pour le changer, dites-le à votre second, par exemple « Laisse mon MacBook se mettre en veille après 22 h » ou « Garde le Mac mini éveillé même sur batterie », et gardez-le comme consigne.
-Un ordinateur Linux sans `systemd-inhibit` ne peut pas être gardé éveillé, et sa ligne le dit.
+Un ordinateur Linux dont le bureau n’offre aucun moyen d’empêcher la veille, et qui n’a pas `systemd-inhibit`, ne peut pas être gardé éveillé, et sa ligne le dit.
 
 ## Espace disque sur un ordinateur qui exécute des tâches {#disk-space-on-a-computer-that-runs-work}
 
