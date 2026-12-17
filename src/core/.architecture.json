@@ -153,7 +153,7 @@
     {
       "name": "forge",
       "path": "src/core/forge",
-      "about": "Where projects live: pull requests, checks and merges",
+      "about": "Where projects live: pull requests, checks, merges and the endpoint git reaches them through",
       "group": "Projects"
     },
     {
@@ -806,7 +806,7 @@
     {
       "from": "helper",
       "to": "forge",
-      "why": "keeps sign-ins where projects live"
+      "why": "keeps sign-ins where projects live and opens its own git endpoint"
     },
     {
       "from": "helper",
@@ -1476,7 +1476,7 @@
     {
       "from": "workspace",
       "to": "forge",
-      "why": "refuses work that needs a sign-in"
+      "why": "refuses work that needs a sign-in, and names the refs each push may move"
     },
     {
       "from": "workspace",
@@ -1971,7 +1971,12 @@
     {
       "from": "forge",
       "to": "GitHub, GitLab and Bitbucket",
-      "why": "opens changes, reads checks and merges"
+      "why": "opens changes, reads checks, merges, and passes git on with the sign-in added"
+    },
+    {
+      "from": "git",
+      "to": "forge",
+      "why": "sends crew and app fetches and pushes through the git endpoint"
     },
     {
       "from": "forge",

@@ -262,7 +262,7 @@
     {
       "from": "core",
       "to": "GitHub, GitLab and Bitbucket",
-      "why": "opens changes, reads checks, merges and files /feedback reports"
+      "why": "opens changes, reads checks, merges, passes git with the sign-in added and files /feedback reports"
     },
     {
       "from": "core",
