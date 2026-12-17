@@ -33,8 +33,8 @@ const HOG = "hog.ps1";
 // The crewmate runs in a worktree of its own, so the hog writes where the journey reads.
 const hogDir = scratchDir("commit-hog-");
 // A program that commits and touches 64 MiB at a time and, once refused, keeps
-// what it holds and keeps asking, never ending by itself: Node ends itself at
-// the first refusal, which leaves the limit after two seconds.
+// what it holds and keeps asking for 60 seconds, then ends: Node ends itself at
+// the first refusal, and a hog that never ends lost the runner (run 50114718506).
 const hogCs = `using System; using System.IO; using System.Runtime.InteropServices; using System.Threading;
 public static class Hog {
   [DllImport("kernel32.dll", SetLastError = true)] static extern IntPtr VirtualAlloc(IntPtr a, UIntPtr size, uint type, uint protect);
@@ -45,7 +45,7 @@ public static class Hog {
   public static void Run(string dir) {
     t0 = DateTime.UtcNow; log = Path.Combine(dir, "hog-log.txt");
     File.WriteAllText(Path.Combine(dir, "hog-pid.txt"), System.Diagnostics.Process.GetCurrentProcess().Id.ToString());
-    long mib = 0, fails = 0, lastLog = 0; const int chunk = 64 << 20;
+    long mib = 0, fails = 0, lastLog = 0; DateTime firstFail = DateTime.UtcNow; const int chunk = 64 << 20;
     while (true) {
       IntPtr p = VirtualAlloc(IntPtr.Zero, (UIntPtr)(ulong)chunk, 0x3000, 0x04);
       if (p != IntPtr.Zero) {
@@ -53,7 +53,9 @@ public static class Hog {
         mib += 64; if (mib - lastLog >= 1024) { lastLog = mib; Log(mib, fails, null); }
         Thread.Sleep(20);
       } else {
-        fails++; if (fails == 1 || fails % 50 == 0) Log(mib, fails, "VirtualAlloc " + Marshal.GetLastWin32Error());
+        fails++; if (fails == 1) firstFail = DateTime.UtcNow;
+        if ((DateTime.UtcNow - firstFail).TotalSeconds > 60) { Log(mib, fails, "done"); Environment.Exit(0); }
+        if (fails == 1 || fails % 50 == 0) Log(mib, fails, "VirtualAlloc " + Marshal.GetLastWin32Error());
         Thread.Sleep(100);
       }
     }
