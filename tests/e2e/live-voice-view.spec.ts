@@ -204,7 +204,10 @@ test("a first mate's computer on a stable release gives another computer no call
   let pro = await launchPro("0.1.30");
   let air: LaunchedApp | undefined;
   try {
-    air = await launchApp({ env: { INFINITARY_DEVICE_NAME: "MacBook Air" } });
+    air = await launchApp({
+      withMockProvider: true,
+      env: { INFINITARY_DEVICE_NAME: "MacBook Air" },
+    });
     const { app, page: view } = air;
     await expect(callButton(view)).toBeVisible();
     await joinTo(view, pro.page);
