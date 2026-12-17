@@ -1,6 +1,7 @@
 import { callsOffered } from "@core/call/gate";
 import { VoiceStandIn } from "@core/call/voiceStandIn";
 import { contractChange } from "@core/connection/contractChanges";
+import { LIVE_VOICE_SOURCES_CHANGE } from "@core/connection/liveVoiceSourcesCompatibility";
 import { LIVE_VOICE_CALLS } from "@core/connection/secretConsumersCompatibility";
 import type { Core } from "@core/index";
 import { CHOICE_ATTACHMENTS } from "@shared/choiceCarried";
@@ -16,6 +17,7 @@ export const BEFORE_CALLS = [
   contractChange(CHOICE_ATTACHMENTS),
   LIVE_VOICE_CALLS,
   contractChange("calls-offered"),
+  LIVE_VOICE_SOURCES_CHANGE,
 ];
 
 /**

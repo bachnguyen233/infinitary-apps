@@ -134,6 +134,23 @@ class PhoneCallTest {
         }
     }
 
+    // The goal's "using the live voice model picked on the home computer": a home answers a phone that does not list this
+    // change as if a voice from OpenAI, Amazon Bedrock or OpenRouter were never picked.
+    @Test fun thePhoneReadsAPickFromEveryVoiceProvider() = runTest {
+        val computer = StandInComputer(emptyMap())
+        val session = PhoneSession(
+            mac = JoinedMac(listOf("192.168.1.20:47623"), "a".repeat(43), "phone-1", "Studio"),
+            dialer = { computer },
+            scope = backgroundScope, appVersion = "1.0.0",
+            now = { testScheduler.currentTime }, wall = { testScheduler.currentTime }, random = { 1.0 },
+            decoding = StandardTestDispatcher(testScheduler),
+        )
+        session.start(); runCurrent()
+        val hello = computer.sent.first { it["t"].text == "hello" }
+        assertTrue("The greeting lists the voices' providers", hello["changes"].list.any { it.text == PhoneContract.liveVoiceSources })
+        session.stop(); runCurrent()
+    }
+
     // Formal verification, bounded: from every point of a call (idle, each step of connecting, live, muted), every order
     // of up to four presses, answers, refusals, drops and microphone frames.
     @Test fun theMicrophoneReachesTheHomeOnlyWhileACallIsOnAndOpen() {

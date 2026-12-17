@@ -1787,6 +1787,8 @@ class PhoneSession(
             PhoneContract.cardAnsweredByCrewmate, PhoneContract.catchUpShown, PhoneContract.removalNotice,
             PhoneContract.planStepsInBody, PhoneContract.sentPictures, PhoneContract.sentFiles, PhoneContract.pastCardFiles,
             PhoneContract.secretsAsk, PhoneContract.secretsBring,
+            // A picked voice from a later provider, which a computer calls no pick for a phone that does not list it.
+            PhoneContract.liveVoiceSources,
             PhoneContract.crewmateTranscriptTails, // A read naming the revision it holds gets only the lines after it.
             // A past card's `carried`, the notes, pictures and files that went with its closing choice, which the computer
             // leaves out for a phone that does not list it.

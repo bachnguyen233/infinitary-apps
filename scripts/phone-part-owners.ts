@@ -419,7 +419,7 @@ const GROUPS: { parts: readonly string[]; files: readonly string[] }[] = [
     "ios/Infinitary/InfinitaryKit/Sources/InfinitaryKit/PhoneCall.swift",
     "tests/helpers/phoneCall.ts",
     "tests/helpers/liveVoiceHome.ts",
-    "src/core/call/grokVoiceStandIn.ts",
+    "src/core/call/voiceStandIn.ts",
   ] },
   { parts: family("settings"), files: ["scripts/generate-phone-settings.ts"] },
   // The test home's appearance commands sit with its settings seeds: the panels part turns the music on, and the

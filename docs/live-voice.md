@@ -78,7 +78,7 @@ Words it still let pass by then become a request of their own, so the first mate
 The session's clock moves only with the audio it is sent, so the app sends silence until the microphone starts and whenever it sends nothing, as during a mute; GPT-Live sends audio without a pause too, and the app drops the pieces that hold only silence.
 The test call's typed words go in as the session opens, since GPT-Live reads a later typed note without starting work.
 
-OpenAI takes speech at 24 kHz, so `upsampler` raises the window's 16 kHz on the way.
+OpenAI takes speech at 24 kHz, so `upsampler` raises the window's or phone's 16 kHz on the way.
 
 ### Nova Sonic
 
@@ -216,6 +216,7 @@ A phone offers Call only while the first mate's computer offers calls ("Where ca
 A press of Call goes in this order, so a person is asked for the microphone only when a call can open:
 
 1. The phone asks the home whether a live voice model is picked and its sign-in or key holds (`inf:settings:live-voice`).
+   Its hello lists `live-voice-sources`, so a pick from any provider counts.
 2. The phone asks for the microphone, the first time only.
 3. The home opens the call, and then the phone opens its sound.
 

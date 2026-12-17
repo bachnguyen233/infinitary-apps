@@ -94,7 +94,9 @@ import Testing
     final class Computer: PhoneSocket, @unchecked Sendable {
         private let build: Build, home = PhoneSampleHome(), socket: PhoneSampleSocket
         private let lock = NSLock()
-        private var greetings = 0, questions = 0
+        private var greetings = 0, questions = 0, lists: [String] = []
+        /// The contract changes the phone's greeting lists.
+        var phoneReads: [String] { lock.withLock { lists } }
         var greeted: Bool { lock.withLock { greetings > 0 } }
         var askedOfCalls: Bool { lock.withLock { questions > 0 } }
         init(_ build: Build) { self.build = build; socket = home.connect() }
@@ -103,7 +105,7 @@ import Testing
             guard case .string(let text) = message,
                   let frame = try JSONSerialization.jsonObject(with: Data(text.utf8)) as? [String: Any] else { return }
             if frame["t"] as? String == "hello" {
-                lock.withLock { greetings += 1 }
+                lock.withLock { greetings += 1; lists = frame["changes"] as? [String] ?? [] }
                 try say(["t": "welcome", "epoch": UUID().uuidString, "seq": 0, "catchUp": "reload", "access": "full",
                          "protocolVersion": PhoneContract.version,
                          "changes": build == .beforeCalls ? [] : [PhoneContract.callsOffered]])
@@ -152,6 +154,22 @@ import Testing
                 computer.cancel(with: .goingAway, reason: nil)
             }
         }
+    }
+
+    // The goal's "using the live voice model picked on the home computer": a home answers a phone that does not list this
+    // change as if a voice from OpenAI, Amazon Bedrock or OpenRouter were never picked.
+    @Test func thePhoneReadsAPickFromEveryVoiceProvider() async throws {
+        let computer = Computer(.alpha)
+        let session = ReadOnlySession(mac: JoinedMac(addresses: [], pin: String(repeating: "a", count: 43), deviceID: "phone-1", name: "Studio"),
+                                      phone: nil, sampleHome: nil, dialer: { computer })
+        session.start()
+        defer { session.stop() }
+        let deadline = ContinuousClock.now + .seconds(20)
+        while !computer.greeted {
+            try #require(ContinuousClock.now < deadline, "The phone never greeted the computer")
+            try await Task.sleep(for: .milliseconds(1))
+        }
+        #expect(computer.phoneReads.contains(PhoneContract.liveVoiceSources))
     }
 
     static func silent(_ pcm: Data) -> Bool { pcm.allSatisfy { $0 == 0 } }
