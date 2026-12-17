@@ -2901,6 +2901,24 @@
       <string>%1$ld tarefas abertas entram em %2$@, com as chaves mantidas:</string>
     </dict>
   </dict>
+  <key>projectsMoveRunbooks</key>
+  <dict>
+    <key>NSStringLocalizedFormatKey</key>
+    <string>%1$#@count@</string>
+    <key>count</key>
+    <dict>
+      <key>NSStringFormatSpecTypeKey</key>
+      <string>NSStringPluralRuleType</string>
+      <key>NSStringFormatValueTypeKey</key>
+      <string>ld</string>
+      <key>one</key>
+      <string>%1$ld manual dos arquivos dos repositórios movidos chega a %2$@ desativado; adicione-o de novo lá para usá-lo.</string>
+      <key>many</key>
+      <string>%1$ld manuais dos arquivos dos repositórios movidos chegam a %2$@ desativados; adicione cada um de novo lá para usá-lo.</string>
+      <key>other</key>
+      <string>%1$ld manuais dos arquivos dos repositórios movidos chegam a %2$@ desativados; adicione cada um de novo lá para usá-lo.</string>
+    </dict>
+  </dict>
   <key>projectsPickerCount</key>
   <dict>
     <key>NSStringLocalizedFormatKey</key>
@@ -2935,6 +2953,24 @@
       <string>Adicionar %1$ld projetos?</string>
       <key>other</key>
       <string>Adicionar %1$ld projetos?</string>
+    </dict>
+  </dict>
+  <key>projectsSetupRunbooks</key>
+  <dict>
+    <key>NSStringLocalizedFormatKey</key>
+    <string>%1$#@count@</string>
+    <key>count</key>
+    <dict>
+      <key>NSStringFormatSpecTypeKey</key>
+      <string>NSStringPluralRuleType</string>
+      <key>NSStringFormatValueTypeKey</key>
+      <string>ld</string>
+      <key>one</key>
+      <string>Os arquivos dele trazem %1$ld manual, que chega desativado; ative-o em Ajustes, Manuais.</string>
+      <key>many</key>
+      <string>Os arquivos dele trazem %1$ld manuais, que chegam desativados; ative cada um em Ajustes, Manuais.</string>
+      <key>other</key>
+      <string>Os arquivos dele trazem %1$ld manuais, que chegam desativados; ative cada um em Ajustes, Manuais.</string>
     </dict>
   </dict>
   <key>projectsTagCount</key>

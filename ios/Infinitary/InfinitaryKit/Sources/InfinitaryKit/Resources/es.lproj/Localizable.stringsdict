@@ -2901,6 +2901,24 @@
       <string>%1$ld tareas abiertas se unen a %2$@, con sus claves:</string>
     </dict>
   </dict>
+  <key>projectsMoveRunbooks</key>
+  <dict>
+    <key>NSStringLocalizedFormatKey</key>
+    <string>%1$#@count@</string>
+    <key>count</key>
+    <dict>
+      <key>NSStringFormatSpecTypeKey</key>
+      <string>NSStringPluralRuleType</string>
+      <key>NSStringFormatValueTypeKey</key>
+      <string>ld</string>
+      <key>one</key>
+      <string>%1$ld manual de los archivos de los repositorios que se mueven pasa a %2$@ desactivado; vuelve a agregarlo allí para usarlo.</string>
+      <key>many</key>
+      <string>%1$ld de manuales de los archivos de los repositorios que se mueven pasan a %2$@ desactivados; vuelve a agregar cada uno allí para usarlo.</string>
+      <key>other</key>
+      <string>%1$ld manuales de los archivos de los repositorios que se mueven pasan a %2$@ desactivados; vuelve a agregar cada uno allí para usarlo.</string>
+    </dict>
+  </dict>
   <key>projectsPickerCount</key>
   <dict>
     <key>NSStringLocalizedFormatKey</key>
@@ -2935,6 +2953,24 @@
       <string>¿Añadir %1$ld proyectos?</string>
       <key>other</key>
       <string>¿Añadir %1$ld proyectos?</string>
+    </dict>
+  </dict>
+  <key>projectsSetupRunbooks</key>
+  <dict>
+    <key>NSStringLocalizedFormatKey</key>
+    <string>%1$#@count@</string>
+    <key>count</key>
+    <dict>
+      <key>NSStringFormatSpecTypeKey</key>
+      <string>NSStringPluralRuleType</string>
+      <key>NSStringFormatValueTypeKey</key>
+      <string>ld</string>
+      <key>one</key>
+      <string>Sus archivos traen %1$ld manual, que llega desactivado; actívalo en Configuración, Manuales.</string>
+      <key>many</key>
+      <string>Sus archivos traen %1$ld de manuales, que llegan desactivados; activa cada uno en Configuración, Manuales.</string>
+      <key>other</key>
+      <string>Sus archivos traen %1$ld manuales, que llegan desactivados; activa cada uno en Configuración, Manuales.</string>
     </dict>
   </dict>
   <key>projectsTagCount</key>

@@ -8,14 +8,19 @@ import {
   STALE_MOVE_CARD,
 } from "../workspace/repositoryMove";
 
-type MoveServices = Pick<CoreServices, "repos" | "tasks" | "scheduler">;
+type MoveServices = Pick<CoreServices, "repos" | "tasks" | "scheduler"> &
+  Partial<Pick<CoreServices, "projectRunbooks">>;
 
-function impactOf(services: Pick<MoveServices, "tasks" | "scheduler">, move: RepositoryMove) {
+function impactOf(
+  services: Pick<MoveServices, "tasks" | "scheduler" | "projectRunbooks">,
+  move: RepositoryMove,
+) {
   return moveImpact(move, {
     tasksJoining: (joining) => services.tasks.tasksJoining(joining),
     automationsAbout: (projectId) =>
       services.scheduler.rules().filter((rule) => rule.projectId === projectId).length,
     fileRulesOf: (repoId) => services.scheduler.fileRules(repoId).length,
+    runbooksOf: (repoId) => services.projectRunbooks?.countOf(repoId) ?? 0,
   });
 }
 

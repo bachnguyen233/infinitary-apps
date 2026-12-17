@@ -1036,6 +1036,7 @@
     <string name="cardConsentReaches">Obejmuje</string>
     <string name="cardConsentReachesAll">Każdy projekt i twoją osobistą przestrzeń roboczą</string>
     <string name="cardConsentReachesNamed">Projekty, które wymienia</string>
+    <string name="cardConsentReachesProject">Wskazówki twojego pierwszego oficera i zadania projektu %1$s</string>
     <string name="cardConsentReads">Odczytuje</string>
     <string name="cardConsentReadsList">Odczytuje: %1$s</string>
     <string name="cardConsentReadsNothing">Nie odczytuje niczego twojego</string>
@@ -1059,6 +1060,7 @@
     </plurals>
     <string name="cardConsentTurnBackOn">Możesz włączyć to z powrotem.</string>
     <string name="cardConsentTurnsOff">Wyłącza</string>
+    <string name="cardConsentTurnsOffInProject">Tylko w zadaniach projektu %1$s, dopóki ta procedura jest włączona.</string>
     <string name="cardConsentUses">Używa</string>
     <plurals name="cardConsentUsesActions">
         <item quantity="one">%2$s, działanie %3$s, zgodnie z regułą tej integracji w sekcji Ustawienia → Integracje.</item>
@@ -4852,6 +4854,7 @@
     <string name="projectFilesFaultUnpaired">Obok pliku %2$s brakuje pliku %1$s.</string>
     <string name="projectFilesFaultsTitle">Błędy w plikach projektu w wersji %1$s</string>
     <string name="projectFilesHeldRule">Reguła %1$s zachowuje ostatnią zastosowaną wersję.</string>
+    <string name="projectFilesHeldRunbook">Procedura %1$s zachowuje ostatnią zastosowaną wersję.</string>
     <string name="projectFilesHeldSettings">Ustawienia zachowują ostatnią zastosowaną wersję.</string>
     <string name="projectFilesLearnMore">Dowiedz się więcej</string>
     <string name="projectFilesMergeAdd">Scalenie dodaje regułę %1$s, wyłączoną.</string>
@@ -4864,6 +4867,10 @@
     <string name="projectFilesMergeRemove">Scalenie usuwa regułę %1$s.</string>
     <string name="projectFilesMergeRigor">Scalenie ustawia staranność tego repozytorium na: %1$s.</string>
     <string name="projectFilesMergeRigorRemoved">Scalenie przywraca staranności tego repozytorium wartość zapisaną w aplikacji.</string>
+    <string name="projectFilesMergeRunbookAdd">Scalenie dodaje procedurę %2$s do projektu %1$s, wyłączoną.</string>
+    <string name="projectFilesMergeRunbookAddHere">Scalenie dodaje procedurę %1$s do tego projektu, wyłączoną.</string>
+    <string name="projectFilesMergeRunbookChange">Scalenie zmienia w procedurze %2$s: %1$s.</string>
+    <string name="projectFilesMergeRunbookRemove">Scalenie usuwa procedurę %1$s.</string>
     <string name="projectFilesMergeScope">Scalenie zmienia zakres tego repozytorium.</string>
     <string name="projectFilesMergeScopeRemoved">Scalenie przywraca temu repozytorium zakres zapisany w aplikacji.</string>
     <string name="projectFilesMergeSettings">Scalenie zmienia plik ustawień projektu.</string>
@@ -4874,6 +4881,11 @@
     <string name="projectFilesPendingRemoved">Pliki usunięto w wersji %1$s, w zmianie scalonej bez twojego udziału. „Zastosuj” usuwa automatyzację.</string>
     <string name="projectFilesRuleDelete">Ta automatyzacja pochodzi z plików %1$s i %2$s w repozytorium projektu. Aby ją usunąć, usuń te pliki z jego gałęzi domyślnej.</string>
     <string name="projectFilesRuleRefused">Ta automatyzacja pochodzi z plików %1$s i %2$s w repozytorium projektu. Aby ją zmienić, zmień te pliki na jego gałęzi domyślnej.</string>
+    <string name="projectFilesRunbookPartCrew">sekcje dla załogi</string>
+    <string name="projectFilesRunbookPartGuide">wskazówki dla pierwszego oficera</string>
+    <string name="projectFilesRunbookPartManifest">manifest</string>
+    <string name="projectFilesRunbookPartOther">inne pliki</string>
+    <string name="projectFilesRunbookPartSkills">umiejętności</string>
     <string name="projectFilesSettingAppValue">Zapisane w aplikacji</string>
     <string name="projectFilesSettingEmpty">Brak</string>
     <string name="projectFilesSettingFrom">Z pliku %2$s w wersji %1$s. Aby to zmienić, zmień ten plik na gałęzi domyślnej.</string>
@@ -4968,6 +4980,12 @@
         <item quantity="many">%1$s otwartych zadań dołącza do projektu %2$s, z zachowaniem kluczy:</item>
         <item quantity="other">%1$s otwartego zadania dołącza do projektu %2$s, z zachowaniem kluczy:</item>
     </plurals>
+    <plurals name="projectsMoveRunbooks">
+        <item quantity="one">%1$s procedura z plików przenoszonych repozytoriów trafia do projektu %2$s jako wyłączona; aby jej używać, dodaj ją tam ponownie.</item>
+        <item quantity="few">%1$s procedury z plików przenoszonych repozytoriów trafiają do projektu %2$s jako wyłączone; aby ich używać, dodaj tam każdą ponownie.</item>
+        <item quantity="many">%1$s procedur z plików przenoszonych repozytoriów trafia do projektu %2$s jako wyłączone; aby ich używać, dodaj tam każdą ponownie.</item>
+        <item quantity="other">%1$s procedury z plików przenoszonych repozytoriów trafia do projektu %2$s jako wyłączone; aby ich używać, dodaj tam każdą ponownie.</item>
+    </plurals>
     <string name="projectsMoveTitleInto">Przenieść %2$s do projektu %1$s?</string>
     <string name="projectsMoveTitleOwn">Przenieść %1$s do własnego projektu?</string>
     <string name="projectsPickerAll">Wszystkie projekty</string>
@@ -5001,6 +5019,12 @@
     <string name="projectsSetupDeliveryLocalOnly">Scalenie lokalne</string>
     <string name="projectsSetupDeliveryQueuePr">Zbiorcze pull requesty</string>
     <string name="projectsSetupLeftFolder">Jego folder nadal jest w twoim folderze projektów, więc dodanie go połączy ten folder, zamiast klonować drugą kopię.</string>
+    <plurals name="projectsSetupRunbooks">
+        <item quantity="one">Jego pliki zawierają %1$s procedurę, która przychodzi wyłączona; włącz ją w sekcji Ustawienia → Procedury.</item>
+        <item quantity="few">Jego pliki zawierają %1$s procedury, które przychodzą wyłączone; włącz każdą w sekcji Ustawienia → Procedury.</item>
+        <item quantity="many">Jego pliki zawierają %1$s procedur, które przychodzą wyłączone; włącz każdą w sekcji Ustawienia → Procedury.</item>
+        <item quantity="other">Jego pliki zawierają %1$s procedury, które przychodzą wyłączone; włącz każdą w sekcji Ustawienia → Procedury.</item>
+    </plurals>
     <string name="projectsSetupWorkLead">„Uruchom” doda %1$s do twoich projektów, a członek załogi zacznie pracę. Nic się nie zmieni, dopóki nie klikniesz „Uruchom”.</string>
     <string name="projectsSetupWorkLeadInto">„Uruchom” doda repozytorium %2$s do projektu %3$s (prefiks %1$s), a członek załogi zacznie pracę. Nic się nie zmieni, dopóki nie klikniesz „Uruchom”.</string>
     <string name="projectsSetupWorkStart">Uruchom</string>
@@ -7652,11 +7676,24 @@
     <string name="settingsRunbooksFolder">Twój folder procedur</string>
     <string name="settingsRunbooksFolderHere">Tu trafiają procedury, które pierwszy oficer tworzy lub kopiuje dla ciebie.</string>
     <string name="settingsRunbooksFolderRemote">Twój folder procedur jest na komputerze %1$s. Tam otwieraj i przeglądaj procedury.</string>
+    <string name="settingsRunbooksFromProjectNamed">Z twoich projektów: %1$s</string>
+    <string name="settingsRunbooksFromProjects">Z twoich projektów</string>
     <string name="settingsRunbooksMakeYourOwn">Utwórz własną</string>
     <string name="settingsRunbooksOpenFailed">Nie udało się otworzyć tego folderu. Spróbuj ponownie.</string>
     <string name="settingsRunbooksOpenFolder">Otwórz folder</string>
     <string name="settingsRunbooksPanels">Gdy jest włączona, pokazuje na twoich paskach bocznych: %1$s.</string>
     <string name="settingsRunbooksPersonalPolicy">Nieużywana: twoja organizacja wyłączyła twoje własne procedury, w tym twoje kopie wbudowanych procedur. Zamiast twojej kopii używana jest wbudowana procedura, którą ta kopia zastępowała.</string>
+    <string name="settingsRunbooksProjectAsking">Jej karta dodawania czeka na twoją odpowiedź.</string>
+    <string name="settingsRunbooksProjectBehind">Zaktualizuj Infinitary na komputerze %1$s, zanim uruchomi to zadanie: zadanie używa procedury z plików twojego projektu, a jej zasad pilnuje tylko nowsza wersja.</string>
+    <string name="settingsRunbooksProjectFileAdded">Dodano: %1$s</string>
+    <string name="settingsRunbooksProjectFileChanged">Zmieniono: %1$s</string>
+    <string name="settingsRunbooksProjectFileRemoved">Usunięto: %1$s</string>
+    <string name="settingsRunbooksProjectFrom">Z repozytorium %2$s, wersja %1$s</string>
+    <string name="settingsRunbooksProjectPanels">Wymienia panele %1$s, których procedura projektu jeszcze nie pokazuje.</string>
+    <string name="settingsRunbooksProjectPolicy">Nieużywana: twoja organizacja wyłączyła procedury z własnych plików twoich projektów.</string>
+    <string name="settingsRunbooksProjectRemoved">Jej folder usunięto w wersji %1$s, w zmianie scalonej bez twojego udziału. „Zastosuj” ją wyłącza.</string>
+    <string name="settingsRunbooksProjectReplaces">Gdy jest włączona, procedura %1$s jest wyłączona w zadaniach tego projektu.</string>
+    <string name="settingsRunbooksProjectWaiting">Jej folder zmienił się w wersji %1$s, w zmianie scalonej bez twojego udziału. Dodana przez ciebie wersja działa, dopóki nie zastosujesz tej zmiany.</string>
     <string name="settingsRunbooksRemoveAsk">Usunąć procedurę %1$s? Razem z nią znikną jej pliki i zapisane dane jej paneli.</string>
     <string name="settingsRunbooksRemoveConfirm">Usuń</string>
     <string name="settingsRunbooksRemoveKeep">Zachowaj</string>

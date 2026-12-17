@@ -910,6 +910,7 @@
     <string name="cardConsentReaches">Phạm vi</string>
     <string name="cardConsentReachesAll">Mọi dự án và không gian làm việc cá nhân của bạn</string>
     <string name="cardConsentReachesNamed">Các dự án được nêu tên</string>
+    <string name="cardConsentReachesProject">Hướng dẫn cho thuyền phó của bạn và các tác vụ của %1$s</string>
     <string name="cardConsentReads">Đọc</string>
     <string name="cardConsentReadsList">Đọc %1$s</string>
     <string name="cardConsentReadsNothing">Không đọc gì của bạn</string>
@@ -924,6 +925,7 @@
     </plurals>
     <string name="cardConsentTurnBackOn">Bạn có thể bật lại sau.</string>
     <string name="cardConsentTurnsOff">Tắt</string>
+    <string name="cardConsentTurnsOffInProject">Chỉ với các tác vụ của %1$s, khi quy trình này đang bật.</string>
     <string name="cardConsentUses">Sử dụng</string>
     <plurals name="cardConsentUsesActions">
         <item quantity="other">%2$s, hành động %3$s, theo quy tắc trong Cài đặt → Tích hợp.</item>
@@ -4402,6 +4404,7 @@
     <string name="projectFilesFaultUnpaired">%2$s không có %1$s đi kèm.</string>
     <string name="projectFilesFaultsTitle">Sự cố trong các tệp của dự án tại %1$s</string>
     <string name="projectFilesHeldRule">Quy tắc %1$s giữ nguyên phiên bản được áp dụng gần nhất.</string>
+    <string name="projectFilesHeldRunbook">Quy trình %1$s giữ nguyên phiên bản được áp dụng gần nhất.</string>
     <string name="projectFilesHeldSettings">Cài đặt giữ nguyên phiên bản được áp dụng gần nhất.</string>
     <string name="projectFilesLearnMore">Tìm hiểu thêm</string>
     <string name="projectFilesMergeAdd">Gộp sẽ thêm quy tắc %1$s ở trạng thái tắt.</string>
@@ -4414,6 +4417,10 @@
     <string name="projectFilesMergeRemove">Gộp sẽ gỡ bỏ quy tắc %1$s.</string>
     <string name="projectFilesMergeRigor">Gộp sẽ đặt độ kỹ lưỡng của kho lưu trữ này thành %1$s.</string>
     <string name="projectFilesMergeRigorRemoved">Gộp sẽ đưa độ kỹ lưỡng của kho lưu trữ này về giá trị đã lưu trong ứng dụng.</string>
+    <string name="projectFilesMergeRunbookAdd">Gộp sẽ thêm quy trình %2$s vào %1$s ở trạng thái tắt.</string>
+    <string name="projectFilesMergeRunbookAddHere">Gộp sẽ thêm quy trình %1$s vào dự án này ở trạng thái tắt.</string>
+    <string name="projectFilesMergeRunbookChange">Gộp sẽ thay đổi %1$s của quy trình %2$s.</string>
+    <string name="projectFilesMergeRunbookRemove">Gộp sẽ gỡ bỏ quy trình %1$s.</string>
     <string name="projectFilesMergeScope">Gộp sẽ thay đổi phạm vi của kho lưu trữ này.</string>
     <string name="projectFilesMergeScopeRemoved">Gộp sẽ đưa phạm vi của kho lưu trữ này về giá trị đã lưu trong ứng dụng.</string>
     <string name="projectFilesMergeSettings">Gộp sẽ thay đổi tệp cài đặt của dự án.</string>
@@ -4424,6 +4431,11 @@
     <string name="projectFilesPendingRemoved">Các tệp đã bị xóa tại %1$s trong một thay đổi bạn chưa gộp. Nhấn Áp dụng sẽ xóa tự động hóa.</string>
     <string name="projectFilesRuleDelete">Tự động hóa này đến từ %1$s và %2$s trong kho lưu trữ của dự án. Hãy xóa các tệp đó trên nhánh mặc định để xóa tự động hóa.</string>
     <string name="projectFilesRuleRefused">Tự động hóa này đến từ %1$s và %2$s trong kho lưu trữ của dự án. Hãy sửa các tệp đó trên nhánh mặc định để thay đổi.</string>
+    <string name="projectFilesRunbookPartCrew">các mục cho thủy thủ đoàn</string>
+    <string name="projectFilesRunbookPartGuide">hướng dẫn cho thuyền phó</string>
+    <string name="projectFilesRunbookPartManifest">tệp kê khai</string>
+    <string name="projectFilesRunbookPartOther">các tệp khác</string>
+    <string name="projectFilesRunbookPartSkills">kỹ năng</string>
     <string name="projectFilesSettingAppValue">Đã lưu trong ứng dụng</string>
     <string name="projectFilesSettingEmpty">Không có</string>
     <string name="projectFilesSettingFrom">Từ %2$s tại %1$s. Hãy sửa tệp đó trên nhánh mặc định để thay đổi mục này.</string>
@@ -4485,6 +4497,9 @@
     <plurals name="projectsMoveOpenTasks">
         <item quantity="other">%1$s tác vụ đang mở gia nhập %2$s, giữ nguyên mã:</item>
     </plurals>
+    <plurals name="projectsMoveRunbooks">
+        <item quantity="other">%1$s quy trình từ tệp của các kho lưu trữ được chuyển sẽ đến %2$s ở trạng thái tắt; hãy thêm lại từng quy trình ở đó để dùng.</item>
+    </plurals>
     <string name="projectsMoveTitleInto">Chuyển %2$s vào %1$s?</string>
     <string name="projectsMoveTitleOwn">Chuyển %1$s thành dự án riêng?</string>
     <string name="projectsPickerAll">Tất cả dự án</string>
@@ -4512,6 +4527,9 @@
     <string name="projectsSetupDeliveryLocalOnly">Gộp cục bộ</string>
     <string name="projectsSetupDeliveryQueuePr">Pull request theo lô</string>
     <string name="projectsSetupLeftFolder">Thư mục của kho vẫn còn trong thư mục dự án của bạn, nên việc thêm sẽ liên kết tới thư mục đó thay vì clone thêm một bản thứ hai.</string>
+    <plurals name="projectsSetupRunbooks">
+        <item quantity="other">Các tệp của nó có %1$s quy trình, ban đầu ở trạng thái tắt; bạn có thể bật từng quy trình trong Cài đặt → Quy trình.</item>
+    </plurals>
     <string name="projectsSetupWorkLead">Bắt đầu sẽ thêm %1$s vào các dự án của bạn và một thủy thủ sẽ bắt đầu công việc. Chưa có gì thay đổi cho đến khi bạn nhấp Bắt đầu.</string>
     <string name="projectsSetupWorkLeadInto">Bắt đầu sẽ thêm kho lưu trữ %2$s vào %3$s (mã %1$s) và một thủy thủ sẽ bắt đầu công việc. Chưa có gì thay đổi cho đến khi bạn nhấp Bắt đầu.</string>
     <string name="projectsSetupWorkStart">Bắt đầu</string>
@@ -6935,11 +6953,24 @@
     <string name="settingsRunbooksFolder">Thư mục quy trình của bạn</string>
     <string name="settingsRunbooksFolderHere">Các quy trình mà thuyền phó tạo hoặc sao chép cho bạn được lưu ở đây.</string>
     <string name="settingsRunbooksFolderRemote">Thư mục quy trình của bạn nằm trên %1$s. Hãy mở và xem các quy trình tại đó.</string>
+    <string name="settingsRunbooksFromProjectNamed">Từ các dự án của bạn: %1$s</string>
+    <string name="settingsRunbooksFromProjects">Từ các dự án của bạn</string>
     <string name="settingsRunbooksMakeYourOwn">Tự tạo quy trình</string>
     <string name="settingsRunbooksOpenFailed">Không thể mở thư mục này. Vui lòng thử lại.</string>
     <string name="settingsRunbooksOpenFolder">Mở thư mục</string>
     <string name="settingsRunbooksPanels">Khi đang bật, mục này hiển thị %1$s trên thanh bên của bạn.</string>
     <string name="settingsRunbooksPersonalPolicy">Không dùng: tổ chức của bạn đã tắt các quy trình của riêng bạn, kể cả bản sao quy trình có sẵn. Quy trình có sẵn mà bản sao đã thay thế sẽ được dùng thay vào đó.</string>
+    <string name="settingsRunbooksProjectAsking">Thẻ thêm quy trình này đang chờ câu trả lời của bạn.</string>
+    <string name="settingsRunbooksProjectBehind">Hãy cập nhật Infinitary trên %1$s trước khi máy đó chạy tác vụ này: tác vụ dùng một quy trình từ tệp của dự án, và chỉ phiên bản mới hơn mới áp dụng chính sách cho quy trình đó.</string>
+    <string name="settingsRunbooksProjectFileAdded">Đã thêm %1$s</string>
+    <string name="settingsRunbooksProjectFileChanged">Đã thay đổi %1$s</string>
+    <string name="settingsRunbooksProjectFileRemoved">Đã xóa %1$s</string>
+    <string name="settingsRunbooksProjectFrom">Từ %2$s tại %1$s</string>
+    <string name="settingsRunbooksProjectPanels">Quy trình này liệt kê các bảng %1$s, nhưng quy trình của dự án chưa hiển thị được bảng.</string>
+    <string name="settingsRunbooksProjectPolicy">Không dùng: tổ chức của bạn đã tắt các quy trình đến từ chính tệp của các dự án của bạn.</string>
+    <string name="settingsRunbooksProjectRemoved">Thư mục của quy trình này đã bị xóa tại %1$s trong một thay đổi bạn chưa gộp. Nhấn Áp dụng sẽ tắt quy trình.</string>
+    <string name="settingsRunbooksProjectReplaces">Khi quy trình này đang bật, %1$s sẽ tắt với các tác vụ của dự án này.</string>
+    <string name="settingsRunbooksProjectWaiting">Thư mục của quy trình này đã thay đổi tại %1$s trong một thay đổi bạn chưa gộp. Phiên bản bạn đã thêm vẫn được dùng cho đến khi bạn áp dụng thay đổi này.</string>
     <string name="settingsRunbooksRemoveAsk">Gỡ bỏ %1$s? Các tệp của nó và dữ liệu đã lưu của các bảng đi kèm sẽ bị gỡ cùng.</string>
     <string name="settingsRunbooksRemoveConfirm">Gỡ bỏ</string>
     <string name="settingsRunbooksRemoveKeep">Giữ lại</string>

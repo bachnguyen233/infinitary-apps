@@ -3,7 +3,7 @@ source:
   start:
     "363a59988a0fbe60"
   "#where-runbooks-live":
-    "aa84e75e33b67321"
+    "7581826fda5a4a25"
   "#turn-a-runbook-on-or-off":
     "4a743c64bda75e82"
   "#the-built-in-runbooks":
@@ -16,6 +16,8 @@ source:
     "33383ed4e56637b8"
   "#add-a-runbook-someone-shared":
     "6959af2be494a9d1"
+  "#a-runbook-from-a-project":
+    "ce40ee6e52aa7420"
   "#from-another-computer":
     "3dcf50c7e7a414fe"
   "#use-the-keyboard":
@@ -36,10 +38,11 @@ Infinitary est fourni avec ses propres procédures, et vous pouvez en créer ou 
 Ouvrez les **Réglages**, puis **Procédures**.
 Vous pouvez aussi chercher **Ouvrir Procédures** dans la recherche de commandes.
 
-La section comporte trois groupes :
+La section comporte ces groupes :
 
 - **Intégrées** liste les procédures fournies avec Infinitary.
 - **Les vôtres** liste les procédures que vous avez ajoutées ou créées avec votre second.
+- **De vos projets** liste les procédures que vos projets gardent dans leurs propres fichiers, par projet, quand il y en a.
 - **Créer les vôtres** contient **Votre dossier de procédures** et des exemples de ce que vous pouvez demander.
 
 Chaque ligne affiche le nom d’une procédure, son rôle et son interrupteur.
@@ -163,6 +166,18 @@ Pour retirer une procédure ajoutée, demandez à votre second de la retirer en 
 Une procédure intégrée qu’elle a désactivée reste désactivée jusqu’à ce que vous la réactiviez.
 
 Une procédure de **Les vôtres** qu’Infinitary ne peut pas lire en indique la raison, sans interrupteur, et ne guide personne tant qu’elle n’est pas corrigée.
+
+## Une procédure venue d’un projet {#a-runbook-from-a-project}
+
+Un dépôt peut garder des procédures pour son propre projet dans son dossier `.infinitary` (voir [Fichiers du projet](/fr/project-files/#runbooks)).
+Chacune est listée sous **De vos projets**, avec le dépôt et la version d’où elle vient, et commence désactivée.
+
+Activez-la et une carte vous demande d’abord, comme « Ajouter Release ? ».
+Elle nomme le dépôt et la version, ce à quoi la procédure accède et toute procédure intégrée qu’elle désactive pour ce projet.
+**L’ajouter** l’active ; dès lors, elle guide votre second, et seulement l’équipage des tâches de ce projet.
+
+Une modification que vous avez fusionnée avec sa carte de fusion s’applique d’elle-même.
+Toute autre modification s’affiche sous la procédure avec chaque fichier modifié, **Avant** et **Après**, et **Appliquer** ; la version que vous avez ajoutée continue de guider jusqu’à ce que vous appliquiez la modification.
 
 ## Depuis un autre ordinateur {#from-another-computer}
 

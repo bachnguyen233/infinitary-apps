@@ -116,6 +116,7 @@ The plural forms are "one", "few", "many" and "other": "one" for 1 alone ("1 zad
 | folder picker (the computer's own) | okno wyboru folderu | What Work in a folder on my computer opens. |
 | font (Settings → Appearance) | czcionka | |
 | forget (a computer, on the phone) | zapomnieć | "Zapomnij" on the button; pairs with "Opuść" for Leave. |
+| From your projects (Settings → Runbooks group) | Z twoich projektów | The group of runbooks a repository keeps in its .infinitary/runbooks folder; "Z twoich projektów: {project}" for one project. |
 | Full access | Pełny dostęp | a Crew actions mode |
 | gate (what work passes before it merges) | bramka | Kept apart from "kontrole" and "recenzja". |
 | General (Settings section) | Ogólne | As macOS Polish names its General settings. |

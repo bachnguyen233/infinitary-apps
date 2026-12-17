@@ -46,6 +46,10 @@
     "plural": "count",
     "other": "{count} tác vụ đang mở gia nhập {project}, giữ nguyên mã:"
   },
+  "projectsMoveRunbooks": {
+    "plural": "count",
+    "other": "{count} quy trình từ tệp của các kho lưu trữ được chuyển sẽ đến {project} ở trạng thái tắt; hãy thêm lại từng quy trình ở đó để dùng."
+  },
   "projectsMoveTitleInto": "Chuyển {repositories} vào {project}?",
   "projectsMoveTitleOwn": "Chuyển {repositories} thành dự án riêng?",
   "projectsPickerAll": "Tất cả dự án",
@@ -75,6 +79,10 @@
   "projectsSetupDeliveryLocalOnly": "Gộp cục bộ",
   "projectsSetupDeliveryQueuePr": "Pull request theo lô",
   "projectsSetupLeftFolder": "Thư mục của kho vẫn còn trong thư mục dự án của bạn, nên việc thêm sẽ liên kết tới thư mục đó thay vì clone thêm một bản thứ hai.",
+  "projectsSetupRunbooks": {
+    "plural": "count",
+    "other": "Các tệp của nó có {count} quy trình, ban đầu ở trạng thái tắt; bạn có thể bật từng quy trình trong Cài đặt → Quy trình."
+  },
   "projectsSetupWorkLead": "Bắt đầu sẽ thêm {name} vào các dự án của bạn và một thủy thủ sẽ bắt đầu công việc. Chưa có gì thay đổi cho đến khi bạn nhấp Bắt đầu.",
   "projectsSetupWorkLeadInto": "Bắt đầu sẽ thêm kho lưu trữ {name} vào {project} (mã {key}) và một thủy thủ sẽ bắt đầu công việc. Chưa có gì thay đổi cho đến khi bạn nhấp Bắt đầu.",
   "projectsSetupWorkStart": "Bắt đầu",

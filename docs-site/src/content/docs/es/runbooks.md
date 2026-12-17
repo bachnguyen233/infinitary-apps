@@ -3,7 +3,7 @@ source:
   start:
     "363a59988a0fbe60"
   "#where-runbooks-live":
-    "aa84e75e33b67321"
+    "7581826fda5a4a25"
   "#turn-a-runbook-on-or-off":
     "4a743c64bda75e82"
   "#the-built-in-runbooks":
@@ -16,6 +16,8 @@ source:
     "33383ed4e56637b8"
   "#add-a-runbook-someone-shared":
     "6959af2be494a9d1"
+  "#a-runbook-from-a-project":
+    "ce40ee6e52aa7420"
   "#from-another-computer":
     "3dcf50c7e7a414fe"
   "#use-the-keyboard":
@@ -36,10 +38,11 @@ Infinitary trae sus propios manuales, y puedes crear o agregar más.
 Abre **Configuración** y luego **Manuales**.
 También puedes buscar **Abrir Manuales** en la búsqueda de comandos.
 
-La sección tiene tres grupos:
+La sección tiene estos grupos:
 
 - **Incluidos** enumera los manuales que vienen con Infinitary.
 - **Tuyos** enumera los manuales que agregaste o hiciste con tu primer oficial.
+- **De tus proyectos** enumera los manuales que tus proyectos guardan en sus propios archivos, por proyecto, cuando alguno los tiene.
 - **Crea los tuyos** tiene **Tu carpeta de manuales** y ejemplos de lo que puedes pedir.
 
 Cada fila muestra el nombre de un manual, para qué sirve y su interruptor.
@@ -163,6 +166,18 @@ Para quitar un manual agregado, pide a tu primer oficial que lo quite por su nom
 Un manual incluido que desactivó se queda desactivado hasta que lo vuelvas a activar.
 
 Un manual de **Tuyos** que Infinitary no puede leer muestra por qué, sin interruptor, y no guía a nadie hasta que se corrija.
+
+## Un manual de un proyecto {#a-runbook-from-a-project}
+
+Un repositorio puede guardar manuales para su propio proyecto en su carpeta `.infinitary` (consulta [Archivos del proyecto](/es/project-files/#runbooks)).
+Cada uno aparece en **De tus proyectos**, con el repositorio y la versión de los que viene, y empieza desactivado.
+
+Al activarlo, primero te pregunta una tarjeta, como «¿Agregar Release?».
+Nombra el repositorio y la versión, a qué llega y cualquier manual incluido que desactiva para ese proyecto.
+**Agregar** lo activa; desde entonces guía a tu primer oficial, y solo a la tripulación de las tareas de ese proyecto.
+
+Un cambio en él que fusionaste con su tarjeta de fusión surte efecto por sí solo.
+Cualquier otro cambio aparece bajo el manual con cada archivo cambiado, **Antes** y **Después**, y **Aplicar**; la versión que agregaste sigue guiando hasta que aplicas el cambio.
 
 ## Desde otra computadora {#from-another-computer}
 

@@ -232,6 +232,7 @@
   "cardConsentReaches": "適用範囲",
   "cardConsentReachesAll": "すべてのプロジェクトと個人ワークスペース",
   "cardConsentReachesNamed": "指定されたプロジェクト",
+  "cardConsentReachesProject": "一等航海士の手引きと {project} のタスク",
   "cardConsentReads": "読み取り",
   "cardConsentReadsList": "読み取り: {list}",
   "cardConsentReadsNothing": "あなたのデータは読み取りません",
@@ -249,6 +250,7 @@
   },
   "cardConsentTurnBackOn": "あとでオンに戻せます。",
   "cardConsentTurnsOff": "オフにする",
+  "cardConsentTurnsOffInProject": "これがオンの間、{project} のタスクに限ります。",
   "cardConsentUses": "使用",
   "cardConsentUsesActions": {
     "plural": "count",

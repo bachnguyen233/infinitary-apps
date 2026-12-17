@@ -2257,6 +2257,20 @@
       <string>%1$ld 項未完成的任務加入 %2$@，編號不變：</string>
     </dict>
   </dict>
+  <key>projectsMoveRunbooks</key>
+  <dict>
+    <key>NSStringLocalizedFormatKey</key>
+    <string>%1$#@count@</string>
+    <key>count</key>
+    <dict>
+      <key>NSStringFormatSpecTypeKey</key>
+      <string>NSStringPluralRuleType</string>
+      <key>NSStringFormatValueTypeKey</key>
+      <string>ld</string>
+      <key>other</key>
+      <string>移入的存放庫檔案中有 %1$ld 份作業手冊，會以關閉狀態加入 %2$@；要使用的話，請在那裡逐一重新加入。</string>
+    </dict>
+  </dict>
   <key>projectsPickerCount</key>
   <dict>
     <key>NSStringLocalizedFormatKey</key>
@@ -2283,6 +2297,20 @@
       <string>ld</string>
       <key>other</key>
       <string>新增 %1$ld 個專案？</string>
+    </dict>
+  </dict>
+  <key>projectsSetupRunbooks</key>
+  <dict>
+    <key>NSStringLocalizedFormatKey</key>
+    <string>%1$#@count@</string>
+    <key>count</key>
+    <dict>
+      <key>NSStringFormatSpecTypeKey</key>
+      <string>NSStringPluralRuleType</string>
+      <key>NSStringFormatValueTypeKey</key>
+      <string>ld</string>
+      <key>other</key>
+      <string>它的檔案帶有 %1$ld 份作業手冊，加入時處於關閉狀態；可在「設定」→「作業手冊」中逐一開啟。</string>
     </dict>
   </dict>
   <key>projectsTagCount</key>

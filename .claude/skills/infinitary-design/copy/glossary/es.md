@@ -65,6 +65,7 @@ A count in a message without a plural form sits after a colon ("nuevos: 3", "eli
 | credits (X's pay-per-use credits, bought on its developer console) | créditos | The same word as a provider's credits; «créditos de pago por uso» where the sense matters. |
 | crew | tripulación | |
 | Crew actions | Acciones de la tripulación | Settings → General's setting |
+| crew section (a runbook's guidance for crewmates) | sección de la tripulación | Feminine. |
 | crewmate | tripulante | Masculine by default ("el tripulante", "los tripulantes"). |
 | custom API | API personalizada | Feminine: "una API personalizada"; a connection the person adds to a server of their own. |
 | Decision cards (a project's setting) / Ask me / Recommend defaults / Decide automatically | Tarjetas de decisión / Preguntarme / Recomendar por defecto / Decidir automáticamente | |
@@ -92,6 +93,7 @@ A count in a message without a plural form sits after a colon ("nuevos: 3", "eli
 | file (to the backlog) | anotar | "Por qué se anotó"; only for the backlog, never for work that starts now. |
 | fingerprint (a computer's key) | huella digital |  |
 | first mate | primer oficial | The ship's officer who is second-in-command; a common noun, lowercase: "tu primer oficial", "Primer oficial" only as a short label; "oficial" alone in the thread's short author tag. |
+| first-mate guide (a runbook's guidance for the first mate) | guía del primer oficial | Feminine; "guías" as the card's consent rows already say. |
 | fold (where an iPhone Duo folds) | el pliegue | |
 | folder picker (the computer's own) | selector de carpetas | What Work in a folder on my computer opens: "el selector de carpetas de tu computadora". |
 | font (Settings → Appearance) | fuente | |
@@ -132,6 +134,7 @@ A count in a message without a plural form sits after a colon ("nuevos: 3", "eli
 | main message | mensaje principal | |
 | maintainers (of another project, who review a contribution) | mantenedores | |
 | managed settings (Claude Code's) | configuración administrada | "archivo de configuración administrada" for managed-settings.json. |
+| manifest (a runbook's runbook.json) | manifiesto | Masculine. |
 | mark (a place marked on a picture or a page) | marca | "la marca {mark}", "Imagen marcada". |
 | matcher (a Claude Code hook's) | matcher | Masculine; Claude Code's own field name, kept. |
 | MCP service (one turned on in a Google Cloud project) | servicio MCP | "el servicio MCP de Gmail", off is "desactivado", turn on is "activar". |
@@ -210,6 +213,7 @@ A count in a message without a plural form sits after a colon ("nuevos: 3", "eli
 | Set by your organization (Settings → General) | Establecido por tu organización |  |
 | Settings | Configuración | The app's settings window and menu item; a project's own settings are "los ajustes de este proyecto". |
 | sign-in / sign in | inicio de sesión / iniciar sesión | "tu inicio de sesión", "vuelve a iniciar sesión". |
+| skill (a runbook's, for crewmates) | habilidad | Feminine, as the Runbooks examples already say. |
 | spending budget (a pay-per-use account's own amount per day, week or month) | presupuesto de gasto | "Presupuesto" alone on the button, the row and the task's facts; the crew "reparte su trabajo" (paces) according to it. |
 | standing reply (your words kept on a task, which pass its holds) | respuesta vigente | Feminine. |
 | start | iniciar, empezar | "Iniciada" for a task; "empezar" for the person beginning something. |

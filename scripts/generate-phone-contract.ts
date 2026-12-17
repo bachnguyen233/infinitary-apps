@@ -48,6 +48,8 @@ const requests = {
   automationState: "inf:automation:state", automationPauseAll: "inf:automation:pause-all", automationSave: "inf:automation:save",
   usageSummary: "inf:usage:summary", projects: "inf:repos:list", projectsFolder: "inf:repos:folder",
   projectConfigure: "inf:repos:configure", runbooks: "inf:settings:runbooks:get", runbookSet: "inf:settings:runbooks:set",
+  // A project runbook's waiting change, applied at the commit its row shows (docs/runbooks.md, "From a project").
+  runbookApply: "inf:settings:runbooks:apply",
   // INF-4012's direction 1: the computer's own update, read and started from the phone on any major (src/shared/homeUpdate.ts).
   homeUpdate: "inf:home-update:status", homeUpdateInstall: "inf:home-update:install", homeUpdateLater: "inf:home-update:later",
   // INF-4794: the phone hands its computer where its cards are pushed, or null to stop (docs/phone-push.md).

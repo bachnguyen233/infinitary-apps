@@ -1,31 +1,33 @@
 ---
 source:
   start:
-    "7d355e401c08d859"
+    "ec02a4d38ce66744"
   "#the-folder":
-    "ee948bf540b9dd06"
+    "8639165e42da1f9f"
   "#settings":
     "410f90d783108b00"
   "#automations":
     "1138c603a2a9f618"
+  "#runbooks":
+    "06fae364041082cc"
   "#when-a-change-takes-effect":
-    "d245630863d6f852"
+    "e2524b567a2b0235"
   "#what-stays-in-settings":
     "7f09783d1a143859"
   "#when-a-file-has-a-problem":
     "a0f7f73d81d41b2d"
   "#check-a-file-as-you-write-it":
-    "1623d7f40c75c64b"
+    "82d785a704dcf902"
   "#next":
     "d3a924d5333736bd"
 title: Tệp của dự án
-description: Giữ các tự động hóa và một số cài đặt của một kho lưu trữ ngay bên cạnh mã của nó, trong thư mục .infinitary, để mọi người làm việc trên đó cùng dùng chung.
+description: Giữ các tự động hóa, quy trình và một số cài đặt của một kho lưu trữ ngay bên cạnh mã của nó, trong thư mục .infinitary, để mọi người làm việc trên đó cùng dùng chung.
 ---
 
-Một kho lưu trữ có thể giữ một số cài đặt của riêng nó và các tự động hóa của nó bên cạnh mã, trong thư mục `.infinitary` ở cấp trên cùng.
-Mọi người thêm kho lưu trữ đó vào Infinitary sẽ dùng chung các cài đặt và tự động hóa này, và một thay đổi đối với chúng được xem xét và gộp như mọi thay đổi khác.
+Một kho lưu trữ có thể giữ một số cài đặt của riêng nó, các tự động hóa và các quy trình của nó bên cạnh mã, trong thư mục `.infinitary` ở cấp trên cùng.
+Mọi người thêm kho lưu trữ đó vào Infinitary sẽ dùng chung các cài đặt, tự động hóa và quy trình này, và một thay đổi đối với chúng được xem xét và gộp như mọi thay đổi khác.
 Infinitary chỉ đọc thư mục này từ nhánh mặc định của kho lưu trữ, nên một chỉnh sửa trên nhánh khác, hoặc một chỉnh sửa chưa được commit, không thay đổi gì.
-Một tệp có thể mô tả một cài đặt hoặc một tự động hóa, nhưng không bao giờ duyệt điều gì thay bạn: một tự động hóa mới chờ bạn bật nó.
+Một tệp có thể mô tả một cài đặt, một tự động hóa hoặc một quy trình, nhưng không bao giờ duyệt điều gì thay bạn: một tự động hóa hoặc quy trình mới chờ bạn bật nó.
 
 ## Thư mục {#the-folder}
 
@@ -35,13 +37,18 @@ Một tệp có thể mô tả một cài đặt hoặc một tự động hóa,
   rules/
     weekly-tidy.json
     weekly-tidy.md
+  runbooks/
+    release/
+      runbook.json
+      firstmate.md
 ```
 
 - `settings.json` đặt các cài đặt của riêng kho lưu trữ.
 - Mỗi tự động hóa là một cặp tệp trong `rules`: một tệp `.json` chứa tên và thời điểm chạy, và một tệp `.md` chứa yêu cầu của nó.
+- Mỗi thư mục trong `runbooks` là một quy trình của dự án.
 
 Infinitary không đọc tệp nào khác trong thư mục, và nêu tên mọi tệp khác mà nó tìm thấy ở đó trên trang của dự án.
-Tệp nào cũng không bắt buộc, và mỗi tệp chứa tối đa 64 KB văn bản.
+Tệp nào cũng không bắt buộc, và mỗi tệp nằm ngoài `runbooks` chứa tối đa 64 KB văn bản.
 
 ## Cài đặt {#settings}
 
@@ -116,13 +123,29 @@ Một tự động hóa mới bắt đầu dưới dạng bản nháp và chỉ 
 Bạn vẫn có thể tạm dừng và tiếp tục nó.
 Để xóa nó, hãy gỡ cả hai tệp khỏi nhánh mặc định.
 
+## Quy trình {#runbooks}
+
+Mỗi thư mục trong `runbooks`, chẳng hạn `runbooks/release/`, là một quy trình cho dự án chứa kho lưu trữ đó.
+Nó được viết như mọi quy trình bạn tự tạo (xem [Tự tạo quy trình](/vi/runbooks/#make-your-own)): một tệp `runbook.json` có `id` là tên của thư mục, cùng các tệp mà nó nêu tên.
+Một thư mục quy trình chứa tối đa 400 tệp và 8 MB.
+
+Một quy trình từ kho lưu trữ chỉ hướng dẫn dự án của chính nó, nên `runbook.json` của nó không được nêu `wakes`, `offers`, `startsOff`, `projects` hoặc `naming`.
+Nó có thể nêu một quy trình tích hợp sẵn trong `replaces`: khi quy trình của bạn đang bật, quy trình tích hợp sẵn đó không hướng dẫn ai trong dự án này, nhưng vẫn hướng dẫn các dự án khác của bạn.
+Các bảng mà nó nêu tên chưa được hiển thị.
+
+Một quy trình mới đến ở trạng thái tắt và không hướng dẫn ai.
+Hãy bật nó trong **Cài đặt → Quy trình**, dưới **Từ các dự án của bạn**, rồi chọn **Thêm** trên thẻ nêu tên kho lưu trữ, phiên bản, những gì nó chạm tới và bất kỳ quy trình tích hợp sẵn nào nó tắt.
+Infinitary giữ một bản sao của phiên bản đó, và chỉ bản sao này hướng dẫn: thuyền phó của bạn, và thủy thủ đoàn của các tác vụ trong dự án này.
+
 ## Khi nào một thay đổi có hiệu lực {#when-a-change-takes-effect}
 
 - Một thay đổi do chính bạn gộp, bằng cách nhấp vào thẻ gộp của nó, có hiệu lực khi nó đã ở trên nhánh mặc định.
   Nếu nó đến nhánh mặc định từ nhánh làm việc của bạn trong một commit gộp duy nhất, nó sẽ chờ **Áp dụng**.
 - Mọi thay đổi khác đều phải chờ, chẳng hạn một thay đổi do người khác gộp hoặc được gộp mà không hỏi bạn, hoặc được đẩy thẳng lên nhánh mặc định.
   Trang của dự án, hoặc trang của tự động hóa, hiện **Trước**, **Sau** và **Áp dụng**, và giữ những gì bạn đã duyệt cho đến khi bạn chọn **Áp dụng**.
-- Khi bạn thêm một kho lưu trữ mà thư mục của nó đã đặt sẵn điều gì đó, các cài đặt của nó chờ **Áp dụng** và các tự động hóa của nó đến dưới dạng bản nháp.
+- Khi bạn thêm một kho lưu trữ mà thư mục của nó đã đặt sẵn điều gì đó, các cài đặt của nó chờ **Áp dụng**, các tự động hóa của nó đến dưới dạng bản nháp và các quy trình của nó đến ở trạng thái tắt.
+- Một quy trình cũng theo cùng quy tắc này: một thay đổi đang chờ bạn hiện từng tệp đã thay đổi dưới **Từ các dự án của bạn** trong **Cài đặt → Quy trình**, với **Trước**, **Sau** và **Áp dụng**, và phiên bản bạn đã thêm tiếp tục hướng dẫn cho đến khi bạn chọn **Áp dụng**.
+- Chuyển một kho lưu trữ sang một dự án khác sẽ tắt các quy trình của nó ở đó cho đến khi bạn thêm lại, và gỡ kho lưu trữ sẽ dừng chúng ngay lập tức.
 
 Trước khi bạn gộp một thay đổi đối với thư mục, thẻ gộp của nó cho biết việc gộp sẽ làm gì, chẳng hạn “Gộp sẽ đặt độ kỹ lưỡng của kho lưu trữ này thành Cẩn thận.”
 
@@ -144,6 +167,7 @@ Một trình soạn thảo hiểu JSON Schema, chẳng hạn Visual Studio Code,
 
 - `https://docs.getinfinitary.com/schemas/project-settings.schema.json` cho `settings.json`
 - `https://docs.getinfinitary.com/schemas/project-rule.schema.json` cho tệp `.json` của mỗi tự động hóa
+- `https://docs.getinfinitary.com/schemas/project-runbook.schema.json` cho `runbook.json` của mỗi quy trình
 
 ## Tiếp theo {#next}
 

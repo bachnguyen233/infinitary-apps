@@ -828,6 +828,7 @@ public enum PhoneMessages {
     public static func `cardConsentReaches`() -> String { PhoneWords.format("cardConsentReaches", []) }
     public static func `cardConsentReachesAll`() -> String { PhoneWords.format("cardConsentReachesAll", []) }
     public static func `cardConsentReachesNamed`() -> String { PhoneWords.format("cardConsentReachesNamed", []) }
+    public static func `cardConsentReachesProject`(`project`: String) -> String { PhoneWords.format("cardConsentReachesProject", [`project`]) }
     public static func `cardConsentReads`() -> String { PhoneWords.format("cardConsentReads", []) }
     public static func `cardConsentReadsList`(`list`: String) -> String { PhoneWords.format("cardConsentReadsList", [`list`]) }
     public static func `cardConsentReadsNothing`() -> String { PhoneWords.format("cardConsentReadsNothing", []) }
@@ -836,6 +837,7 @@ public enum PhoneMessages {
     public static func `cardConsentShowsPanels`(`count`: Int) -> String { PhoneWords.format("cardConsentShowsPanels", [`count`]) }
     public static func `cardConsentTurnBackOn`() -> String { PhoneWords.format("cardConsentTurnBackOn", []) }
     public static func `cardConsentTurnsOff`() -> String { PhoneWords.format("cardConsentTurnsOff", []) }
+    public static func `cardConsentTurnsOffInProject`(`project`: String) -> String { PhoneWords.format("cardConsentTurnsOffInProject", [`project`]) }
     public static func `cardConsentUses`() -> String { PhoneWords.format("cardConsentUses", []) }
     public static func `cardConsentUsesActions`(`count`: Int, `integration`: String, `names`: String) -> String { PhoneWords.format("cardConsentUsesActions", [`count`, `integration`, `names`]) }
     public static func `cardConsentUsesEvents`(`count`: Int, `integration`: String, `names`: String) -> String { PhoneWords.format("cardConsentUsesEvents", [`count`, `integration`, `names`]) }
@@ -4104,6 +4106,7 @@ public enum PhoneMessages {
     public static func `projectFilesFaultUnpaired`(`missing`: String, `path`: String) -> String { PhoneWords.format("projectFilesFaultUnpaired", [`missing`, `path`]) }
     public static func `projectFilesFaultsTitle`(`commit`: String) -> String { PhoneWords.format("projectFilesFaultsTitle", [`commit`]) }
     public static func `projectFilesHeldRule`(`rule`: String) -> String { PhoneWords.format("projectFilesHeldRule", [`rule`]) }
+    public static func `projectFilesHeldRunbook`(`runbook`: String) -> String { PhoneWords.format("projectFilesHeldRunbook", [`runbook`]) }
     public static func `projectFilesHeldSettings`() -> String { PhoneWords.format("projectFilesHeldSettings", []) }
     public static func `projectFilesLearnMore`() -> String { PhoneWords.format("projectFilesLearnMore", []) }
     public static func `projectFilesMergeAdd`(`rule`: String) -> String { PhoneWords.format("projectFilesMergeAdd", [`rule`]) }
@@ -4116,6 +4119,10 @@ public enum PhoneMessages {
     public static func `projectFilesMergeRemove`(`rule`: String) -> String { PhoneWords.format("projectFilesMergeRemove", [`rule`]) }
     public static func `projectFilesMergeRigor`(`rigor`: String) -> String { PhoneWords.format("projectFilesMergeRigor", [`rigor`]) }
     public static func `projectFilesMergeRigorRemoved`() -> String { PhoneWords.format("projectFilesMergeRigorRemoved", []) }
+    public static func `projectFilesMergeRunbookAdd`(`project`: String, `runbook`: String) -> String { PhoneWords.format("projectFilesMergeRunbookAdd", [`project`, `runbook`]) }
+    public static func `projectFilesMergeRunbookAddHere`(`runbook`: String) -> String { PhoneWords.format("projectFilesMergeRunbookAddHere", [`runbook`]) }
+    public static func `projectFilesMergeRunbookChange`(`parts`: String, `runbook`: String) -> String { PhoneWords.format("projectFilesMergeRunbookChange", [`parts`, `runbook`]) }
+    public static func `projectFilesMergeRunbookRemove`(`runbook`: String) -> String { PhoneWords.format("projectFilesMergeRunbookRemove", [`runbook`]) }
     public static func `projectFilesMergeScope`() -> String { PhoneWords.format("projectFilesMergeScope", []) }
     public static func `projectFilesMergeScopeRemoved`() -> String { PhoneWords.format("projectFilesMergeScopeRemoved", []) }
     public static func `projectFilesMergeSettings`() -> String { PhoneWords.format("projectFilesMergeSettings", []) }
@@ -4126,6 +4133,11 @@ public enum PhoneMessages {
     public static func `projectFilesPendingRemoved`(`commit`: String) -> String { PhoneWords.format("projectFilesPendingRemoved", [`commit`]) }
     public static func `projectFilesRuleDelete`(`json`: String, `md`: String) -> String { PhoneWords.format("projectFilesRuleDelete", [`json`, `md`]) }
     public static func `projectFilesRuleRefused`(`json`: String, `md`: String) -> String { PhoneWords.format("projectFilesRuleRefused", [`json`, `md`]) }
+    public static func `projectFilesRunbookPartCrew`() -> String { PhoneWords.format("projectFilesRunbookPartCrew", []) }
+    public static func `projectFilesRunbookPartGuide`() -> String { PhoneWords.format("projectFilesRunbookPartGuide", []) }
+    public static func `projectFilesRunbookPartManifest`() -> String { PhoneWords.format("projectFilesRunbookPartManifest", []) }
+    public static func `projectFilesRunbookPartOther`() -> String { PhoneWords.format("projectFilesRunbookPartOther", []) }
+    public static func `projectFilesRunbookPartSkills`() -> String { PhoneWords.format("projectFilesRunbookPartSkills", []) }
     public static func `projectFilesSettingAppValue`() -> String { PhoneWords.format("projectFilesSettingAppValue", []) }
     public static func `projectFilesSettingEmpty`() -> String { PhoneWords.format("projectFilesSettingEmpty", []) }
     public static func `projectFilesSettingFrom`(`commit`: String, `path`: String) -> String { PhoneWords.format("projectFilesSettingFrom", [`commit`, `path`]) }
@@ -4165,6 +4177,7 @@ public enum PhoneMessages {
     public static func `projectsMoveNoTask`() -> String { PhoneWords.format("projectsMoveNoTask", []) }
     public static func `projectsMoveNotNow`() -> String { PhoneWords.format("projectsMoveNotNow", []) }
     public static func `projectsMoveOpenTasks`(`count`: Int, `project`: String) -> String { PhoneWords.format("projectsMoveOpenTasks", [`count`, `project`]) }
+    public static func `projectsMoveRunbooks`(`count`: Int, `project`: String) -> String { PhoneWords.format("projectsMoveRunbooks", [`count`, `project`]) }
     public static func `projectsMoveTitleInto`(`project`: String, `repositories`: String) -> String { PhoneWords.format("projectsMoveTitleInto", [`project`, `repositories`]) }
     public static func `projectsMoveTitleOwn`(`repositories`: String) -> String { PhoneWords.format("projectsMoveTitleOwn", [`repositories`]) }
     public static func `projectsPickerAll`() -> String { PhoneWords.format("projectsPickerAll", []) }
@@ -4188,6 +4201,7 @@ public enum PhoneMessages {
     public static func `projectsSetupDeliveryLocalOnly`() -> String { PhoneWords.format("projectsSetupDeliveryLocalOnly", []) }
     public static func `projectsSetupDeliveryQueuePr`() -> String { PhoneWords.format("projectsSetupDeliveryQueuePr", []) }
     public static func `projectsSetupLeftFolder`() -> String { PhoneWords.format("projectsSetupLeftFolder", []) }
+    public static func `projectsSetupRunbooks`(`count`: Int) -> String { PhoneWords.format("projectsSetupRunbooks", [`count`]) }
     public static func `projectsSetupWorkLead`(`name`: String) -> String { PhoneWords.format("projectsSetupWorkLead", [`name`]) }
     public static func `projectsSetupWorkLeadInto`(`key`: String, `name`: String, `project`: String) -> String { PhoneWords.format("projectsSetupWorkLeadInto", [`key`, `name`, `project`]) }
     public static func `projectsSetupWorkStart`() -> String { PhoneWords.format("projectsSetupWorkStart", []) }
@@ -6459,11 +6473,24 @@ public enum PhoneMessages {
     public static func `settingsRunbooksFolder`() -> String { PhoneWords.format("settingsRunbooksFolder", []) }
     public static func `settingsRunbooksFolderHere`() -> String { PhoneWords.format("settingsRunbooksFolderHere", []) }
     public static func `settingsRunbooksFolderRemote`(`computer`: String) -> String { PhoneWords.format("settingsRunbooksFolderRemote", [`computer`]) }
+    public static func `settingsRunbooksFromProjectNamed`(`project`: String) -> String { PhoneWords.format("settingsRunbooksFromProjectNamed", [`project`]) }
+    public static func `settingsRunbooksFromProjects`() -> String { PhoneWords.format("settingsRunbooksFromProjects", []) }
     public static func `settingsRunbooksMakeYourOwn`() -> String { PhoneWords.format("settingsRunbooksMakeYourOwn", []) }
     public static func `settingsRunbooksOpenFailed`() -> String { PhoneWords.format("settingsRunbooksOpenFailed", []) }
     public static func `settingsRunbooksOpenFolder`() -> String { PhoneWords.format("settingsRunbooksOpenFolder", []) }
     public static func `settingsRunbooksPanels`(`panels`: String) -> String { PhoneWords.format("settingsRunbooksPanels", [`panels`]) }
     public static func `settingsRunbooksPersonalPolicy`() -> String { PhoneWords.format("settingsRunbooksPersonalPolicy", []) }
+    public static func `settingsRunbooksProjectAsking`() -> String { PhoneWords.format("settingsRunbooksProjectAsking", []) }
+    public static func `settingsRunbooksProjectBehind`(`computer`: String) -> String { PhoneWords.format("settingsRunbooksProjectBehind", [`computer`]) }
+    public static func `settingsRunbooksProjectFileAdded`(`path`: String) -> String { PhoneWords.format("settingsRunbooksProjectFileAdded", [`path`]) }
+    public static func `settingsRunbooksProjectFileChanged`(`path`: String) -> String { PhoneWords.format("settingsRunbooksProjectFileChanged", [`path`]) }
+    public static func `settingsRunbooksProjectFileRemoved`(`path`: String) -> String { PhoneWords.format("settingsRunbooksProjectFileRemoved", [`path`]) }
+    public static func `settingsRunbooksProjectFrom`(`commit`: String, `repository`: String) -> String { PhoneWords.format("settingsRunbooksProjectFrom", [`commit`, `repository`]) }
+    public static func `settingsRunbooksProjectPanels`(`panels`: String) -> String { PhoneWords.format("settingsRunbooksProjectPanels", [`panels`]) }
+    public static func `settingsRunbooksProjectPolicy`() -> String { PhoneWords.format("settingsRunbooksProjectPolicy", []) }
+    public static func `settingsRunbooksProjectRemoved`(`commit`: String) -> String { PhoneWords.format("settingsRunbooksProjectRemoved", [`commit`]) }
+    public static func `settingsRunbooksProjectReplaces`(`name`: String) -> String { PhoneWords.format("settingsRunbooksProjectReplaces", [`name`]) }
+    public static func `settingsRunbooksProjectWaiting`(`commit`: String) -> String { PhoneWords.format("settingsRunbooksProjectWaiting", [`commit`]) }
     public static func `settingsRunbooksRemoveAsk`(`name`: String) -> String { PhoneWords.format("settingsRunbooksRemoveAsk", [`name`]) }
     public static func `settingsRunbooksRemoveConfirm`() -> String { PhoneWords.format("settingsRunbooksRemoveConfirm", []) }
     public static func `settingsRunbooksRemoveKeep`() -> String { PhoneWords.format("settingsRunbooksRemoveKeep", []) }
@@ -8739,6 +8766,7 @@ extension PhoneWords {
         "cardConsentReaches": [],
         "cardConsentReachesAll": [],
         "cardConsentReachesNamed": [],
+        "cardConsentReachesProject": ["project"],
         "cardConsentReads": [],
         "cardConsentReadsList": ["list"],
         "cardConsentReadsNothing": [],
@@ -8747,6 +8775,7 @@ extension PhoneWords {
         "cardConsentShowsPanels": ["count"],
         "cardConsentTurnBackOn": [],
         "cardConsentTurnsOff": [],
+        "cardConsentTurnsOffInProject": ["project"],
         "cardConsentUses": [],
         "cardConsentUsesActions": ["count", "integration", "names"],
         "cardConsentUsesEvents": ["count", "integration", "names"],
@@ -12015,6 +12044,7 @@ extension PhoneWords {
         "projectFilesFaultUnpaired": ["missing", "path"],
         "projectFilesFaultsTitle": ["commit"],
         "projectFilesHeldRule": ["rule"],
+        "projectFilesHeldRunbook": ["runbook"],
         "projectFilesHeldSettings": [],
         "projectFilesLearnMore": [],
         "projectFilesMergeAdd": ["rule"],
@@ -12027,6 +12057,10 @@ extension PhoneWords {
         "projectFilesMergeRemove": ["rule"],
         "projectFilesMergeRigor": ["rigor"],
         "projectFilesMergeRigorRemoved": [],
+        "projectFilesMergeRunbookAdd": ["project", "runbook"],
+        "projectFilesMergeRunbookAddHere": ["runbook"],
+        "projectFilesMergeRunbookChange": ["parts", "runbook"],
+        "projectFilesMergeRunbookRemove": ["runbook"],
         "projectFilesMergeScope": [],
         "projectFilesMergeScopeRemoved": [],
         "projectFilesMergeSettings": [],
@@ -12037,6 +12071,11 @@ extension PhoneWords {
         "projectFilesPendingRemoved": ["commit"],
         "projectFilesRuleDelete": ["json", "md"],
         "projectFilesRuleRefused": ["json", "md"],
+        "projectFilesRunbookPartCrew": [],
+        "projectFilesRunbookPartGuide": [],
+        "projectFilesRunbookPartManifest": [],
+        "projectFilesRunbookPartOther": [],
+        "projectFilesRunbookPartSkills": [],
         "projectFilesSettingAppValue": [],
         "projectFilesSettingEmpty": [],
         "projectFilesSettingFrom": ["commit", "path"],
@@ -12076,6 +12115,7 @@ extension PhoneWords {
         "projectsMoveNoTask": [],
         "projectsMoveNotNow": [],
         "projectsMoveOpenTasks": ["count", "project"],
+        "projectsMoveRunbooks": ["count", "project"],
         "projectsMoveTitleInto": ["project", "repositories"],
         "projectsMoveTitleOwn": ["repositories"],
         "projectsPickerAll": [],
@@ -12099,6 +12139,7 @@ extension PhoneWords {
         "projectsSetupDeliveryLocalOnly": [],
         "projectsSetupDeliveryQueuePr": [],
         "projectsSetupLeftFolder": [],
+        "projectsSetupRunbooks": ["count"],
         "projectsSetupWorkLead": ["name"],
         "projectsSetupWorkLeadInto": ["key", "name", "project"],
         "projectsSetupWorkStart": [],
@@ -14370,11 +14411,24 @@ extension PhoneWords {
         "settingsRunbooksFolder": [],
         "settingsRunbooksFolderHere": [],
         "settingsRunbooksFolderRemote": ["computer"],
+        "settingsRunbooksFromProjectNamed": ["project"],
+        "settingsRunbooksFromProjects": [],
         "settingsRunbooksMakeYourOwn": [],
         "settingsRunbooksOpenFailed": [],
         "settingsRunbooksOpenFolder": [],
         "settingsRunbooksPanels": ["panels"],
         "settingsRunbooksPersonalPolicy": [],
+        "settingsRunbooksProjectAsking": [],
+        "settingsRunbooksProjectBehind": ["computer"],
+        "settingsRunbooksProjectFileAdded": ["path"],
+        "settingsRunbooksProjectFileChanged": ["path"],
+        "settingsRunbooksProjectFileRemoved": ["path"],
+        "settingsRunbooksProjectFrom": ["commit", "repository"],
+        "settingsRunbooksProjectPanels": ["panels"],
+        "settingsRunbooksProjectPolicy": [],
+        "settingsRunbooksProjectRemoved": ["commit"],
+        "settingsRunbooksProjectReplaces": ["name"],
+        "settingsRunbooksProjectWaiting": ["commit"],
         "settingsRunbooksRemoveAsk": ["name"],
         "settingsRunbooksRemoveConfirm": [],
         "settingsRunbooksRemoveKeep": [],
@@ -15986,8 +16040,10 @@ extension PhoneWords {
         "projectsMoveLeaves": "count",
         "projectsMoveListMore": "count",
         "projectsMoveOpenTasks": "count",
+        "projectsMoveRunbooks": "count",
         "projectsPickerCount": "count",
         "projectsSetupBatchTitle": "count",
+        "projectsSetupRunbooks": "count",
         "projectsTagCount": "count",
         "recordAgeDays": "count",
         "recordAgeHours": "count",

@@ -13,6 +13,7 @@ import type { Scheduler } from "../orchestrator/scheduler";
 import type { TypedWake } from "../orchestrator/wakes";
 import type { ScheduleRecord } from "../storage/scheduleStore";
 import { projectFaultWords } from "./faultWords";
+import type { ProjectRunbooks } from "./projectRunbooks";
 import { commitsLanded, commitsTouching, readProjectFolder } from "./readFolder";
 
 /**
@@ -59,6 +60,15 @@ export type ProjectFileRulesOptions = {
    * Absent, the reader leaves settings alone.
    */
   settings?: FileSettingsStore;
+  /**
+   * The runbooks a repository's `.infinitary/runbooks/` folder brings
+   * (docs/project-files.md, "Runbooks"), read at each read by the rules'
+   * own approval rule. Absent, runbook folders are left alone.
+   */
+  runbooks?: Pick<
+    ProjectRunbooks,
+    "read" | "follow" | "waits" | "repositoryGone" | "repositories" | "apply"
+  >;
   now: () => number;
   /** The zone a daily or weekly rule without one takes: this computer's. */
   zone: () => string;
@@ -131,6 +141,8 @@ export class ProjectFileRules {
       if (repoId && !here.has(repoId)) this.options.scheduler.retireFileRule(record.id);
     }
     for (const repoId of this.readings.keys()) if (!here.has(repoId)) this.readings.delete(repoId);
+    for (const repoId of this.options.runbooks?.repositories() ?? [])
+      if (!here.has(repoId)) this.options.runbooks?.repositoryGone(repoId);
     for (const repoId of here) void this.read(repoId, { fetch: false });
   }
 
@@ -240,8 +252,13 @@ export class ProjectFileRules {
     const repo = this.options.repositories().find((each) => each.id === repoId);
     if (!repo) return;
     const head = await this.options.head(repo.path, fetch);
-    if (head === reading.head && reading.pending.size === 0 && !reading.settingsPending) {
-      this.followProject(repoId);
+    if (
+      head === reading.head &&
+      reading.pending.size === 0 &&
+      !reading.settingsPending &&
+      !this.options.runbooks?.waits(repoId)
+    ) {
+      this.followProject(repoId, repo.name);
       return;
     }
     const folder = parseProjectFolder(await readProjectFolder(repo.path, head), {
@@ -314,10 +331,16 @@ export class ProjectFileRules {
       folder.settings,
       approved,
     );
+    if (this.options.runbooks)
+      faults.push(
+        ...(await this.options.runbooks.read(repo, head, (from, paths) =>
+          this.approvedChange(repo.path, from, head, paths, approved),
+        )),
+      );
     reading.head = head;
     reading.pending = pending;
     reading.faults = { repoId, commit: head, faults };
-    this.followProject(repoId);
+    this.followProject(repoId, repo.name);
     if (faults.length > 0 && reading.told !== head) {
       reading.told = head;
       this.options.notify({
@@ -386,10 +409,26 @@ export class ProjectFileRules {
     return pending;
   }
 
-  /** A repository's rules join the project it is in now, as after a move. */
-  private followProject(repoId: string): void {
+  /**
+   * A repository's rules join the project it is in now, as after a move;
+   * its runbooks arrive there off.
+   */
+  private followProject(repoId: string, name: string): void {
     const projectId = this.options.projectOf(repoId)?.id;
     if (this.options.scheduler.followRepository(repoId, projectId) > 0) this.options.changed?.();
+    this.options.runbooks?.follow(repoId, name);
+  }
+
+  /**
+   * The captain's Apply of a project runbook's waiting change, at the
+   * commit Settings showed; refused when the change moved since.
+   */
+  async applyRunbook(repoId: string, id: string, commit: string): Promise<void> {
+    const runbooks = this.options.runbooks;
+    if (!runbooks) throw new Error("This runbook is not available.");
+    await this.read(repoId, { fetch: false });
+    await runbooks.apply(id, commit);
+    this.options.changed?.();
   }
 
   /**

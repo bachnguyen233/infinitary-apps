@@ -620,7 +620,9 @@ export function createCatalogDispatch({
         const current = after as RunbookView[];
         const book = current.find((book) => book.id === args[0]);
         const was = previous.find((book) => book.id === args[0]);
-        if (book && was)
+        // A project's runbook turned on for the first time stays off until the captain's Add it on its card.
+        const asked = args[1] === true && !book?.enabled && book?.project?.asking === true;
+        if (book && was && !asked)
           trail(
             name,
             {

@@ -1,6 +1,6 @@
 # Project files
 
-A repository can keep automation rules and some of its own settings beside its code, in a `.infinitary` folder at its root.
+A repository can keep automation rules, runbooks and some of its own settings beside its code, in a `.infinitary` folder at its root.
 The app reads that folder as committed on the repository's default branch, turns each rule in it into an automation of the project the repository is in, and lays the settings over the repository's own.
 A rule runs, and a setting applies, only as the captain approved it: by merging the change that wrote it, or by an Apply in Settings.
 While a working branch is set, a merged change applies once it reaches the default branch, and waits for Apply if it gets there in one squashed commit.
@@ -14,6 +14,10 @@ Everything the app grants stays in the app; a file can declare a rule but never 
   rules/
     outside-intake.json  the rule's name and when it runs
     outside-intake.md    its prompt, as the first mate gets it
+  runbooks/
+    release/             one runbook of the project, by its folder's name
+      runbook.json       its manifest
+      firstmate.md       and the files the manifest names
 ```
 
 A rule is a pair: `rules/<key>.json` and `rules/<key>.md`, where the file name is the rule's key.
@@ -125,6 +129,31 @@ Whatever is held back keeps its last applied version.
 Settings → Projects names each fault and the commit read, on the project's page.
 The first mate hears once per default-branch commit that holds faults (the `project-files-faulty` wake) and tells the captain on a note.
 
+## Runbooks
+
+Each folder under `.infinitary/runbooks/` is one runbook for the project the repository is in, read whole from the default branch by `src/core/projectFiles/runbookFolders.ts`.
+Its `runbook.json` takes the bundle's manifest (docs/runbooks.md) with its `id` equal to the folder's name; its author is the repository and its version the commit.
+It may not declare `wakes`, `offers`, `startsOff`, `projects` or `naming`: each is refused by name, as a fault.
+`replaces` may name only a built-in runbook, which it turns off for its own project's tasks while it is on.
+A manifest naming `panels` still reads, its panels listed as not shown, since a project's runbook shows none yet.
+A folder holds at most 400 files and 8 MB, of plain files only; its 64 KB cap per file does not apply.
+The editor's schema is published at `https://docs.getinfinitary.com/schemas/project-runbook.schema.json`.
+
+A runbook arrives off and serves nothing.
+Turning it on in Settings → Runbooks, or the first mate's `app_change runbook`, puts up the host's add card, which names the repository and commit (From), what it reaches (Reaches) and any built-in it turns off for the project (Turns off).
+The captain's Add it copies the version the card showed into the data folder (`<userData>/project-runbooks/`, written only by `ProjectRunbooks`), and only that kept copy serves.
+A card whose folder changed since adds nothing.
+
+A later version replaces the kept copy at once only when every commit that touched the runbook's folder since the kept one landed through a merge the captain clicked, the rules' own rule ("Which text runs").
+Any other change waits for Apply in Settings → Runbooks, which shows each changed file Before and After; the kept copy serves meanwhile, and Apply is refused when the change moved since.
+A removed folder of a runbook that is on waits for Apply the same way, and Apply turns it off; one that is off goes at once.
+A faulty version holds back only its own runbook, whose kept copy keeps serving, and the fault shows with the others.
+
+A project's runbook serves after every built-in, added and personal runbook, and only to tasks of its own project: its crew sections and skills, its card sections and reader offers.
+The first mate's guide index lists it last, naming its project.
+A computer that runs work gets the same text and skills inside the task when it lists the `project-runbooks` contract change; an older one takes no turn of such a task until it updates.
+An administrator's `disableRepositorySkills`, the home's or the task's computer's, serves none, and each row says why (docs/managed-policy.md).
+
 ## Projects and moves
 
 A file rule belongs to the project its repository is in.
@@ -132,6 +161,8 @@ A repository moved to another project takes its rules along, and the move card c
 They arrive turned off with no captain behind them, as a repository joining a project brings its rules, and keep their history; the captain turns each on again in its new project.
 A repository taken off the app retires its rules with their history.
 A repository joining the app brings its rules turned off, each waiting for the captain to turn it on.
+Its runbooks follow it the same way: a move forgets each one's switch and kept copy, so it arrives off in the new project and its add card asks again, and the move card and the setup card count them.
+A repository taken off the app stops its runbooks at once, their copies and switches gone, with one feed line.
 
 ## In Settings and on the phone
 
@@ -153,6 +184,7 @@ The phone's rule page shows the source line, the waiting change and Apply.
 
 The merge card's host strip says what merging does to the repository's rules, one sentence each, from the paths the change touches under `.infinitary/`, such as "Merging changes the Outside intake rule's prompt."
 A change to `settings.json` says what it does to each setting, such as "Merging sets this repository's rigor to Careful.", "Merging sets this repository's working branch to staging." or "Merging returns this repository's scope to the one saved in the app.", and names only the file when either version is faulty.
+A change to a runbook's folder says what it does to that runbook: "Merging adds the Release runbook to Harbour; it arrives off.", "Merging changes the Release runbook's first-mate guide." or "Merging removes the Release runbook."
 The paths and settings are read with the change's lines (`WorkspaceService.changeLines`, `projectFolderChanges`).
 
 ## What the first mate hears

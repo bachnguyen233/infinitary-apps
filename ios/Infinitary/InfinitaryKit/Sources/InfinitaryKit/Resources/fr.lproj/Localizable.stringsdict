@@ -2901,6 +2901,24 @@
       <string>%1$ld tâches ouvertes rejoignent %2$@, clés conservées :</string>
     </dict>
   </dict>
+  <key>projectsMoveRunbooks</key>
+  <dict>
+    <key>NSStringLocalizedFormatKey</key>
+    <string>%1$#@count@</string>
+    <key>count</key>
+    <dict>
+      <key>NSStringFormatSpecTypeKey</key>
+      <string>NSStringPluralRuleType</string>
+      <key>NSStringFormatValueTypeKey</key>
+      <string>ld</string>
+      <key>one</key>
+      <string>%1$ld procédure issue des fichiers des dépôts déplacés arrive dans %2$@ désactivée ; ajoutez-la de nouveau là-bas pour l’utiliser.</string>
+      <key>many</key>
+      <string>%1$ld procédures issues des fichiers des dépôts déplacés arrivent dans %2$@ désactivées ; ajoutez chacune de nouveau là-bas pour l’utiliser.</string>
+      <key>other</key>
+      <string>%1$ld procédures issues des fichiers des dépôts déplacés arrivent dans %2$@ désactivées ; ajoutez chacune de nouveau là-bas pour l’utiliser.</string>
+    </dict>
+  </dict>
   <key>projectsPickerCount</key>
   <dict>
     <key>NSStringLocalizedFormatKey</key>
@@ -2935,6 +2953,24 @@
       <string>Ajouter %1$ld projets ?</string>
       <key>other</key>
       <string>Ajouter %1$ld projets ?</string>
+    </dict>
+  </dict>
+  <key>projectsSetupRunbooks</key>
+  <dict>
+    <key>NSStringLocalizedFormatKey</key>
+    <string>%1$#@count@</string>
+    <key>count</key>
+    <dict>
+      <key>NSStringFormatSpecTypeKey</key>
+      <string>NSStringPluralRuleType</string>
+      <key>NSStringFormatValueTypeKey</key>
+      <string>ld</string>
+      <key>one</key>
+      <string>Ses fichiers apportent %1$ld procédure, qui arrive désactivée ; activez-la dans Réglages, Procédures.</string>
+      <key>many</key>
+      <string>Ses fichiers apportent %1$ld procédures, qui arrivent désactivées ; activez chacune dans Réglages, Procédures.</string>
+      <key>other</key>
+      <string>Ses fichiers apportent %1$ld procédures, qui arrivent désactivées ; activez chacune dans Réglages, Procédures.</string>
     </dict>
   </dict>
   <key>projectsTagCount</key>

@@ -418,6 +418,10 @@ export const ACTION_EXCEPTIONS: Partial<Record<CoreInvokeChannel, ActionExceptio
     "crew-only",
     "The captain's Update panel on a panel whose background work the app refused; it tells the first mate, which starts the update, and nothing is set",
   ],
+  "inf:settings:runbooks:apply": [
+    "consent",
+    "The captain's Apply of a change to a project runbook they did not merge, at the commit Settings showed: new words reaching the first mate and crew wait for their own click, never a first mate operation",
+  ],
   "inf:settings:runbooks:remove": [
     "destructive",
     "Deletes an added runbook's files and its panels' saved data on the captain's Remove in Settings → Runbooks; the first mate removes one through the runbook installer's remove action",

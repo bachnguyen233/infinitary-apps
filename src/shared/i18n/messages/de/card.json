@@ -244,6 +244,7 @@
   "cardConsentReaches": "Gilt für",
   "cardConsentReachesAll": "Jedes Projekt und deinen persönlichen Arbeitsbereich",
   "cardConsentReachesNamed": "Die Projekte, die er nennt",
+  "cardConsentReachesProject": "Die Anleitungen deines ersten Offiziers und die Aufgaben von {project}",
   "cardConsentReads": "Liest",
   "cardConsentReadsList": "Liest {list}",
   "cardConsentReadsNothing": "Liest nichts von dir",
@@ -264,6 +265,7 @@
   },
   "cardConsentTurnBackOn": "Du kannst ihn wieder einschalten.",
   "cardConsentTurnsOff": "Schaltet aus",
+  "cardConsentTurnsOffInProject": "Nur für die Aufgaben von {project}, solange dieser Leitfaden an ist.",
   "cardConsentUses": "Nutzt",
   "cardConsentUsesActions": {
     "plural": "count",

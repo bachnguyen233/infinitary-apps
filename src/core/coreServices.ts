@@ -150,6 +150,8 @@ export type CoreServices = {
   scheduler: Scheduler;
   /** Rules from each repository's own files (docs/project-files.md). */
   projectFiles: ProjectFileRules;
+  /** The runbooks repositories' own folders bring (docs/runbooks.md, "From a project"). */
+  projectRunbooks: import("./projectFiles/projectRunbooks").ProjectRunbooks;
   /** The host's one clock and interval (P5); stopped at dispose. */
   ticker: Ticker;
   jobs: JobManager;

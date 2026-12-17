@@ -1215,7 +1215,7 @@ Choosing an amount of its own for the cost limit uncovers the amount at the page
 An iPhone types the amount on the decimal pad and an iPad on its full keyboard's numbers, since an iPad shows a decimal pad as a popover beside the field and a tap outside a popover only closes it: the first tap on Save would save nothing.
 Adding or removing a project, its folder and where it runs stay on the computer.
 
-Runbooks lists the built-in runbooks and the person's own, each with the computer's switch (`inf:settings:runbooks:set`).
+Runbooks lists the built-in runbooks and the person's own, each with the computer's switch (`inf:settings:runbooks:set`), then one group per project whose own files bring runbooks, each row naming its repository and commit, what waits on the person, and Apply for a change the person did not merge (`inf:settings:runbooks:apply`; `docs/runbooks.md`, "From a project").
 Writing a runbook and opening its folder stay on the computer.
 
 Every row and control on these pages is a keyboard stop (`PhoneStopsPage`): the up and down arrows and Tab walk them and keep the one under the ring in view, Return or Space presses it, the left and right arrows step a choice, and Esc or Command-[ goes back one page.

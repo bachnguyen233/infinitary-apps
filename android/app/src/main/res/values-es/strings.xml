@@ -994,6 +994,7 @@
     <string name="cardConsentReaches">Alcance</string>
     <string name="cardConsentReachesAll">Todos los proyectos y tu espacio de trabajo personal</string>
     <string name="cardConsentReachesNamed">Los proyectos que nombra</string>
+    <string name="cardConsentReachesProject">Las guías de tu primer oficial y las tareas de %1$s</string>
     <string name="cardConsentReads">Lee</string>
     <string name="cardConsentReadsList">Lee %1$s</string>
     <string name="cardConsentReadsNothing">No lee nada tuyo</string>
@@ -1014,6 +1015,7 @@
     </plurals>
     <string name="cardConsentTurnBackOn">Puedes volver a activarlo.</string>
     <string name="cardConsentTurnsOff">Desactiva</string>
+    <string name="cardConsentTurnsOffInProject">Solo para las tareas de %1$s, mientras este manual esté activado.</string>
     <string name="cardConsentUses">Usa</string>
     <plurals name="cardConsentUsesActions">
         <item quantity="one">%2$s, acción %3$s, según su regla en Configuración → Integraciones.</item>
@@ -4702,6 +4704,7 @@
     <string name="projectFilesFaultUnpaired">%2$s no tiene %1$s al lado.</string>
     <string name="projectFilesFaultsTitle">Fallos en los archivos del proyecto en %1$s</string>
     <string name="projectFilesHeldRule">La regla %1$s conserva su última versión aplicada.</string>
+    <string name="projectFilesHeldRunbook">El manual %1$s conserva su última versión aplicada.</string>
     <string name="projectFilesHeldSettings">Los ajustes conservan su última versión aplicada.</string>
     <string name="projectFilesLearnMore">Más información</string>
     <string name="projectFilesMergeAdd">Fusionar añade la regla %1$s, desactivada.</string>
@@ -4714,6 +4717,10 @@
     <string name="projectFilesMergeRemove">Fusionar quita la regla %1$s.</string>
     <string name="projectFilesMergeRigor">Al fusionar, el cuidado de este repositorio pasa a %1$s.</string>
     <string name="projectFilesMergeRigorRemoved">Al fusionar, el cuidado de este repositorio vuelve al valor guardado en la app.</string>
+    <string name="projectFilesMergeRunbookAdd">Fusionar añade el manual %2$s a %1$s, desactivado.</string>
+    <string name="projectFilesMergeRunbookAddHere">Fusionar añade el manual %1$s a este proyecto, desactivado.</string>
+    <string name="projectFilesMergeRunbookChange">Fusionar cambia estas partes del manual %2$s: %1$s.</string>
+    <string name="projectFilesMergeRunbookRemove">Fusionar quita el manual %1$s.</string>
     <string name="projectFilesMergeScope">Al fusionar, cambia el alcance de este repositorio.</string>
     <string name="projectFilesMergeScopeRemoved">Al fusionar, el alcance de este repositorio vuelve al guardado en la app.</string>
     <string name="projectFilesMergeSettings">Fusionar cambia el archivo de ajustes del proyecto.</string>
@@ -4724,6 +4731,11 @@
     <string name="projectFilesPendingRemoved">Los archivos se quitaron en %1$s con un cambio que no fusionaste tú. Aplicar elimina la automatización.</string>
     <string name="projectFilesRuleDelete">Esta automatización viene de %1$s y %2$s en el repositorio del proyecto. Para eliminarla, quita esos archivos de su rama predeterminada.</string>
     <string name="projectFilesRuleRefused">Esta automatización viene de %1$s y %2$s en el repositorio del proyecto. Para cambiarla, cambia esos archivos en su rama predeterminada.</string>
+    <string name="projectFilesRunbookPartCrew">secciones de la tripulación</string>
+    <string name="projectFilesRunbookPartGuide">guía del primer oficial</string>
+    <string name="projectFilesRunbookPartManifest">manifiesto</string>
+    <string name="projectFilesRunbookPartOther">otros archivos</string>
+    <string name="projectFilesRunbookPartSkills">habilidades</string>
     <string name="projectFilesSettingAppValue">Guardado en la app</string>
     <string name="projectFilesSettingEmpty">Ninguno</string>
     <string name="projectFilesSettingFrom">De %2$s en %1$s. Para cambiarlo, cambia ese archivo en la rama predeterminada.</string>
@@ -4807,6 +4819,11 @@
         <item quantity="many">%1$s de tareas abiertas se unen a %2$s, con sus claves:</item>
         <item quantity="other">%1$s tareas abiertas se unen a %2$s, con sus claves:</item>
     </plurals>
+    <plurals name="projectsMoveRunbooks">
+        <item quantity="one">%1$s manual de los archivos de los repositorios que se mueven pasa a %2$s desactivado; vuelve a agregarlo allí para usarlo.</item>
+        <item quantity="many">%1$s de manuales de los archivos de los repositorios que se mueven pasan a %2$s desactivados; vuelve a agregar cada uno allí para usarlo.</item>
+        <item quantity="other">%1$s manuales de los archivos de los repositorios que se mueven pasan a %2$s desactivados; vuelve a agregar cada uno allí para usarlo.</item>
+    </plurals>
     <string name="projectsMoveTitleInto">¿Mover %2$s a %1$s?</string>
     <string name="projectsMoveTitleOwn">¿Mover %1$s a un proyecto propio?</string>
     <string name="projectsPickerAll">Todos los proyectos</string>
@@ -4838,6 +4855,11 @@
     <string name="projectsSetupDeliveryLocalOnly">Fusión local</string>
     <string name="projectsSetupDeliveryQueuePr">Solicitudes de incorporación de cambios por lotes</string>
     <string name="projectsSetupLeftFolder">Su carpeta sigue en tu carpeta de proyectos, así que al agregarlo se vincula esa carpeta en lugar de clonar el proyecto otra vez.</string>
+    <plurals name="projectsSetupRunbooks">
+        <item quantity="one">Sus archivos traen %1$s manual, que llega desactivado; actívalo en Configuración, Manuales.</item>
+        <item quantity="many">Sus archivos traen %1$s de manuales, que llegan desactivados; activa cada uno en Configuración, Manuales.</item>
+        <item quantity="other">Sus archivos traen %1$s manuales, que llegan desactivados; activa cada uno en Configuración, Manuales.</item>
+    </plurals>
     <string name="projectsSetupWorkLead">«Empezar» añade %1$s a tus proyectos y un tripulante comienza el trabajo. Nada cambia hasta que hagas clic en «Empezar».</string>
     <string name="projectsSetupWorkLeadInto">«Empezar» añade el repositorio %2$s a %3$s (clave %1$s) y un tripulante comienza el trabajo. Nada cambia hasta que hagas clic en «Empezar».</string>
     <string name="projectsSetupWorkStart">Empezar</string>
@@ -7413,11 +7435,24 @@
     <string name="settingsRunbooksFolder">Tu carpeta de manuales</string>
     <string name="settingsRunbooksFolderHere">Aquí se guardan los manuales que el primer oficial crea o copia para ti.</string>
     <string name="settingsRunbooksFolderRemote">Tu carpeta de manuales está en %1$s. Abre y consulta los manuales allí.</string>
+    <string name="settingsRunbooksFromProjectNamed">De tus proyectos: %1$s</string>
+    <string name="settingsRunbooksFromProjects">De tus proyectos</string>
     <string name="settingsRunbooksMakeYourOwn">Crea los tuyos</string>
     <string name="settingsRunbooksOpenFailed">No se pudo abrir esta carpeta. Inténtalo de nuevo.</string>
     <string name="settingsRunbooksOpenFolder">Abrir carpeta</string>
     <string name="settingsRunbooksPanels">Mientras está activo, muestra %1$s en tus barras.</string>
     <string name="settingsRunbooksPersonalPolicy">Sin usar: tu organización desactivó tus propios manuales, incluidas tus copias de manuales incluidos. Se usa en su lugar el manual incluido que tu copia reemplazó.</string>
+    <string name="settingsRunbooksProjectAsking">Su tarjeta para agregarlo espera tu respuesta.</string>
+    <string name="settingsRunbooksProjectBehind">Actualiza Infinitary en %1$s antes de que ejecute esta tarea: usa un manual de los archivos de tu proyecto, al que solo una versión más reciente aplica la directiva.</string>
+    <string name="settingsRunbooksProjectFileAdded">%1$s agregado</string>
+    <string name="settingsRunbooksProjectFileChanged">%1$s cambiado</string>
+    <string name="settingsRunbooksProjectFileRemoved">%1$s quitado</string>
+    <string name="settingsRunbooksProjectFrom">De %2$s en %1$s</string>
+    <string name="settingsRunbooksProjectPanels">Indica los paneles %1$s, que un manual de proyecto todavía no muestra.</string>
+    <string name="settingsRunbooksProjectPolicy">Sin usar: tu organización desactivó los manuales de los propios archivos de tus proyectos.</string>
+    <string name="settingsRunbooksProjectRemoved">Su carpeta se quitó en %1$s con un cambio que no fusionaste tú. Aplicar lo desactiva.</string>
+    <string name="settingsRunbooksProjectReplaces">Mientras está activo, %1$s está desactivado para las tareas de este proyecto.</string>
+    <string name="settingsRunbooksProjectWaiting">Su carpeta cambió en %1$s con un cambio que no fusionaste tú. La versión que agregaste sigue en uso hasta que apliques este cambio.</string>
     <string name="settingsRunbooksRemoveAsk">¿Quitar %1$s? Sus archivos y los datos guardados de sus paneles se quitan con él.</string>
     <string name="settingsRunbooksRemoveConfirm">Quitar</string>
     <string name="settingsRunbooksRemoveKeep">Conservar</string>

@@ -952,6 +952,7 @@
     <string name="cardConsentReaches">Gilt für</string>
     <string name="cardConsentReachesAll">Jedes Projekt und deinen persönlichen Arbeitsbereich</string>
     <string name="cardConsentReachesNamed">Die Projekte, die er nennt</string>
+    <string name="cardConsentReachesProject">Die Anleitungen deines ersten Offiziers und die Aufgaben von %1$s</string>
     <string name="cardConsentReads">Liest</string>
     <string name="cardConsentReadsList">Liest %1$s</string>
     <string name="cardConsentReadsNothing">Liest nichts von dir</string>
@@ -969,6 +970,7 @@
     </plurals>
     <string name="cardConsentTurnBackOn">Du kannst ihn wieder einschalten.</string>
     <string name="cardConsentTurnsOff">Schaltet aus</string>
+    <string name="cardConsentTurnsOffInProject">Nur für die Aufgaben von %1$s, solange dieser Leitfaden an ist.</string>
     <string name="cardConsentUses">Nutzt</string>
     <plurals name="cardConsentUsesActions">
         <item quantity="one">%2$s, Aktion %3$s, nach ihrer Regel unter Einstellungen → Integrationen.</item>
@@ -4552,6 +4554,7 @@
     <string name="projectFilesFaultUnpaired">%2$s hat keine %1$s daneben.</string>
     <string name="projectFilesFaultsTitle">Fehler in den Dateien des Projekts bei %1$s</string>
     <string name="projectFilesHeldRule">Die Regel %1$s behält ihre zuletzt übernommene Version.</string>
+    <string name="projectFilesHeldRunbook">Der Leitfaden %1$s behält seine zuletzt übernommene Version.</string>
     <string name="projectFilesHeldSettings">Die Einstellungen behalten ihre zuletzt übernommene Version.</string>
     <string name="projectFilesLearnMore">Mehr erfahren</string>
     <string name="projectFilesMergeAdd">Das Zusammenführen fügt die Regel %1$s hinzu, ausgeschaltet.</string>
@@ -4564,6 +4567,10 @@
     <string name="projectFilesMergeRemove">Das Zusammenführen entfernt die Regel %1$s.</string>
     <string name="projectFilesMergeRigor">Das Zusammenführen setzt die Sorgfalt dieses Repositorys auf %1$s.</string>
     <string name="projectFilesMergeRigorRemoved">Das Zusammenführen setzt die Sorgfalt dieses Repositorys auf den in der App gespeicherten Wert zurück.</string>
+    <string name="projectFilesMergeRunbookAdd">Das Zusammenführen fügt %1$s den Leitfaden %2$s hinzu, ausgeschaltet.</string>
+    <string name="projectFilesMergeRunbookAddHere">Das Zusammenführen fügt diesem Projekt den Leitfaden %1$s hinzu, ausgeschaltet.</string>
+    <string name="projectFilesMergeRunbookChange">Das Zusammenführen ändert diese Teile des Leitfadens %2$s: %1$s.</string>
+    <string name="projectFilesMergeRunbookRemove">Das Zusammenführen entfernt den Leitfaden %1$s.</string>
     <string name="projectFilesMergeScope">Das Zusammenführen ändert den Umfang dieses Repositorys.</string>
     <string name="projectFilesMergeScopeRemoved">Das Zusammenführen setzt den Umfang dieses Repositorys auf den in der App gespeicherten zurück.</string>
     <string name="projectFilesMergeSettings">Das Zusammenführen ändert die Einstellungsdatei des Projekts.</string>
@@ -4574,6 +4581,11 @@
     <string name="projectFilesPendingRemoved">Die Dateien wurden bei %1$s durch eine Änderung entfernt, die du nicht zusammengeführt hast. Übernehmen löscht die Automatisierung.</string>
     <string name="projectFilesRuleDelete">Diese Automatisierung stammt aus %1$s und %2$s im Repository des Projekts. Entferne diese Dateien vom Standardbranch, um sie zu löschen.</string>
     <string name="projectFilesRuleRefused">Diese Automatisierung stammt aus %1$s und %2$s im Repository des Projekts. Ändere diese Dateien auf dem Standardbranch, um sie zu ändern.</string>
+    <string name="projectFilesRunbookPartCrew">Crew-Abschnitte</string>
+    <string name="projectFilesRunbookPartGuide">Anleitung für den ersten Offizier</string>
+    <string name="projectFilesRunbookPartManifest">Manifest</string>
+    <string name="projectFilesRunbookPartOther">andere Dateien</string>
+    <string name="projectFilesRunbookPartSkills">Skills</string>
     <string name="projectFilesSettingAppValue">In der App gespeichert</string>
     <string name="projectFilesSettingEmpty">Keiner</string>
     <string name="projectFilesSettingFrom">Aus %2$s bei %1$s. Ändere diese Datei im Standard-Branch, um das zu ändern.</string>
@@ -4646,6 +4658,10 @@
         <item quantity="one">%1$s offene Aufgabe kommt zu %2$s, ihr Kürzel bleibt:</item>
         <item quantity="other">%1$s offene Aufgaben kommen zu %2$s, ihre Kürzel bleiben:</item>
     </plurals>
+    <plurals name="projectsMoveRunbooks">
+        <item quantity="one">%1$s Leitfaden aus den Dateien der verschobenen Repositorys kommt ausgeschaltet zu %2$s; füge ihn dort erneut hinzu, um ihn zu nutzen.</item>
+        <item quantity="other">%1$s Leitfäden aus den Dateien der verschobenen Repositorys kommen ausgeschaltet zu %2$s; füge jeden dort erneut hinzu, um ihn zu nutzen.</item>
+    </plurals>
     <string name="projectsMoveTitleInto">%2$s in %1$s verschieben?</string>
     <string name="projectsMoveTitleOwn">%1$s in ein eigenes Projekt verschieben?</string>
     <string name="projectsPickerAll">Alle Projekte</string>
@@ -4675,6 +4691,10 @@
     <string name="projectsSetupDeliveryLocalOnly">Lokal zusammengeführt</string>
     <string name="projectsSetupDeliveryQueuePr">Gebündelte Pull Requests</string>
     <string name="projectsSetupLeftFolder">Sein Ordner liegt noch in deinem Projektordner, daher verknüpft das Hinzufügen diesen Ordner, statt das Projekt ein zweites Mal zu klonen.</string>
+    <plurals name="projectsSetupRunbooks">
+        <item quantity="one">Seine Dateien bringen %1$s Leitfaden mit, der ausgeschaltet ankommt; unter Einstellungen, Leitfäden schaltest du ihn ein.</item>
+        <item quantity="other">Seine Dateien bringen %1$s Leitfäden mit, die ausgeschaltet ankommen; unter Einstellungen, Leitfäden schaltest du jeden ein.</item>
+    </plurals>
     <string name="projectsSetupWorkLead">„Starten“ fügt %1$s zu deinen Projekten hinzu und ein Crewmitglied beginnt mit der Arbeit. Nichts ändert sich, bis du auf „Starten“ klickst.</string>
     <string name="projectsSetupWorkLeadInto">„Starten“ fügt das Repository %2$s zu %3$s (Kürzel %1$s) hinzu und ein Crewmitglied beginnt mit der Arbeit. Nichts ändert sich, bis du auf „Starten“ klickst.</string>
     <string name="projectsSetupWorkStart">Starten</string>
@@ -7174,11 +7194,24 @@
     <string name="settingsRunbooksFolder">Dein Leitfäden-Ordner</string>
     <string name="settingsRunbooksFolderHere">Hier liegen die Leitfäden, die dein erster Offizier für dich erstellt oder kopiert.</string>
     <string name="settingsRunbooksFolderRemote">Dein Leitfäden-Ordner liegt auf %1$s. Öffne und lies die Leitfäden dort.</string>
+    <string name="settingsRunbooksFromProjectNamed">Aus deinen Projekten: %1$s</string>
+    <string name="settingsRunbooksFromProjects">Aus deinen Projekten</string>
     <string name="settingsRunbooksMakeYourOwn">Eigenen erstellen</string>
     <string name="settingsRunbooksOpenFailed">Dieser Ordner konnte nicht geöffnet werden. Bitte versuch es noch einmal.</string>
     <string name="settingsRunbooksOpenFolder">Ordner öffnen</string>
     <string name="settingsRunbooksPanels">Solange er an ist, zeigt er %1$s auf deinen Leisten.</string>
     <string name="settingsRunbooksPersonalPolicy">Nicht verwendet: Deine Organisation hat deine eigenen Leitfäden ausgeschaltet, auch deine Kopien mitgelieferter Leitfäden. Ein mitgelieferter Leitfaden, den deine Kopie ersetzt hat, wird stattdessen verwendet.</string>
+    <string name="settingsRunbooksProjectAsking">Seine Karte zum Hinzufügen wartet auf deine Antwort.</string>
+    <string name="settingsRunbooksProjectBehind">Aktualisiere Infinitary auf %1$s, bevor er diese Aufgabe ausführt: Sie nutzt einen Leitfaden aus den Dateien deines Projekts, für den erst eine neuere Version die Richtlinie durchsetzt.</string>
+    <string name="settingsRunbooksProjectFileAdded">%1$s hinzugefügt</string>
+    <string name="settingsRunbooksProjectFileChanged">%1$s geändert</string>
+    <string name="settingsRunbooksProjectFileRemoved">%1$s entfernt</string>
+    <string name="settingsRunbooksProjectFrom">Aus %2$s bei %1$s</string>
+    <string name="settingsRunbooksProjectPanels">Er nennt die Panels %1$s, die ein Leitfaden aus einem Projekt noch nicht zeigt.</string>
+    <string name="settingsRunbooksProjectPolicy">Nicht verwendet: Deine Organisation hat Leitfäden aus den eigenen Dateien deiner Projekte ausgeschaltet.</string>
+    <string name="settingsRunbooksProjectRemoved">Sein Ordner wurde bei %1$s in einer Änderung entfernt, die du nicht zusammengeführt hast. Übernehmen schaltet ihn aus.</string>
+    <string name="settingsRunbooksProjectReplaces">Solange er an ist, ist %1$s für die Aufgaben dieses Projekts aus.</string>
+    <string name="settingsRunbooksProjectWaiting">Sein Ordner hat sich bei %1$s in einer Änderung geändert, die du nicht zusammengeführt hast. Die Version, die du hinzugefügt hast, gilt weiter, bis du diese Änderung übernimmst.</string>
     <string name="settingsRunbooksRemoveAsk">%1$s entfernen? Seine Dateien und die gespeicherten Daten seiner Panels werden mit entfernt.</string>
     <string name="settingsRunbooksRemoveConfirm">Entfernen</string>
     <string name="settingsRunbooksRemoveKeep">Behalten</string>

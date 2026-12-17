@@ -8,7 +8,7 @@ import { INBOX_EVENT, INBOX_ID } from "../integrations";
 import type { Inbox } from "../integrations/providers/inbox";
 import type { IntegrationsService } from "../integrations/service";
 import { captainMergeCommits } from "../projectFiles/captainMerges";
-import { ProjectFileRules } from "../projectFiles/projectFileRules";
+import { ProjectFileRules, type ProjectFileRulesOptions } from "../projectFiles/projectFileRules";
 import type { Runbooks } from "../runbooks/runbooks";
 import { ChangeStore } from "../storage/changeStore";
 import type { AppDatabase } from "../storage/db";
@@ -43,6 +43,7 @@ export function startHomeAutomation({
   integrations,
   integrationInbox,
   runbooks,
+  projectRunbooks,
   repos,
   defaultBranchHead,
   offerAnswers,
@@ -63,6 +64,8 @@ export function startHomeAutomation({
   integrationInbox: Inbox;
   /** Whose wakes bring the heartbeat's rule (docs/automation.md, "The heartbeat"). */
   runbooks: Pick<Runbooks, "wakes" | "subscribe">;
+  /** The runbooks a repository's own folder brings, read with its rules (docs/project-files.md, "Runbooks"). */
+  projectRunbooks?: ProjectFileRulesOptions["runbooks"];
   /** The repositories whose project files declare rules (docs/project-files.md). */
   repos: Pick<
     RepoRegistry,
@@ -128,6 +131,7 @@ export function startHomeAutomation({
     head: defaultBranchHead,
     captainMerges: (repoId) => captainMergeCommits(changes.list(), repoId),
     notify: (wake) => notifyFirstmate(wake, "scheduled"),
+    ...(projectRunbooks ? { runbooks: projectRunbooks } : {}),
     now,
     zone: localTimeZone,
     // A repository's own settings (docs/project-files.md, "Settings"); the registry writes them.

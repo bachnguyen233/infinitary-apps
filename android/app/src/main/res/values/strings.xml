@@ -952,6 +952,7 @@
     <string name="cardConsentReaches">Reaches</string>
     <string name="cardConsentReachesAll">Every project and your personal workspace</string>
     <string name="cardConsentReachesNamed">The projects it names</string>
+    <string name="cardConsentReachesProject">Your first mate\'s guides and the tasks of %1$s</string>
     <string name="cardConsentReads">Reads</string>
     <string name="cardConsentReadsList">Reads %1$s</string>
     <string name="cardConsentReadsNothing">Reads nothing of yours</string>
@@ -969,6 +970,7 @@
     </plurals>
     <string name="cardConsentTurnBackOn">You can turn it back on.</string>
     <string name="cardConsentTurnsOff">Turns off</string>
+    <string name="cardConsentTurnsOffInProject">Only for the tasks of %1$s, while this is on.</string>
     <string name="cardConsentUses">Uses</string>
     <plurals name="cardConsentUsesActions">
         <item quantity="one">%2$s, action %3$s, under its rule in Settings → Integrations.</item>
@@ -4552,6 +4554,7 @@
     <string name="projectFilesFaultUnpaired">%2$s has no %1$s beside it.</string>
     <string name="projectFilesFaultsTitle">Faults in the project\'s files at %1$s</string>
     <string name="projectFilesHeldRule">The %1$s rule keeps its last applied version.</string>
+    <string name="projectFilesHeldRunbook">The %1$s runbook keeps its last applied version.</string>
     <string name="projectFilesHeldSettings">The settings keep their last applied version.</string>
     <string name="projectFilesLearnMore">Learn more</string>
     <string name="projectFilesMergeAdd">Merging adds the %1$s rule, turned off.</string>
@@ -4564,6 +4567,10 @@
     <string name="projectFilesMergeRemove">Merging removes the %1$s rule.</string>
     <string name="projectFilesMergeRigor">Merging sets this repository\'s rigor to %1$s.</string>
     <string name="projectFilesMergeRigorRemoved">Merging returns this repository\'s rigor to the value saved in the app.</string>
+    <string name="projectFilesMergeRunbookAdd">Merging adds the %2$s runbook to %1$s; it arrives off.</string>
+    <string name="projectFilesMergeRunbookAddHere">Merging adds the %1$s runbook to this project; it arrives off.</string>
+    <string name="projectFilesMergeRunbookChange">Merging changes the %2$s runbook\'s %1$s.</string>
+    <string name="projectFilesMergeRunbookRemove">Merging removes the %1$s runbook.</string>
     <string name="projectFilesMergeScope">Merging changes this repository\'s scope.</string>
     <string name="projectFilesMergeScopeRemoved">Merging returns this repository\'s scope to the one saved in the app.</string>
     <string name="projectFilesMergeSettings">Merging changes the project\'s settings file.</string>
@@ -4574,6 +4581,11 @@
     <string name="projectFilesPendingRemoved">The files were removed at %1$s in a change you did not merge. Apply deletes the automation.</string>
     <string name="projectFilesRuleDelete">This automation comes from %1$s and %2$s in the project\'s repository. Remove those files from its default branch to delete it.</string>
     <string name="projectFilesRuleRefused">This automation comes from %1$s and %2$s in the project\'s repository. Change those files on its default branch to change it.</string>
+    <string name="projectFilesRunbookPartCrew">crew sections</string>
+    <string name="projectFilesRunbookPartGuide">first-mate guide</string>
+    <string name="projectFilesRunbookPartManifest">manifest</string>
+    <string name="projectFilesRunbookPartOther">other files</string>
+    <string name="projectFilesRunbookPartSkills">skills</string>
     <string name="projectFilesSettingAppValue">Saved in the app</string>
     <string name="projectFilesSettingEmpty">None</string>
     <string name="projectFilesSettingFrom">From %2$s at %1$s. Change that file on the default branch to change this.</string>
@@ -4646,6 +4658,10 @@
         <item quantity="one">%1$s open task joins %2$s, keys kept:</item>
         <item quantity="other">%1$s open tasks join %2$s, keys kept:</item>
     </plurals>
+    <plurals name="projectsMoveRunbooks">
+        <item quantity="one">%1$s runbook from the moving repositories\' files arrives in %2$s off; add it again there to use it.</item>
+        <item quantity="other">%1$s runbooks from the moving repositories\' files arrive in %2$s off; add each again there to use it.</item>
+    </plurals>
     <string name="projectsMoveTitleInto">Move %2$s into %1$s?</string>
     <string name="projectsMoveTitleOwn">Move %1$s into a project of its own?</string>
     <string name="projectsPickerAll">All projects</string>
@@ -4675,6 +4691,10 @@
     <string name="projectsSetupDeliveryLocalOnly">Local merge</string>
     <string name="projectsSetupDeliveryQueuePr">Batched pull requests</string>
     <string name="projectsSetupLeftFolder">Its folder is still in your projects folder, so adding it links that folder instead of cloning a second copy.</string>
+    <plurals name="projectsSetupRunbooks">
+        <item quantity="one">Its files bring %1$s runbook, which arrives off; Settings, Runbooks turns it on.</item>
+        <item quantity="other">Its files bring %1$s runbooks, which arrive off; Settings, Runbooks turns each on.</item>
+    </plurals>
     <string name="projectsSetupWorkLead">Start adds %1$s to your projects, and a crewmate begins the work. Nothing changes until you click Start.</string>
     <string name="projectsSetupWorkLeadInto">Start adds the repository %2$s to %3$s (key %1$s), and a crewmate begins the work. Nothing changes until you click Start.</string>
     <string name="projectsSetupWorkStart">Start</string>
@@ -7174,11 +7194,24 @@
     <string name="settingsRunbooksFolder">Your runbooks folder</string>
     <string name="settingsRunbooksFolderHere">Runbooks the first mate makes or copies for you live here.</string>
     <string name="settingsRunbooksFolderRemote">Your runbooks folder is on %1$s. Open and view runbooks there.</string>
+    <string name="settingsRunbooksFromProjectNamed">From your projects: %1$s</string>
+    <string name="settingsRunbooksFromProjects">From your projects</string>
     <string name="settingsRunbooksMakeYourOwn">Make your own</string>
     <string name="settingsRunbooksOpenFailed">Could not open this folder. Please try again.</string>
     <string name="settingsRunbooksOpenFolder">Open folder</string>
     <string name="settingsRunbooksPanels">While it is on, it shows %1$s on your rails.</string>
     <string name="settingsRunbooksPersonalPolicy">Not used: your organization turned off your own runbooks, your copies of built-in runbooks included. A built-in runbook your copy replaced is used in its place.</string>
+    <string name="settingsRunbooksProjectAsking">Its add card is waiting for your answer.</string>
+    <string name="settingsRunbooksProjectBehind">Update Infinitary on %1$s before it runs this task: it uses a runbook from your project\'s files, which only a newer version holds to its policy.</string>
+    <string name="settingsRunbooksProjectFileAdded">%1$s added</string>
+    <string name="settingsRunbooksProjectFileChanged">%1$s changed</string>
+    <string name="settingsRunbooksProjectFileRemoved">%1$s removed</string>
+    <string name="settingsRunbooksProjectFrom">From %2$s at %1$s</string>
+    <string name="settingsRunbooksProjectPanels">It lists the panels %1$s, which a project\'s runbook does not show yet.</string>
+    <string name="settingsRunbooksProjectPolicy">Not used: your organization turned off runbooks from your projects\' own files.</string>
+    <string name="settingsRunbooksProjectRemoved">Its folder was removed at %1$s in a change you did not merge. Apply turns it off.</string>
+    <string name="settingsRunbooksProjectReplaces">While it is on, %1$s is off for this project\'s tasks.</string>
+    <string name="settingsRunbooksProjectWaiting">Its folder changed at %1$s in a change you did not merge. The version you added serves until you apply this change.</string>
     <string name="settingsRunbooksRemoveAsk">Remove %1$s? Its files and its panels\' saved data go with it.</string>
     <string name="settingsRunbooksRemoveConfirm">Remove</string>
     <string name="settingsRunbooksRemoveKeep">Keep</string>

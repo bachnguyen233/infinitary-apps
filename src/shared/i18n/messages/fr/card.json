@@ -256,6 +256,7 @@
   "cardConsentReaches": "Portée",
   "cardConsentReachesAll": "Tous les projets et votre espace de travail personnel",
   "cardConsentReachesNamed": "Les projets qu’elle nomme",
+  "cardConsentReachesProject": "Les consignes de votre second et les tâches de {project}",
   "cardConsentReads": "Lit",
   "cardConsentReadsList": "Lit {list}",
   "cardConsentReadsNothing": "Ne lit rien de vos données",
@@ -279,6 +280,7 @@
   },
   "cardConsentTurnBackOn": "Vous pouvez la réactiver.",
   "cardConsentTurnsOff": "Désactive",
+  "cardConsentTurnsOffInProject": "Seulement pour les tâches de {project}, tant que cette procédure est activée.",
   "cardConsentUses": "Utilise",
   "cardConsentUsesActions": {
     "plural": "count",

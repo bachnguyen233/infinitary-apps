@@ -256,6 +256,7 @@
   "cardConsentReaches": "Alcance",
   "cardConsentReachesAll": "Todos os projetos e seu espaço de trabalho pessoal",
   "cardConsentReachesNamed": "Os projetos que ele nomeia",
+  "cardConsentReachesProject": "As orientações do seu imediato e as tarefas de {project}",
   "cardConsentReads": "Lê",
   "cardConsentReadsList": "Lê {list}",
   "cardConsentReadsNothing": "Não lê nada seu",
@@ -279,6 +280,7 @@
   },
   "cardConsentTurnBackOn": "Você pode ativá-lo de novo.",
   "cardConsentTurnsOff": "Desativa",
+  "cardConsentTurnsOffInProject": "Só nas tarefas de {project}, enquanto este manual estiver ativado.",
   "cardConsentUses": "Usa",
   "cardConsentUsesActions": {
     "plural": "count",

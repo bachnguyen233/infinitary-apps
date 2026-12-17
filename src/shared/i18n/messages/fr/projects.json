@@ -62,6 +62,12 @@
     "many": "{count} de tâches ouvertes rejoignent {project}, clés conservées :",
     "other": "{count} tâches ouvertes rejoignent {project}, clés conservées :"
   },
+  "projectsMoveRunbooks": {
+    "plural": "count",
+    "one": "{count} procédure issue des fichiers des dépôts déplacés arrive dans {project} désactivée ; ajoutez-la de nouveau là-bas pour l’utiliser.",
+    "many": "{count} procédures issues des fichiers des dépôts déplacés arrivent dans {project} désactivées ; ajoutez chacune de nouveau là-bas pour l’utiliser.",
+    "other": "{count} procédures issues des fichiers des dépôts déplacés arrivent dans {project} désactivées ; ajoutez chacune de nouveau là-bas pour l’utiliser."
+  },
   "projectsMoveTitleInto": "Déplacer {repositories} dans {project} ?",
   "projectsMoveTitleOwn": "Déplacer {repositories} dans un projet à part ?",
   "projectsPickerAll": "Tous les projets",
@@ -95,6 +101,12 @@
   "projectsSetupDeliveryLocalOnly": "Fusion locale",
   "projectsSetupDeliveryQueuePr": "Demandes de tirage groupées",
   "projectsSetupLeftFolder": "Son dossier est encore dans votre dossier de projets, donc l’ajouter lie ce dossier au lieu de cloner le projet une deuxième fois.",
+  "projectsSetupRunbooks": {
+    "plural": "count",
+    "one": "Ses fichiers apportent {count} procédure, qui arrive désactivée ; activez-la dans Réglages, Procédures.",
+    "many": "Ses fichiers apportent {count} procédures, qui arrivent désactivées ; activez chacune dans Réglages, Procédures.",
+    "other": "Ses fichiers apportent {count} procédures, qui arrivent désactivées ; activez chacune dans Réglages, Procédures."
+  },
   "projectsSetupWorkLead": "« Démarrer » ajoute {name} à vos projets et un équipier commence le travail. Rien ne change tant que vous n’avez pas cliqué sur « Démarrer ».",
   "projectsSetupWorkLeadInto": "« Démarrer » ajoute le dépôt {name} à {project} (clé {key}) et un équipier commence le travail. Rien ne change tant que vous n’avez pas cliqué sur « Démarrer ».",
   "projectsSetupWorkStart": "Démarrer",

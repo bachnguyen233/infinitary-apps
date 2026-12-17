@@ -14,6 +14,7 @@ import { openModuleRunner, REPO_ROOT } from "./moduleRunner.ts";
 const FILES = {
   rule: "docs-site/public/schemas/project-rule.schema.json",
   settings: "docs-site/public/schemas/project-settings.schema.json",
+  runbook: "docs-site/public/schemas/project-runbook.schema.json",
 } as const;
 const runner = await openModuleRunner();
 try {

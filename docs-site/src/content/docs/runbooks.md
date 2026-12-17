@@ -15,10 +15,11 @@ Infinitary comes with runbooks of its own, and you can make or add more.
 Open **Settings**, then **Runbooks**.
 You can also search for **Open Runbooks** in the command search.
 
-The section has three groups:
+The section has these groups:
 
 - **Built in** lists the runbooks that come with Infinitary.
 - **Yours** lists the runbooks you added or made with your first mate.
+- **From your projects** lists the runbooks your projects keep in their own files, by project, when any does.
 - **Make your own** has **Your runbooks folder** and examples of what to ask.
 
 Each row shows a runbook's name, what it is for, and its switch.
@@ -142,6 +143,18 @@ To remove an added runbook, ask your first mate to remove it by its name.
 A built-in runbook it turned off stays off until you turn it on again.
 
 A runbook in **Yours** that Infinitary cannot read shows why, with no switch, and guides nobody until it is fixed.
+
+## A runbook from a project
+
+A repository can keep runbooks for its own project in its `.infinitary` folder (see [Project files](/project-files/#runbooks)).
+Each one is listed under **From your projects**, with the repository and version it comes from, and starts off.
+
+Turn it on and a card asks you first, such as "Add Release?".
+It names the repository and version, what it reaches and any built-in runbook it turns off for that project.
+**Add it** turns it on; from then on it guides your first mate, and the crew of that project's tasks only.
+
+A change to it that you merged with its merge card takes effect by itself.
+Any other change shows under the runbook with each changed file, **Before** and **After**, and **Apply**; the version you added keeps guiding until you apply the change.
 
 ## From another computer
 

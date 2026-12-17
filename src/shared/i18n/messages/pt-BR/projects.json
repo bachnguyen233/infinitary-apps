@@ -62,6 +62,12 @@
     "many": "{count} tarefas abertas entram em {project}, com as chaves mantidas:",
     "other": "{count} tarefas abertas entram em {project}, com as chaves mantidas:"
   },
+  "projectsMoveRunbooks": {
+    "plural": "count",
+    "one": "{count} manual dos arquivos dos repositórios movidos chega a {project} desativado; adicione-o de novo lá para usá-lo.",
+    "many": "{count} manuais dos arquivos dos repositórios movidos chegam a {project} desativados; adicione cada um de novo lá para usá-lo.",
+    "other": "{count} manuais dos arquivos dos repositórios movidos chegam a {project} desativados; adicione cada um de novo lá para usá-lo."
+  },
   "projectsMoveTitleInto": "Mover {repositories} para {project}?",
   "projectsMoveTitleOwn": "Mover {repositories} para um projeto próprio?",
   "projectsPickerAll": "Todos os projetos",
@@ -95,6 +101,12 @@
   "projectsSetupDeliveryLocalOnly": "Mesclagem local",
   "projectsSetupDeliveryQueuePr": "Solicitações de pull em lote",
   "projectsSetupLeftFolder": "A pasta dele ainda está na sua pasta de projetos, então adicioná-lo vincula essa pasta em vez de clonar o projeto de novo.",
+  "projectsSetupRunbooks": {
+    "plural": "count",
+    "one": "Os arquivos dele trazem {count} manual, que chega desativado; ative-o em Ajustes, Manuais.",
+    "many": "Os arquivos dele trazem {count} manuais, que chegam desativados; ative cada um em Ajustes, Manuais.",
+    "other": "Os arquivos dele trazem {count} manuais, que chegam desativados; ative cada um em Ajustes, Manuais."
+  },
   "projectsSetupWorkLead": "“Iniciar” adiciona {name} aos seus projetos e um tripulante começa o trabalho. Nada muda até você clicar em “Iniciar”.",
   "projectsSetupWorkLeadInto": "“Iniciar” adiciona o repositório {name} a {project} (chave {key}) e um tripulante começa o trabalho. Nada muda até você clicar em “Iniciar”.",
   "projectsSetupWorkStart": "Iniciar",

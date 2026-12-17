@@ -232,6 +232,7 @@
   "cardConsentReaches": "Phạm vi",
   "cardConsentReachesAll": "Mọi dự án và không gian làm việc cá nhân của bạn",
   "cardConsentReachesNamed": "Các dự án được nêu tên",
+  "cardConsentReachesProject": "Hướng dẫn cho thuyền phó của bạn và các tác vụ của {project}",
   "cardConsentReads": "Đọc",
   "cardConsentReadsList": "Đọc {list}",
   "cardConsentReadsNothing": "Không đọc gì của bạn",
@@ -249,6 +250,7 @@
   },
   "cardConsentTurnBackOn": "Bạn có thể bật lại sau.",
   "cardConsentTurnsOff": "Tắt",
+  "cardConsentTurnsOffInProject": "Chỉ với các tác vụ của {project}, khi quy trình này đang bật.",
   "cardConsentUses": "Sử dụng",
   "cardConsentUsesActions": {
     "plural": "count",

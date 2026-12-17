@@ -72,6 +72,7 @@ Vietnamese does not inflect nouns for plural, so every plural message gives only
 | credits (X's pay-per-use credits, bought on its developer console) | tín dụng | The same word as a provider's credits; "tín dụng trả theo mức dùng" where the pay-per-use sense matters. |
 | crew | thủy thủ đoàn | |
 | Crew actions | Thao tác của thủy thủ đoàn | Settings → General's setting |
+| crew sections (a runbook's) | các mục cho thủy thủ đoàn | What a runbook tells its crewmates. |
 | crew's browser (a task's own browser) | trình duyệt của thủy thủ đoàn | |
 | crewmate | thủy thủ | Pairs directly with thuyền trưởng, thuyền phó and thủy thủ đoàn. |
 | custom API | API tùy chỉnh | |
@@ -102,11 +103,13 @@ Vietnamese does not inflect nouns for plural, so every plural message gives only
 | file chip (an attachment in the message box) | chip tệp | Never "thẻ", which is a card. |
 | fingerprint (a computer's key) | dấu vân tay | |
 | first mate | thuyền phó | A ship's second-in-command; common noun, lowercase mid-sentence ("thuyền phó của bạn"), "Thuyền phó" as a short label or sentence start. |
+| first-mate guide (a runbook's) | hướng dẫn cho thuyền phó | What a runbook tells the first mate. |
 | fold (where an iPhone Duo folds) | nếp gấp | |
 | folder picker | trình chọn thư mục | The system window for choosing a folder. |
 | font (Settings → Appearance) | phông chữ | |
 | forget (a computer, on the phone) | Quên | Pairs with "Rời khỏi" for Leave. |
 | frame (a frame inside a web page) | khung | In the administrator guide's section on the crew's browser. |
+| From your projects (Settings, Runbooks group) | Từ các dự án của bạn | Runbooks a repository keeps in its own `.infinitary/runbooks` folder. |
 | Full access | Toàn quyền | a Crew actions mode |
 | gate (the checks work passes before it merges) | cổng kiểm duyệt | Kept apart from "các kiểm tra" (the checks). |
 | Group Policy (Windows) | Chính sách Nhóm | |
@@ -142,6 +145,7 @@ Vietnamese does not inflect nouns for plural, so every plural message gives only
 | main message | tin nhắn chính | |
 | maintainers (of another project, who review a contribution) | người bảo trì | |
 | managed settings (Claude Code's) | cài đặt được quản lý | "tệp cài đặt được quản lý". |
+| manifest (a runbook's runbook.json) | tệp kê khai | |
 | mark (a place marked on a picture or a page) | dấu đánh dấu | "dấu {mark}", "Ảnh đã đánh dấu". |
 | matcher (a Claude Code hook's) | matcher | Claude Code's own field name, kept. |
 | MCP service (one turned on in a Google Cloud project) | dịch vụ MCP | "dịch vụ MCP cho Gmail"; off is "tắt", turn on is "bật". |
@@ -232,6 +236,7 @@ Vietnamese does not inflect nouns for plural, so every plural message gives only
 | Settings | Cài đặt | Follows Apple's Vietnamese; macOS's own is "Cài đặt hệ thống". |
 | sign in / sign in again | đăng nhập / đăng nhập lại | |
 | sign-in | đăng nhập | "tài khoản đăng nhập GitHub của bạn", "đăng nhập {place} của ứng dụng". |
+| skills (an agent's) | kỹ năng | |
 | Something else (a card question's last option) | Điều khác | |
 | standing direction | chỉ dẫn cố định | As the card's "Có, và đặt làm chỉ dẫn cố định". |
 | standing reply (your words kept on a task, which pass its holds) | phản hồi cố định | |

@@ -365,6 +365,12 @@ class PhoneSettings(
         buildRunbooks()
     }
 
+    /** Applies a project runbook's waiting change at the commit its row shows; the computer refuses one that moved since. */
+    suspend fun applyRunbook(id: String, commit: String): Boolean = change(id) {
+        answers[Reading.Books] = home.ask(PhoneRequest.`runbookApply`, listOf(JsonPrimitive(id), JsonPrimitive(commit)))
+        buildRunbooks()
+    }
+
     // Reading and changing
 
     private suspend fun ask(channel: PhoneRequest, args: List<JsonElement> = emptyList()): Answer = try {

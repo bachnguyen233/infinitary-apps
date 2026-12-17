@@ -268,6 +268,7 @@
   "cardConsentReaches": "Obejmuje",
   "cardConsentReachesAll": "Każdy projekt i twoją osobistą przestrzeń roboczą",
   "cardConsentReachesNamed": "Projekty, które wymienia",
+  "cardConsentReachesProject": "Wskazówki twojego pierwszego oficera i zadania projektu {project}",
   "cardConsentReads": "Odczytuje",
   "cardConsentReadsList": "Odczytuje: {list}",
   "cardConsentReadsNothing": "Nie odczytuje niczego twojego",
@@ -294,6 +295,7 @@
   },
   "cardConsentTurnBackOn": "Możesz włączyć to z powrotem.",
   "cardConsentTurnsOff": "Wyłącza",
+  "cardConsentTurnsOffInProject": "Tylko w zadaniach projektu {project}, dopóki ta procedura jest włączona.",
   "cardConsentUses": "Używa",
   "cardConsentUsesActions": {
     "plural": "count",

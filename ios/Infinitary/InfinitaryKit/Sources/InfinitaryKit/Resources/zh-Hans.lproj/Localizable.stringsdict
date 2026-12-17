@@ -2257,6 +2257,20 @@
       <string>%1$ld 项未完成的任务加入 %2$@，编号不变：</string>
     </dict>
   </dict>
+  <key>projectsMoveRunbooks</key>
+  <dict>
+    <key>NSStringLocalizedFormatKey</key>
+    <string>%1$#@count@</string>
+    <key>count</key>
+    <dict>
+      <key>NSStringFormatSpecTypeKey</key>
+      <string>NSStringPluralRuleType</string>
+      <key>NSStringFormatValueTypeKey</key>
+      <string>ld</string>
+      <key>other</key>
+      <string>所移入仓库的文件中有 %1$ld 本操作手册，会以关闭状态进入 %2$@；要使用，请在那里逐一重新添加。</string>
+    </dict>
+  </dict>
   <key>projectsPickerCount</key>
   <dict>
     <key>NSStringLocalizedFormatKey</key>
@@ -2283,6 +2297,20 @@
       <string>ld</string>
       <key>other</key>
       <string>添加 %1$ld 个项目？</string>
+    </dict>
+  </dict>
+  <key>projectsSetupRunbooks</key>
+  <dict>
+    <key>NSStringLocalizedFormatKey</key>
+    <string>%1$#@count@</string>
+    <key>count</key>
+    <dict>
+      <key>NSStringFormatSpecTypeKey</key>
+      <string>NSStringPluralRuleType</string>
+      <key>NSStringFormatValueTypeKey</key>
+      <string>ld</string>
+      <key>other</key>
+      <string>它的文件带有 %1$ld 本操作手册，进入时处于关闭状态；可在“设置”→“操作手册”中逐一开启。</string>
     </dict>
   </dict>
   <key>projectsTagCount</key>

@@ -3223,6 +3223,26 @@
       <string>%1$ld открытые задачи переходят в проект %2$@, номера сохраняются:</string>
     </dict>
   </dict>
+  <key>projectsMoveRunbooks</key>
+  <dict>
+    <key>NSStringLocalizedFormatKey</key>
+    <string>%1$#@count@</string>
+    <key>count</key>
+    <dict>
+      <key>NSStringFormatSpecTypeKey</key>
+      <string>NSStringPluralRuleType</string>
+      <key>NSStringFormatValueTypeKey</key>
+      <string>ld</string>
+      <key>one</key>
+      <string>%1$ld руководство из файлов переносимых репозиториев попадёт в проект %2$@ выключенным; чтобы использовать его, добавьте его там снова.</string>
+      <key>few</key>
+      <string>%1$ld руководства из файлов переносимых репозиториев попадут в проект %2$@ выключенными; чтобы использовать каждое, добавьте его там снова.</string>
+      <key>many</key>
+      <string>%1$ld руководств из файлов переносимых репозиториев попадут в проект %2$@ выключенными; чтобы использовать каждое, добавьте его там снова.</string>
+      <key>other</key>
+      <string>%1$ld руководства из файлов переносимых репозиториев попадут в проект %2$@ выключенными; чтобы использовать каждое, добавьте его там снова.</string>
+    </dict>
+  </dict>
   <key>projectsPickerCount</key>
   <dict>
     <key>NSStringLocalizedFormatKey</key>
@@ -3261,6 +3281,26 @@
       <string>Добавить %1$ld проектов?</string>
       <key>other</key>
       <string>Добавить %1$ld проекта?</string>
+    </dict>
+  </dict>
+  <key>projectsSetupRunbooks</key>
+  <dict>
+    <key>NSStringLocalizedFormatKey</key>
+    <string>%1$#@count@</string>
+    <key>count</key>
+    <dict>
+      <key>NSStringFormatSpecTypeKey</key>
+      <string>NSStringPluralRuleType</string>
+      <key>NSStringFormatValueTypeKey</key>
+      <string>ld</string>
+      <key>one</key>
+      <string>В его файлах есть %1$ld руководство. Оно появится выключенным; включить его можно в Настройках, в разделе «Руководства».</string>
+      <key>few</key>
+      <string>В его файлах есть %1$ld руководства. Они появятся выключенными; включить каждое можно в Настройках, в разделе «Руководства».</string>
+      <key>many</key>
+      <string>В его файлах есть %1$ld руководств. Они появятся выключенными; включить каждое можно в Настройках, в разделе «Руководства».</string>
+      <key>other</key>
+      <string>В его файлах есть %1$ld руководства. Они появятся выключенными; включить каждое можно в Настройках, в разделе «Руководства».</string>
     </dict>
   </dict>
   <key>projectsTagCount</key>

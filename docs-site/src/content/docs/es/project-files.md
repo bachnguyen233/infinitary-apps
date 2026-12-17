@@ -1,31 +1,33 @@
 ---
 source:
   start:
-    "7d355e401c08d859"
+    "ec02a4d38ce66744"
   "#the-folder":
-    "ee948bf540b9dd06"
+    "8639165e42da1f9f"
   "#settings":
     "410f90d783108b00"
   "#automations":
     "1138c603a2a9f618"
+  "#runbooks":
+    "06fae364041082cc"
   "#when-a-change-takes-effect":
-    "d245630863d6f852"
+    "e2524b567a2b0235"
   "#what-stays-in-settings":
     "7f09783d1a143859"
   "#when-a-file-has-a-problem":
     "a0f7f73d81d41b2d"
   "#check-a-file-as-you-write-it":
-    "1623d7f40c75c64b"
+    "82d785a704dcf902"
   "#next":
     "d3a924d5333736bd"
 title: Archivos del proyecto
-description: Guarda las automatizaciones y algunos ajustes de un repositorio junto a su código, en una carpeta .infinitary, para que todos los que trabajan en él los compartan.
+description: Guarda las automatizaciones, los manuales y algunos ajustes de un repositorio junto a su código, en una carpeta .infinitary, para que todos los que trabajan en él los compartan.
 ---
 
-Un repositorio puede guardar algunos de sus propios ajustes y sus automatizaciones junto a su código, en una carpeta `.infinitary` en su raíz.
-Todos los que añaden el repositorio a Infinitary comparten entonces sus ajustes y automatizaciones, y un cambio en ellos se revisa y se fusiona como cualquier otro cambio.
+Un repositorio puede guardar algunos de sus propios ajustes, sus automatizaciones y sus manuales junto a su código, en una carpeta `.infinitary` en su raíz.
+Todos los que añaden el repositorio a Infinitary comparten entonces sus ajustes, automatizaciones y manuales, y un cambio en ellos se revisa y se fusiona como cualquier otro cambio.
 Infinitary lee la carpeta solo de la rama predeterminada del repositorio, así que una edición en otra rama, o una aún sin confirmar, no cambia nada.
-Un archivo puede describir un ajuste o una automatización, pero nunca aprobar nada por ti: una automatización nueva espera a que la actives.
+Un archivo puede describir un ajuste, una automatización o un manual, pero nunca aprobar nada por ti: una automatización o un manual nuevos esperan a que los actives.
 
 ## La carpeta {#the-folder}
 
@@ -35,13 +37,18 @@ Un archivo puede describir un ajuste o una automatización, pero nunca aprobar n
   rules/
     weekly-tidy.json
     weekly-tidy.md
+  runbooks/
+    release/
+      runbook.json
+      firstmate.md
 ```
 
 - `settings.json` fija los ajustes propios del repositorio.
 - Cada automatización es un par de archivos en `rules`: un archivo `.json` con su nombre y cuándo se ejecuta, y un archivo `.md` con su indicación.
+- Cada carpeta en `runbooks` es un manual del proyecto.
 
 Infinitary no lee ningún otro archivo de la carpeta, y nombra cualquier otro archivo que encuentre allí en la página del proyecto.
-Cada archivo es opcional, y cada archivo contiene como mucho 64 KB de texto.
+Cada archivo es opcional, y cada archivo fuera de `runbooks` contiene como mucho 64 KB de texto.
 
 ## Ajustes {#settings}
 
@@ -116,13 +123,29 @@ Una nueva empieza como borrador y solo se ejecuta cuando la activas, como cualqu
 Puedes seguir pausándola y reanudándola.
 Para eliminarla, quita los dos archivos de la rama predeterminada.
 
+## Manuales {#runbooks}
+
+Cada carpeta en `runbooks`, como `runbooks/release/`, es un manual para el proyecto en el que está el repositorio.
+Se escribe como cualquier manual que haces tú (consulta [Crea los tuyos](/es/runbooks/#make-your-own)): un `runbook.json` cuyo `id` es el nombre de la carpeta, y los archivos que nombra.
+Una carpeta de manual contiene como mucho 400 archivos y 8 MB.
+
+Un manual de un repositorio guía solo a su propio proyecto, así que su `runbook.json` no puede nombrar `wakes`, `offers`, `startsOff`, `projects` ni `naming`.
+Puede nombrar un manual incluido en `replaces`: mientras el tuyo está activo, ese manual incluido no guía a nadie en este proyecto, y sigue guiando tus otros proyectos.
+Los paneles que nombra aún no se muestran.
+
+Un manual nuevo llega desactivado y no guía a nadie.
+Actívalo en **Configuración → Manuales**, en **De tus proyectos**, y elige **Agregar** en la tarjeta que nombra el repositorio, la versión, a qué llega y cualquier manual incluido que desactiva.
+Infinitary guarda una copia de esa versión, y solo la copia guía a alguien: a tu primer oficial y a la tripulación de las tareas de este proyecto.
+
 ## Cuándo surte efecto un cambio {#when-a-change-takes-effect}
 
 - Un cambio que fusionaste tú, pulsando su tarjeta de fusión, surte efecto en cuanto está en la rama predeterminada.
   Si llega a la rama predeterminada desde tu rama de trabajo en una sola confirmación combinada, espera a **Aplicar** en su lugar.
 - Cualquier otro cambio espera, como uno que fusionó otra persona o que se fusionó sin preguntarte, o uno enviado directamente a la rama predeterminada.
   La página del proyecto, o la de la automatización, muestra **Antes**, **Después** y **Aplicar**, y conserva lo que aprobaste hasta que eliges **Aplicar**.
-- Cuando añades un repositorio cuya carpeta ya fija algo, sus ajustes esperan a **Aplicar** y sus automatizaciones llegan como borradores.
+- Cuando añades un repositorio cuya carpeta ya fija algo, sus ajustes esperan a **Aplicar**, sus automatizaciones llegan como borradores y sus manuales llegan desactivados.
+- Un manual sigue la misma regla: un cambio que te espera muestra cada archivo cambiado en **De tus proyectos** en **Configuración → Manuales**, con **Antes**, **Después** y **Aplicar**, y la versión que agregaste sigue guiando hasta que eliges **Aplicar**.
+- Mover un repositorio a otro proyecto desactiva allí sus manuales hasta que los vuelvas a agregar, y quitar el repositorio los detiene de inmediato.
 
 Antes de fusionar un cambio en la carpeta, su tarjeta de fusión dice qué hace la fusión, como «Al fusionar, el cuidado de este repositorio pasa a Cuidadoso.»
 
@@ -144,6 +167,7 @@ Un editor que entiende JSON Schema, como Visual Studio Code, comprueba un archiv
 
 - `https://docs.getinfinitary.com/schemas/project-settings.schema.json` para `settings.json`
 - `https://docs.getinfinitary.com/schemas/project-rule.schema.json` para el archivo `.json` de cada automatización
+- `https://docs.getinfinitary.com/schemas/project-runbook.schema.json` para el `runbook.json` de cada manual
 
 ## Siguiente {#next}
 

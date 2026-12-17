@@ -3867,6 +3867,30 @@
       <string>تنضم %1$ld مهمة مفتوحة إلى %2$@ مع الاحتفاظ برموزها:</string>
     </dict>
   </dict>
+  <key>projectsMoveRunbooks</key>
+  <dict>
+    <key>NSStringLocalizedFormatKey</key>
+    <string>%1$#@count@</string>
+    <key>count</key>
+    <dict>
+      <key>NSStringFormatSpecTypeKey</key>
+      <string>NSStringPluralRuleType</string>
+      <key>NSStringFormatValueTypeKey</key>
+      <string>ld</string>
+      <key>zero</key>
+      <string>تنتقل %1$ld دليل تشغيل من ملفات المستودعات المنقولة إلى %2$@ وهي متوقفة؛ أضف كلًّا منها هناك من جديد لاستخدامه.</string>
+      <key>one</key>
+      <string>ينتقل %1$ld دليل تشغيل من ملفات المستودعات المنقولة إلى %2$@ وهو متوقف؛ أضفه هناك من جديد لاستخدامه.</string>
+      <key>two</key>
+      <string>ينتقل %1$ld دليلا تشغيل من ملفات المستودعات المنقولة إلى %2$@ وهما متوقفان؛ أضف كلًّا منهما هناك من جديد لاستخدامه.</string>
+      <key>few</key>
+      <string>تنتقل %1$ld أدلة تشغيل من ملفات المستودعات المنقولة إلى %2$@ وهي متوقفة؛ أضف كلًّا منها هناك من جديد لاستخدامه.</string>
+      <key>many</key>
+      <string>تنتقل %1$ld دليلَ تشغيل من ملفات المستودعات المنقولة إلى %2$@ وهي متوقفة؛ أضف كلًّا منها هناك من جديد لاستخدامه.</string>
+      <key>other</key>
+      <string>تنتقل %1$ld دليل تشغيل من ملفات المستودعات المنقولة إلى %2$@ وهي متوقفة؛ أضف كلًّا منها هناك من جديد لاستخدامه.</string>
+    </dict>
+  </dict>
   <key>projectsPickerCount</key>
   <dict>
     <key>NSStringLocalizedFormatKey</key>
@@ -3913,6 +3937,30 @@
       <string>إضافة %1$ld مشروعًا؟</string>
       <key>other</key>
       <string>إضافة %1$ld مشروع؟</string>
+    </dict>
+  </dict>
+  <key>projectsSetupRunbooks</key>
+  <dict>
+    <key>NSStringLocalizedFormatKey</key>
+    <string>%1$#@count@</string>
+    <key>count</key>
+    <dict>
+      <key>NSStringFormatSpecTypeKey</key>
+      <string>NSStringPluralRuleType</string>
+      <key>NSStringFormatValueTypeKey</key>
+      <string>ld</string>
+      <key>zero</key>
+      <string>تجلب ملفاته %1$ld دليل تشغيل تصل متوقفة؛ شغّل كلًّا منها من الإعدادات، أدلة التشغيل.</string>
+      <key>one</key>
+      <string>تجلب ملفاته %1$ld دليل تشغيل يصل متوقفًا؛ شغّله من الإعدادات، أدلة التشغيل.</string>
+      <key>two</key>
+      <string>تجلب ملفاته %1$ld دليلَي تشغيل يصلان متوقفين؛ شغّل كلًّا منهما من الإعدادات، أدلة التشغيل.</string>
+      <key>few</key>
+      <string>تجلب ملفاته %1$ld أدلة تشغيل تصل متوقفة؛ شغّل كلًّا منها من الإعدادات، أدلة التشغيل.</string>
+      <key>many</key>
+      <string>تجلب ملفاته %1$ld دليلَ تشغيل تصل متوقفة؛ شغّل كلًّا منها من الإعدادات، أدلة التشغيل.</string>
+      <key>other</key>
+      <string>تجلب ملفاته %1$ld دليل تشغيل تصل متوقفة؛ شغّل كلًّا منها من الإعدادات، أدلة التشغيل.</string>
     </dict>
   </dict>
   <key>projectsTagCount</key>

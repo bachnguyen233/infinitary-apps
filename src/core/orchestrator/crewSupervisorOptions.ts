@@ -302,6 +302,14 @@ export type CrewSupervisorOptions = {
    */
   fileRules?: (repoId: string) => readonly Pick<ScheduleRecord, "name" | "source">[];
   /**
+   * The runbooks a repository's own folder brings, for the same line, which
+   * names each by its name and the project it arrives in.
+   */
+  projectRunbooks?: Pick<
+    import("../projectFiles/projectRunbooks").ProjectRunbooks,
+    "folderOf" | "projectOf"
+  >;
+  /**
    * The cancellable timer the home's limit on crewmate requests runs on
    * (`RequestLimit`), for deterministic checks. Absent, `setTimeout`.
    */

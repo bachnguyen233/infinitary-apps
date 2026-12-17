@@ -33,7 +33,15 @@ import { type FactDotState, factDotSvg } from "@shared/factDot";
 import { changePageUrl } from "@shared/forgeKinds";
 import { overrideCellWords, overrideWords, standingOverride } from "@shared/holds";
 import { formatList } from "@shared/i18n/format";
-import { englishOf, type Said, said, saidMark, saidPart, saidWords } from "@shared/i18n/said";
+import {
+  englishOf,
+  type Said,
+  said,
+  saidList,
+  saidMark,
+  saidPart,
+  saidWords,
+} from "@shared/i18n/said";
 import { HELD_LINE, heldMerges, mergeActionsOf } from "@shared/mergeHeld";
 import {
   type ProjectFileChange,
@@ -49,6 +57,7 @@ import {
   reviewWho,
 } from "@shared/pullReview";
 import { opensPullRequest, type RepoDelivery } from "@shared/repos";
+import { crewSectionsOf, projectRunbookId, type RunbookManifest } from "@shared/runbooks";
 import {
   BATCH_CHECK_WORDS,
   CHECK_WORDS,
@@ -861,6 +870,35 @@ export class SettleFacts {
     });
   }
 
+  /**
+   * What merging does to one runbook a repository's own folder brings
+   * (docs/project-files.md, "On a merge card"): a new one arrives off in
+   * the repository's project, and a change names the parts it reaches,
+   * which apply at once since the captain's merge brings them.
+   */
+  private projectRunbookSaid(
+    repoId: string | undefined,
+    reach: Extract<ReturnType<typeof projectFileReach>[number], { kind: "runbook" }>,
+  ): Said {
+    const known =
+      repoId === undefined
+        ? undefined
+        : this.options.projectRunbooks?.folderOf(projectRunbookId(repoId, reach.folder));
+    const runbook = known?.manifest.name ?? reach.folder;
+    const project =
+      repoId === undefined ? undefined : this.options.projectRunbooks?.projectOf(repoId)?.name;
+    if (reach.change === "add")
+      return project
+        ? said("projectFilesMergeRunbookAdd", { runbook, project })
+        : said("projectFilesMergeRunbookAddHere", { runbook });
+    if (reach.change === "remove") return said("projectFilesMergeRunbookRemove", { runbook });
+    const parts = runbookPartsOf(reach.files, known?.manifest);
+    return said("projectFilesMergeRunbookChange", {
+      runbook,
+      parts: saidList(parts),
+    });
+  }
+
   /** One sentence per rule or file the change reaches under `.infinitary/`, or nothing. */
   private projectFilesLine(
     repoId: string | undefined,
@@ -878,6 +916,7 @@ export class SettleFacts {
           ? settings.map(projectSettingSaid)
           : [said("projectFilesMergeSettings")];
       if (reach.kind === "other") return said("projectFilesMergeOther", { path: reach.path });
+      if (reach.kind === "runbook") return this.projectRunbookSaid(repoId, reach);
       const rule = names.get(reach.key) ?? reach.key;
       if (reach.change === "add") return said("projectFilesMergeAdd", { rule });
       if (reach.change === "remove") return said("projectFilesMergeRemove", { rule });
@@ -1325,3 +1364,38 @@ function draftApprovalWords(review: KeptPullReview | undefined): Said {
   if (owners.length === handles.length) return said("settleApprovalDraftAsksOwners", { who });
   return said("settleApprovalDraftAsksSomeOwners", { who, owners: formatList(owners) });
 }
+
+/**
+ * The parts of a project's runbook a change reaches, by its changed files
+ * inside the runbook's folder and the manifest the app last read, in the
+ * order its line names them; a file the manifest does not name is among
+ * its other files.
+ */
+export function runbookPartsOf(
+  files: readonly string[],
+  manifest: RunbookManifest | undefined,
+): [RunbookPartWord, ...RunbookPartWord[]] {
+  const crew = new Set(manifest ? crewSectionsOf(manifest).map((section) => section.file) : []);
+  const skills = manifest?.skills?.replace(/\/+$/, "");
+  const parts = new Set<RunbookPartWord>();
+  for (const file of files) {
+    if (file === "runbook.json") parts.add("projectFilesRunbookPartManifest");
+    else if (file === manifest?.firstmate) parts.add("projectFilesRunbookPartGuide");
+    else if (crew.has(file)) parts.add("projectFilesRunbookPartCrew");
+    else if (skills && file.startsWith(`${skills}/`)) parts.add("projectFilesRunbookPartSkills");
+    else parts.add("projectFilesRunbookPartOther");
+  }
+  const ordered = RUNBOOK_PART_ORDER.filter((part) => parts.has(part));
+  return ordered.length
+    ? (ordered as [RunbookPartWord, ...RunbookPartWord[]])
+    : ["projectFilesRunbookPartOther"];
+}
+
+const RUNBOOK_PART_ORDER = [
+  "projectFilesRunbookPartGuide",
+  "projectFilesRunbookPartCrew",
+  "projectFilesRunbookPartSkills",
+  "projectFilesRunbookPartManifest",
+  "projectFilesRunbookPartOther",
+] as const;
+type RunbookPartWord = (typeof RUNBOOK_PART_ORDER)[number];

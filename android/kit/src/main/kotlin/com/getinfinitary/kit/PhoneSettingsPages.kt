@@ -276,6 +276,11 @@ data class PhoneRunbooksPage(
     val groups: List<Group>,
     val foot: String,
 ) {
-    @Serializable data class Book(val id: String, val name: String, val description: String, val enabled: Boolean, val error: String? = null)
+    /** `from`, `notes` and `apply` belong to a project's runbook: its repository and commit, what waits, and Apply. */
+    @Serializable data class Book(
+        val id: String, val name: String, val description: String, val enabled: Boolean, val error: String? = null,
+        val from: String? = null, val notes: List<String>? = null, val apply: Apply? = null,
+    )
+    @Serializable data class Apply(val commit: String, val label: String)
     @Serializable data class Group(val id: String, val label: String, val empty: String? = null, val books: List<Book>)
 }

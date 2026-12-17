@@ -256,6 +256,7 @@
   "cardConsentReaches": "Alcance",
   "cardConsentReachesAll": "Todos los proyectos y tu espacio de trabajo personal",
   "cardConsentReachesNamed": "Los proyectos que nombra",
+  "cardConsentReachesProject": "Las guías de tu primer oficial y las tareas de {project}",
   "cardConsentReads": "Lee",
   "cardConsentReadsList": "Lee {list}",
   "cardConsentReadsNothing": "No lee nada tuyo",
@@ -279,6 +280,7 @@
   },
   "cardConsentTurnBackOn": "Puedes volver a activarlo.",
   "cardConsentTurnsOff": "Desactiva",
+  "cardConsentTurnsOffInProject": "Solo para las tareas de {project}, mientras este manual esté activado.",
   "cardConsentUses": "Usa",
   "cardConsentUsesActions": {
     "plural": "count",

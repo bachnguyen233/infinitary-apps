@@ -36,6 +36,12 @@ export function runbookConsentBody(input: {
   description: string;
   source: ConsentSource;
   projects: boolean;
+  /**
+   * The project a runbook from its repository's own folder serves, alone
+   * (docs/project-files.md, "Runbooks"): it reaches the first mate's guides
+   * and that project's tasks, and turns its replaced built-in off there only.
+   */
+  project?: string;
   replacement?: string;
   panels: readonly ConsentPanel[];
 }): string {
@@ -50,7 +56,11 @@ export function runbookConsentBody(input: {
     row(
       said("cardConsentReaches"),
       saidMark(
-        input.projects ? said("cardConsentReachesNamed") : said("cardConsentReachesAll"),
+        input.project !== undefined
+          ? said("cardConsentReachesProject", { project: input.project })
+          : input.projects
+            ? said("cardConsentReachesNamed")
+            : said("cardConsentReachesAll"),
         "dd",
       ),
     ),
@@ -58,7 +68,13 @@ export function runbookConsentBody(input: {
       ? [
           row(
             said("cardConsentTurnsOff"),
-            `<dd><b>${escapeHtml(input.replacement)}</b> ${saidMark(said("cardConsentTurnBackOn"), "span", 'class="inf-grants-quiet"')}</dd>`,
+            `<dd><b>${escapeHtml(input.replacement)}</b> ${saidMark(
+              input.project !== undefined
+                ? said("cardConsentTurnsOffInProject", { project: input.project })
+                : said("cardConsentTurnBackOn"),
+              "span",
+              'class="inf-grants-quiet"',
+            )}</dd>`,
           ),
         ]
       : []),

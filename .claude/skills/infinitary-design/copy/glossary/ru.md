@@ -79,6 +79,7 @@ The plural forms are "one", "few", "many" and "other": "one" for 1, 21, 31, "few
 | credits (X's pay-per-use credits, bought on its developer console) | кредиты | The same word as a provider's credits; «кредиты оплаты по факту» where the pay-per-use sense matters. |
 | crew | экипаж | A ship's crew; kept apart from "команда", which names a keyboard command. |
 | Crew actions | Действия экипажа | Settings → General's setting |
+| crew sections (a runbook's) | разделы для экипажа | What a runbook tells its crewmates; a list item in a merge card's runbook line. |
 | crewmate | член экипажа | Masculine, plural "члены экипажа"; "его член экипажа". |
 | custom API | свой API | A connection to a model server the person adds; "Добавить свой API". |
 | decision / note (card kinds) | решение / заметка | |
@@ -111,11 +112,13 @@ The plural forms are "one", "few", "many" and "other": "one" for 1, 21, 31, "few
 | fingerprint (a computer's key) | отпечаток | |
 | first mate | старпом | The Russian navy's everyday word for the captain's first assistant (старший помощник); a common noun, lowercase mid-sentence ("ваш старпом"). |
 | first mate (thread author tag) | Старпом | The short author label in a card's thread. |
+| first-mate guide (a runbook's) | указания для старпома | What a runbook tells the first mate; kept apart from "руководство", the runbook itself. |
 | fold (where an iPhone Duo folds) | сгиб | |
 | folder picker (the computer's own) | окно выбора папки | What Work in a folder on my computer opens. |
 | font (Settings → Appearance) | шрифт | |
 | forget (a computer, on the phone) | забыть | Pairs with "Покинуть" for Leave. |
 | frame (a frame inside a web page) | фрейм | In the administrator guide's section on the crew's browser. |
+| From your projects (Settings, Runbooks group) | Из ваших проектов | Runbooks a repository keeps in its own `.infinitary/runbooks` folder; as the docs site's section names the group. |
 | Full access | Полный доступ | a Crew actions mode |
 | gate (what work passes before it merges) | контроль | Kept apart from "проверки" and "ревью". |
 | General (Settings section) | Основные | As macOS Russian names its General settings. |
@@ -154,6 +157,7 @@ The plural forms are "one", "few", "many" and "other": "one" for 1, 21, 31, "few
 | main message | главное сообщение | |
 | maintainers (of another project, who review a contribution) | сопровождающие | |
 | managed settings (Claude Code's) | управляемые настройки | "файл управляемых настроек". |
+| manifest (a runbook's runbook.json) | манифест | |
 | mark (a place marked on a picture or a page) | отметка | "Отметка {mark}", "изображение с отметками"; kept apart from "метка", a task's tag. |
 | Match (a computer's Infinitary to this one's) | Синхронизировать | The button; "синхронизация" in a sentence. |
 | matcher (a Claude Code hook's) | матчер | Masculine; Claude Code's matcher field, transliterated as Russian developers say it. |

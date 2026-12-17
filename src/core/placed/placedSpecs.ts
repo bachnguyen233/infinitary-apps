@@ -24,6 +24,13 @@ import {
 
 /** A computer that applies the skill switches of a task's policy (`policy-skill-switches.md`). */
 export const POLICY_SKILL_SWITCHES = contractChange("policy-skill-switches");
+/** A computer that holds runbooks from a project's own folder in a session's policy (`project-runbooks.md`). */
+export const PROJECT_RUNBOOKS = contractChange("project-runbooks");
+
+/** Whether a session serves a runbook from a project's own folder, which only a computer listing `PROJECT_RUNBOOKS` reads. */
+export function servesProjectRunbook(spec: Pick<SessionSpec, "runbooks">): boolean {
+  return spec.runbooks?.some((runbook) => runbook.source === "project") === true;
+}
 
 /** A computer that opens a session at the Max reasoning level (`reasoning-max.md`). */
 const REASONING_ABOVE_XHIGH = contractChange("reasoning-max");
@@ -233,7 +240,14 @@ export function askedSpec(backend: SessionBackend, spec: HeldSpec, there: OpenTh
     instructions: spec.instructions.base,
     ...(spec.homeSource ? { homeSource: spec.homeSource } : {}),
     ...(spec.runbookSkills ? { runbookSkills: spec.runbookSkills } : {}),
-    ...(spec.runbooks ? { runbooks: spec.runbooks } : {}),
+    ...(spec.runbooks
+      ? {
+          // An older computer reads no project source; it takes no turn of this session anyway (`placedOpens`).
+          runbooks: takes.listsChange(deviceId, PROJECT_RUNBOOKS)
+            ? spec.runbooks
+            : spec.runbooks.filter((runbook) => runbook.source !== "project"),
+        }
+      : {}),
     ...(spec.personalResources !== undefined
       ? {
           // A computer that cannot leave plugin skills out reads no personal

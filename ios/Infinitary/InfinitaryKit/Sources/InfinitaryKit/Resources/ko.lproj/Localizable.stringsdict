@@ -2257,6 +2257,20 @@
       <string>열린 작업 %1$ld개가 %2$@에 합류하고, 키는 그대로예요:</string>
     </dict>
   </dict>
+  <key>projectsMoveRunbooks</key>
+  <dict>
+    <key>NSStringLocalizedFormatKey</key>
+    <string>%1$#@count@</string>
+    <key>count</key>
+    <dict>
+      <key>NSStringFormatSpecTypeKey</key>
+      <string>NSStringPluralRuleType</string>
+      <key>NSStringFormatValueTypeKey</key>
+      <string>ld</string>
+      <key>other</key>
+      <string>옮기는 저장소의 파일에서 온 런북 %1$ld개는 꺼진 채로 %2$@에 들어가요. 쓰려면 그곳에서 각각 다시 추가하세요.</string>
+    </dict>
+  </dict>
   <key>projectsPickerCount</key>
   <dict>
     <key>NSStringLocalizedFormatKey</key>
@@ -2283,6 +2297,20 @@
       <string>ld</string>
       <key>other</key>
       <string>프로젝트 %1$ld개를 추가할까요?</string>
+    </dict>
+  </dict>
+  <key>projectsSetupRunbooks</key>
+  <dict>
+    <key>NSStringLocalizedFormatKey</key>
+    <string>%1$#@count@</string>
+    <key>count</key>
+    <dict>
+      <key>NSStringFormatSpecTypeKey</key>
+      <string>NSStringPluralRuleType</string>
+      <key>NSStringFormatValueTypeKey</key>
+      <string>ld</string>
+      <key>other</key>
+      <string>파일에 런북 %1$ld개가 들어 있고, 꺼진 채로 들어와요. 설정, 런북에서 각각 켤 수 있어요.</string>
     </dict>
   </dict>
   <key>projectsTagCount</key>

@@ -121732,6 +121732,109 @@
                   "title"
                 ]
               }
+            },
+            "project": {
+              "type": "object",
+              "properties": {
+                "id": {
+                  "type": "string"
+                },
+                "name": {
+                  "type": "string"
+                },
+                "repository": {
+                  "type": "object",
+                  "properties": {
+                    "id": {
+                      "type": "string"
+                    },
+                    "name": {
+                      "type": "string"
+                    }
+                  },
+                  "required": [
+                    "id",
+                    "name"
+                  ]
+                },
+                "folder": {
+                  "type": "string"
+                },
+                "commit": {
+                  "type": "string"
+                },
+                "asking": {
+                  "type": "boolean",
+                  "const": true
+                },
+                "policyOff": {
+                  "type": "boolean",
+                  "const": true
+                },
+                "replaces": {
+                  "type": "string"
+                },
+                "panels": {
+                  "type": "array",
+                  "items": {
+                    "type": "string"
+                  }
+                },
+                "waiting": {
+                  "type": "object",
+                  "properties": {
+                    "commit": {
+                      "type": "string"
+                    },
+                    "removed": {
+                      "type": "boolean",
+                      "const": true
+                    },
+                    "files": {
+                      "maxItems": 50,
+                      "type": "array",
+                      "items": {
+                        "type": "object",
+                        "properties": {
+                          "path": {
+                            "type": "string"
+                          },
+                          "change": {
+                            "type": "string",
+                            "enum": [
+                              "add",
+                              "edit",
+                              "remove"
+                            ]
+                          },
+                          "before": {
+                            "type": "string",
+                            "maxLength": 16384
+                          },
+                          "after": {
+                            "type": "string",
+                            "maxLength": 16384
+                          }
+                        },
+                        "required": [
+                          "path",
+                          "change"
+                        ]
+                      }
+                    }
+                  },
+                  "required": [
+                    "commit",
+                    "files"
+                  ]
+                }
+              },
+              "required": [
+                "id",
+                "name",
+                "repository",
+                "folder"
+              ]
             }
           },
           "required": [
@@ -121827,6 +121930,109 @@
                   "title"
                 ]
               }
+            },
+            "project": {
+              "type": "object",
+              "properties": {
+                "id": {
+                  "type": "string"
+                },
+                "name": {
+                  "type": "string"
+                },
+                "repository": {
+                  "type": "object",
+                  "properties": {
+                    "id": {
+                      "type": "string"
+                    },
+                    "name": {
+                      "type": "string"
+                    }
+                  },
+                  "required": [
+                    "id",
+                    "name"
+                  ]
+                },
+                "folder": {
+                  "type": "string"
+                },
+                "commit": {
+                  "type": "string"
+                },
+                "asking": {
+                  "type": "boolean",
+                  "const": true
+                },
+                "policyOff": {
+                  "type": "boolean",
+                  "const": true
+                },
+                "replaces": {
+                  "type": "string"
+                },
+                "panels": {
+                  "type": "array",
+                  "items": {
+                    "type": "string"
+                  }
+                },
+                "waiting": {
+                  "type": "object",
+                  "properties": {
+                    "commit": {
+                      "type": "string"
+                    },
+                    "removed": {
+                      "type": "boolean",
+                      "const": true
+                    },
+                    "files": {
+                      "maxItems": 50,
+                      "type": "array",
+                      "items": {
+                        "type": "object",
+                        "properties": {
+                          "path": {
+                            "type": "string"
+                          },
+                          "change": {
+                            "type": "string",
+                            "enum": [
+                              "add",
+                              "edit",
+                              "remove"
+                            ]
+                          },
+                          "before": {
+                            "type": "string",
+                            "maxLength": 16384
+                          },
+                          "after": {
+                            "type": "string",
+                            "maxLength": 16384
+                          }
+                        },
+                        "required": [
+                          "path",
+                          "change"
+                        ]
+                      }
+                    }
+                  },
+                  "required": [
+                    "commit",
+                    "files"
+                  ]
+                }
+              },
+              "required": [
+                "id",
+                "name",
+                "repository",
+                "folder"
+              ]
             }
           },
           "required": [
@@ -121918,6 +122124,303 @@
                   "title"
                 ]
               }
+            },
+            "project": {
+              "type": "object",
+              "properties": {
+                "id": {
+                  "type": "string"
+                },
+                "name": {
+                  "type": "string"
+                },
+                "repository": {
+                  "type": "object",
+                  "properties": {
+                    "id": {
+                      "type": "string"
+                    },
+                    "name": {
+                      "type": "string"
+                    }
+                  },
+                  "required": [
+                    "id",
+                    "name"
+                  ]
+                },
+                "folder": {
+                  "type": "string"
+                },
+                "commit": {
+                  "type": "string"
+                },
+                "asking": {
+                  "type": "boolean",
+                  "const": true
+                },
+                "policyOff": {
+                  "type": "boolean",
+                  "const": true
+                },
+                "replaces": {
+                  "type": "string"
+                },
+                "panels": {
+                  "type": "array",
+                  "items": {
+                    "type": "string"
+                  }
+                },
+                "waiting": {
+                  "type": "object",
+                  "properties": {
+                    "commit": {
+                      "type": "string"
+                    },
+                    "removed": {
+                      "type": "boolean",
+                      "const": true
+                    },
+                    "files": {
+                      "maxItems": 50,
+                      "type": "array",
+                      "items": {
+                        "type": "object",
+                        "properties": {
+                          "path": {
+                            "type": "string"
+                          },
+                          "change": {
+                            "type": "string",
+                            "enum": [
+                              "add",
+                              "edit",
+                              "remove"
+                            ]
+                          },
+                          "before": {
+                            "type": "string",
+                            "maxLength": 16384
+                          },
+                          "after": {
+                            "type": "string",
+                            "maxLength": 16384
+                          }
+                        },
+                        "required": [
+                          "path",
+                          "change"
+                        ]
+                      }
+                    }
+                  },
+                  "required": [
+                    "commit",
+                    "files"
+                  ]
+                }
+              },
+              "required": [
+                "id",
+                "name",
+                "repository",
+                "folder"
+              ]
+            }
+          },
+          "required": [
+            "id",
+            "name",
+            "description",
+            "enabled"
+          ]
+        }
+      }
+    },
+    "inf:settings:runbooks:apply": {
+      "effect": "change",
+      "reach": "views",
+      "request": {
+        "type": "array",
+        "prefixItems": [
+          {
+            "type": "string"
+          },
+          {
+            "type": "string"
+          }
+        ],
+        "items": false,
+        "minItems": 2,
+        "maxItems": 2
+      },
+      "response": {
+        "type": "array",
+        "items": {
+          "type": "object",
+          "properties": {
+            "id": {
+              "type": "string"
+            },
+            "name": {
+              "type": "string"
+            },
+            "description": {
+              "type": "string"
+            },
+            "enabled": {
+              "type": "boolean"
+            },
+            "path": {
+              "type": "string"
+            },
+            "source": {
+              "type": "string",
+              "enum": [
+                "builtin",
+                "installed",
+                "personal"
+              ]
+            },
+            "error": {
+              "type": "string"
+            },
+            "policyOff": {
+              "type": "boolean",
+              "const": true
+            },
+            "policyBlocked": {
+              "type": "boolean",
+              "const": true
+            },
+            "policyLocked": {
+              "type": "boolean",
+              "const": true
+            },
+            "policyReplacedBy": {
+              "type": "string"
+            },
+            "panels": {
+              "type": "array",
+              "items": {
+                "type": "object",
+                "properties": {
+                  "id": {
+                    "type": "string"
+                  },
+                  "title": {
+                    "type": "string"
+                  }
+                },
+                "required": [
+                  "id",
+                  "title"
+                ]
+              }
+            },
+            "project": {
+              "type": "object",
+              "properties": {
+                "id": {
+                  "type": "string"
+                },
+                "name": {
+                  "type": "string"
+                },
+                "repository": {
+                  "type": "object",
+                  "properties": {
+                    "id": {
+                      "type": "string"
+                    },
+                    "name": {
+                      "type": "string"
+                    }
+                  },
+                  "required": [
+                    "id",
+                    "name"
+                  ]
+                },
+                "folder": {
+                  "type": "string"
+                },
+                "commit": {
+                  "type": "string"
+                },
+                "asking": {
+                  "type": "boolean",
+                  "const": true
+                },
+                "policyOff": {
+                  "type": "boolean",
+                  "const": true
+                },
+                "replaces": {
+                  "type": "string"
+                },
+                "panels": {
+                  "type": "array",
+                  "items": {
+                    "type": "string"
+                  }
+                },
+                "waiting": {
+                  "type": "object",
+                  "properties": {
+                    "commit": {
+                      "type": "string"
+                    },
+                    "removed": {
+                      "type": "boolean",
+                      "const": true
+                    },
+                    "files": {
+                      "maxItems": 50,
+                      "type": "array",
+                      "items": {
+                        "type": "object",
+                        "properties": {
+                          "path": {
+                            "type": "string"
+                          },
+                          "change": {
+                            "type": "string",
+                            "enum": [
+                              "add",
+                              "edit",
+                              "remove"
+                            ]
+                          },
+                          "before": {
+                            "type": "string",
+                            "maxLength": 16384
+                          },
+                          "after": {
+                            "type": "string",
+                            "maxLength": 16384
+                          }
+                        },
+                        "required": [
+                          "path",
+                          "change"
+                        ]
+                      }
+                    }
+                  },
+                  "required": [
+                    "commit",
+                    "files"
+                  ]
+                }
+              },
+              "required": [
+                "id",
+                "name",
+                "repository",
+                "folder"
+              ]
             }
           },
           "required": [
@@ -122006,6 +122509,109 @@
                   "title"
                 ]
               }
+            },
+            "project": {
+              "type": "object",
+              "properties": {
+                "id": {
+                  "type": "string"
+                },
+                "name": {
+                  "type": "string"
+                },
+                "repository": {
+                  "type": "object",
+                  "properties": {
+                    "id": {
+                      "type": "string"
+                    },
+                    "name": {
+                      "type": "string"
+                    }
+                  },
+                  "required": [
+                    "id",
+                    "name"
+                  ]
+                },
+                "folder": {
+                  "type": "string"
+                },
+                "commit": {
+                  "type": "string"
+                },
+                "asking": {
+                  "type": "boolean",
+                  "const": true
+                },
+                "policyOff": {
+                  "type": "boolean",
+                  "const": true
+                },
+                "replaces": {
+                  "type": "string"
+                },
+                "panels": {
+                  "type": "array",
+                  "items": {
+                    "type": "string"
+                  }
+                },
+                "waiting": {
+                  "type": "object",
+                  "properties": {
+                    "commit": {
+                      "type": "string"
+                    },
+                    "removed": {
+                      "type": "boolean",
+                      "const": true
+                    },
+                    "files": {
+                      "maxItems": 50,
+                      "type": "array",
+                      "items": {
+                        "type": "object",
+                        "properties": {
+                          "path": {
+                            "type": "string"
+                          },
+                          "change": {
+                            "type": "string",
+                            "enum": [
+                              "add",
+                              "edit",
+                              "remove"
+                            ]
+                          },
+                          "before": {
+                            "type": "string",
+                            "maxLength": 16384
+                          },
+                          "after": {
+                            "type": "string",
+                            "maxLength": 16384
+                          }
+                        },
+                        "required": [
+                          "path",
+                          "change"
+                        ]
+                      }
+                    }
+                  },
+                  "required": [
+                    "commit",
+                    "files"
+                  ]
+                }
+              },
+              "required": [
+                "id",
+                "name",
+                "repository",
+                "folder"
+              ]
             }
           },
           "required": [
@@ -186462,15 +187068,24 @@
                         "type": "object",
                         "properties": {
                           "id": {
-                            "type": "string",
-                            "pattern": "^[a-z0-9]+(?:-[a-z0-9]+)*$"
+                            "anyOf": [
+                              {
+                                "type": "string",
+                                "pattern": "^[a-z0-9]+(?:-[a-z0-9]+)*$"
+                              },
+                              {
+                                "type": "string",
+                                "pattern": "^[a-z0-9]+(?:-[a-z0-9]+)*@[A-Za-z0-9_-]{1,64}$"
+                              }
+                            ]
                           },
                           "source": {
                             "type": "string",
                             "enum": [
                               "builtin",
                               "installed",
-                              "personal"
+                              "personal",
+                              "project"
                             ]
                           }
                         },

@@ -1,6 +1,11 @@
 import type { AutomationList } from "@shared/automation";
 import * as m from "@shared/i18n/messages.generated";
-import { PROJECT_SETTINGS_PATH, type ProjectFileFault, ruleKeyOf } from "@shared/projectFiles";
+import {
+  PROJECT_SETTINGS_PATH,
+  type ProjectFileFault,
+  ruleKeyOf,
+  runbookFolderOf,
+} from "@shared/projectFiles";
 import { useEffect, useState } from "react";
 import { appReadExecutor } from "../plugins/reads/appExecutor";
 import { shortCommit } from "./AutomationFileRule";
@@ -114,6 +119,10 @@ function heldWords(faults: readonly ProjectFileFault[]): string[] {
     const key = ruleKeyOf(fault.path);
     if (key) words.add(m.projectFilesHeldRule({ rule: key }));
     else if (fault.path === PROJECT_SETTINGS_PATH) words.add(m.projectFilesHeldSettings());
+    else {
+      const folder = runbookFolderOf(fault.path);
+      if (folder) words.add(m.projectFilesHeldRunbook({ runbook: folder }));
+    }
   }
   return [...words];
 }

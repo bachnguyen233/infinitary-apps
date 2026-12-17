@@ -46,6 +46,10 @@
     "plural": "count",
     "other": "未完了のタスク{count}件が {project} に加わります。キーはそのままです："
   },
+  "projectsMoveRunbooks": {
+    "plural": "count",
+    "other": "移動するリポジトリのファイルにあるランブック{count}件は、オフの状態で {project} に入ります。使うには、そちらでそれぞれもう一度追加してください。"
+  },
   "projectsMoveTitleInto": "{repositories} を {project} に移動しますか？",
   "projectsMoveTitleOwn": "{repositories} を単独のプロジェクトに移動しますか？",
   "projectsPickerAll": "すべてのプロジェクト",
@@ -75,6 +79,10 @@
   "projectsSetupDeliveryLocalOnly": "ローカルマージ",
   "projectsSetupDeliveryQueuePr": "一括プルリクエスト",
   "projectsSetupLeftFolder": "フォルダがまだプロジェクトのフォルダに残っているので、追加するともう一度クローンせずにそのフォルダをリンクします。",
+  "projectsSetupRunbooks": {
+    "plural": "count",
+    "other": "このファイルからランブックが{count}件加わり、オフの状態で届きます。設定のランブックでそれぞれオンにできます。"
+  },
   "projectsSetupWorkLead": "「開始」をクリックすると {name} がプロジェクトに追加され、乗組員が作業を始めます。「開始」をクリックするまで、何も変更されません。",
   "projectsSetupWorkLeadInto": "「開始」をクリックするとリポジトリ {name} が {project}（キー {key}）に追加され、乗組員が作業を始めます。「開始」をクリックするまで、何も変更されません。",
   "projectsSetupWorkStart": "開始",

@@ -356,6 +356,16 @@ public struct PhoneRunbooksPage: Decodable, Sendable, Equatable {
         public let description: String
         public let enabled: Bool
         public let error: String?
+        /// A project's runbook: the repository and commit it comes from.
+        public let from: String?
+        /// A project's runbook: what waits on the person, each its own line.
+        public let notes: [String]?
+        /// A project's runbook: the change waiting for Apply, at the commit shown.
+        public let apply: Apply?
+    }
+    public struct Apply: Decodable, Sendable, Equatable {
+        public let commit: String
+        public let label: String
     }
     public struct Group: Decodable, Sendable, Equatable, Identifiable {
         public let id: String

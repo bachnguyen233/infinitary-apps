@@ -1,0 +1,19 @@
+{
+  "entries": [
+    {
+      "id": "project-runbooks",
+      "kind": "feature",
+      "area": "projects",
+      "title": "Keep runbooks for a project in its own repository",
+      "body": "Each folder in a repository's .infinitary/runbooks is now a runbook for that repository's project. It arrives off and is listed under From your projects in Settings, Runbooks, on your computer, iPhone, iPad and Android phone. Turning it on asks first on a card that shows where it comes from and what it reaches. Once added, it guides your first mate and the crew of that project's tasks only. A change you merged takes effect by itself; any other waits for Apply, which shows each changed file before and after.",
+      "picture": {
+        "dark": "project-runbooks-dark.webp",
+        "light": "project-runbooks-light.webp",
+        "alt": "Settings, Runbooks with a From your projects group for Harbour, listing a Release runbook from the harbour repository at its commit, with its switch"
+      },
+      "docsSite": ["project-files", "runbooks"],
+      "provenance": { "origin": "change" }
+    }
+  ],
+  "exclusions": []
+}

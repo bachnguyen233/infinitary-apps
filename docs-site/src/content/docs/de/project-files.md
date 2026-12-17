@@ -1,31 +1,33 @@
 ---
 source:
   start:
-    "7d355e401c08d859"
+    "ec02a4d38ce66744"
   "#the-folder":
-    "ee948bf540b9dd06"
+    "8639165e42da1f9f"
   "#settings":
     "410f90d783108b00"
   "#automations":
     "1138c603a2a9f618"
+  "#runbooks":
+    "06fae364041082cc"
   "#when-a-change-takes-effect":
-    "d245630863d6f852"
+    "e2524b567a2b0235"
   "#what-stays-in-settings":
     "7f09783d1a143859"
   "#when-a-file-has-a-problem":
     "a0f7f73d81d41b2d"
   "#check-a-file-as-you-write-it":
-    "1623d7f40c75c64b"
+    "82d785a704dcf902"
   "#next":
     "d3a924d5333736bd"
 title: Projektdateien
-description: Bewahre die Automatisierungen und einige Einstellungen eines Repositorys neben seinem Code auf, in einem Ordner .infinitary, damit alle, die daran arbeiten, sie teilen.
+description: Bewahre die Automatisierungen, Leitfäden und einige Einstellungen eines Repositorys neben seinem Code auf, in einem Ordner .infinitary, damit alle, die daran arbeiten, sie teilen.
 ---
 
-Ein Repository kann einige seiner eigenen Einstellungen und seine Automatisierungen neben seinem Code aufbewahren, in einem Ordner `.infinitary` ganz oben.
-Alle, die das Repository zu Infinitary hinzufügen, teilen dann seine Einstellungen und Automatisierungen, und eine Änderung daran wird geprüft und zusammengeführt wie jede andere Änderung.
+Ein Repository kann einige seiner eigenen Einstellungen, seine Automatisierungen und seine Leitfäden neben seinem Code aufbewahren, in einem Ordner `.infinitary` ganz oben.
+Alle, die das Repository zu Infinitary hinzufügen, teilen dann seine Einstellungen, Automatisierungen und Leitfäden, und eine Änderung daran wird geprüft und zusammengeführt wie jede andere Änderung.
 Infinitary liest den Ordner nur aus dem Standard-Branch des Repositorys, deshalb ändert eine Bearbeitung in einem anderen Branch, oder eine noch nicht committete, nichts.
-Eine Datei kann eine Einstellung oder eine Automatisierung beschreiben, aber nie etwas für dich freigeben: Eine neue Automatisierung wartet, bis du sie einschaltest.
+Eine Datei kann eine Einstellung, eine Automatisierung oder einen Leitfaden beschreiben, aber nie etwas für dich freigeben: Eine neue Automatisierung und ein neuer Leitfaden warten jeweils, bis du sie einschaltest.
 
 ## Der Ordner {#the-folder}
 
@@ -35,13 +37,18 @@ Eine Datei kann eine Einstellung oder eine Automatisierung beschreiben, aber nie
   rules/
     weekly-tidy.json
     weekly-tidy.md
+  runbooks/
+    release/
+      runbook.json
+      firstmate.md
 ```
 
 - `settings.json` legt die eigenen Einstellungen des Repositorys fest.
 - Jede Automatisierung ist ein Dateipaar in `rules`: eine `.json`-Datei mit ihrem Namen und wann sie läuft, und eine `.md`-Datei mit ihrer Nachricht.
+- Jeder Ordner in `runbooks` ist ein Leitfaden für das Projekt.
 
 Infinitary liest keine andere Datei im Ordner und nennt jede andere Datei, die es dort findet, auf der Seite des Projekts.
-Jede Datei ist optional, und jede Datei enthält höchstens 64 KB Text.
+Jede Datei ist optional, und jede Datei außerhalb von `runbooks` enthält höchstens 64 KB Text.
 
 ## Einstellungen {#settings}
 
@@ -116,13 +123,29 @@ Eine neue beginnt als Entwurf und läuft erst, wenn du sie einschaltest, wie jed
 Pausieren und fortsetzen kannst du sie weiterhin.
 Um sie zu löschen, entferne beide Dateien aus dem Standard-Branch.
 
+## Leitfäden {#runbooks}
+
+Jeder Ordner in `runbooks`, etwa `runbooks/release/`, ist ein Leitfaden für das Projekt, zu dem das Repository gehört.
+Er wird geschrieben wie jeder Leitfaden, den du erstellst (siehe [Eigene erstellen](/de/runbooks/#make-your-own)): eine `runbook.json`, deren `id` der Name des Ordners ist, und die Dateien, die sie nennt.
+Ein Leitfaden-Ordner enthält höchstens 400 Dateien und 8 MB.
+
+Ein Leitfaden aus einem Repository leitet nur sein eigenes Projekt an, deshalb darf seine `runbook.json` weder `wakes`, `offers`, `startsOff`, `projects` noch `naming` nennen.
+Sie darf in `replaces` einen mitgelieferten Leitfaden nennen: Solange deiner an ist, leitet dieser mitgelieferte in diesem Projekt niemanden an und leitet deine anderen Projekte weiterhin an.
+Panels, die sie nennt, werden noch nicht angezeigt.
+
+Ein neuer Leitfaden kommt ausgeschaltet an und leitet niemanden an.
+Schalte ihn unter **Einstellungen → Leitfäden** bei **Aus deinen Projekten** ein und wähle **Hinzufügen** auf der Karte, die das Repository, die Version, worauf er zugreift und jeden mitgelieferten Leitfaden nennt, den er ausschaltet.
+Infinitary behält eine Kopie dieser Version, und nur die Kopie leitet jemanden an: deinen ersten Offizier und die Crew der Aufgaben dieses Projekts.
+
 ## Wann eine Änderung gilt {#when-a-change-takes-effect}
 
 - Eine Änderung, die du selbst zusammengeführt hast, mit einem Klick auf ihre Karte zum Zusammenführen, gilt, sobald sie auf dem Standard-Branch ist.
   Kommt sie vom Arbeitsbranch in einem einzigen zusammengefassten Commit dorthin, wartet sie stattdessen auf **Übernehmen**.
 - Jede andere Änderung wartet, etwa eine, die jemand anderes oder jemand ohne dich zu fragen zusammengeführt hat, oder eine, die direkt in den Standard-Branch gepusht wurde.
   Die Seite des Projekts oder die Seite der Automatisierung zeigt **Vorher**, **Nachher** und **Übernehmen** und behält, was du freigegeben hast, bis du **Übernehmen** wählst.
-- Wenn du ein Repository hinzufügst, dessen Ordner schon etwas festlegt, warten seine Einstellungen auf **Übernehmen**, und seine Automatisierungen kommen als Entwürfe an.
+- Wenn du ein Repository hinzufügst, dessen Ordner schon etwas festlegt, warten seine Einstellungen auf **Übernehmen**, seine Automatisierungen kommen als Entwürfe an, und seine Leitfäden kommen ausgeschaltet an.
+- Für einen Leitfaden gilt dieselbe Regel: Eine Änderung, die auf dich wartet, zeigt jede geänderte Datei unter **Aus deinen Projekten** in **Einstellungen → Leitfäden**, mit **Vorher**, **Nachher** und **Übernehmen**, und die Version, die du hinzugefügt hast, leitet weiter an, bis du **Übernehmen** wählst.
+- Wenn du ein Repository in ein anderes Projekt verschiebst, sind seine Leitfäden dort aus, bis du sie erneut hinzufügst, und wenn du das Repository entfernst, enden sie sofort.
 
 Bevor du eine Änderung am Ordner zusammenführst, sagt ihre Karte zum Zusammenführen, was das Zusammenführen bewirkt, etwa „Das Zusammenführen setzt die Sorgfalt dieses Repositorys auf Sorgfältig.“
 
@@ -144,6 +167,7 @@ Ein Editor, der JSON Schema versteht, wie Visual Studio Code, prüft eine Datei 
 
 - `https://docs.getinfinitary.com/schemas/project-settings.schema.json` für `settings.json`
 - `https://docs.getinfinitary.com/schemas/project-rule.schema.json` für die `.json`-Datei jeder Automatisierung
+- `https://docs.getinfinitary.com/schemas/project-runbook.schema.json` für die `runbook.json` jedes Leitfadens
 
 ## Weiter {#next}
 

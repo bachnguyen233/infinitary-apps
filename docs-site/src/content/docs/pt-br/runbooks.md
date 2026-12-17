@@ -3,7 +3,7 @@ source:
   start:
     "363a59988a0fbe60"
   "#where-runbooks-live":
-    "aa84e75e33b67321"
+    "7581826fda5a4a25"
   "#turn-a-runbook-on-or-off":
     "4a743c64bda75e82"
   "#the-built-in-runbooks":
@@ -16,6 +16,8 @@ source:
     "33383ed4e56637b8"
   "#add-a-runbook-someone-shared":
     "6959af2be494a9d1"
+  "#a-runbook-from-a-project":
+    "ce40ee6e52aa7420"
   "#from-another-computer":
     "3dcf50c7e7a414fe"
   "#use-the-keyboard":
@@ -36,10 +38,11 @@ O Infinitary vem com manuais próprios, e você pode criar ou adicionar outros.
 Abra **Ajustes** e depois **Manuais**.
 Você também pode procurar **Abrir Manuais** na busca de comandos.
 
-A seção tem três grupos:
+A seção tem estes grupos:
 
 - **Incluídos** lista os manuais que vêm com o Infinitary.
 - **Seus** lista os manuais que você adicionou ou criou com seu imediato.
+- **Dos seus projetos** lista os manuais que os seus projetos guardam nos próprios arquivos, por projeto, quando algum guarda.
 - **Crie os seus** tem **Sua pasta de manuais** e exemplos do que pedir.
 
 Cada linha mostra o nome de um manual, para que ele serve e o interruptor dele.
@@ -163,6 +166,18 @@ Para remover um manual adicionado, peça ao seu imediato para removê-lo pelo no
 Um manual incluído que ele desativou continua desativado até você ativá-lo de novo.
 
 Um manual em **Seus** que o Infinitary não consegue ler mostra o motivo, sem interruptor, e não orienta ninguém até ser corrigido.
+
+## Um manual de um projeto {#a-runbook-from-a-project}
+
+Um repositório pode guardar manuais do próprio projeto na sua pasta `.infinitary` (veja [Arquivos do projeto](/pt-br/project-files/#runbooks)).
+Cada um aparece em **Dos seus projetos**, com o repositório e a versão de onde vem, e começa desativado.
+
+Ative-o e um cartão pergunta a você primeiro, como “Adicionar Release?”.
+Ele nomeia o repositório e a versão, o que o manual alcança e qualquer manual incluído que ele desativa nesse projeto.
+**Adicionar** o ativa; a partir daí ele orienta o seu imediato e só a tripulação das tarefas desse projeto.
+
+Uma mudança nele que você mesclou com o cartão de mesclagem vale por si só.
+Qualquer outra mudança aparece sob o manual com cada arquivo alterado, **Antes** e **Depois**, e **Aplicar**; a versão que você adicionou continua orientando até você aplicar a mudança.
 
 ## De outro computador {#from-another-computer}
 

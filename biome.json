@@ -475,6 +475,7 @@
         "!src/core/orchestrator/repositoryMoves.git.test.ts",
         "!src/core/projectFiles/projectFileRules.git.test.ts",
         "!src/core/projectFiles/projectFileSettings.git.test.ts",
+        "!src/core/projectFiles/projectRunbooks.git.test.ts",
         "!src/core/orchestrator/reviews.tier.test.ts",
         "!src/core/orchestrator/settleOwners.autonomy.test.ts",
         "!src/core/orchestrator/settleOwners.keptMerge.test.ts",

@@ -296,6 +296,15 @@ import Observation
         }
     }
 
+    /// Applies a project runbook's waiting change at the commit its row shows; the computer refuses one that moved since.
+    public func applyRunbook(_ id: String, commit: String) async {
+        await change(id) {
+            let books = try await self.session.request(.runbookApply, args: [id, commit], as: PhoneJSON.self)
+            self.answers[.books] = books
+            self.buildRunbooks()
+        }
+    }
+
     // MARK: - Reading and changing
 
     private func ask(_ channel: PhoneRequest, _ args: [Any] = []) async -> Answer {

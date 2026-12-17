@@ -994,6 +994,7 @@
     <string name="cardConsentReaches">Portée</string>
     <string name="cardConsentReachesAll">Tous les projets et votre espace de travail personnel</string>
     <string name="cardConsentReachesNamed">Les projets qu’elle nomme</string>
+    <string name="cardConsentReachesProject">Les consignes de votre second et les tâches de %1$s</string>
     <string name="cardConsentReads">Lit</string>
     <string name="cardConsentReadsList">Lit %1$s</string>
     <string name="cardConsentReadsNothing">Ne lit rien de vos données</string>
@@ -1014,6 +1015,7 @@
     </plurals>
     <string name="cardConsentTurnBackOn">Vous pouvez la réactiver.</string>
     <string name="cardConsentTurnsOff">Désactive</string>
+    <string name="cardConsentTurnsOffInProject">Seulement pour les tâches de %1$s, tant que cette procédure est activée.</string>
     <string name="cardConsentUses">Utilise</string>
     <plurals name="cardConsentUsesActions">
         <item quantity="one">%2$s, action %3$s, selon sa règle dans Réglages → Intégrations.</item>
@@ -4702,6 +4704,7 @@
     <string name="projectFilesFaultUnpaired">%2$s n\'a pas de %1$s à côté.</string>
     <string name="projectFilesFaultsTitle">Problèmes dans les fichiers du projet au commit %1$s</string>
     <string name="projectFilesHeldRule">La règle %1$s garde sa dernière version appliquée.</string>
+    <string name="projectFilesHeldRunbook">La procédure %1$s garde sa dernière version appliquée.</string>
     <string name="projectFilesHeldSettings">Les réglages gardent leur dernière version appliquée.</string>
     <string name="projectFilesLearnMore">En savoir plus</string>
     <string name="projectFilesMergeAdd">La fusion ajoute la règle %1$s, désactivée.</string>
@@ -4714,6 +4717,10 @@
     <string name="projectFilesMergeRemove">La fusion retire la règle %1$s.</string>
     <string name="projectFilesMergeRigor">La fusion règle le soin de ce dépôt sur %1$s.</string>
     <string name="projectFilesMergeRigorRemoved">La fusion rend au soin de ce dépôt la valeur enregistrée dans l’app.</string>
+    <string name="projectFilesMergeRunbookAdd">La fusion ajoute la procédure %2$s à %1$s, désactivée.</string>
+    <string name="projectFilesMergeRunbookAddHere">La fusion ajoute la procédure %1$s à ce projet, désactivée.</string>
+    <string name="projectFilesMergeRunbookChange">La fusion modifie ces parties de la procédure %2$s : %1$s.</string>
+    <string name="projectFilesMergeRunbookRemove">La fusion retire la procédure %1$s.</string>
     <string name="projectFilesMergeScope">La fusion modifie le périmètre de ce dépôt.</string>
     <string name="projectFilesMergeScopeRemoved">La fusion rend à ce dépôt le périmètre enregistré dans l’app.</string>
     <string name="projectFilesMergeSettings">La fusion modifie le fichier de réglages du projet.</string>
@@ -4724,6 +4731,11 @@
     <string name="projectFilesPendingRemoved">Les fichiers ont été retirés au commit %1$s, dans une modification que vous n\'avez pas fusionnée. Appliquer supprime l\'automatisation.</string>
     <string name="projectFilesRuleDelete">Cette automatisation vient de %1$s et %2$s dans le dépôt du projet. Pour la supprimer, retirez ces fichiers de sa branche par défaut.</string>
     <string name="projectFilesRuleRefused">Cette automatisation vient de %1$s et %2$s dans le dépôt du projet. Pour la modifier, modifiez ces fichiers sur sa branche par défaut.</string>
+    <string name="projectFilesRunbookPartCrew">sections de l’équipage</string>
+    <string name="projectFilesRunbookPartGuide">guide du second</string>
+    <string name="projectFilesRunbookPartManifest">manifeste</string>
+    <string name="projectFilesRunbookPartOther">autres fichiers</string>
+    <string name="projectFilesRunbookPartSkills">compétences</string>
     <string name="projectFilesSettingAppValue">Enregistré dans l’app</string>
     <string name="projectFilesSettingEmpty">Aucun</string>
     <string name="projectFilesSettingFrom">Depuis %2$s à %1$s. Pour le modifier, modifie ce fichier sur la branche par défaut.</string>
@@ -4807,6 +4819,11 @@
         <item quantity="many">%1$s de tâches ouvertes rejoignent %2$s, clés conservées :</item>
         <item quantity="other">%1$s tâches ouvertes rejoignent %2$s, clés conservées :</item>
     </plurals>
+    <plurals name="projectsMoveRunbooks">
+        <item quantity="one">%1$s procédure issue des fichiers des dépôts déplacés arrive dans %2$s désactivée ; ajoutez-la de nouveau là-bas pour l’utiliser.</item>
+        <item quantity="many">%1$s procédures issues des fichiers des dépôts déplacés arrivent dans %2$s désactivées ; ajoutez chacune de nouveau là-bas pour l’utiliser.</item>
+        <item quantity="other">%1$s procédures issues des fichiers des dépôts déplacés arrivent dans %2$s désactivées ; ajoutez chacune de nouveau là-bas pour l’utiliser.</item>
+    </plurals>
     <string name="projectsMoveTitleInto">Déplacer %2$s dans %1$s ?</string>
     <string name="projectsMoveTitleOwn">Déplacer %1$s dans un projet à part ?</string>
     <string name="projectsPickerAll">Tous les projets</string>
@@ -4838,6 +4855,11 @@
     <string name="projectsSetupDeliveryLocalOnly">Fusion locale</string>
     <string name="projectsSetupDeliveryQueuePr">Demandes de tirage groupées</string>
     <string name="projectsSetupLeftFolder">Son dossier est encore dans votre dossier de projets, donc l’ajouter lie ce dossier au lieu de cloner le projet une deuxième fois.</string>
+    <plurals name="projectsSetupRunbooks">
+        <item quantity="one">Ses fichiers apportent %1$s procédure, qui arrive désactivée ; activez-la dans Réglages, Procédures.</item>
+        <item quantity="many">Ses fichiers apportent %1$s procédures, qui arrivent désactivées ; activez chacune dans Réglages, Procédures.</item>
+        <item quantity="other">Ses fichiers apportent %1$s procédures, qui arrivent désactivées ; activez chacune dans Réglages, Procédures.</item>
+    </plurals>
     <string name="projectsSetupWorkLead">« Démarrer » ajoute %1$s à vos projets et un équipier commence le travail. Rien ne change tant que vous n’avez pas cliqué sur « Démarrer ».</string>
     <string name="projectsSetupWorkLeadInto">« Démarrer » ajoute le dépôt %2$s à %3$s (clé %1$s) et un équipier commence le travail. Rien ne change tant que vous n’avez pas cliqué sur « Démarrer ».</string>
     <string name="projectsSetupWorkStart">Démarrer</string>
@@ -7413,11 +7435,24 @@
     <string name="settingsRunbooksFolder">Votre dossier de procédures</string>
     <string name="settingsRunbooksFolderHere">Les procédures que le second crée ou copie pour vous se trouvent ici.</string>
     <string name="settingsRunbooksFolderRemote">Votre dossier de procédures est sur %1$s. Ouvrez et consultez les procédures là-bas.</string>
+    <string name="settingsRunbooksFromProjectNamed">De vos projets : %1$s</string>
+    <string name="settingsRunbooksFromProjects">De vos projets</string>
     <string name="settingsRunbooksMakeYourOwn">Créer les vôtres</string>
     <string name="settingsRunbooksOpenFailed">Impossible d’ouvrir ce dossier. Veuillez réessayer.</string>
     <string name="settingsRunbooksOpenFolder">Ouvrir le dossier</string>
     <string name="settingsRunbooksPanels">Tant qu’elle est activée, elle affiche %1$s dans vos colonnes.</string>
     <string name="settingsRunbooksPersonalPolicy">Non utilisée : votre organisation a désactivé vos propres procédures, y compris vos copies de procédures intégrées. La procédure intégrée que votre copie remplaçait est utilisée à sa place.</string>
+    <string name="settingsRunbooksProjectAsking">Sa carte d’ajout attend votre réponse.</string>
+    <string name="settingsRunbooksProjectBehind">Mettez à jour Infinitary sur %1$s avant qu’il exécute cette tâche : elle utilise une procédure issue des fichiers de votre projet, que seule une version plus récente soumet à la stratégie.</string>
+    <string name="settingsRunbooksProjectFileAdded">%1$s ajouté</string>
+    <string name="settingsRunbooksProjectFileChanged">%1$s modifié</string>
+    <string name="settingsRunbooksProjectFileRemoved">%1$s retiré</string>
+    <string name="settingsRunbooksProjectFrom">Depuis %2$s au commit %1$s</string>
+    <string name="settingsRunbooksProjectPanels">Elle indique les panneaux %1$s, qu’une procédure de projet n’affiche pas encore.</string>
+    <string name="settingsRunbooksProjectPolicy">Non utilisée : votre organisation a désactivé les procédures issues des propres fichiers de vos projets.</string>
+    <string name="settingsRunbooksProjectRemoved">Son dossier a été retiré au commit %1$s, dans une modification que vous n’avez pas fusionnée. Appliquer la désactive.</string>
+    <string name="settingsRunbooksProjectReplaces">Tant qu’elle est activée, %1$s est désactivée pour les tâches de ce projet.</string>
+    <string name="settingsRunbooksProjectWaiting">Son dossier a changé au commit %1$s, dans une modification que vous n’avez pas fusionnée. La version que vous avez ajoutée reste utilisée jusqu’à ce que vous appliquiez cette modification.</string>
     <string name="settingsRunbooksRemoveAsk">Retirer %1$s ? Ses fichiers et les données enregistrées de ses panneaux sont retirés avec elle.</string>
     <string name="settingsRunbooksRemoveConfirm">Retirer</string>
     <string name="settingsRunbooksRemoveKeep">Garder</string>

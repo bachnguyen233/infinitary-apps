@@ -46,6 +46,23 @@ The first mate is served only first-mate sections, so it reads a runbook's crew 
 The `app_state` description says the reads include it; the read changes nothing and joins no context a turn builds.
 `src/core/runbooks/crewPart.test.ts` holds it.
 
+## From a project
+
+A repository's own `.infinitary/runbooks/` folder brings runbooks for the project it is in (docs/project-files.md, "Runbooks").
+`ProjectRunbooks` (`src/core/projectFiles/projectRunbooks.ts`) reads them with the project's files and keeps the switches and kept copies of those the captain added; `Runbooks.bindProjects` serves them.
+Each one's id is its folder's name and its repository's id joined by `@`, so it never shares an id with a built-in, added or personal runbook, or with another project's.
+
+Settings → Runbooks lists them under From your projects, after Yours, grouped by project, each row naming its repository and commit.
+Its switch, or the first mate's `app_change runbook`, puts up the host's add card the first time (`runbookConsentBody`, with Reaches naming the project), and turns a runbook already added in that project back on or off at once.
+A change the captain did not merge shows each changed file Before and After, with Apply, which sends the commit shown (`inf:settings:runbooks:apply`).
+The iPhone, iPad and Android Runbooks pages list the same group per project, with the switch, the waiting change's files and Apply.
+
+A project's runbook serves after every built-in, added and personal runbook, and only to tasks of its own project: crew sections and skills (`Runbooks.crew`), card sections and reader offers.
+A replacement it names, which only a built-in may be, is off for its own project's tasks while it is on, with any copy replacing that built-in; everywhere else the built-in serves as before.
+The guide index lists it last, naming its project, and `firstmate.guide` and `runbooks.crew` read it by id.
+It brings no panel, wake or choice, which a manifest may not declare.
+`disableRepositorySkills` serves none of them (docs/managed-policy.md).
+
 ## Adding and removing
 
 Ask the first mate to add a runbook from a full folder path, a git address (optionally pinned with `#ref`) or an npm package.

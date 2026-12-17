@@ -994,6 +994,7 @@
     <string name="cardConsentReaches">Alcance</string>
     <string name="cardConsentReachesAll">Todos os projetos e seu espaço de trabalho pessoal</string>
     <string name="cardConsentReachesNamed">Os projetos que ele nomeia</string>
+    <string name="cardConsentReachesProject">As orientações do seu imediato e as tarefas de %1$s</string>
     <string name="cardConsentReads">Lê</string>
     <string name="cardConsentReadsList">Lê %1$s</string>
     <string name="cardConsentReadsNothing">Não lê nada seu</string>
@@ -1014,6 +1015,7 @@
     </plurals>
     <string name="cardConsentTurnBackOn">Você pode ativá-lo de novo.</string>
     <string name="cardConsentTurnsOff">Desativa</string>
+    <string name="cardConsentTurnsOffInProject">Só nas tarefas de %1$s, enquanto este manual estiver ativado.</string>
     <string name="cardConsentUses">Usa</string>
     <plurals name="cardConsentUsesActions">
         <item quantity="one">%2$s, ação %3$s, sob a regra dela em Ajustes → Integrações.</item>
@@ -4702,6 +4704,7 @@
     <string name="projectFilesFaultUnpaired">%2$s não tem %1$s ao lado.</string>
     <string name="projectFilesFaultsTitle">Problemas nos arquivos do projeto no commit %1$s</string>
     <string name="projectFilesHeldRule">A regra %1$s mantém a última versão aplicada.</string>
+    <string name="projectFilesHeldRunbook">O manual %1$s mantém a última versão aplicada.</string>
     <string name="projectFilesHeldSettings">Os ajustes mantêm a última versão aplicada.</string>
     <string name="projectFilesLearnMore">Saiba mais</string>
     <string name="projectFilesMergeAdd">Mesclar adiciona a regra %1$s, desativada.</string>
@@ -4714,6 +4717,10 @@
     <string name="projectFilesMergeRemove">Mesclar remove a regra %1$s.</string>
     <string name="projectFilesMergeRigor">A mesclagem define o cuidado deste repositório como %1$s.</string>
     <string name="projectFilesMergeRigorRemoved">A mesclagem devolve o cuidado deste repositório ao valor salvo no app.</string>
+    <string name="projectFilesMergeRunbookAdd">Mesclar adiciona o manual %2$s a %1$s, desativado.</string>
+    <string name="projectFilesMergeRunbookAddHere">Mesclar adiciona o manual %1$s a este projeto, desativado.</string>
+    <string name="projectFilesMergeRunbookChange">Mesclar altera %1$s do manual %2$s.</string>
+    <string name="projectFilesMergeRunbookRemove">Mesclar remove o manual %1$s.</string>
     <string name="projectFilesMergeScope">A mesclagem altera o escopo deste repositório.</string>
     <string name="projectFilesMergeScopeRemoved">A mesclagem devolve o escopo deste repositório ao salvo no app.</string>
     <string name="projectFilesMergeSettings">Mesclar altera o arquivo de ajustes do projeto.</string>
@@ -4724,6 +4731,11 @@
     <string name="projectFilesPendingRemoved">Os arquivos foram removidos no commit %1$s, em uma alteração que você não mesclou. Aplicar exclui a automação.</string>
     <string name="projectFilesRuleDelete">Esta automação vem de %1$s e %2$s no repositório do projeto. Para excluí-la, remova esses arquivos do branch padrão.</string>
     <string name="projectFilesRuleRefused">Esta automação vem de %1$s e %2$s no repositório do projeto. Para alterá-la, altere esses arquivos no branch padrão.</string>
+    <string name="projectFilesRunbookPartCrew">seções da tripulação</string>
+    <string name="projectFilesRunbookPartGuide">guia do imediato</string>
+    <string name="projectFilesRunbookPartManifest">manifesto</string>
+    <string name="projectFilesRunbookPartOther">outros arquivos</string>
+    <string name="projectFilesRunbookPartSkills">habilidades</string>
     <string name="projectFilesSettingAppValue">Salvo no app</string>
     <string name="projectFilesSettingEmpty">Nenhum</string>
     <string name="projectFilesSettingFrom">De %2$s em %1$s. Para mudar isto, mude esse arquivo no branch padrão.</string>
@@ -4807,6 +4819,11 @@
         <item quantity="many">%1$s tarefas abertas entram em %2$s, com as chaves mantidas:</item>
         <item quantity="other">%1$s tarefas abertas entram em %2$s, com as chaves mantidas:</item>
     </plurals>
+    <plurals name="projectsMoveRunbooks">
+        <item quantity="one">%1$s manual dos arquivos dos repositórios movidos chega a %2$s desativado; adicione-o de novo lá para usá-lo.</item>
+        <item quantity="many">%1$s manuais dos arquivos dos repositórios movidos chegam a %2$s desativados; adicione cada um de novo lá para usá-lo.</item>
+        <item quantity="other">%1$s manuais dos arquivos dos repositórios movidos chegam a %2$s desativados; adicione cada um de novo lá para usá-lo.</item>
+    </plurals>
     <string name="projectsMoveTitleInto">Mover %2$s para %1$s?</string>
     <string name="projectsMoveTitleOwn">Mover %1$s para um projeto próprio?</string>
     <string name="projectsPickerAll">Todos os projetos</string>
@@ -4838,6 +4855,11 @@
     <string name="projectsSetupDeliveryLocalOnly">Mesclagem local</string>
     <string name="projectsSetupDeliveryQueuePr">Solicitações de pull em lote</string>
     <string name="projectsSetupLeftFolder">A pasta dele ainda está na sua pasta de projetos, então adicioná-lo vincula essa pasta em vez de clonar o projeto de novo.</string>
+    <plurals name="projectsSetupRunbooks">
+        <item quantity="one">Os arquivos dele trazem %1$s manual, que chega desativado; ative-o em Ajustes, Manuais.</item>
+        <item quantity="many">Os arquivos dele trazem %1$s manuais, que chegam desativados; ative cada um em Ajustes, Manuais.</item>
+        <item quantity="other">Os arquivos dele trazem %1$s manuais, que chegam desativados; ative cada um em Ajustes, Manuais.</item>
+    </plurals>
     <string name="projectsSetupWorkLead">“Iniciar” adiciona %1$s aos seus projetos e um tripulante começa o trabalho. Nada muda até você clicar em “Iniciar”.</string>
     <string name="projectsSetupWorkLeadInto">“Iniciar” adiciona o repositório %2$s a %3$s (chave %1$s) e um tripulante começa o trabalho. Nada muda até você clicar em “Iniciar”.</string>
     <string name="projectsSetupWorkStart">Iniciar</string>
@@ -7413,11 +7435,24 @@
     <string name="settingsRunbooksFolder">Sua pasta de manuais</string>
     <string name="settingsRunbooksFolderHere">Os manuais que o imediato cria ou copia para você ficam aqui.</string>
     <string name="settingsRunbooksFolderRemote">Sua pasta de manuais está em %1$s. Abra e veja os manuais lá.</string>
+    <string name="settingsRunbooksFromProjectNamed">Dos seus projetos: %1$s</string>
+    <string name="settingsRunbooksFromProjects">Dos seus projetos</string>
     <string name="settingsRunbooksMakeYourOwn">Crie os seus</string>
     <string name="settingsRunbooksOpenFailed">Não foi possível abrir esta pasta. Tente de novo.</string>
     <string name="settingsRunbooksOpenFolder">Abrir pasta</string>
     <string name="settingsRunbooksPanels">Enquanto estiver ativado, mostra %1$s nas suas barras laterais.</string>
     <string name="settingsRunbooksPersonalPolicy">Não usado: sua organização desativou seus próprios manuais, incluindo suas cópias de manuais incluídos. O manual incluído que sua cópia substituía é usado no lugar dela.</string>
+    <string name="settingsRunbooksProjectAsking">O cartão para adicioná-lo espera a sua resposta.</string>
+    <string name="settingsRunbooksProjectBehind">Atualize o Infinitary em %1$s antes que ele execute esta tarefa: ela usa um manual dos arquivos do seu projeto, e só uma versão mais nova o mantém dentro da política.</string>
+    <string name="settingsRunbooksProjectFileAdded">%1$s adicionado</string>
+    <string name="settingsRunbooksProjectFileChanged">%1$s alterado</string>
+    <string name="settingsRunbooksProjectFileRemoved">%1$s removido</string>
+    <string name="settingsRunbooksProjectFrom">De %2$s, no commit %1$s</string>
+    <string name="settingsRunbooksProjectPanels">Ele nomeia os painéis %1$s, que um manual de projeto ainda não mostra.</string>
+    <string name="settingsRunbooksProjectPolicy">Não usado: sua organização desativou os manuais dos próprios arquivos dos seus projetos.</string>
+    <string name="settingsRunbooksProjectRemoved">A pasta dele foi removida no commit %1$s, em uma alteração que você não mesclou. Aplicar o desativa.</string>
+    <string name="settingsRunbooksProjectReplaces">Enquanto ele estiver ativado, %1$s fica desativado nas tarefas deste projeto.</string>
+    <string name="settingsRunbooksProjectWaiting">A pasta dele mudou no commit %1$s, em uma alteração que você não mesclou. A versão que você adicionou continua orientando até você aplicar esta alteração.</string>
     <string name="settingsRunbooksRemoveAsk">Remover %1$s? Os arquivos dele e os dados salvos dos painéis dele vão junto.</string>
     <string name="settingsRunbooksRemoveConfirm">Remover</string>
     <string name="settingsRunbooksRemoveKeep">Manter</string>

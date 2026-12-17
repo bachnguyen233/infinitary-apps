@@ -43,12 +43,14 @@ import {
   openWithBrowserPolicy,
   PERSONAL_HOOKS,
   POLICY_SKILL_SWITCHES,
+  PROJECT_RUNBOOKS,
   providerSpeedThere,
   type ReopenProgress,
   readyPlacedPrompt,
   reopenedSpec,
   requireGrantRefresh,
   sameModel,
+  servesProjectRunbook,
   takesSpeed,
   withReplacementBrowser,
   withToolsNow,
@@ -213,6 +215,13 @@ export class PlacedOpens {
                 m.settingsPolicyRepositorySkillsBehind({ computer: this.reach.nameOf(deviceId) }),
                 deviceId,
                 POLICY_SKILL_SWITCHES,
+              );
+            // A computer that cannot hold a project's runbook in the task's policy takes no turn of it.
+            if (servesProjectRunbook(spec) && !this.reach.listsChange(deviceId, PROJECT_RUNBOOKS))
+              throw new ComputerBehindError(
+                m.settingsRunbooksProjectBehind({ computer: this.reach.nameOf(deviceId) }),
+                deviceId,
+                PROJECT_RUNBOOKS,
               );
             if (state.backend === "claude") {
               if (!this.options.devices.version(deviceId)) throw new DeviceOutOfReachError();

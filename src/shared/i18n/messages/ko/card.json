@@ -232,6 +232,7 @@
   "cardConsentReaches": "적용 범위",
   "cardConsentReachesAll": "모든 프로젝트와 개인 작업 공간",
   "cardConsentReachesNamed": "지정한 프로젝트",
+  "cardConsentReachesProject": "일등항해사의 안내와 {project}의 작업",
   "cardConsentReads": "읽기",
   "cardConsentReadsList": "읽기: {list}",
   "cardConsentReadsNothing": "내 데이터를 읽지 않아요",
@@ -249,6 +250,7 @@
   },
   "cardConsentTurnBackOn": "다시 켤 수 있어요.",
   "cardConsentTurnsOff": "끄는 항목",
+  "cardConsentTurnsOffInProject": "이 런북이 켜져 있는 동안 {project}의 작업에서만요.",
   "cardConsentUses": "사용",
   "cardConsentUsesActions": {
     "plural": "count",

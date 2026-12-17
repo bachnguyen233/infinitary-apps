@@ -244,6 +244,7 @@
   "cardConsentReaches": "Reaches",
   "cardConsentReachesAll": "Every project and your personal workspace",
   "cardConsentReachesNamed": "The projects it names",
+  "cardConsentReachesProject": "Your first mate's guides and the tasks of {project}",
   "cardConsentReads": "Reads",
   "cardConsentReadsList": "Reads {list}",
   "cardConsentReadsNothing": "Reads nothing of yours",
@@ -264,6 +265,7 @@
   },
   "cardConsentTurnBackOn": "You can turn it back on.",
   "cardConsentTurnsOff": "Turns off",
+  "cardConsentTurnsOffInProject": "Only for the tasks of {project}, while this is on.",
   "cardConsentUses": "Uses",
   "cardConsentUsesActions": {
     "plural": "count",

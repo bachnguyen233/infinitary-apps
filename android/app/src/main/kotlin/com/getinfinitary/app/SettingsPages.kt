@@ -756,7 +756,10 @@ private fun CostLimit(id: String, cost: PhoneProjectsPage.Cost, changes: Boolean
 
 private fun amountWords(usd: Double): String = if (usd == Math.rint(usd)) usd.toLong().toString() else usd.toString()
 
-/** Settings → Runbooks: the crew's guidance, built in and the person's own, each with the computer's own switch. */
+/**
+ * Settings → Runbooks: the crew's guidance, built in, the person's own and each project's own, each with the computer's
+ * own switch, and Apply beside a project runbook's waiting change.
+ */
 @Composable
 internal fun RunbooksPage(page: PhoneRunbooksPage, settings: PhoneSettings, changes: Boolean) {
     val palette = LocalPalette.current
@@ -769,9 +772,16 @@ internal fun RunbooksPage(page: PhoneRunbooksPage, settings: PhoneSettings, chan
             Column(Modifier.testTag("runbooks-group-${group.id}"), verticalArrangement = Arrangement.spacedBy(PhoneTheme.space2)) {
                 SectionLabel(group.label)
                 group.empty?.let { NoteLine(it, palette.muted, tag = "runbooks-empty-${group.id}") }
-                if (group.books.isNotEmpty()) Rows(group.books) { book -> RunbookRow(book, enabled = changes) { on ->
-                    if (changes && book.id !in changing && on != book.enabled) scope.launch { settings.setRunbook(book.id, on) }
-                } }
+                if (group.books.isNotEmpty()) Rows(group.books) { book ->
+                    RunbookRow(
+                        book, enabled = changes,
+                        apply = { commit ->
+                            if (changes && book.id !in changing) scope.launch { settings.applyRunbook(book.id, commit) }
+                        },
+                    ) { on ->
+                        if (changes && book.id !in changing && on != book.enabled) scope.launch { settings.setRunbook(book.id, on) }
+                    }
+                }
             }
         }
         ProblemLine(problem)
@@ -780,7 +790,9 @@ internal fun RunbooksPage(page: PhoneRunbooksPage, settings: PhoneSettings, chan
 }
 
 @Composable
-private fun RunbookRow(book: PhoneRunbooksPage.Book, enabled: Boolean, set: (Boolean) -> Unit) {
+private fun RunbookRow(
+    book: PhoneRunbooksPage.Book, enabled: Boolean, apply: (String) -> Unit, set: (Boolean) -> Unit,
+) {
     val palette = LocalPalette.current
     Row(
         Modifier.fillMaxWidth().heightIn(min = 48.dp).padding(horizontal = PhoneTheme.space4, vertical = PhoneTheme.space3),
@@ -789,7 +801,12 @@ private fun RunbookRow(book: PhoneRunbooksPage.Book, enabled: Boolean, set: (Boo
         Column(Modifier.weight(1f), verticalArrangement = Arrangement.spacedBy(2.dp)) {
             Text(book.name, style = PhoneFonts.body, color = palette.text)
             if (book.description.isNotEmpty()) Text(book.description, style = PhoneFonts.caption, color = palette.secondary)
+            book.from?.let { Text(it, style = PhoneFonts.caption, color = palette.secondary, modifier = Modifier.testTag("runbook-from-${book.id}")) }
+            for (note in book.notes.orEmpty()) Text(note, style = PhoneFonts.caption, color = palette.secondary)
             book.error?.let { Text(it, style = PhoneFonts.caption, color = palette.warning, modifier = Modifier.testTag("runbook-error-${book.id}")) }
+            book.apply?.let { change ->
+                PhoneButton(change.label, enabled = enabled, tag = "runbook-apply-${book.id}") { apply(change.commit) }
+            }
         }
         SettingsSwitch(book.enabled, enabled = enabled, name = book.name, tag = "runbook-${book.id}", set = set)
     }

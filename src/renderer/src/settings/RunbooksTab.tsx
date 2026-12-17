@@ -15,6 +15,7 @@ import { useShellStore } from "../app/store";
 import { Button } from "../design/core/Button";
 import { Switch } from "../design/core/Switch";
 import { isView } from "../devices/viewWords";
+import { ProjectRunbookGroup } from "./ProjectRunbookRows";
 import {
   PolicyLockedLine,
   PolicyLockedValue,
@@ -245,7 +246,10 @@ export function RunbooksTab() {
     );
   };
   const builtins = (saved.value ?? []).filter((book) => book.source === "builtin");
-  const yours = (saved.value ?? []).filter((book) => book.source !== "builtin");
+  // A project's runbook carries no source, so a view from before lists it with yours.
+  const yours = (saved.value ?? []).filter(
+    (book) => book.source !== "builtin" && book.project === undefined,
+  );
   return (
     <div data-runbooks ref={rowsRef}>
       <section aria-label={m.settingsRunbooksBuiltIn()}>
@@ -270,6 +274,7 @@ export function RunbooksTab() {
           )}
         </div>
       </section>
+      <ProjectRunbookGroup books={saved.value ?? []} saving={saved.saving} save={saved.save} />
       <section aria-label={m.settingsRunbooksMakeYourOwn()} style={{ marginTop: SECTION_GAP }}>
         <SectionLabel>{m.settingsRunbooksMakeYourOwn()}</SectionLabel>
         <div style={{ display: "flex", flexDirection: "column", gap: ROW_GAP }}>

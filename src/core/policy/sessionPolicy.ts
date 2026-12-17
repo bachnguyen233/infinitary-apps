@@ -49,7 +49,9 @@ export function sessionPolicy(sent: SentSession, own: EffectivePolicy): SessionP
   const approval = crewApproval(strictestPolicy([allowing(asked), own]), asked.mode);
   const keptOff = (runbook: ServedRunbook) =>
     own.runbooks[runbook.id] === false ||
-    (runbook.source === "personal" && own.disablePersonalResources);
+    (runbook.source === "personal" && own.disablePersonalResources) ||
+    // A project's runbook comes from the same repository its skills do (docs/managed-policy.md).
+    (runbook.source === "project" && own.disableRepositorySkills);
   if (!sent.runbooks) {
     const locksOff = Object.values(own.runbooks).includes(false);
     return { approval, runbooks: [], ...(locksOff ? { refusal: { kind: "unnamed" } } : {}) };

@@ -2257,6 +2257,20 @@
       <string>未完了のタスク%1$ld件が %2$@ に加わります。キーはそのままです：</string>
     </dict>
   </dict>
+  <key>projectsMoveRunbooks</key>
+  <dict>
+    <key>NSStringLocalizedFormatKey</key>
+    <string>%1$#@count@</string>
+    <key>count</key>
+    <dict>
+      <key>NSStringFormatSpecTypeKey</key>
+      <string>NSStringPluralRuleType</string>
+      <key>NSStringFormatValueTypeKey</key>
+      <string>ld</string>
+      <key>other</key>
+      <string>移動するリポジトリのファイルにあるランブック%1$ld件は、オフの状態で %2$@ に入ります。使うには、そちらでそれぞれもう一度追加してください。</string>
+    </dict>
+  </dict>
   <key>projectsPickerCount</key>
   <dict>
     <key>NSStringLocalizedFormatKey</key>
@@ -2283,6 +2297,20 @@
       <string>ld</string>
       <key>other</key>
       <string>%1$ld件のプロジェクトを追加しますか？</string>
+    </dict>
+  </dict>
+  <key>projectsSetupRunbooks</key>
+  <dict>
+    <key>NSStringLocalizedFormatKey</key>
+    <string>%1$#@count@</string>
+    <key>count</key>
+    <dict>
+      <key>NSStringFormatSpecTypeKey</key>
+      <string>NSStringPluralRuleType</string>
+      <key>NSStringFormatValueTypeKey</key>
+      <string>ld</string>
+      <key>other</key>
+      <string>このファイルからランブックが%1$ld件加わり、オフの状態で届きます。設定のランブックでそれぞれオンにできます。</string>
     </dict>
   </dict>
   <key>projectsTagCount</key>

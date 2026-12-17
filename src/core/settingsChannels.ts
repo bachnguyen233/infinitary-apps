@@ -8,6 +8,7 @@ import type { HooksChange } from "@shared/hooks";
 import * as m from "@shared/i18n/messages.generated";
 import type { ImageGenerationRow } from "@shared/imageGeneration";
 import { PolicyLocked } from "@shared/managedPolicy";
+import { projectRunbookOf } from "@shared/runbooks";
 import type { SummaryPoint, SummaryPointView } from "@shared/summaryPoint";
 import {
   type SearchService,
@@ -38,6 +39,7 @@ export function plainSettingsChannels(
     CoreServices,
     | "runbooks"
     | "removeRunbook"
+    | "projectFiles"
     | "costLimit"
     | "settings"
     | "usage"
@@ -62,6 +64,12 @@ export function plainSettingsChannels(
       services.runbooks.copy(id, copyId, name),
     "inf:settings:runbooks:set": (id: string, enabled: boolean) =>
       services.runbooks.set(id, enabled),
+    "inf:settings:runbooks:apply": async (id: string, commit: string) => {
+      const named = projectRunbookOf(id);
+      if (!named) throw new Error("This runbook is not available.");
+      await services.projectFiles.applyRunbook(named.repoId, id, commit);
+      return services.runbooks.list();
+    },
     // The same removal as the first mate's, by the installer's queue (docs/runbooks.md, "Adding and removing").
     "inf:settings:runbooks:remove": async (id: string) => {
       await services.removeRunbook(id);

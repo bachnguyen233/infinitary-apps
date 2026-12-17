@@ -1,5 +1,5 @@
 import type { ProjectFileFault } from "@shared/projectFiles";
-import { ruleKeyOf } from "@shared/projectFiles";
+import { ruleKeyOf, runbookFolderOf } from "@shared/projectFiles";
 
 type Of<K extends ProjectFileFault["kind"]> = Extract<ProjectFileFault, { kind: K }>;
 
@@ -38,5 +38,8 @@ function heldBack(path: string): string | undefined {
   if (key) return `the rule "${key}" is held back`;
   // i18n-exempt: a wake served to the first mate, never shown to a person
   if (path === ".infinitary/settings.json") return "the settings are held back";
+  const folder = runbookFolderOf(path);
+  // i18n-exempt: a wake served to the first mate, never shown to a person
+  if (folder) return `the runbook "${folder}" is held back`;
   return undefined;
 }

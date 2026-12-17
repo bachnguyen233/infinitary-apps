@@ -378,6 +378,8 @@ function moveBody(plan: RepositoryMove, joining: MoveImpact): string {
     );
   if (joining.fileRules)
     parts.push(saidMark(said("projectsMoveFileRules", { count: joining.fileRules, project }), "p"));
+  if (joining.runbooks)
+    parts.push(saidMark(said("projectsMoveRunbooks", { count: joining.runbooks, project }), "p"));
   if (plan.target.kind === "existing")
     parts.push(saidMark(said("projectsMoveDirections", { project }), "p"));
   const leaving = plan.sources.filter((source) => source.empties);

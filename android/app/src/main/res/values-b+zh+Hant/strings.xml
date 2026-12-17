@@ -910,6 +910,7 @@
     <string name="cardConsentReaches">適用範圍</string>
     <string name="cardConsentReachesAll">所有專案和你的個人工作區</string>
     <string name="cardConsentReachesNamed">它指定的專案</string>
+    <string name="cardConsentReachesProject">給大副的指引，以及 %1$s 的任務</string>
     <string name="cardConsentReads">讀取</string>
     <string name="cardConsentReadsList">讀取%1$s</string>
     <string name="cardConsentReadsNothing">不讀取你的任何內容</string>
@@ -924,6 +925,7 @@
     </plurals>
     <string name="cardConsentTurnBackOn">你可以重新開啟它。</string>
     <string name="cardConsentTurnsOff">關閉</string>
+    <string name="cardConsentTurnsOffInProject">僅限 %1$s 的任務，且只在這份作業手冊開啟期間。</string>
     <string name="cardConsentUses">使用</string>
     <plurals name="cardConsentUsesActions">
         <item quantity="other">%2$s，動作 %3$s，遵循「設定 → 整合」中的規則。</item>
@@ -4402,6 +4404,7 @@
     <string name="projectFilesFaultUnpaired">%2$s 旁邊沒有 %1$s。</string>
     <string name="projectFilesFaultsTitle">專案檔案在提交 %1$s 中有問題</string>
     <string name="projectFilesHeldRule">規則「%1$s」保留上次套用的版本。</string>
+    <string name="projectFilesHeldRunbook">作業手冊「%1$s」保留上次套用的版本。</string>
     <string name="projectFilesHeldSettings">設定保留上次套用的版本。</string>
     <string name="projectFilesLearnMore">瞭解更多</string>
     <string name="projectFilesMergeAdd">合併會新增規則「%1$s」，並維持關閉。</string>
@@ -4414,6 +4417,10 @@
     <string name="projectFilesMergeRemove">合併會移除規則「%1$s」。</string>
     <string name="projectFilesMergeRigor">合併後，此存放庫的謹慎度設為%1$s。</string>
     <string name="projectFilesMergeRigorRemoved">合併後，此存放庫的謹慎度恢復為應用程式中儲存的值。</string>
+    <string name="projectFilesMergeRunbookAdd">合併會把作業手冊「%2$s」加入 %1$s，並維持關閉。</string>
+    <string name="projectFilesMergeRunbookAddHere">合併會把作業手冊「%1$s」加入這個專案，並維持關閉。</string>
+    <string name="projectFilesMergeRunbookChange">合併會變更作業手冊「%2$s」的%1$s。</string>
+    <string name="projectFilesMergeRunbookRemove">合併會移除作業手冊「%1$s」。</string>
     <string name="projectFilesMergeScope">合併後，此存放庫的範圍會改變。</string>
     <string name="projectFilesMergeScopeRemoved">合併後，此存放庫的範圍恢復為應用程式中儲存的範圍。</string>
     <string name="projectFilesMergeSettings">合併會變更專案的設定檔。</string>
@@ -4424,6 +4431,11 @@
     <string name="projectFilesPendingRemoved">檔案在提交 %1$s 中被移除，這項變更不是你合併的。套用會刪除此自動化。</string>
     <string name="projectFilesRuleDelete">此自動化來自專案儲存庫中的 %1$s 和 %2$s。請從預設分支移除這些檔案來刪除它。</string>
     <string name="projectFilesRuleRefused">此自動化來自專案儲存庫中的 %1$s 和 %2$s。請在預設分支上修改這些檔案來變更它。</string>
+    <string name="projectFilesRunbookPartCrew">船員章節</string>
+    <string name="projectFilesRunbookPartGuide">大副指南</string>
+    <string name="projectFilesRunbookPartManifest">資訊清單</string>
+    <string name="projectFilesRunbookPartOther">其他檔案</string>
+    <string name="projectFilesRunbookPartSkills">技能</string>
     <string name="projectFilesSettingAppValue">應用程式中儲存的值</string>
     <string name="projectFilesSettingEmpty">無</string>
     <string name="projectFilesSettingFrom">來自 %1$s 處的 %2$s。要變更它，請在預設分支上變更該檔案。</string>
@@ -4485,6 +4497,9 @@
     <plurals name="projectsMoveOpenTasks">
         <item quantity="other">%1$s 項未完成的任務加入 %2$s，編號不變：</item>
     </plurals>
+    <plurals name="projectsMoveRunbooks">
+        <item quantity="other">移入的存放庫檔案中有 %1$s 份作業手冊，會以關閉狀態加入 %2$s；要使用的話，請在那裡逐一重新加入。</item>
+    </plurals>
     <string name="projectsMoveTitleInto">將 %2$s 移入 %1$s？</string>
     <string name="projectsMoveTitleOwn">將 %1$s 移入一個單獨的專案？</string>
     <string name="projectsPickerAll">所有專案</string>
@@ -4512,6 +4527,9 @@
     <string name="projectsSetupDeliveryLocalOnly">本機合併</string>
     <string name="projectsSetupDeliveryQueuePr">批次 pull request</string>
     <string name="projectsSetupLeftFolder">它的資料夾還在你的專案資料夾中，所以加入時會連結這個資料夾，而不是再複製一份。</string>
+    <plurals name="projectsSetupRunbooks">
+        <item quantity="other">它的檔案帶有 %1$s 份作業手冊，加入時處於關閉狀態；可在「設定」→「作業手冊」中逐一開啟。</item>
+    </plurals>
     <string name="projectsSetupWorkLead">按下「開始」會將 %1$s 新增到你的專案，並由船員開始這項工作。在你按下「開始」之前，不會變更任何內容。</string>
     <string name="projectsSetupWorkLeadInto">按下「開始」會將存放庫 %2$s 新增到 %3$s（代號 %1$s），並由船員開始這項工作。在你按下「開始」之前，不會變更任何內容。</string>
     <string name="projectsSetupWorkStart">開始</string>
@@ -6935,11 +6953,24 @@
     <string name="settingsRunbooksFolder">你的作業手冊資料夾</string>
     <string name="settingsRunbooksFolderHere">大副為你製作或複製的作業手冊都放在這裡。</string>
     <string name="settingsRunbooksFolderRemote">你的作業手冊資料夾在 %1$s 上。請在那裡開啟和檢視作業手冊。</string>
+    <string name="settingsRunbooksFromProjectNamed">來自你的專案：%1$s</string>
+    <string name="settingsRunbooksFromProjects">來自你的專案</string>
     <string name="settingsRunbooksMakeYourOwn">自己製作</string>
     <string name="settingsRunbooksOpenFailed">無法開啟這個資料夾。請再試一次。</string>
     <string name="settingsRunbooksOpenFolder">開啟資料夾</string>
     <string name="settingsRunbooksPanels">開啟時，會在側欄上顯示 %1$s。</string>
     <string name="settingsRunbooksPersonalPolicy">未使用：你的組織關閉了你自己的作業手冊，包括你複製的內建作業手冊。被你的副本取代的內建作業手冊會代替它使用。</string>
+    <string name="settingsRunbooksProjectAsking">它的加入卡片正在等你回答。</string>
+    <string name="settingsRunbooksProjectBehind">請先在 %1$s 上更新 Infinitary，再讓它執行這項任務：這項任務使用了來自你專案檔案的作業手冊，只有較新的版本才會對它套用組織的原則。</string>
+    <string name="settingsRunbooksProjectFileAdded">已新增 %1$s</string>
+    <string name="settingsRunbooksProjectFileChanged">已變更 %1$s</string>
+    <string name="settingsRunbooksProjectFileRemoved">已移除 %1$s</string>
+    <string name="settingsRunbooksProjectFrom">來自 %2$s，提交 %1$s</string>
+    <string name="settingsRunbooksProjectPanels">它列出了面板 %1$s，但專案的作業手冊目前還不會顯示面板。</string>
+    <string name="settingsRunbooksProjectPolicy">未使用：你的組織關閉了來自你專案本身檔案的作業手冊。</string>
+    <string name="settingsRunbooksProjectRemoved">它的資料夾在提交 %1$s 中被移除，這項變更不是你合併的。套用會關閉它。</string>
+    <string name="settingsRunbooksProjectReplaces">它開啟期間，%1$s 在這個專案的任務中維持關閉。</string>
+    <string name="settingsRunbooksProjectWaiting">它的資料夾在提交 %1$s 中被變更，這項變更不是你合併的。在你套用這項變更之前，仍會使用你加入的版本。</string>
     <string name="settingsRunbooksRemoveAsk">移除 %1$s？它的檔案和其面板儲存的資料會一併移除。</string>
     <string name="settingsRunbooksRemoveConfirm">移除</string>
     <string name="settingsRunbooksRemoveKeep">保留</string>

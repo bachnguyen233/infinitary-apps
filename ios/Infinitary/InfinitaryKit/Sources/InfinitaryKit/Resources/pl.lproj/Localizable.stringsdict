@@ -3223,6 +3223,26 @@
       <string>%1$ld otwartego zadania dołącza do projektu %2$@, z zachowaniem kluczy:</string>
     </dict>
   </dict>
+  <key>projectsMoveRunbooks</key>
+  <dict>
+    <key>NSStringLocalizedFormatKey</key>
+    <string>%1$#@count@</string>
+    <key>count</key>
+    <dict>
+      <key>NSStringFormatSpecTypeKey</key>
+      <string>NSStringPluralRuleType</string>
+      <key>NSStringFormatValueTypeKey</key>
+      <string>ld</string>
+      <key>one</key>
+      <string>%1$ld procedura z plików przenoszonych repozytoriów trafia do projektu %2$@ jako wyłączona; aby jej używać, dodaj ją tam ponownie.</string>
+      <key>few</key>
+      <string>%1$ld procedury z plików przenoszonych repozytoriów trafiają do projektu %2$@ jako wyłączone; aby ich używać, dodaj tam każdą ponownie.</string>
+      <key>many</key>
+      <string>%1$ld procedur z plików przenoszonych repozytoriów trafia do projektu %2$@ jako wyłączone; aby ich używać, dodaj tam każdą ponownie.</string>
+      <key>other</key>
+      <string>%1$ld procedury z plików przenoszonych repozytoriów trafia do projektu %2$@ jako wyłączone; aby ich używać, dodaj tam każdą ponownie.</string>
+    </dict>
+  </dict>
   <key>projectsPickerCount</key>
   <dict>
     <key>NSStringLocalizedFormatKey</key>
@@ -3261,6 +3281,26 @@
       <string>Dodać %1$ld projektów?</string>
       <key>other</key>
       <string>Dodać %1$ld projektu?</string>
+    </dict>
+  </dict>
+  <key>projectsSetupRunbooks</key>
+  <dict>
+    <key>NSStringLocalizedFormatKey</key>
+    <string>%1$#@count@</string>
+    <key>count</key>
+    <dict>
+      <key>NSStringFormatSpecTypeKey</key>
+      <string>NSStringPluralRuleType</string>
+      <key>NSStringFormatValueTypeKey</key>
+      <string>ld</string>
+      <key>one</key>
+      <string>Jego pliki zawierają %1$ld procedurę, która przychodzi wyłączona; włącz ją w sekcji Ustawienia → Procedury.</string>
+      <key>few</key>
+      <string>Jego pliki zawierają %1$ld procedury, które przychodzą wyłączone; włącz każdą w sekcji Ustawienia → Procedury.</string>
+      <key>many</key>
+      <string>Jego pliki zawierają %1$ld procedur, które przychodzą wyłączone; włącz każdą w sekcji Ustawienia → Procedury.</string>
+      <key>other</key>
+      <string>Jego pliki zawierają %1$ld procedury, które przychodzą wyłączone; włącz każdą w sekcji Ustawienia → Procedury.</string>
     </dict>
   </dict>
   <key>projectsTagCount</key>

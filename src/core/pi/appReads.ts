@@ -113,8 +113,9 @@ function overChannel<C extends CoreInvokeChannel>(
 
 const deviceArgs = z.strictObject({ id: z.string().min(1).max(64) });
 const ownStyleArgs = z.strictObject({ name: z.string().min(1).max(40) });
-const runbookArgs = z.strictObject({ runbook: z.string().min(1).max(80) });
-const guideArgs = z.strictObject({ name: z.string().min(1).max(80) });
+// A project's runbook id adds its repository's id to its folder's name (`projectRunbookId`).
+const runbookArgs = z.strictObject({ runbook: z.string().min(1).max(160) });
+const guideArgs = z.strictObject({ name: z.string().min(1).max(160) });
 const ruleArgs = z.strictObject({ id: z.string().min(1).max(200) });
 const offeredArgs = z.strictObject({ text: z.string().min(1).max(80).optional() });
 /** A provider can offer hundreds of models by name; past this the answer asks for words. */

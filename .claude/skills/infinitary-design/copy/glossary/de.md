@@ -71,6 +71,7 @@ The plural forms are "one" and "other"; menu items that open a dialog end in a s
 | credits (X's pay-per-use credits, bought on its developer console) | Guthaben | The same word as a provider's credits; „nutzungsabhängiges Guthaben“ where the pay-per-use sense matters. |
 | crew | Crew | Common in German; "Besatzung" reads stiffer. |
 | Crew actions | Crew-Aktionen | Settings → General's setting |
+| crew section (a runbook's guidance for crewmates) | Crew-Abschnitt | Masculine, plural "Crew-Abschnitte"; listed among a runbook's changed parts. |
 | crewmate | Crewmitglied | Neuter, so "sein Crewmitglied", "es". |
 | custom API | eigene API | A connection to a model server the person adds; "Eigene API hinzufügen". |
 | decision / note (card kinds) | Entscheidung / Notiz | |
@@ -102,6 +103,7 @@ The plural forms are "one" and "other"; menu items that open a dialog end in a s
 | fingerprint (a computer's key) | Fingerabdruck |  |
 | first mate | erster Offizier | The German merchant-navy rank for a ship's second-in-command; a common noun with a lowercase adjective mid-sentence ("dein erster Offizier"), "Erster Offizier" only at a sentence start or as a short label. |
 | first mate (thread author tag) | Offizier | The very short author label in a card's thread. |
+| first-mate guide (a runbook's guidance for the first mate) | Anleitung für den ersten Offizier | Feminine; "Anleitungen" as the card's consent rows already say. |
 | fold (where an iPhone Duo folds) | die Falz | |
 | folder picker (the computer's own) | Ordnerauswahl | What Work in a folder on my computer opens: "die Ordnerauswahl deines Computers". |
 | font (Settings → Appearance) | Schrift | |
@@ -139,6 +141,7 @@ The plural forms are "one" and "other"; menu items that open a dialog end in a s
 | main message | Hauptnachricht | |
 | maintainers (of another project, who review a contribution) | Maintainer | |
 | managed settings (Claude Code's) | verwaltete Einstellungen | Plural; "die Datei mit den verwalteten Einstellungen" for managed-settings.json. |
+| manifest (a runbook's runbook.json) | Manifest | Neuter. |
 | mark (a place marked on a picture or a page) | Markierung | "Markierung {mark}", "Bild mit Markierungen". |
 | matcher (a Claude Code hook's) | Matcher | Masculine; Claude Code's own field name, kept. |
 | MCP service (one turned on in a Google Cloud project) | MCP-Dienst | Masculine, plural "MCP-Dienste"; "der MCP-Dienst für Gmail", off is "ausgeschaltet". |
@@ -214,6 +217,7 @@ The plural forms are "one" and "other"; menu items that open a dialog end in a s
 | Set by your organization (Settings → General) | Von deiner Organisation festgelegt |  |
 | Settings | Einstellungen | Plural, so "Die Einstellungen sind offen". |
 | sign-in / sign in | Anmeldung / anmelden | "sich erneut anmelden". |
+| skill (a runbook's, for crewmates) | Skill | Masculine, plural "Skills", as the Runbooks examples already say. |
 | spending budget (a pay-per-use account's own amount per day, week or month) | Ausgabenbudget | "Budget" alone on the button, the row and the task's facts; the crew "teilt ihre Arbeit ein" (paces) to it. |
 | standing reply (your words kept on a task, which pass its holds) | stehende Antwort | |
 | start | starten | |

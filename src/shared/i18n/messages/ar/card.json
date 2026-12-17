@@ -292,6 +292,7 @@
   "cardConsentReaches": "النطاق",
   "cardConsentReachesAll": "كل مشروع ومساحة عملك الشخصية",
   "cardConsentReachesNamed": "المشاريع التي يسمّيها",
+  "cardConsentReachesProject": "إرشادات نائب القبطان ومهام {project}",
   "cardConsentReads": "يقرأ",
   "cardConsentReadsList": "يقرأ {list}",
   "cardConsentReadsNothing": "لا يقرأ شيئًا من بياناتك",
@@ -324,6 +325,7 @@
   },
   "cardConsentTurnBackOn": "يمكنك تشغيله مجددًا.",
   "cardConsentTurnsOff": "يوقف",
+  "cardConsentTurnsOffInProject": "لمهام {project} فقط، ما دام دليل التشغيل هذا قيد التشغيل.",
   "cardConsentUses": "يستخدم",
   "cardConsentUsesActions": {
     "plural": "count",

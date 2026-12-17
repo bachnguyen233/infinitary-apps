@@ -72,6 +72,28 @@ export type RunbookSection = z.infer<typeof runbookSectionSchema>;
 /** A runbook's id: its folder's name in lower-case words joined by hyphens. */
 export const runbookIdSchema = z.string().regex(/^[a-z0-9]+(?:-[a-z0-9]+)*$/);
 
+/**
+ * A project runbook's id (docs/project-files.md, "Runbooks"): its folder's
+ * name and its repository's id, so two projects' runbooks of one name, and
+ * a built-in or added one of that name, never share it.
+ */
+export function projectRunbookId(repoId: string, folder: string): string {
+  return `${folder}@${repoId}`;
+}
+function projectRunbookIdSchema() {
+  return z.string().regex(/^[a-z0-9]+(?:-[a-z0-9]+)*@[A-Za-z0-9_-]{1,64}$/);
+}
+/** The repository and folder a project runbook's id names, or undefined for any other id. */
+export function projectRunbookOf(id: string): { repoId: string; folder: string } | undefined {
+  const at = id.indexOf("@");
+  if (at <= 0) return undefined;
+  const folder = id.slice(0, at);
+  const repoId = id.slice(at + 1);
+  return runbookIdSchema.safeParse(folder).success && /^[A-Za-z0-9_-]{1,64}$/.test(repoId)
+    ? { repoId, folder }
+    : undefined;
+}
+
 export const runbookManifestSchema = z.strictObject({
   id: runbookIdSchema,
   name: z.string().min(1),
@@ -118,6 +140,59 @@ export const runbookManifestSchema = z.strictObject({
   readerOffers: z.array(readerOfferDeclarationSchema).max(8).optional(),
 });
 export type RunbookManifest = z.infer<typeof runbookManifestSchema>;
+/** The add card a project's runbook puts up, by its `folder@repository` id; Settings brings it forward. */
+export function projectRunbookCardId(id: string): string {
+  return `card-plugin-project-${id.replace("@", "-")}`;
+}
+/** The most changed files a waiting change of a project's runbook lists, and the most text each side shows. */
+export const PROJECT_RUNBOOK_CHANGED_FILES = 50;
+export const PROJECT_RUNBOOK_CHANGE_TEXT = 16 * 1024;
+
+function projectRunbookViewSchema() {
+  return z.strictObject({
+    /** The project it serves, by its id and name. */
+    id: z.string(),
+    name: z.string(),
+    repository: z.strictObject({ id: z.string(), name: z.string() }),
+    /** Its folder's name under `.infinitary/runbooks/`. */
+    folder: z.string(),
+    /** The commit it serves, once added, or the one its folder was last read at. */
+    commit: z.string().optional(),
+    /** Its add card is up, waiting for the captain's Add it. */
+    asking: z.literal(true).optional(),
+    /**
+     * An administrator's `disableRepositorySkills` keeps it from serving
+     * (docs/managed-policy.md): its row says why, with no switch.
+     */
+    policyOff: z.literal(true).optional(),
+    /** The built-in runbook it turns off for this project's tasks while it is on. */
+    replaces: z.string().optional(),
+    /** The panel folders its manifest lists, which no project runbook shows yet. */
+    panels: z.array(z.string()).optional(),
+    /**
+     * A change to its folder the captain did not merge, waiting for Apply
+     * while the version added keeps serving: each changed file with its text
+     * Before and After where it is text, or the folder's removal.
+     */
+    waiting: z
+      .strictObject({
+        commit: z.string(),
+        removed: z.literal(true).optional(),
+        files: z
+          .array(
+            z.strictObject({
+              path: z.string(),
+              change: z.enum(["add", "edit", "remove"]),
+              before: z.string().max(PROJECT_RUNBOOK_CHANGE_TEXT).optional(),
+              after: z.string().max(PROJECT_RUNBOOK_CHANGE_TEXT).optional(),
+            }),
+          )
+          .max(PROJECT_RUNBOOK_CHANGED_FILES),
+      })
+      .optional(),
+  });
+}
+
 export const runbookViewSchema = z.strictObject({
   id: z.string(),
   name: z.string(),
@@ -154,8 +229,16 @@ export const runbookViewSchema = z.strictObject({
    * "Panels"), each by its panel id and title; absent when it lists none.
    */
   panels: z.array(z.strictObject({ id: z.string(), title: z.string() })).optional(),
+  /**
+   * A runbook from a repository's own `.infinitary/runbooks/` folder
+   * (docs/project-files.md, "Runbooks"), which carries no `source`, so a
+   * side from before lists it with yours: the project it serves, the
+   * repository and commit it comes from, and what waits on the captain.
+   */
+  project: projectRunbookViewSchema().optional(),
 });
 export type RunbookView = z.infer<typeof runbookViewSchema>;
+export type ProjectRunbookView = NonNullable<RunbookView["project"]>;
 export const runbookStateSchema = z.record(z.string(), z.boolean());
 
 /**
@@ -220,7 +303,11 @@ export type RunbookSkillFiles = z.infer<typeof runbookSkillFilesSchema>;
  * `runbooks` locks and `disablePersonalResources` (`sessionPolicy`).
  */
 export const servedRunbookSchema = z.strictObject({
-  id: runbookIdSchema,
-  source: z.enum(["builtin", "installed", "personal"]),
+  id: z.union([runbookIdSchema, projectRunbookIdSchema()]),
+  /**
+   * `project` is sent only to a computer that lists `project-runbooks`; an
+   * older one gets no turn on a task served one (docs/project-files.md, "Runbooks").
+   */
+  source: z.enum(["builtin", "installed", "personal", "project"]),
 });
 export type ServedRunbook = z.infer<typeof servedRunbookSchema>;

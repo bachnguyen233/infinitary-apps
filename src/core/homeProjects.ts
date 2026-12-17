@@ -21,6 +21,8 @@ export function startHomeProjects({
   notify,
   automationsAbout,
   fileRulesOf,
+  runbooksOf,
+  runbooksIn,
 }: {
   repos: RepoRegistry;
   tasks: TaskService;
@@ -34,6 +36,10 @@ export function startHomeProjects({
   automationsAbout: (projectId: string) => number;
   /** How many rules a repository's own files declare, which move with it. */
   fileRulesOf: (repoId: string) => number;
+  /** How many runbooks a repository's own folder brings, which arrive off where it moves. */
+  runbooksOf?: (repoId: string) => number;
+  /** How many runbooks a folder about to be added brings, for its setup card. */
+  runbooksIn?: (path: string) => Promise<number>;
 }) {
   const projectContributions = new ProjectContributions({
     repos,
@@ -62,6 +68,7 @@ export function startHomeProjects({
     raiseCard: (card) => supervisor.cards.hostCards.raiseHostCard(card),
     tell: (facts) => notify({ facts }),
     broadcast: (event) => broadcastEvent(event),
+    ...(runbooksIn ? { runbooksIn } : {}),
   });
   supervisor.hostOps.setProjectSetup({
     add: (offer, answers) => {
@@ -82,6 +89,7 @@ export function startHomeProjects({
         tasksJoining: (joining) => tasks.tasksJoining(joining),
         automationsAbout,
         fileRulesOf,
+        ...(runbooksOf ? { runbooksOf } : {}),
       }),
     raiseCard: (card) => supervisor.cards.hostCards.raiseHostCard(card),
     tell: (facts) => notify({ facts }),

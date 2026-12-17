@@ -54,6 +54,11 @@
     "one": "{count} open task joins {project}, keys kept:",
     "other": "{count} open tasks join {project}, keys kept:"
   },
+  "projectsMoveRunbooks": {
+    "plural": "count",
+    "one": "{count} runbook from the moving repositories' files arrives in {project} off; add it again there to use it.",
+    "other": "{count} runbooks from the moving repositories' files arrive in {project} off; add each again there to use it."
+  },
   "projectsMoveTitleInto": "Move {repositories} into {project}?",
   "projectsMoveTitleOwn": "Move {repositories} into a project of its own?",
   "projectsPickerAll": "All projects",
@@ -85,6 +90,11 @@
   "projectsSetupDeliveryLocalOnly": "Local merge",
   "projectsSetupDeliveryQueuePr": "Batched pull requests",
   "projectsSetupLeftFolder": "Its folder is still in your projects folder, so adding it links that folder instead of cloning a second copy.",
+  "projectsSetupRunbooks": {
+    "plural": "count",
+    "one": "Its files bring {count} runbook, which arrives off; Settings, Runbooks turns it on.",
+    "other": "Its files bring {count} runbooks, which arrive off; Settings, Runbooks turns each on."
+  },
   "projectsSetupWorkLead": "Start adds {name} to your projects, and a crewmate begins the work. Nothing changes until you click Start.",
   "projectsSetupWorkLeadInto": "Start adds the repository {name} to {project} (key {key}), and a crewmate begins the work. Nothing changes until you click Start.",
   "projectsSetupWorkStart": "Start",

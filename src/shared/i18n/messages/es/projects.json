@@ -62,6 +62,12 @@
     "many": "{count} de tareas abiertas se unen a {project}, con sus claves:",
     "other": "{count} tareas abiertas se unen a {project}, con sus claves:"
   },
+  "projectsMoveRunbooks": {
+    "plural": "count",
+    "one": "{count} manual de los archivos de los repositorios que se mueven pasa a {project} desactivado; vuelve a agregarlo allí para usarlo.",
+    "many": "{count} de manuales de los archivos de los repositorios que se mueven pasan a {project} desactivados; vuelve a agregar cada uno allí para usarlo.",
+    "other": "{count} manuales de los archivos de los repositorios que se mueven pasan a {project} desactivados; vuelve a agregar cada uno allí para usarlo."
+  },
   "projectsMoveTitleInto": "¿Mover {repositories} a {project}?",
   "projectsMoveTitleOwn": "¿Mover {repositories} a un proyecto propio?",
   "projectsPickerAll": "Todos los proyectos",
@@ -95,6 +101,12 @@
   "projectsSetupDeliveryLocalOnly": "Fusión local",
   "projectsSetupDeliveryQueuePr": "Solicitudes de incorporación de cambios por lotes",
   "projectsSetupLeftFolder": "Su carpeta sigue en tu carpeta de proyectos, así que al agregarlo se vincula esa carpeta en lugar de clonar el proyecto otra vez.",
+  "projectsSetupRunbooks": {
+    "plural": "count",
+    "one": "Sus archivos traen {count} manual, que llega desactivado; actívalo en Configuración, Manuales.",
+    "many": "Sus archivos traen {count} de manuales, que llegan desactivados; activa cada uno en Configuración, Manuales.",
+    "other": "Sus archivos traen {count} manuales, que llegan desactivados; activa cada uno en Configuración, Manuales."
+  },
   "projectsSetupWorkLead": "«Empezar» añade {name} a tus proyectos y un tripulante comienza el trabajo. Nada cambia hasta que hagas clic en «Empezar».",
   "projectsSetupWorkLeadInto": "«Empezar» añade el repositorio {name} a {project} (clave {key}) y un tripulante comienza el trabajo. Nada cambia hasta que hagas clic en «Empezar».",
   "projectsSetupWorkStart": "Empezar",

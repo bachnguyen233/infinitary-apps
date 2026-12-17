@@ -1,31 +1,33 @@
 ---
 source:
   start:
-    "7d355e401c08d859"
+    "ec02a4d38ce66744"
   "#the-folder":
-    "ee948bf540b9dd06"
+    "8639165e42da1f9f"
   "#settings":
     "410f90d783108b00"
   "#automations":
     "1138c603a2a9f618"
+  "#runbooks":
+    "06fae364041082cc"
   "#when-a-change-takes-effect":
-    "d245630863d6f852"
+    "e2524b567a2b0235"
   "#what-stays-in-settings":
     "7f09783d1a143859"
   "#when-a-file-has-a-problem":
     "a0f7f73d81d41b2d"
   "#check-a-file-as-you-write-it":
-    "1623d7f40c75c64b"
+    "82d785a704dcf902"
   "#next":
     "d3a924d5333736bd"
 title: Fichiers du projet
-description: Gardez les automatisations et certains réglages d’un dépôt à côté de son code, dans un dossier .infinitary, pour que tous ceux qui y travaillent les partagent.
+description: Gardez les automatisations, les procédures et certains réglages d’un dépôt à côté de son code, dans un dossier .infinitary, pour que tous ceux qui y travaillent les partagent.
 ---
 
-Un dépôt peut garder certains de ses propres réglages et ses automatisations à côté de son code, dans un dossier `.infinitary` à sa racine.
-Tous ceux qui ajoutent le dépôt à Infinitary partagent alors ses réglages et ses automatisations, et une modification de ceux-ci est relue et fusionnée comme toute autre modification.
+Un dépôt peut garder certains de ses propres réglages, ses automatisations et ses procédures à côté de son code, dans un dossier `.infinitary` à sa racine.
+Tous ceux qui ajoutent le dépôt à Infinitary partagent alors ses réglages, ses automatisations et ses procédures, et une modification de ceux-ci est relue et fusionnée comme toute autre modification.
 Infinitary lit le dossier uniquement sur la branche par défaut du dépôt : une modification sur une autre branche, ou pas encore enregistrée dans un commit, ne change rien.
-Un fichier peut décrire un réglage ou une automatisation, mais jamais approuver quoi que ce soit à votre place : une nouvelle automatisation attend que vous l’activiez.
+Un fichier peut décrire un réglage, une automatisation ou une procédure, mais jamais approuver quoi que ce soit à votre place : une nouvelle automatisation ou procédure attend que vous l’activiez.
 
 ## Le dossier {#the-folder}
 
@@ -35,13 +37,18 @@ Un fichier peut décrire un réglage ou une automatisation, mais jamais approuve
   rules/
     weekly-tidy.json
     weekly-tidy.md
+  runbooks/
+    release/
+      runbook.json
+      firstmate.md
 ```
 
 - `settings.json` définit les réglages propres au dépôt.
 - Chaque automatisation est une paire de fichiers dans `rules` : un fichier `.json` avec son nom et le moment où elle s’exécute, et un fichier `.md` avec sa consigne.
+- Chaque dossier dans `runbooks` est une procédure du projet.
 
 Infinitary ne lit aucun autre fichier du dossier, et nomme sur la page du projet tout autre fichier qu’il y trouve.
-Chaque fichier est facultatif, et chaque fichier contient au plus 64 Ko de texte.
+Chaque fichier est facultatif, et chaque fichier hors de `runbooks` contient au plus 64 Ko de texte.
 
 ## Réglages {#settings}
 
@@ -116,13 +123,29 @@ Une nouvelle commence comme brouillon et ne s’exécute qu’une fois que vous 
 Vous pouvez toujours la mettre en pause et la reprendre.
 Pour la supprimer, retirez ses deux fichiers de la branche par défaut.
 
+## Procédures {#runbooks}
+
+Chaque dossier dans `runbooks`, comme `runbooks/release/`, est une procédure pour le projet auquel appartient le dépôt.
+Elle s’écrit comme toute procédure que vous créez (voir [Créer les vôtres](/fr/runbooks/#make-your-own)) : un `runbook.json` dont l’`id` est le nom du dossier, et les fichiers qu’il nomme.
+Un dossier de procédure contient au plus 400 fichiers et 8 Mo.
+
+Une procédure venue d’un dépôt ne guide que son propre projet : son `runbook.json` ne peut donc nommer ni `wakes`, ni `offers`, ni `startsOff`, ni `projects`, ni `naming`.
+Il peut nommer une procédure intégrée dans `replaces` : tant que la vôtre est activée, cette procédure intégrée ne guide personne dans ce projet, et guide toujours vos autres projets.
+Les panneaux qu’il nomme ne sont pas encore affichés.
+
+Une nouvelle procédure arrive désactivée et ne guide personne.
+Activez-la dans **Réglages → Procédures**, sous **De vos projets**, puis choisissez **L’ajouter** sur la carte qui nomme le dépôt, la version, ce à quoi elle accède et toute procédure intégrée qu’elle désactive.
+Infinitary garde une copie de cette version, et seule la copie guide quelqu’un : votre second, et l’équipage des tâches de ce projet.
+
 ## Quand une modification s’applique {#when-a-change-takes-effect}
 
 - Une modification que vous avez fusionnée vous-même, d’un clic sur sa carte de fusion, s’applique dès qu’elle est sur la branche par défaut.
   Si elle y arrive depuis votre branche de travail en un seul commit écrasé, elle attend **Appliquer** à la place.
 - Toute autre modification attend, comme celle qu’une autre personne a fusionnée ou qui a été fusionnée sans vous demander, ou celle poussée directement sur la branche par défaut.
   La page du projet, ou celle de l’automatisation, affiche **Avant**, **Après** et **Appliquer**, et garde ce que vous avez approuvé jusqu’à ce que vous choisissiez **Appliquer**.
-- Quand vous ajoutez un dépôt dont le dossier définit déjà quelque chose, ses réglages attendent **Appliquer** et ses automatisations arrivent comme brouillons.
+- Quand vous ajoutez un dépôt dont le dossier définit déjà quelque chose, ses réglages attendent **Appliquer**, ses automatisations arrivent comme brouillons et ses procédures arrivent désactivées.
+- Une procédure suit la même règle : une modification qui vous attend affiche chaque fichier modifié sous **De vos projets** dans **Réglages → Procédures**, avec **Avant**, **Après** et **Appliquer**, et la version que vous avez ajoutée continue de guider jusqu’à ce que vous choisissiez **Appliquer**.
+- Déplacer un dépôt vers un autre projet y désactive ses procédures jusqu’à ce que vous les ajoutiez de nouveau, et retirer le dépôt les arrête aussitôt.
 
 Avant que vous fusionniez une modification du dossier, sa carte de fusion dit ce que fait la fusion, comme « La fusion règle le soin de ce dépôt sur Minutieux. »
 
@@ -144,6 +167,7 @@ Un éditeur qui comprend JSON Schema, comme Visual Studio Code, vérifie un fich
 
 - `https://docs.getinfinitary.com/schemas/project-settings.schema.json` pour `settings.json`
 - `https://docs.getinfinitary.com/schemas/project-rule.schema.json` pour le fichier `.json` de chaque automatisation
+- `https://docs.getinfinitary.com/schemas/project-runbook.schema.json` pour le `runbook.json` de chaque procédure
 
 ## Pour la suite {#next}
 

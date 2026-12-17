@@ -232,6 +232,7 @@
   "cardConsentReaches": "适用范围",
   "cardConsentReachesAll": "所有项目和你的个人工作区",
   "cardConsentReachesNamed": "它指定的项目",
+  "cardConsentReachesProject": "给大副的指导，以及 {project} 的任务",
   "cardConsentReads": "读取",
   "cardConsentReadsList": "读取{list}",
   "cardConsentReadsNothing": "不读取你的任何内容",
@@ -249,6 +250,7 @@
   },
   "cardConsentTurnBackOn": "你可以重新开启它。",
   "cardConsentTurnsOff": "关闭",
+  "cardConsentTurnsOffInProject": "仅限 {project} 的任务，且只在此操作手册开启期间。",
   "cardConsentUses": "使用",
   "cardConsentUsesActions": {
     "plural": "count",

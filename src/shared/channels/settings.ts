@@ -366,6 +366,17 @@ export const settingsChannels = {
     request: z.tuple([z.string(), z.boolean()]),
     response: z.array(runbookViewSchema),
   },
+  /**
+   * Applies a project runbook's waiting change at the commit Settings showed,
+   * refused when the change moved since (docs/runbooks.md, "From a project").
+   */
+  "inf:settings:runbooks:apply": {
+    effect: "change",
+    surface: "core",
+    reach: "views",
+    request: z.tuple([z.string(), z.string()]),
+    response: z.array(runbookViewSchema),
+  },
   /** Removes an added runbook, as the first mate's install_plugin remove does (docs/runbooks.md). */
   "inf:settings:runbooks:remove": {
     effect: "change",

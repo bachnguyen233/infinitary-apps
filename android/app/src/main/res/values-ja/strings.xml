@@ -910,6 +910,7 @@
     <string name="cardConsentReaches">適用範囲</string>
     <string name="cardConsentReachesAll">すべてのプロジェクトと個人ワークスペース</string>
     <string name="cardConsentReachesNamed">指定されたプロジェクト</string>
+    <string name="cardConsentReachesProject">一等航海士の手引きと %1$s のタスク</string>
     <string name="cardConsentReads">読み取り</string>
     <string name="cardConsentReadsList">読み取り: %1$s</string>
     <string name="cardConsentReadsNothing">あなたのデータは読み取りません</string>
@@ -924,6 +925,7 @@
     </plurals>
     <string name="cardConsentTurnBackOn">あとでオンに戻せます。</string>
     <string name="cardConsentTurnsOff">オフにする</string>
+    <string name="cardConsentTurnsOffInProject">これがオンの間、%1$s のタスクに限ります。</string>
     <string name="cardConsentUses">使用</string>
     <plurals name="cardConsentUsesActions">
         <item quantity="other">%2$s、アクション %3$s。設定 → 連携のルールに従います。</item>
@@ -4402,6 +4404,7 @@
     <string name="projectFilesFaultUnpaired">%2$s の横に %1$s がありません。</string>
     <string name="projectFilesFaultsTitle">コミット %1$s のプロジェクトファイルの問題</string>
     <string name="projectFilesHeldRule">ルール「%1$s」は最後に適用したバージョンのままです。</string>
+    <string name="projectFilesHeldRunbook">ランブック「%1$s」は最後に適用したバージョンのままです。</string>
     <string name="projectFilesHeldSettings">設定は最後に適用したバージョンのままです。</string>
     <string name="projectFilesLearnMore">詳しく見る</string>
     <string name="projectFilesMergeAdd">マージするとルール「%1$s」がオフの状態で追加されます。</string>
@@ -4414,6 +4417,10 @@
     <string name="projectFilesMergeRemove">マージするとルール「%1$s」が削除されます。</string>
     <string name="projectFilesMergeRigor">マージすると、このリポジトリの慎重さが%1$sになります。</string>
     <string name="projectFilesMergeRigorRemoved">マージすると、このリポジトリの慎重さがアプリに保存された値に戻ります。</string>
+    <string name="projectFilesMergeRunbookAdd">マージするとランブック「%2$s」がオフの状態で %1$s に追加されます。</string>
+    <string name="projectFilesMergeRunbookAddHere">マージするとランブック「%1$s」がオフの状態でこのプロジェクトに追加されます。</string>
+    <string name="projectFilesMergeRunbookChange">マージするとランブック「%2$s」の%1$sが変わります。</string>
+    <string name="projectFilesMergeRunbookRemove">マージするとランブック「%1$s」が削除されます。</string>
     <string name="projectFilesMergeScope">マージすると、このリポジトリの範囲が変わります。</string>
     <string name="projectFilesMergeScopeRemoved">マージすると、このリポジトリの範囲がアプリに保存されたものに戻ります。</string>
     <string name="projectFilesMergeSettings">マージするとプロジェクトの設定ファイルが変わります。</string>
@@ -4424,6 +4431,11 @@
     <string name="projectFilesPendingRemoved">あなたがマージしていない変更で、コミット %1$s でファイルが削除されました。適用すると自動化が削除されます。</string>
     <string name="projectFilesRuleDelete">この自動化はプロジェクトのリポジトリにある %1$s と %2$s から来ています。削除するには、デフォルトブランチからこれらのファイルを削除してください。</string>
     <string name="projectFilesRuleRefused">この自動化はプロジェクトのリポジトリにある %1$s と %2$s から来ています。変更するには、デフォルトブランチのこれらのファイルを変更してください。</string>
+    <string name="projectFilesRunbookPartCrew">乗組員向けのセクション</string>
+    <string name="projectFilesRunbookPartGuide">一等航海士向けの手引き</string>
+    <string name="projectFilesRunbookPartManifest">マニフェスト</string>
+    <string name="projectFilesRunbookPartOther">その他のファイル</string>
+    <string name="projectFilesRunbookPartSkills">スキル</string>
     <string name="projectFilesSettingAppValue">アプリに保存された値</string>
     <string name="projectFilesSettingEmpty">なし</string>
     <string name="projectFilesSettingFrom">%1$s 時点の %2$s から。変更するには、デフォルトブランチのそのファイルを変更してください。</string>
@@ -4485,6 +4497,9 @@
     <plurals name="projectsMoveOpenTasks">
         <item quantity="other">未完了のタスク%1$s件が %2$s に加わります。キーはそのままです：</item>
     </plurals>
+    <plurals name="projectsMoveRunbooks">
+        <item quantity="other">移動するリポジトリのファイルにあるランブック%1$s件は、オフの状態で %2$s に入ります。使うには、そちらでそれぞれもう一度追加してください。</item>
+    </plurals>
     <string name="projectsMoveTitleInto">%2$s を %1$s に移動しますか？</string>
     <string name="projectsMoveTitleOwn">%1$s を単独のプロジェクトに移動しますか？</string>
     <string name="projectsPickerAll">すべてのプロジェクト</string>
@@ -4512,6 +4527,9 @@
     <string name="projectsSetupDeliveryLocalOnly">ローカルマージ</string>
     <string name="projectsSetupDeliveryQueuePr">一括プルリクエスト</string>
     <string name="projectsSetupLeftFolder">フォルダがまだプロジェクトのフォルダに残っているので、追加するともう一度クローンせずにそのフォルダをリンクします。</string>
+    <plurals name="projectsSetupRunbooks">
+        <item quantity="other">このファイルからランブックが%1$s件加わり、オフの状態で届きます。設定のランブックでそれぞれオンにできます。</item>
+    </plurals>
     <string name="projectsSetupWorkLead">「開始」をクリックすると %1$s がプロジェクトに追加され、乗組員が作業を始めます。「開始」をクリックするまで、何も変更されません。</string>
     <string name="projectsSetupWorkLeadInto">「開始」をクリックするとリポジトリ %2$s が %3$s（キー %1$s）に追加され、乗組員が作業を始めます。「開始」をクリックするまで、何も変更されません。</string>
     <string name="projectsSetupWorkStart">開始</string>
@@ -6935,11 +6953,24 @@
     <string name="settingsRunbooksFolder">ランブックのフォルダ</string>
     <string name="settingsRunbooksFolderHere">一等航海士が作成またはコピーしたランブックはここに保存されます。</string>
     <string name="settingsRunbooksFolderRemote">ランブックのフォルダは %1$s にあります。ランブックはそちらで開いて表示してください。</string>
+    <string name="settingsRunbooksFromProjectNamed">プロジェクトから：%1$s</string>
+    <string name="settingsRunbooksFromProjects">プロジェクトから</string>
     <string name="settingsRunbooksMakeYourOwn">自分で作る</string>
     <string name="settingsRunbooksOpenFailed">このフォルダを開けませんでした。もう一度お試しください。</string>
     <string name="settingsRunbooksOpenFolder">フォルダを開く</string>
     <string name="settingsRunbooksPanels">オンの間、パネル列に %1$s を表示します。</string>
     <string name="settingsRunbooksPersonalPolicy">使用されません。組織があなた自身のランブックをオフにしています。組み込みランブックのコピーも含みます。コピーが置き換えていた組み込みランブックが代わりに使われます。</string>
+    <string name="settingsRunbooksProjectAsking">追加の確認カードが回答を待っています。</string>
+    <string name="settingsRunbooksProjectBehind">このタスクを実行する前に、%1$s の Infinitary を更新してください。このタスクはプロジェクトのファイルにあるランブックを使い、そのポリシーを守れるのは新しいバージョンだけです。</string>
+    <string name="settingsRunbooksProjectFileAdded">%1$s（追加）</string>
+    <string name="settingsRunbooksProjectFileChanged">%1$s（変更）</string>
+    <string name="settingsRunbooksProjectFileRemoved">%1$s（削除）</string>
+    <string name="settingsRunbooksProjectFrom">%1$s 時点の %2$s から</string>
+    <string name="settingsRunbooksProjectPanels">パネル %1$s を挙げていますが、プロジェクトのランブックではまだ表示されません。</string>
+    <string name="settingsRunbooksProjectPolicy">使用されません。組織がプロジェクト自身のファイルにあるランブックをオフにしています。</string>
+    <string name="settingsRunbooksProjectRemoved">あなたがマージしていない変更で、コミット %1$s でフォルダが削除されました。「適用」でオフになります。</string>
+    <string name="settingsRunbooksProjectReplaces">オンの間、このプロジェクトのタスクでは %1$s がオフになります。</string>
+    <string name="settingsRunbooksProjectWaiting">あなたがマージしていない変更で、コミット %1$s でフォルダが変わりました。この変更を適用するまで、追加したバージョンが使われます。</string>
     <string name="settingsRunbooksRemoveAsk">%1$s を削除しますか？ファイルとパネルの保存データも一緒に削除されます。</string>
     <string name="settingsRunbooksRemoveConfirm">削除</string>
     <string name="settingsRunbooksRemoveKeep">残す</string>

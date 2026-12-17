@@ -1036,6 +1036,7 @@
     <string name="cardConsentReaches">Охватывает</string>
     <string name="cardConsentReachesAll">Все проекты и ваше личное рабочее пространство</string>
     <string name="cardConsentReachesNamed">Проекты, которые в ней указаны</string>
+    <string name="cardConsentReachesProject">Рекомендации для вашего старпома и задачи проекта %1$s</string>
     <string name="cardConsentReads">Читает</string>
     <string name="cardConsentReadsList">Читает %1$s</string>
     <string name="cardConsentReadsNothing">Ничего вашего не читает</string>
@@ -1059,6 +1060,7 @@
     </plurals>
     <string name="cardConsentTurnBackOn">Это можно снова включить.</string>
     <string name="cardConsentTurnsOff">Выключает</string>
+    <string name="cardConsentTurnsOffInProject">Только для задач проекта %1$s, пока это руководство включено.</string>
     <string name="cardConsentUses">Использует</string>
     <plurals name="cardConsentUsesActions">
         <item quantity="one">%2$s, действие %3$s, по её правилу в разделе Настройки → Интеграции.</item>
@@ -4852,6 +4854,7 @@
     <string name="projectFilesFaultUnpaired">Рядом с файлом %2$s нет файла %1$s.</string>
     <string name="projectFilesFaultsTitle">Ошибки в файлах проекта на коммите %1$s</string>
     <string name="projectFilesHeldRule">Правило %1$s сохраняет последнюю применённую версию.</string>
+    <string name="projectFilesHeldRunbook">Руководство %1$s сохраняет последнюю применённую версию.</string>
     <string name="projectFilesHeldSettings">Настройки сохраняют последнюю применённую версию.</string>
     <string name="projectFilesLearnMore">Подробнее</string>
     <string name="projectFilesMergeAdd">Слияние добавит правило %1$s в выключенном состоянии.</string>
@@ -4864,6 +4867,10 @@
     <string name="projectFilesMergeRemove">Слияние удалит правило %1$s.</string>
     <string name="projectFilesMergeRigor">Слияние установит для этого репозитория тщательность: %1$s.</string>
     <string name="projectFilesMergeRigorRemoved">Слияние вернёт тщательности этого репозитория значение, сохранённое в приложении.</string>
+    <string name="projectFilesMergeRunbookAdd">Слияние добавит руководство %2$s в проект %1$s в выключенном состоянии.</string>
+    <string name="projectFilesMergeRunbookAddHere">Слияние добавит руководство %1$s в этот проект в выключенном состоянии.</string>
+    <string name="projectFilesMergeRunbookChange">Слияние изменит в руководстве %2$s: %1$s.</string>
+    <string name="projectFilesMergeRunbookRemove">Слияние удалит руководство %1$s.</string>
     <string name="projectFilesMergeScope">Слияние изменит область этого репозитория.</string>
     <string name="projectFilesMergeScopeRemoved">Слияние вернёт области этого репозитория значение, сохранённое в приложении.</string>
     <string name="projectFilesMergeSettings">Слияние изменит файл настроек проекта.</string>
@@ -4874,6 +4881,11 @@
     <string name="projectFilesPendingRemoved">Файлы удалены на коммите %1$s в изменении, которое вы не сливали. «Применить» удалит автоматизацию.</string>
     <string name="projectFilesRuleDelete">Эта автоматизация задана файлами %1$s и %2$s в репозитории проекта. Чтобы удалить её, уберите эти файлы из его основной ветки.</string>
     <string name="projectFilesRuleRefused">Эта автоматизация задана файлами %1$s и %2$s в репозитории проекта. Чтобы изменить её, измените эти файлы в его основной ветке.</string>
+    <string name="projectFilesRunbookPartCrew">разделы для экипажа</string>
+    <string name="projectFilesRunbookPartGuide">указания для старпома</string>
+    <string name="projectFilesRunbookPartManifest">манифест</string>
+    <string name="projectFilesRunbookPartOther">другие файлы</string>
+    <string name="projectFilesRunbookPartSkills">навыки</string>
     <string name="projectFilesSettingAppValue">Сохранено в приложении</string>
     <string name="projectFilesSettingEmpty">Нет</string>
     <string name="projectFilesSettingFrom">Из файла %2$s на коммите %1$s. Чтобы изменить это, измените этот файл в основной ветке.</string>
@@ -4968,6 +4980,12 @@
         <item quantity="many">%1$s открытых задач переходят в проект %2$s, номера сохраняются:</item>
         <item quantity="other">%1$s открытые задачи переходят в проект %2$s, номера сохраняются:</item>
     </plurals>
+    <plurals name="projectsMoveRunbooks">
+        <item quantity="one">%1$s руководство из файлов переносимых репозиториев попадёт в проект %2$s выключенным; чтобы использовать его, добавьте его там снова.</item>
+        <item quantity="few">%1$s руководства из файлов переносимых репозиториев попадут в проект %2$s выключенными; чтобы использовать каждое, добавьте его там снова.</item>
+        <item quantity="many">%1$s руководств из файлов переносимых репозиториев попадут в проект %2$s выключенными; чтобы использовать каждое, добавьте его там снова.</item>
+        <item quantity="other">%1$s руководства из файлов переносимых репозиториев попадут в проект %2$s выключенными; чтобы использовать каждое, добавьте его там снова.</item>
+    </plurals>
     <string name="projectsMoveTitleInto">Перенести %2$s в проект %1$s?</string>
     <string name="projectsMoveTitleOwn">Перенести %1$s в отдельный проект?</string>
     <string name="projectsPickerAll">Все проекты</string>
@@ -5001,6 +5019,12 @@
     <string name="projectsSetupDeliveryLocalOnly">Локальное слияние</string>
     <string name="projectsSetupDeliveryQueuePr">Пакетные пул-реквесты</string>
     <string name="projectsSetupLeftFolder">Его папка всё ещё лежит в вашей папке проектов, поэтому при добавлении будет подключена эта папка, а не клонирована вторая копия.</string>
+    <plurals name="projectsSetupRunbooks">
+        <item quantity="one">В его файлах есть %1$s руководство. Оно появится выключенным; включить его можно в Настройках, в разделе «Руководства».</item>
+        <item quantity="few">В его файлах есть %1$s руководства. Они появятся выключенными; включить каждое можно в Настройках, в разделе «Руководства».</item>
+        <item quantity="many">В его файлах есть %1$s руководств. Они появятся выключенными; включить каждое можно в Настройках, в разделе «Руководства».</item>
+        <item quantity="other">В его файлах есть %1$s руководства. Они появятся выключенными; включить каждое можно в Настройках, в разделе «Руководства».</item>
+    </plurals>
     <string name="projectsSetupWorkLead">«Запустить» добавит %1$s в ваши проекты, и член экипажа начнёт работу. Ничего не изменится, пока вы не нажмёте «Запустить».</string>
     <string name="projectsSetupWorkLeadInto">«Запустить» добавит репозиторий %2$s в проект %3$s (префикс задач %1$s), и член экипажа начнёт работу. Ничего не изменится, пока вы не нажмёте «Запустить».</string>
     <string name="projectsSetupWorkStart">Запустить</string>
@@ -7652,11 +7676,24 @@
     <string name="settingsRunbooksFolder">Ваша папка руководств</string>
     <string name="settingsRunbooksFolderHere">Здесь хранятся руководства, которые старпом создаёт или копирует для вас.</string>
     <string name="settingsRunbooksFolderRemote">Ваша папка руководств находится на компьютере %1$s. Открывайте и просматривайте руководства там.</string>
+    <string name="settingsRunbooksFromProjectNamed">Из ваших проектов: %1$s</string>
+    <string name="settingsRunbooksFromProjects">Из ваших проектов</string>
     <string name="settingsRunbooksMakeYourOwn">Создать своё</string>
     <string name="settingsRunbooksOpenFailed">Не удалось открыть эту папку. Попробуйте снова.</string>
     <string name="settingsRunbooksOpenFolder">Открыть папку</string>
     <string name="settingsRunbooksPanels">Пока руководство включено, оно показывает в ваших колонках: %1$s.</string>
     <string name="settingsRunbooksPersonalPolicy">Не используется: ваша организация отключила ваши собственные руководства, включая копии встроенных руководств. Вместо копии используется встроенное руководство, которое она заменяла.</string>
+    <string name="settingsRunbooksProjectAsking">Его карточка добавления ждёт вашего ответа.</string>
+    <string name="settingsRunbooksProjectBehind">Обновите Infinitary на компьютере %1$s, прежде чем он выполнит эту задачу: она использует руководство из файлов вашего проекта, а применять к нему политику умеет только более новая версия.</string>
+    <string name="settingsRunbooksProjectFileAdded">Файл %1$s добавлен</string>
+    <string name="settingsRunbooksProjectFileChanged">Файл %1$s изменён</string>
+    <string name="settingsRunbooksProjectFileRemoved">Файл %1$s удалён</string>
+    <string name="settingsRunbooksProjectFrom">Из репозитория %2$s на коммите %1$s</string>
+    <string name="settingsRunbooksProjectPanels">В нём указаны панели %1$s, которые руководство из проекта пока не показывает.</string>
+    <string name="settingsRunbooksProjectPolicy">Не используется: ваша организация отключила руководства из собственных файлов ваших проектов.</string>
+    <string name="settingsRunbooksProjectRemoved">Его папка удалена на коммите %1$s в изменении, которое вы не сливали. «Применить» выключит его.</string>
+    <string name="settingsRunbooksProjectReplaces">Пока оно включено, руководство «%1$s» выключено для задач этого проекта.</string>
+    <string name="settingsRunbooksProjectWaiting">Его папка изменилась на коммите %1$s в изменении, которое вы не сливали. Добавленная вами версия действует, пока вы не примените это изменение.</string>
     <string name="settingsRunbooksRemoveAsk">Удалить %1$s? Его файлы и сохранённые данные его панелей удалятся вместе с ним.</string>
     <string name="settingsRunbooksRemoveConfirm">Удалить</string>
     <string name="settingsRunbooksRemoveKeep">Оставить</string>

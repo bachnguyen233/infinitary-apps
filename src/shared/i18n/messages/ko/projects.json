@@ -46,6 +46,10 @@
     "plural": "count",
     "other": "열린 작업 {count}개가 {project}에 합류하고, 키는 그대로예요:"
   },
+  "projectsMoveRunbooks": {
+    "plural": "count",
+    "other": "옮기는 저장소의 파일에서 온 런북 {count}개는 꺼진 채로 {project}에 들어가요. 쓰려면 그곳에서 각각 다시 추가하세요."
+  },
   "projectsMoveTitleInto": "{repositories}을(를) {project}(으)로 옮길까요?",
   "projectsMoveTitleOwn": "{repositories}을(를) 별도 프로젝트로 옮길까요?",
   "projectsPickerAll": "모든 프로젝트",
@@ -75,6 +79,10 @@
   "projectsSetupDeliveryLocalOnly": "로컬 병합",
   "projectsSetupDeliveryQueuePr": "일괄 끌어오기 요청",
   "projectsSetupLeftFolder": "폴더가 아직 프로젝트 폴더에 남아 있어서, 추가하면 다시 복제하지 않고 그 폴더를 연결해요.",
+  "projectsSetupRunbooks": {
+    "plural": "count",
+    "other": "파일에 런북 {count}개가 들어 있고, 꺼진 채로 들어와요. 설정, 런북에서 각각 켤 수 있어요."
+  },
   "projectsSetupWorkLead": "\"시작\"을 누르면 {name}을(를) 프로젝트에 추가하고 선원이 작업을 시작해요. \"시작\"을 누르기 전에는 아무것도 바뀌지 않아요.",
   "projectsSetupWorkLeadInto": "\"시작\"을 누르면 저장소 {name}을(를) {project}(키 {key})에 추가하고 선원이 작업을 시작해요. \"시작\"을 누르기 전에는 아무것도 바뀌지 않아요.",
   "projectsSetupWorkStart": "시작",

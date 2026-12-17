@@ -1120,6 +1120,7 @@
     <string name="cardConsentReaches">النطاق</string>
     <string name="cardConsentReachesAll">كل مشروع ومساحة عملك الشخصية</string>
     <string name="cardConsentReachesNamed">المشاريع التي يسمّيها</string>
+    <string name="cardConsentReachesProject">إرشادات نائب القبطان ومهام %1$s</string>
     <string name="cardConsentReads">يقرأ</string>
     <string name="cardConsentReadsList">يقرأ %1$s</string>
     <string name="cardConsentReadsNothing">لا يقرأ شيئًا من بياناتك</string>
@@ -1149,6 +1150,7 @@
     </plurals>
     <string name="cardConsentTurnBackOn">يمكنك تشغيله مجددًا.</string>
     <string name="cardConsentTurnsOff">يوقف</string>
+    <string name="cardConsentTurnsOffInProject">لمهام %1$s فقط، ما دام دليل التشغيل هذا قيد التشغيل.</string>
     <string name="cardConsentUses">يستخدم</string>
     <plurals name="cardConsentUsesActions">
         <item quantity="zero">%2$s، الإجراءات %3$s، وفق قاعدته في الإعدادات → التكاملات.</item>
@@ -5152,6 +5154,7 @@
     <string name="projectFilesFaultUnpaired">%2$s ليس بجانبه %1$s.</string>
     <string name="projectFilesFaultsTitle">أخطاء في ملفات المشروع عند الإيداع %1$s</string>
     <string name="projectFilesHeldRule">تحتفظ القاعدة %1$s بآخر نسخة طُبّقت.</string>
+    <string name="projectFilesHeldRunbook">يحتفظ دليل التشغيل %1$s بآخر نسخة طُبّقت.</string>
     <string name="projectFilesHeldSettings">تحتفظ الإعدادات بآخر نسخة طُبّقت.</string>
     <string name="projectFilesLearnMore">اعرف المزيد</string>
     <string name="projectFilesMergeAdd">الدمج يضيف القاعدة %1$s وهي متوقفة.</string>
@@ -5164,6 +5167,10 @@
     <string name="projectFilesMergeRemove">الدمج يزيل القاعدة %1$s.</string>
     <string name="projectFilesMergeRigor">الدمج يضبط العناية لهذا المستودع على %1$s.</string>
     <string name="projectFilesMergeRigorRemoved">الدمج يعيد العناية لهذا المستودع إلى القيمة المحفوظة في التطبيق.</string>
+    <string name="projectFilesMergeRunbookAdd">الدمج يضيف دليل التشغيل %2$s إلى %1$s وهو متوقف.</string>
+    <string name="projectFilesMergeRunbookAddHere">الدمج يضيف دليل التشغيل %1$s إلى هذا المشروع وهو متوقف.</string>
+    <string name="projectFilesMergeRunbookChange">الدمج يغيّر هذه الأجزاء من دليل التشغيل %2$s: %1$s.</string>
+    <string name="projectFilesMergeRunbookRemove">الدمج يزيل دليل التشغيل %1$s.</string>
     <string name="projectFilesMergeScope">الدمج يغيّر نطاق هذا المستودع.</string>
     <string name="projectFilesMergeScopeRemoved">الدمج يعيد نطاق هذا المستودع إلى النطاق المحفوظ في التطبيق.</string>
     <string name="projectFilesMergeSettings">الدمج يغيّر ملف إعدادات المشروع.</string>
@@ -5174,6 +5181,11 @@
     <string name="projectFilesPendingRemoved">أُزيلت الملفات عند الإيداع %1$s في تغيير لم تدمجه أنت. التطبيق يحذف الأتمتة.</string>
     <string name="projectFilesRuleDelete">تأتي هذه الأتمتة من %1$s و%2$s في مستودع المشروع. لحذفها، أزل هذين الملفين من فرعه الافتراضي.</string>
     <string name="projectFilesRuleRefused">تأتي هذه الأتمتة من %1$s و%2$s في مستودع المشروع. لتغييرها، غيّر هذين الملفين في فرعه الافتراضي.</string>
+    <string name="projectFilesRunbookPartCrew">أقسام الطاقم</string>
+    <string name="projectFilesRunbookPartGuide">إرشادات نائب القبطان</string>
+    <string name="projectFilesRunbookPartManifest">ملف التعريف</string>
+    <string name="projectFilesRunbookPartOther">ملفات أخرى</string>
+    <string name="projectFilesRunbookPartSkills">المهارات</string>
     <string name="projectFilesSettingAppValue">محفوظ في التطبيق</string>
     <string name="projectFilesSettingEmpty">لا شيء</string>
     <string name="projectFilesSettingFrom">من %2$s عند %1$s. لتغيير هذا، غيّر ذلك الملف على الفرع الافتراضي.</string>
@@ -5290,6 +5302,14 @@
         <item quantity="many">تنضم %1$s مهمةً مفتوحةً إلى %2$s مع الاحتفاظ برموزها:</item>
         <item quantity="other">تنضم %1$s مهمة مفتوحة إلى %2$s مع الاحتفاظ برموزها:</item>
     </plurals>
+    <plurals name="projectsMoveRunbooks">
+        <item quantity="zero">تنتقل %1$s دليل تشغيل من ملفات المستودعات المنقولة إلى %2$s وهي متوقفة؛ أضف كلًّا منها هناك من جديد لاستخدامه.</item>
+        <item quantity="one">ينتقل %1$s دليل تشغيل من ملفات المستودعات المنقولة إلى %2$s وهو متوقف؛ أضفه هناك من جديد لاستخدامه.</item>
+        <item quantity="two">ينتقل %1$s دليلا تشغيل من ملفات المستودعات المنقولة إلى %2$s وهما متوقفان؛ أضف كلًّا منهما هناك من جديد لاستخدامه.</item>
+        <item quantity="few">تنتقل %1$s أدلة تشغيل من ملفات المستودعات المنقولة إلى %2$s وهي متوقفة؛ أضف كلًّا منها هناك من جديد لاستخدامه.</item>
+        <item quantity="many">تنتقل %1$s دليلَ تشغيل من ملفات المستودعات المنقولة إلى %2$s وهي متوقفة؛ أضف كلًّا منها هناك من جديد لاستخدامه.</item>
+        <item quantity="other">تنتقل %1$s دليل تشغيل من ملفات المستودعات المنقولة إلى %2$s وهي متوقفة؛ أضف كلًّا منها هناك من جديد لاستخدامه.</item>
+    </plurals>
     <string name="projectsMoveTitleInto">هل تنقل %2$s إلى %1$s؟</string>
     <string name="projectsMoveTitleOwn">هل تنقل %1$s إلى مشروع مستقل؟</string>
     <string name="projectsPickerAll">كل المشاريع</string>
@@ -5327,6 +5347,14 @@
     <string name="projectsSetupDeliveryLocalOnly">دمج محلي</string>
     <string name="projectsSetupDeliveryQueuePr">طلبات سحب مجمّعة</string>
     <string name="projectsSetupLeftFolder">مجلده لا يزال في مجلد مشاريعك، لذا تربط إضافتُه ذلك المجلد بدل استنساخ المشروع مرة أخرى.</string>
+    <plurals name="projectsSetupRunbooks">
+        <item quantity="zero">تجلب ملفاته %1$s دليل تشغيل تصل متوقفة؛ شغّل كلًّا منها من الإعدادات، أدلة التشغيل.</item>
+        <item quantity="one">تجلب ملفاته %1$s دليل تشغيل يصل متوقفًا؛ شغّله من الإعدادات، أدلة التشغيل.</item>
+        <item quantity="two">تجلب ملفاته %1$s دليلَي تشغيل يصلان متوقفين؛ شغّل كلًّا منهما من الإعدادات، أدلة التشغيل.</item>
+        <item quantity="few">تجلب ملفاته %1$s أدلة تشغيل تصل متوقفة؛ شغّل كلًّا منها من الإعدادات، أدلة التشغيل.</item>
+        <item quantity="many">تجلب ملفاته %1$s دليلَ تشغيل تصل متوقفة؛ شغّل كلًّا منها من الإعدادات، أدلة التشغيل.</item>
+        <item quantity="other">تجلب ملفاته %1$s دليل تشغيل تصل متوقفة؛ شغّل كلًّا منها من الإعدادات، أدلة التشغيل.</item>
+    </plurals>
     <string name="projectsSetupWorkLead">يضيف «ابدأ» %1$s إلى مشاريعك، ويبدأ أحد أفراد الطاقم العمل. لن يتغير شيء حتى تنقر على «ابدأ».</string>
     <string name="projectsSetupWorkLeadInto">يضيف «ابدأ» المستودع %2$s إلى %3$s (المفتاح %1$s)، ويبدأ أحد أفراد الطاقم العمل. لن يتغير شيء حتى تنقر على «ابدأ».</string>
     <string name="projectsSetupWorkStart">ابدأ</string>
@@ -8130,11 +8158,24 @@
     <string name="settingsRunbooksFolder">مجلد أدلة التشغيل الخاص بك</string>
     <string name="settingsRunbooksFolderHere">هنا توجد أدلة التشغيل التي يصنعها لك نائب القبطان أو ينسخها لك.</string>
     <string name="settingsRunbooksFolderRemote">مجلد أدلة التشغيل الخاص بك موجود على %1$s. افتح أدلة التشغيل واعرضها هناك.</string>
+    <string name="settingsRunbooksFromProjectNamed">من مشاريعك: %1$s</string>
+    <string name="settingsRunbooksFromProjects">من مشاريعك</string>
     <string name="settingsRunbooksMakeYourOwn">اصنع دليلك</string>
     <string name="settingsRunbooksOpenFailed">تعذّر فتح هذا المجلد. حاول مرة أخرى.</string>
     <string name="settingsRunbooksOpenFolder">فتح المجلد</string>
     <string name="settingsRunbooksPanels">أثناء تشغيله، يعرض %1$s على أشرطتك.</string>
     <string name="settingsRunbooksPersonalPolicy">غير مستخدم: أوقفت مؤسستك أدلة التشغيل الخاصة بك، بما فيها نسخك من أدلة التشغيل المضمّنة. يُستخدم دليل التشغيل المضمّن الذي استبدلته نسختك مكانها.</string>
+    <string name="settingsRunbooksProjectAsking">بطاقة إضافته بانتظار إجابتك.</string>
+    <string name="settingsRunbooksProjectBehind">حدّث Infinitary على %1$s قبل أن يشغّل هذه المهمة: فهي تستخدم دليل تشغيل من ملفات مشروعك، ولا يُخضعه للسياسة إلا إصدار أحدث.</string>
+    <string name="settingsRunbooksProjectFileAdded">أُضيف %1$s</string>
+    <string name="settingsRunbooksProjectFileChanged">تغيّر %1$s</string>
+    <string name="settingsRunbooksProjectFileRemoved">أُزيل %1$s</string>
+    <string name="settingsRunbooksProjectFrom">من %2$s عند الإيداع %1$s</string>
+    <string name="settingsRunbooksProjectPanels">يذكر اللوحات %1$s، ولا يعرضها دليل تشغيل المشروع بعد.</string>
+    <string name="settingsRunbooksProjectPolicy">غير مستخدم: أوقفت مؤسستك أدلة التشغيل الآتية من ملفات مشاريعك نفسها.</string>
+    <string name="settingsRunbooksProjectRemoved">أُزيل مجلده عند الإيداع %1$s في تغيير لم تدمجه أنت. التطبيق يوقفه.</string>
+    <string name="settingsRunbooksProjectReplaces">ما دام قيد التشغيل، يكون %1$s متوقفًا لمهام هذا المشروع.</string>
+    <string name="settingsRunbooksProjectWaiting">تغيّر مجلده عند الإيداع %1$s في تغيير لم تدمجه أنت. تبقى النسخة التي أضفتها مستخدمة حتى تطبّق هذا التغيير.</string>
     <string name="settingsRunbooksRemoveAsk">إزالة %1$s؟ تُزال معه ملفاته والبيانات المحفوظة للوحاته.</string>
     <string name="settingsRunbooksRemoveConfirm">إزالة</string>
     <string name="settingsRunbooksRemoveKeep">إبقاء</string>

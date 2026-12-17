@@ -14,7 +14,7 @@ export function runbookPath(root: string, file: string): string {
   return path;
 }
 
-const GUIDANCE_FILES = new Set([
+export const GUIDANCE_FILES = new Set([
   ".md",
   ".txt",
   ".json",
@@ -32,9 +32,11 @@ const GUIDANCE_FILES = new Set([
 
 /** Admission and every subsequent read share the guidance-only boundary. A panel folder holds
  * panel source, which the panel service checks and compiles as an added panel's while the runbook
- * is on (docs/runbooks.md, "Panels"). */
+ * is on (docs/runbooks.md, "Panels"). A project's runbook takes its author and version from its
+ * repository and commit, `identity`, in place of what its manifest says. */
 export function checkRunbookFiles(
   root: string,
+  identity?: { author: string; version: string },
 ): RunbookManifest & { author: string; version: string } {
   if (!lstatSync(root).isDirectory() || lstatSync(root).isSymbolicLink())
     throw new Error("A runbook must be a plain folder.");
@@ -43,9 +45,10 @@ export function checkRunbookFiles(
     lstatSync(join(root, "runbook.json")).isSymbolicLink()
   )
     throw new Error("A runbook manifest must be a plain file.");
-  const manifest = runbookManifestSchema.parse(
-    JSON.parse(readFileSync(join(root, "runbook.json"), "utf8")),
-  );
+  const manifest = runbookManifestSchema.parse({
+    ...JSON.parse(readFileSync(join(root, "runbook.json"), "utf8")),
+    ...identity,
+  });
   if (!manifest.author || !manifest.version)
     throw new Error("An added runbook must name its author and version.");
   const panels = (manifest.panels ?? []).map((file) => runbookPath(root, file));

@@ -161,6 +161,7 @@ public enum PhoneRequest: String, Sendable {
     case projectConfigure = "inf:repos:configure"
     case runbooks = "inf:settings:runbooks:get"
     case runbookSet = "inf:settings:runbooks:set"
+    case runbookApply = "inf:settings:runbooks:apply"
     case homeUpdate = "inf:home-update:status"
     case homeUpdateInstall = "inf:home-update:install"
     case homeUpdateLater = "inf:home-update:later"
@@ -176,7 +177,7 @@ public enum PhoneRequest: String, Sendable {
     case reportPreview = "inf:settings:sharing:report-preview"
     case report = "inf:settings:sharing:report"
     public var changes: Bool {
-        switch self { case .converse, .run, .pin, .steer, .interrupt, .secretEnroll, .secretDecide, .secretKeep, .secretBring, .signIn, .signInReturn, .signInCancel, .integrationRemove, .keepClient, .integrationCheck, .automationApply, .automationState, .automationPauseAll, .automationSave, .projectConfigure, .runbookSet, .homeUpdateInstall, .homeUpdateLater, .devicesPush, .takeBack, .viewAnswer, .devicesAddedAddressAdd, .report: true; default: false }
+        switch self { case .converse, .run, .pin, .steer, .interrupt, .secretEnroll, .secretDecide, .secretKeep, .secretBring, .signIn, .signInReturn, .signInCancel, .integrationRemove, .keepClient, .integrationCheck, .automationApply, .automationState, .automationPauseAll, .automationSave, .projectConfigure, .runbookSet, .runbookApply, .homeUpdateInstall, .homeUpdateLater, .devicesPush, .takeBack, .viewAnswer, .devicesAddedAddressAdd, .report: true; default: false }
     }
 }
 

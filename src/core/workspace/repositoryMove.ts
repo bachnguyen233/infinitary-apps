@@ -169,6 +169,8 @@ export type MoveImpact = {
   tasks: readonly { key: string; title: string; status: string }[];
   automations: number;
   fileRules: number;
+  /** The runbooks the moving repositories' own folders bring, which arrive off (docs/project-files.md, "Runbooks"). */
+  runbooks?: number;
 };
 
 /**
@@ -187,8 +189,10 @@ export function moveImpact(
     }) => readonly { key: string; title: string; status: string }[];
     automationsAbout: (projectId: string) => number;
     fileRulesOf?: (repoId: string) => number;
+    runbooksOf?: (repoId: string) => number;
   },
 ): MoveImpact {
+  const runbooks = move.repos.reduce((sum, repo) => sum + (reach.runbooksOf?.(repo.id) ?? 0), 0);
   const emptied = new Set(
     move.sources.filter((source) => source.empties).map((source) => source.id),
   );
@@ -206,6 +210,7 @@ export function moveImpact(
         .filter((repo) => emptied.has(repo.from))
         .reduce((sum, repo) => sum + (reach.fileRulesOf?.(repo.id) ?? 0), 0),
     fileRules: move.repos.reduce((sum, repo) => sum + (reach.fileRulesOf?.(repo.id) ?? 0), 0),
+    ...(runbooks > 0 ? { runbooks } : {}),
   };
 }
 
@@ -230,6 +235,8 @@ export function moveFingerprint(move: RepositoryMove, impact: MoveImpact): strin
         tasks: impact.tasks.map(({ key, title, status }) => ({ key, title, status })),
         automations: impact.automations,
         fileRules: impact.fileRules,
+        // Only when there are some, so a card from before the runbooks keeps its digest.
+        ...(impact.runbooks ? { runbooks: impact.runbooks } : {}),
       }),
     )
     .digest("hex");

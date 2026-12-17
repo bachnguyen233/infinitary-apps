@@ -46,6 +46,10 @@
     "plural": "count",
     "other": "{count} 项未完成的任务加入 {project}，编号不变："
   },
+  "projectsMoveRunbooks": {
+    "plural": "count",
+    "other": "所移入仓库的文件中有 {count} 本操作手册，会以关闭状态进入 {project}；要使用，请在那里逐一重新添加。"
+  },
   "projectsMoveTitleInto": "把 {repositories} 移入 {project}？",
   "projectsMoveTitleOwn": "把 {repositories} 移入一个单独的项目？",
   "projectsPickerAll": "所有项目",
@@ -75,6 +79,10 @@
   "projectsSetupDeliveryLocalOnly": "本地合并",
   "projectsSetupDeliveryQueuePr": "批量拉取请求",
   "projectsSetupLeftFolder": "它的文件夹还在你的项目文件夹中，所以添加时会关联这个文件夹，而不是再克隆一份。",
+  "projectsSetupRunbooks": {
+    "plural": "count",
+    "other": "它的文件带有 {count} 本操作手册，进入时处于关闭状态；可在“设置”→“操作手册”中逐一开启。"
+  },
   "projectsSetupWorkLead": "点击“开始”会将 {name} 添加到你的项目，并由一名船员开始这项工作。在你点击“开始”之前，不会更改任何内容。",
   "projectsSetupWorkLeadInto": "点击“开始”会将仓库 {name} 添加到 {project}（编号前缀 {key}），并由一名船员开始这项工作。在你点击“开始”之前，不会更改任何内容。",
   "projectsSetupWorkStart": "开始",

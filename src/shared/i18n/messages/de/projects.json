@@ -54,6 +54,11 @@
     "one": "{count} offene Aufgabe kommt zu {project}, ihr Kürzel bleibt:",
     "other": "{count} offene Aufgaben kommen zu {project}, ihre Kürzel bleiben:"
   },
+  "projectsMoveRunbooks": {
+    "plural": "count",
+    "one": "{count} Leitfaden aus den Dateien der verschobenen Repositorys kommt ausgeschaltet zu {project}; füge ihn dort erneut hinzu, um ihn zu nutzen.",
+    "other": "{count} Leitfäden aus den Dateien der verschobenen Repositorys kommen ausgeschaltet zu {project}; füge jeden dort erneut hinzu, um ihn zu nutzen."
+  },
   "projectsMoveTitleInto": "{repositories} in {project} verschieben?",
   "projectsMoveTitleOwn": "{repositories} in ein eigenes Projekt verschieben?",
   "projectsPickerAll": "Alle Projekte",
@@ -85,6 +90,11 @@
   "projectsSetupDeliveryLocalOnly": "Lokal zusammengeführt",
   "projectsSetupDeliveryQueuePr": "Gebündelte Pull Requests",
   "projectsSetupLeftFolder": "Sein Ordner liegt noch in deinem Projektordner, daher verknüpft das Hinzufügen diesen Ordner, statt das Projekt ein zweites Mal zu klonen.",
+  "projectsSetupRunbooks": {
+    "plural": "count",
+    "one": "Seine Dateien bringen {count} Leitfaden mit, der ausgeschaltet ankommt; unter Einstellungen, Leitfäden schaltest du ihn ein.",
+    "other": "Seine Dateien bringen {count} Leitfäden mit, die ausgeschaltet ankommen; unter Einstellungen, Leitfäden schaltest du jeden ein."
+  },
   "projectsSetupWorkLead": "„Starten“ fügt {name} zu deinen Projekten hinzu und ein Crewmitglied beginnt mit der Arbeit. Nichts ändert sich, bis du auf „Starten“ klickst.",
   "projectsSetupWorkLeadInto": "„Starten“ fügt das Repository {name} zu {project} (Kürzel {key}) hinzu und ein Crewmitglied beginnt mit der Arbeit. Nichts ändert sich, bis du auf „Starten“ klickst.",
   "projectsSetupWorkStart": "Starten",

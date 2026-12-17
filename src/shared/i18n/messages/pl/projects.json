@@ -70,6 +70,13 @@
     "many": "{count} otwartych zadań dołącza do projektu {project}, z zachowaniem kluczy:",
     "other": "{count} otwartego zadania dołącza do projektu {project}, z zachowaniem kluczy:"
   },
+  "projectsMoveRunbooks": {
+    "plural": "count",
+    "one": "{count} procedura z plików przenoszonych repozytoriów trafia do projektu {project} jako wyłączona; aby jej używać, dodaj ją tam ponownie.",
+    "few": "{count} procedury z plików przenoszonych repozytoriów trafiają do projektu {project} jako wyłączone; aby ich używać, dodaj tam każdą ponownie.",
+    "many": "{count} procedur z plików przenoszonych repozytoriów trafia do projektu {project} jako wyłączone; aby ich używać, dodaj tam każdą ponownie.",
+    "other": "{count} procedury z plików przenoszonych repozytoriów trafia do projektu {project} jako wyłączone; aby ich używać, dodaj tam każdą ponownie."
+  },
   "projectsMoveTitleInto": "Przenieść {repositories} do projektu {project}?",
   "projectsMoveTitleOwn": "Przenieść {repositories} do własnego projektu?",
   "projectsPickerAll": "Wszystkie projekty",
@@ -105,6 +112,13 @@
   "projectsSetupDeliveryLocalOnly": "Scalenie lokalne",
   "projectsSetupDeliveryQueuePr": "Zbiorcze pull requesty",
   "projectsSetupLeftFolder": "Jego folder nadal jest w twoim folderze projektów, więc dodanie go połączy ten folder, zamiast klonować drugą kopię.",
+  "projectsSetupRunbooks": {
+    "plural": "count",
+    "one": "Jego pliki zawierają {count} procedurę, która przychodzi wyłączona; włącz ją w sekcji Ustawienia → Procedury.",
+    "few": "Jego pliki zawierają {count} procedury, które przychodzą wyłączone; włącz każdą w sekcji Ustawienia → Procedury.",
+    "many": "Jego pliki zawierają {count} procedur, które przychodzą wyłączone; włącz każdą w sekcji Ustawienia → Procedury.",
+    "other": "Jego pliki zawierają {count} procedury, które przychodzą wyłączone; włącz każdą w sekcji Ustawienia → Procedury."
+  },
   "projectsSetupWorkLead": "„Uruchom” doda {name} do twoich projektów, a członek załogi zacznie pracę. Nic się nie zmieni, dopóki nie klikniesz „Uruchom”.",
   "projectsSetupWorkLeadInto": "„Uruchom” doda repozytorium {name} do projektu {project} (prefiks {key}), a członek załogi zacznie pracę. Nic się nie zmieni, dopóki nie klikniesz „Uruchom”.",
   "projectsSetupWorkStart": "Uruchom",
