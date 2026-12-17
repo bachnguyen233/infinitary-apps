@@ -138,7 +138,7 @@ function isTaskEvents(integration: string): boolean {
  * about many rules at once.
  */
 export function integrationEvents(
-  integrations: Pick<IntegrationsService, "listenable" | "reading" | "look">,
+  integrations: Pick<IntegrationsService, "listenable" | "reading" | "look" | "show">,
 ): SchedulerEvents {
   // A hold's rule hands what arrived to its task, whose conversation then holds the words.
   const lookThrough =
@@ -154,6 +154,10 @@ export function integrationEvents(
       );
   return {
     find: (integration, event) => integrations.listenable(integration, event),
+    refused: (integration) => {
+      const shown = integrations.show(integration);
+      return "refused" in shown && typeof shown.text === "string" ? shown.text : undefined;
+    },
     snapshot: () => {
       const reading = integrations.reading();
       return {
@@ -180,7 +184,13 @@ export function withTaskEvents(
           ? theirs.look(integration, event, cursor, filter, connection, task)
           : Promise.reject(new Error(`Nothing connected tells "${event}" from "${integration}".`)),
   });
-  return { ...across(others), snapshot: () => across(others?.snapshot?.() ?? others) };
+  return {
+    ...across(others),
+    // A task source's name is always its own, so only another source's name is refused.
+    refused: (integration) =>
+      isTaskEvents(integration) ? undefined : others?.refused?.(integration),
+    snapshot: () => across(others?.snapshot?.() ?? others),
+  };
 }
 
 /**

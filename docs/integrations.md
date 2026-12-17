@@ -58,7 +58,7 @@ While a service has two rows, each automatic name carries the row's account, suc
 Only the name changes: references, approvals, rules, Automation rules and panel grants stay on their row.
 
 A call never picks one account of a service by the service's own name or by an old fixed id: once two rows answer to it, a call naming `Notion` (a pick's name for its address), `Google` or `google` is refused, naming each row, its account and its reference, and nothing runs.
-That holds for the first mate, a crewmate, a reader, a work computer and a panel, for reads, writes, `show` and events, since each looks the name up in one place (`find`); a row's own name, id or reference still reaches it, and with one row nothing changes.
+That holds for the first mate, a crewmate, a reader, a work computer and a panel, for reads, writes, `show` and events, since each looks the name up in one place (`find`), and an Automation rule on such a name gets the same refusal (`SchedulerEvents.refused`). A row's reference always reaches it, even when its own name or id is the service's name or old fixed id, as the first `Notion` row's is; any other name or id still reaches its row, and with one row nothing changes.
 The roster entry of each such row carries `several`, and the first mate's `integrations` line its reference and the same words: name the connection meant, say which account was used, and ask the captain before anything is sent or changed when their words leave the account open.
 An ask kept on such a row carries the account (`IntegrationAsk.account`), and its approval card, single or grouped, and a write github_write keeps on the connection that would send it ("One tool rule and one approval card" in `docs/forge.md`), say which account would act.
 

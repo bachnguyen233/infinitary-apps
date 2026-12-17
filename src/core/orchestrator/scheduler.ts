@@ -116,6 +116,13 @@ export type EventReading = Pick<SchedulerEvents, "find" | "look">;
 export type SchedulerEvents = {
   find(integration: string, event: string): ListenedEvent | undefined;
   /**
+   * Why a name reaches no connection, when that is why `find` found
+   * nothing: the integrations' own refusal, which lists what passes, such
+   * as each connection of a service with several (docs/integrations.md,
+   * "Several accounts"). Undefined when the name reaches one.
+   */
+  refused?(integration: string): string | undefined;
+  /**
    * One reading of what is connected that finds and looks as `find` and
    * `look` do, for a caller asking about many rules at once (the Automation
    * list, the tick); without it, each lookup and each look reads again.
@@ -1363,9 +1370,10 @@ export class Scheduler {
     if (spec.kind !== "event") return { spec };
     const found = this.options.events?.find(spec.integration, spec.event);
     if (!found) {
+      const refused = this.options.events?.refused?.(spec.integration);
       throw new Error(
         // i18n-exempt: served to the first mate in English
-        `Nothing connected tells "${spec.event}" from "${spec.integration}". ${seatWords("The integrations tool")} lists each one's events.`,
+        `${refused ?? `Nothing connected tells "${spec.event}" from "${spec.integration}".`} ${seatWords("The integrations tool")} lists each one's events.`,
       );
     }
     if (
