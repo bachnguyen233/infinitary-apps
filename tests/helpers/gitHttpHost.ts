@@ -21,6 +21,12 @@ export type GitHttpHost = {
   setRoot: (root: string) => void;
   /** Git LFS objects it keeps, by oid. */
   lfsObjects: Map<string, Buffer>;
+  /**
+   * Paths it answers with a 301, as GitHub answers a renamed repository:
+   * a request below a key goes to its value, relative or on another host,
+   * with the rest of the path and the query kept.
+   */
+  redirects: Map<string, string>;
   close: () => Promise<void>;
 };
 
@@ -57,6 +63,7 @@ export async function startGitHttpHost(
   let origin = "";
   const seen: Exchange[] = [];
   const lfsObjects = new Map<string, Buffer>();
+  const redirects = new Map<string, string>();
   const server: Server = createServer(async (req, res) => {
     const body = await readAll(req);
     const record = (status: number, replyHeaders: Record<string, string>, reply: Buffer) => {
@@ -72,11 +79,18 @@ export async function startGitHttpHost(
       res.writeHead(status, replyHeaders);
       res.end(reply);
     };
+    const url = new URL(req.url ?? "/", origin);
+    // GitHub sends a public repository's old name on before it asks for a sign-in.
+    for (const [from, to] of redirects)
+      if (url.pathname.startsWith(from)) {
+        const location = `${to}${url.pathname.slice(from.length)}${url.search}`;
+        record(301, { location }, Buffer.alloc(0));
+        return;
+      }
     if (!signedIn(req.headers.authorization)) {
       record(401, { "www-authenticate": 'Basic realm="GitHub"' }, Buffer.alloc(0));
       return;
     }
-    const url = new URL(req.url ?? "/", origin);
     if (url.pathname.endsWith("/info/lfs/objects/batch")) {
       const ask = JSON.parse(body.toString("utf8")) as {
         operation: string;
@@ -171,6 +185,7 @@ export async function startGitHttpHost(
     origin,
     seen,
     lfsObjects,
+    redirects,
     setRoot: (next) => {
       root = next;
     },

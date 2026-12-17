@@ -5,6 +5,7 @@ import type { HookRun } from "@shared/hooks";
 import { describe, expect, it } from "vitest";
 import { belowTaskScore } from "../../../tests/helpers/belowTaskScore";
 import { scratchDir } from "../../../tests/helpers/scratchDirs";
+import { configureGitRoute } from "../hostEnv";
 import { TASK_OOM_SCORE_ADJ } from "../taskPrograms";
 import { afterCall, beforeCall, type CrewHooks } from "./hookStep";
 
@@ -171,5 +172,27 @@ describe.skipIf(windows)("a hook under sh", () => {
     const pre = await before(`echo "no bulk deletes" >&2; exit 2`);
     expect(pre.stop).toMatchObject({ answer: "deny" });
     expect(pre.stop?.words).toContain("no bulk deletes");
+  });
+});
+
+// docs/forge.md, "Crew git through the app": a hook runs for its task, so
+// its git carries that task's key to the app's git endpoint, as the task's
+// shell does, never the key every other child carries.
+describe.runIf(!windows)("a hook's git", () => {
+  it("carries its task's key for the app's git endpoint", async () => {
+    configureGitRoute({
+      endpoint: "http://127.0.0.1:9",
+      helper: "/helper",
+      hosts: () => ["github.com"],
+      resetHosts: () => ["github.com"],
+      taskKey: (taskId) => `/keys/${taskId}.key`,
+      fetchKey: () => "/keys/fetch.key",
+      operationKey: () => ({ file: "/keys/operation.key", done: () => {} }),
+    });
+    try {
+      await expectWent('printf "key %s" "$INFINITARY_GIT_KEY" >&2; exit 1', "key /keys/task-1.key");
+    } finally {
+      configureGitRoute(undefined);
+    }
   });
 });

@@ -8,7 +8,7 @@ import {
   readdirSync,
   readSync,
 } from "node:fs";
-import { mkdir, readFile, realpath, rename, rm } from "node:fs/promises";
+import { mkdir, readdir, readFile, realpath, rename, rm, writeFile } from "node:fs/promises";
 import { isAbsolute, join, relative } from "node:path";
 import { forgeOf, type KnownForgeHost } from "@shared/forge";
 import {
@@ -20,8 +20,10 @@ import {
   worktreesDirOf,
 } from "@shared/work";
 import type { BundledRef, ReadableRef } from "@shared/workCopies";
+import { z } from "zod";
 import { checkKeptFile, refuseUnkeptWork } from "../computers/copies";
 import { writePiece } from "../files/pieces";
+import { isRepository } from "../forge/gitEndpoint/openGitRoute";
 import { KeyedTurns } from "../keyedTurns";
 import { adoptTaskBranch } from "../workspace/adoptTaskBranch";
 import { writeArtifact } from "../workspace/artifacts";
@@ -111,6 +113,13 @@ export type WorkingCopiesOptions = Pick<WorkspaceServiceOptions, "pnpm" | "pool"
   knownHosts?: () => readonly KnownForgeHost[];
 };
 
+const branchNoteSchema = z.object({
+  branch: z.string().min(1),
+  origin: z.string().optional(),
+  workingBranch: z.string().min(1).optional(),
+});
+type BranchNote = z.infer<typeof branchNoteSchema>;
+
 /** A slow or silent remote must not hold the home's start for long. */
 const FETCH_TIMEOUT_MS = 2 * 60 * 1000;
 
@@ -134,6 +143,14 @@ export class WorkingCopies {
   /** Tasks whose branch is left in a repository here with no folder, as last found (`findLeftovers`). */
   private readonly leftoverTasks = new Set<string>();
   private readonly defaultWorkspaceDir: string;
+  /**
+   * Each task's branch and its project's working branch as the home named
+   * them, one 0600 file per task: what the git endpoint lets that task's
+   * push move (`docs/forge.md`, "Crew git through the app"). The branch mark
+   * in a repository's settings is the crew's to write, so the endpoint never
+   * reads it.
+   */
+  private readonly branchesDir: string;
 
   constructor(dataDir: string, options: WorkingCopiesOptions = {}) {
     this.signedInTo = options.signedInTo ?? (() => false);
@@ -141,6 +158,7 @@ export class WorkingCopies {
     this.worktreesDir = worktreesDirOf(dataDir);
     this.reposDir = join(dataDir, "repos");
     this.defaultWorkspaceDir = join(dataDir, "default-workspace");
+    this.branchesDir = join(dataDir, "task-branches");
     this.bundlesDir = join(dataDir, "bundles");
     this.artifactsDir = join(dataDir, "artifacts");
     this.fetchTimeoutMs = options.fetchTimeoutMs ?? FETCH_TIMEOUT_MS;
@@ -182,10 +200,40 @@ export class WorkingCopies {
     }
   }
 
-  /** The branch the task's working copy here was made on, or null without one. */
+  /** The branch the home named for the task's working copy here, or null without one. */
   async branchOf(task: string): Promise<string | null> {
-    if (!placedTaskIdSchema.safeParse(task).success) return null;
-    return (await this.workspaceOf(task))?.branch ?? null;
+    return (await this.branchNote(task))?.branch ?? null;
+  }
+
+  /** The working branches the home named for this computer's tasks in one repository on a host. */
+  async workingBranchesOf(host: string, repository: string): Promise<string[]> {
+    const names = await readdir(this.branchesDir).catch(() => [] as string[]);
+    const notes = await Promise.all(
+      names.map((name) => this.branchNote(name.replace(/\.json$/, ""))),
+    );
+    return notes.flatMap((note) =>
+      note?.workingBranch && isRepository(note.origin, host, repository)
+        ? [note.workingBranch]
+        : [],
+    );
+  }
+
+  private async branchNote(task: string): Promise<BranchNote | undefined> {
+    if (!placedTaskIdSchema.safeParse(task).success) return undefined;
+    const text = await readFile(join(this.branchesDir, `${task}.json`), "utf8").catch(() => "");
+    const parsed = branchNoteSchema.safeParse(text ? JSON.parse(text) : undefined);
+    return parsed.success ? parsed.data : undefined;
+  }
+
+  private async noteBranch(task: string, note: BranchNote): Promise<void> {
+    await mkdir(this.branchesDir, { recursive: true, mode: 0o700 });
+    const file = join(this.branchesDir, `${checked(task)}.json`);
+    await writeFile(`${file}.tmp`, JSON.stringify(note), { mode: 0o600 });
+    await rename(`${file}.tmp`, file);
+  }
+
+  private forgetBranch(task: string): Promise<void> {
+    return rm(join(this.branchesDir, `${checked(task)}.json`), { force: true });
   }
 
   dir(task: string): string {
@@ -287,6 +335,13 @@ export class WorkingCopies {
               );
           }
           await this.forgetSavedNames(existing.repoDir);
+          // A copy made before branches were noted here keeps the one it was made on.
+          if (branch || !(await this.branchNote(task)))
+            await this.noteBranch(task, {
+              branch: branch ?? existing.branch,
+              origin: project.origin,
+              ...(workingBranch ? { workingBranch } : {}),
+            });
           return { dir: existing.cwd, branch: existing.branch, cloned: false };
         }
       }
@@ -308,6 +363,12 @@ export class WorkingCopies {
         workingBranch,
       );
       const host = project ? forgeOf(project.origin).host : null;
+      if (made.branch)
+        await this.noteBranch(task, {
+          branch: made.branch,
+          ...(project ? { origin: project.origin } : {}),
+          ...(workingBranch ? { workingBranch } : {}),
+        });
       return {
         dir: made.cwd,
         branch: made.branch,
@@ -684,6 +745,8 @@ export class WorkingCopies {
         to,
         restore,
       });
+      const note = await this.branchNote(task);
+      if (note) await this.noteBranch(task, { ...note, branch: restore ? from : to });
     });
   }
 
@@ -724,6 +787,7 @@ export class WorkingCopies {
           for (const name of keptRefsFor(task))
             await git(workspace.repoDir, ["update-ref", "-d", name]).catch(() => {});
       }
+      await this.forgetBranch(task);
       for (const ref of ["branch", "kept", "move"] as const)
         await rm(this.bundleFile(task, ref), { force: true });
     });
@@ -742,6 +806,7 @@ export class WorkingCopies {
         for (const name of keptRefsFor(task))
           await git(workspace.repoDir, ["update-ref", "-d", name]).catch(() => {});
       }
+      await this.forgetBranch(task);
       for (const ref of ["branch", "kept", "move"] as const)
         await rm(this.bundleFile(task, ref), { force: true });
     });
@@ -858,6 +923,10 @@ export class WorkingCopies {
         ).cwd;
       }
       await unpackWork(dir, pack, folders, request.pack);
+      await this.noteBranch(task, {
+        branch,
+        ...(project && "origin" in project ? { origin: project.origin } : {}),
+      });
       if (files.bundle) await rm(files.bundle, { force: true });
       await rm(pack, { force: true });
       return { outcome: "ready" as const, dir, branch };

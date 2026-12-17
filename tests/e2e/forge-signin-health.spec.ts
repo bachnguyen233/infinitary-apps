@@ -14,6 +14,8 @@ import {
   LOCAL_PROJECTS_UNAFFECTED,
 } from "../../src/shared/forges";
 import { INTEGRATIONS_WORDS } from "../../src/shared/integrations";
+import { startSignInRecorder } from "../helpers/gitUpstream";
+import { scratchDir } from "../helpers/scratchDirs";
 import {
   type ArrangeOptions,
   arrangeSignin,
@@ -38,9 +40,14 @@ import {
 import { type LaunchedApp, launchApp } from "./launch";
 import { SPAWN_PROMPT_MARKER } from "./mockProvider";
 import { addedProjects, openProject, projectLine } from "./projects";
-import { putInLine } from "./rails";
+import { putInLine, reportLine, taskKey } from "./rails";
 import { MOCK_GITHUB_STORY } from "./scenarios/changeStory";
 import { continueChange } from "./scenarios/continueChange";
+import {
+  CREW_GIT_ROUTE_MARKER,
+  CREW_GIT_ROUTE_REPORT,
+  crewGitRoute,
+} from "./scenarios/crewGitRoute";
 import {
   forgeSignin,
   LOCATE_PROJECTS_PROMPT_MARKER,
@@ -114,13 +121,40 @@ let bare: string;
 /** Stops what this test started, however it ended. */
 let stop: (() => Promise<void>) | undefined;
 
-async function arrange(options: ArrangeOptions): Promise<void> {
-  ({ launched, github, userDataDir, bare } = await arrangeSignin(options, scenarios));
+/** What the git host behind the app's git endpoint received, when a test reads it. */
+let gitHost: Awaited<ReturnType<typeof startSignInRecorder>> | undefined;
+let gitReadings = "";
+
+async function arrange(options: ArrangeOptions, gitRepository?: string): Promise<void> {
+  if (gitRepository) {
+    gitHost = await startSignInRecorder();
+    gitReadings = join(scratchDir("infinitary-forge-health-git-"), "readings.txt");
+  }
+  ({ launched, github, userDataDir, bare } = await arrangeSignin(
+    { ...options, ...(gitHost ? { gitUpstream: gitHost.origin } : {}) },
+    gitRepository ? [...scenarios, crewGitRoute(gitReadings, gitRepository)] : scenarios,
+  ));
   // `launched` is read when the test ends, so a relaunch is the one stopped.
   stop = async () => {
     await launched.close();
     await github.close();
+    await gitHost?.close();
+    gitHost = undefined;
   };
+}
+
+/**
+ * The sign-ins a crewmate's git sends the host through the app's git
+ * endpoint, read by a crewmate that runs `git ls-remote` of the test's
+ * repository (`crewGitRoute`).
+ */
+async function signInsCrewGitSends(page: Page): Promise<string[]> {
+  await send(page, `${SPAWN_PROMPT_MARKER} ${CREW_GIT_ROUTE_MARKER}`);
+  const key = await taskKey(page, CREW_GIT_ROUTE_MARKER);
+  await expect(reportLine(page, key).filter({ hasText: CREW_GIT_ROUTE_REPORT })).toBeVisible({
+    timeout: 60_000,
+  });
+  return [...(gitHost?.seen ?? [])];
 }
 
 test.afterEach(async () => {
@@ -245,7 +279,7 @@ test("a sign-in on file is still signed in after a real quit and start of the ap
 });
 
 test("a sign-in GitHub makes short-lived renews itself when its eight hours run out: no card, and git's helper answers with the new one", async () => {
-  await arrange({ signedIn: false });
+  await arrange({ signedIn: false }, "https://github.com/octo/journey.git");
   const { page } = launched;
   // GitHub's default for an OAuth App registered since 2026-08-14 - the
   // owner's first sign-in died eight hours in when the app kept only the
@@ -281,6 +315,8 @@ test("a sign-in GitHub makes short-lived renews itself when its eight hours run 
   await page.keyboard.press("Escape");
   await expectNoCard(page, SIGN_IN_AGAIN);
 
+  // A crewmate's git reaches GitHub with the renewed sign-in, added by the app's git endpoint.
+  expect(await signInsCrewGitSends(page)).toContain(`x-access-token:${stubRenewedToken(1)}`);
   expect(healthLines()).toContainEqual(
     expect.stringMatching(/^github\.com sign-in renewed, short-lived until \d{4}-\d\d-\d\dT/),
   );
@@ -290,7 +326,7 @@ const ENTERPRISE = "github.example.com";
 const ENTERPRISE_KEY = "ghp_e2e_enterprise_key_0123456789";
 
 test("a GitHub Enterprise host: signed in with a key made there, its projects are GitHub projects, listed, and a crewmate's change opens there for the captain to merge", async () => {
-  await arrange({ signedIn: false, host: ENTERPRISE });
+  await arrange({ signedIn: false, host: ENTERPRISE }, `https://${ENTERPRISE}/octo/journey.git`);
   const { page } = launched;
   const opened = () =>
     launched.app.evaluate(() => (globalThis as { __fmOpened?: string[] }).__fmOpened ?? []);
@@ -362,6 +398,7 @@ test("a GitHub Enterprise host: signed in with a key made there, its projects ar
   expect(healthLines()).toContain(
     `${ENTERPRISE} sign-in none -> ok (signed in with a key, answered 200)`,
   );
+  expect(await signInsCrewGitSends(page)).toContain(`x-access-token:${ENTERPRISE_KEY}`);
 
   expect((await addedProjects(page)).map((repo) => repo.host)).toEqual([
     { kind: "github", name: ENTERPRISE },

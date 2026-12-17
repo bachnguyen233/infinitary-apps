@@ -1,5 +1,6 @@
 import { join } from "node:path";
 import { settingFrom } from "@shared/envSettings";
+import { forgeOf } from "@shared/forge";
 import { clearGitRoute, configureGitRoute } from "../../hostEnv";
 import type { ForgeSignIns } from "../signIns";
 import { GitEndpoint, type GitEndpointOptions, type GitSignIn } from "./gitEndpoint";
@@ -19,6 +20,24 @@ export function signInServing(
   return signIns.gitSignIn(host);
 }
 
+/**
+ * Whether a project's origin is this repository on this host, as the
+ * endpoint names it (`owner/name`, with or without `.git`).
+ */
+export function isRepository(
+  origin: string | undefined,
+  host: string,
+  repository: string,
+): boolean {
+  const parsed = forgeOf(origin);
+  if (parsed.host !== host.toLowerCase() || !("owner" in parsed)) return false;
+  const named = repository
+    .replace(/\/+$/, "")
+    .replace(/\.git$/, "")
+    .toLowerCase();
+  return `${parsed.owner}/${parsed.name}`.toLowerCase() === named;
+}
+
 /** What the endpoint reads of a computer's own sign-ins: the home's `ForgeSignIns`, or a computer's held ones. */
 export type GitSignInSource = Pick<
   ForgeSignIns,
@@ -30,7 +49,10 @@ export type GitRouteHandle = {
   /** What the endpoint reads of the app's tasks and projects, once the stack that holds them is built. */
   attach: (reads: {
     ownedBranches: (taskId: string) => readonly string[] | Promise<readonly string[]>;
-    workingBranches?: (host: string, repository: string) => readonly string[];
+    workingBranches?: (
+      host: string,
+      repository: string,
+    ) => readonly string[] | Promise<readonly string[]>;
   }) => void;
   /** Closes the endpoint, deleting its keys, and sets its route aside. */
   close: () => void;
@@ -77,6 +99,7 @@ export async function openGitRoute(options: {
     hosts: () => signIns.routedGitHosts(options.resetHosts()),
     resetHosts: options.resetHosts,
     taskKey: (taskId) => endpoint.taskKey(taskId),
+    fetchKey: () => endpoint.fetchKey(),
     operationKey: (refs, operation) => endpoint.operationKey(refs, operation),
   });
   return {

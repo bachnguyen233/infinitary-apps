@@ -61,10 +61,19 @@ export type ArrangeOptions = {
   githubCli?: string;
   /** Also a project with no origin at all, kept on this computer: notebook. */
   keptHere?: boolean;
+  /** The host the app's git endpoint reaches for every host (`INFINITARY_GIT_UPSTREAM_URL`). */
+  gitUpstream?: string;
 };
 
 export async function arrangeSignin(
-  { signedIn, host = "github.com", keptHere = false, githubCli, claude = false }: ArrangeOptions,
+  {
+    signedIn,
+    host = "github.com",
+    keptHere = false,
+    githubCli,
+    claude = false,
+    gitUpstream,
+  }: ArrangeOptions,
   scenarios: readonly Scenario[],
 ): Promise<ArrangedSignin> {
   const userDataDir = scratchDir("infinitary-forge-signin-");
@@ -123,7 +132,11 @@ export async function arrangeSignin(
     { fullName: "octo/website", updatedAt: "2026-09-01T10:00:00Z" },
   ]);
   github.headOf((branch) => git("-C", bare, "rev-parse", `refs/heads/${branch}`));
-  const env = { ...github.env, ...(githubCli ? { INFINITARY_GITHUB_CLI: githubCli } : {}) };
+  const env = {
+    ...github.env,
+    ...(githubCli ? { INFINITARY_GITHUB_CLI: githubCli } : {}),
+    ...(gitUpstream ? { INFINITARY_GIT_UPSTREAM_URL: gitUpstream } : {}),
+  };
   let launched: LaunchedApp | undefined;
   try {
     const started = claude

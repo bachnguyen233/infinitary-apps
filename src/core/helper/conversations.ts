@@ -335,14 +335,16 @@ export async function startConversations(options: {
       new ForgeSignInStore(computerForgesDir(options.dataDir)).hosts().includes(host),
     knownHosts: () => computerKnownHosts(options.dataDir),
   });
-  // Here the task's own branch is the one its working copy was made on. Its
-  // mark sits in the repository's settings, which the crew can write: the
-  // default and working branches are refused whatever it says.
+  // Here a task owns the branch the home named for its working copy, and a
+  // project's working branch is the one the home named with it, both kept
+  // in this computer's own data: the repository's branch mark is the crew's
+  // to write.
   (await options.gitRoute?.catch(() => undefined))?.attach({
     ownedBranches: async (task) => {
       const branch = await copies.branchOf(task).catch(() => null);
       return branch ? [branch] : [];
     },
+    workingBranches: (forgeHost, repository) => copies.workingBranchesOf(forgeHost, repository),
   });
   copies.sweep();
   const tasks = options.tasks;

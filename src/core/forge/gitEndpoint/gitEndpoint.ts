@@ -75,7 +75,10 @@ export type GitEndpointOptions = {
   /** The branches a task owns anywhere on a host: its recorded branch and the ones it declared through the app. */
   ownedBranches: (taskId: string) => readonly string[] | Promise<readonly string[]>;
   /** The working branches of the app's projects in this repository, which only a merge moves. */
-  workingBranches?: (host: string, repository: string) => readonly string[];
+  workingBranches?: (
+    host: string,
+    repository: string,
+  ) => readonly string[] | Promise<readonly string[]>;
   /** A refusal or failure, for the code-host health log; never holds the sign-in. */
   log: (line: string) => void;
   /** The host turned the sign-in away. */
@@ -282,9 +285,9 @@ export class GitEndpoint {
     return this.keys.task(taskId);
   }
 
-  /** A key that only fetches, for a shell that is no task's, such as the first mate's. */
-  fetchKey(name: string): string {
-    return this.keys.fetchOnly(name);
+  /** The key every child that is no task's shell carries (`hostEnv`): it only fetches. */
+  fetchKey(): string {
+    return this.keys.fetchOnly();
   }
 
   /** A key for one operation of the app's own git, closed by `done`. */
@@ -391,7 +394,9 @@ export class GitEndpoint {
       !host ||
       !match ||
       !this.options.hosts().includes(host) ||
-      (request.url ?? "").includes("%")
+      // An encoded path could name another route once the host decodes it;
+      // a query is encoded by right (`git lfs locks --path`).
+      (request.url ?? "").split("?")[0]?.includes("%")
     ) {
       request.resume();
       // i18n-exempt: git's own replies and the health log, read by crewmates and in English
@@ -416,6 +421,18 @@ export class GitEndpoint {
     const key = basicKey(request.headers.authorization);
     if (key === undefined) {
       request.resume();
+      // Git takes a renamed repository's new address only from a redirect
+      // on its first request, which carries no key; asked again with one,
+      // it follows the redirect but keeps dialling the old address.
+      const moved =
+        route.kind === "refs"
+          ? await this.movedWithoutSignIn(host, `/${match[2]}${url.search}`, request.headers)
+          : undefined;
+      if (moved) {
+        response.writeHead(moved.status, { location: moved.location, "content-length": "0" });
+        response.end();
+        return;
+      }
       // i18n-exempt: git's own replies and the health log, read by crewmates and in English
       this.refuse(response, 401, "Infinitary's git route needs the shell's key.", {
         // i18n-exempt: an HTTP header value
@@ -462,6 +479,37 @@ export class GitEndpoint {
         return;
       default:
         await this.forward(host, signIn, target, request, response, {});
+    }
+  }
+
+  /**
+   * The host's same-host redirect for a request asked without any sign-in,
+   * as git would have met it straight from the host; undefined for any
+   * other answer, whose body never reaches git.
+   */
+  private async movedWithoutSignIn(
+    host: string,
+    target: string,
+    headers: IncomingHttpHeaders,
+  ): Promise<{ status: number; location: string } | undefined> {
+    try {
+      const { request, reply } = this.send(
+        host,
+        "GET",
+        target,
+        this.outgoingHeaders(headers, undefined),
+      );
+      request.end();
+      const answer = await reply;
+      answer.resume();
+      const status = answer.statusCode ?? 0;
+      if (status < 300 || status >= 400) return undefined;
+      const passed = this.replyHeaders(host, answer, []);
+      return typeof passed === "string" || typeof passed.location !== "string"
+        ? undefined
+        : { status, location: passed.location };
+    } catch {
+      return undefined;
     }
   }
 
@@ -819,7 +867,7 @@ export class GitEndpoint {
         ? `task ${owner.taskId}`
         : owner.kind === "app"
           ? `the app's ${owner.operation}`
-          : `${owner.name}`;
+          : "a key that only fetches";
     const read = await this.opening(request);
     if (typeof read === "string") {
       request.resume();
@@ -830,15 +878,19 @@ export class GitEndpoint {
       return;
     }
     const { opening, raw, rest } = read;
-    const rights = await this.rightsOf(owner, host, repository).catch(
-      (): PushRights => ({ kind: "fetch" }),
-    );
+    // Rights or working branches that cannot be read push nothing.
+    const working = await Promise.resolve(this.options.workingBranches?.(host, repository) ?? [])
+      .then((names) => new Set(names))
+      .catch(() => undefined);
+    const rights: PushRights = working
+      ? await this.rightsOf(owner, host, repository).catch((): PushRights => ({ kind: "fetch" }))
+      : { kind: "fetch" };
     const facts: RepositoryFacts = {
       defaultBranch:
         rights.kind === "task" && opening.commands.length > 0
           ? await this.defaultBranch(host, signIn, repository)
           : "",
-      workingBranches: new Set(this.options.workingBranches?.(host, repository) ?? []),
+      workingBranches: working ?? new Set(),
     };
     const verdicts = pushVerdicts(opening.commands, rights, facts);
     if (verdicts.some((verdict) => !verdict.allowed)) {

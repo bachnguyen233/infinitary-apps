@@ -4,14 +4,14 @@ import { join } from "node:path";
 
 /**
  * Who holds a key to the endpoint (`docs/forge.md`, "Crew git through the
- * app"): a task's shell, a reader that only fetches (the first mate's
- * shells), or one operation of the app's own git. A key is 32 random bytes
+ * app"): a task's shell, every other child, which only fetches, or one
+ * pushing operation of the app's own git. A key is 32 random bytes
  * in hex, written to a 0600 file in a 0700 folder; the shell is told the
  * file, never the key. Only the key's digest is kept in memory.
  */
 export type KeyOwner =
   | { kind: "task"; taskId: string }
-  | { kind: "fetch"; name: string }
+  | { kind: "fetch" }
   | { kind: "app"; refs: ReadonlySet<string> | "any"; operation: string };
 
 type Held = { owner: KeyOwner; file: string; expires: number | undefined };
@@ -57,9 +57,9 @@ export class GitKeys {
     return this.kept(`task:${taskId}`, { kind: "task", taskId });
   }
 
-  /** A key that fetches and pushes nothing, kept until revoked by name. */
-  fetchOnly(name: string): string {
-    return this.kept(`fetch:${name}`, { kind: "fetch", name });
+  /** The key that fetches and pushes nothing, kept while the endpoint is open. */
+  fetchOnly(): string {
+    return this.kept("fetch", { kind: "fetch" });
   }
 
   private kept(name: string, owner: KeyOwner): string {
@@ -99,10 +99,6 @@ export class GitKeys {
   /** The task closed: its key opens nothing from now on, and its file goes. */
   revoke(taskId: string): void {
     this.revokeName(`task:${taskId}`);
-  }
-
-  revokeFetch(name: string): void {
-    this.revokeName(`fetch:${name}`);
   }
 
   private revokeName(name: string): void {

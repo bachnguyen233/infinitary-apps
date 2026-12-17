@@ -283,7 +283,8 @@ No crewmate holds a code host's sign-in: every child the app starts, a crewmate'
   No child carries `GIT_ASKPASS` for a sign-in or the sign-ins' folder.
 - **Keys** (`keys.ts`): 32 random bytes in a 0600 file in the endpoint's 0700 folder, which each start empties.
   A task's key is made when its shell is (`withTaskGitKey`, inside `withTaskShell`, so every crewmate client gets it) and opens nothing once the task is done, dropped or gone.
-  The app's own git gets a key for one operation (`gitOperationKey`, `appOperation.ts`), which may push only the refs that one command names and closes when the command ends: crew processes can write the hooks and settings of the repositories the app's git runs in, so the app's git holds no sign-in either.
+  Every other child - the first mate's tools, Git LFS fetching during the app's checkout, a package manager's git dependency - carries the one key that only fetches (`gitRouteEnv`); a task's hooks carry the task's key.
+  A push of the app's own git gets a key for that one operation (`gitOperationKey`, `appOperation.ts`), which may push only the refs that one command names and closes when the command ends: crew processes can write the hooks and settings of the repositories the app's git runs in, so the app's git holds no sign-in either.
   A program the person runs themselves, such as a terminal a step opens, gets the person's own git without the route (`personEnv`).
 - **Which sign-in** (`signInServing` in `openGitRoute.ts`): the one function the endpoint asks for the sign-in that serves a key's owner on a host; today each host has one sign-in on each computer.
 - **What passes**: git's own requests (`info/refs` for fetch and push, `git-upload-pack`, `git-receive-pack`) and Git LFS's (`info/lfs/objects/batch`, its lock calls, and transfer links the endpoint issued), byte for byte both ways, unknown headers and protocol versions included.
@@ -291,17 +292,19 @@ No crewmate holds a code host's sign-in: every child the app starts, a crewmate'
 - **The four edits**, and no other:
   1. Every request: the key comes out and the sign-in goes in.
   2. Every request: the destination is the host; a redirect on the same host comes back through the endpoint, and one to another host is refused.
+     Git's first ref read carries no key, so the endpoint asks the host that one read with no sign-in and passes back only a same-host redirect, as git would meet it from the host: git takes a renamed repository's new address from that first read alone.
   3. Pushes: the push advertisement offers only the features the endpoint reads (`pktLine.ts`), and every ref command is read before the pack and judged by the push rule below; a push the endpoint cannot read is refused.
   4. Git LFS batch replies: a link on the host itself comes back as an endpoint link, its headers kept by the endpoint and replaced by the shell's own key, since GitLab's batch reply carries a project LFS token there, or the request's own Authorization header (`lfs.ts`).
   A reply whose headers or LFS reply would carry the sign-in is refused, and no log line or error names it.
 - **The push rule** (`refRule.ts`): a crewmate's push may create, update, force or delete only branches its task owns - its recorded branch, a branch it opened a change from through the app, or one it created through the endpoint in that repository - and may create a branch that does not exist yet.
   It never moves the default branch (read from the host before the push), a project's working branch, a tag, or a ref outside `refs/heads/`, and a key that only fetches pushes nothing.
   A push moves nothing unless every ref it names may: git prints `! [remote rejected]` for each refused ref with the way that passes - the merge card for the default and working branches, a write the person approves for a tag, a new branch or the app's open change for someone else's - and "another ref in this push was refused" for the rest.
-  On a computer that runs work, a task owns the branch its working copy was made on; that computer knows no working branches, and the default branch is still refused.
+  On a computer that runs work, a task owns the branch the home named for its working copy there, and the project's working branch is the one the home named with it, both kept in that computer's own data (`WorkingCopies`), never read from the repository, whose branch mark the crew can write.
+  Working branches that cannot be read push nothing.
 - **Fetch**: a task fetches any repository the sign-in can read, as before.
 - **Health**: each refusal and failure is a line in the code-host health log, and a host's 401 asks for a health read as an API refusal does.
 - **What it does not cover**: SSH origins stay the person's own agent and keys; hosts without an app sign-in keep the person's own helpers; a tool with its own git library (libgit2) does not read git's `insteadOf`; and GitHub CLI's own sign-in ("GitHub CLI's sign-in" above) and the person's other stores stay readable to a crewmate's command, which only a fenced shell closes.
-- **Tests**: `refRule.test.ts` checks the push rule over every push of up to three refs; `gitEndpoint.integration.test.ts` runs each operation crews use with real git, once straight to a local `git http-backend` and once through the endpoint, and requires the host and git to see the same bytes apart from the four edits, with Git LFS, the refusals, the app's own push and an API path; `tests/e2e/crew-git-through-app.spec.ts` reads a crewmate's shell in the running app.
+- **Tests**: `refRule.test.ts` checks the push rule over every push of up to three refs; `gitEndpoint.integration.test.ts` runs each operation crews use with real git, once straight to a local `git http-backend` and once through the endpoint, and requires the host and git to see the same bytes apart from the four edits, with Git LFS, the refusals, the app's own push and an API path; each git on the computer runs through the crew route itself, and a renamed repository's redirect, a redirect to another host, a SHA-256 repository and Git LFS locks have their own cases; `tests/e2e/crew-git-through-app.spec.ts` reads a crewmate's shell in the running app.
 
 ## Hosts on your own server
 

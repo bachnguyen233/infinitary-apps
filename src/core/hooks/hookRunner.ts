@@ -1,7 +1,7 @@
 import { spawn } from "node:child_process";
 import { existsSync } from "node:fs";
 import type { HookRun } from "@shared/hooks";
-import { hostEnv } from "../hostEnv";
+import { hostEnv, withTaskGitKey } from "../hostEnv";
 import { processRoots } from "../placed/processRoots";
 import { hostPlatform } from "../platform";
 import { asTaskProgram } from "../taskPrograms";
@@ -62,7 +62,11 @@ export async function runHook(
   if (line === undefined) return { ran: false, why: "copy", detail: missing.join(", ") };
   const platform = context.platform ?? hostPlatform();
   const windows = platform === "win32";
-  const env = hostEnv({ CLAUDE_PROJECT_DIR: context.cwd });
+  // A hook runs for its task, so its git pushes as the task's shell would.
+  const env = hostEnv({
+    CLAUDE_PROJECT_DIR: context.cwd,
+    ...withTaskGitKey(undefined, context.owner)?.env,
+  });
   const absent = windows ? await missingWindowsProgram(line, { cwd: context.cwd, env }) : undefined;
   // i18n-exempt: served to the crewmate model as why its call stopped.
   if (absent !== undefined) return { ran: false, why: "start", detail: `${absent} was not found` };

@@ -37,7 +37,7 @@ import { startHomeFeedback } from "./feedback/feedbackHost";
 import { homeCardFileReads } from "./files/cardFileReads";
 import { startHomeFiles } from "./files/homeFiles";
 import { startFirstLaunch } from "./firstLaunch";
-import { openGitRoute } from "./forge/gitEndpoint/openGitRoute";
+import { isRepository, openGitRoute } from "./forge/gitEndpoint/openGitRoute";
 import { startHomeForges } from "./forge/homeForges";
 import { startHomeFreezeRecorder } from "./freeze/homeRecorder";
 import { PassSteps, type StepRunner } from "./freeze/passSteps";
@@ -370,11 +370,13 @@ export async function createServices(
         .map((change) => change.head.branch);
       return [...(task?.branch ? [task.branch] : []), ...declared];
     },
-    workingBranches: (forgeHost) =>
+    workingBranches: (forgeHost, repository) =>
       repos
         .list()
         .flatMap((repo) =>
-          repo.host?.name === forgeHost && repo.workingBranch ? [repo.workingBranch] : [],
+          repo.workingBranch && isRepository(repo.origin ?? undefined, forgeHost, repository)
+            ? [repo.workingBranch]
+            : [],
         ),
   });
   tasks.onChange((change) => {

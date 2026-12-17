@@ -8,16 +8,17 @@ import { calledTool, providerMessages } from "../providerRequest";
  * whole environment, its key file, where git sends a github.com address,
  * what git's credential fill gives for the endpoint and for github.com
  * itself, and then fetches, pushes a branch of its own and pushes `main`
- * to `REPOSITORY` on github.com. It reports once the file is written.
+ * to `repository` (`REPOSITORY` on github.com unless named). It reports
+ * once the file is written.
  */
 export const CREW_GIT_ROUTE_MARKER = "read how this shell reaches github";
 export const CREW_GIT_ROUTE_REPORT = "The shell's git readings are written";
 export const REPOSITORY = "https://github.com/octo/journey.git";
 
-function readings(out: string): string {
+function readings(out: string, repository: string): string {
   const quoted = `'${out.replace(/'/g, "'\\''")}'`;
   return [
-    `url=${REPOSITORY}`,
+    `url=${repository}`,
     "{",
     'echo "== env"; env',
     'echo "== key"; cat "$INFINITARY_GIT_KEY"',
@@ -32,7 +33,7 @@ function readings(out: string): string {
   ].join("\n");
 }
 
-export function crewGitRoute(out: string): Scenario {
+export function crewGitRoute(out: string, repository = REPOSITORY): Scenario {
   return () =>
     ({ body, isFirstmate, wantsStream, latestUserTail }) => {
       if (isFirstmate || !wantsStream) return undefined;
@@ -52,7 +53,7 @@ export function crewGitRoute(out: string): Scenario {
         .slice(assignment + 1)
         .findLast((message) => message.role === "tool")?.text;
       if (result === undefined)
-        return { calls: [{ name: "bash", args: { command: readings(out) } }] };
+        return { calls: [{ name: "bash", args: { command: readings(out, repository) } }] };
       return { calls: [{ name: "report", args: { text: `${CREW_GIT_ROUTE_REPORT}.` } }] };
     };
 }

@@ -7,7 +7,7 @@ import {
   type Server,
 } from "node:http";
 import type { AddressInfo } from "node:net";
-import { join } from "node:path";
+import { delimiter, join } from "node:path";
 import { afterAll, beforeAll, beforeEach, describe, expect, it } from "vitest";
 import {
   cleanGitEnv,
@@ -17,7 +17,7 @@ import {
   startGitHttpHost,
 } from "../../../../tests/helpers/gitHttpHost";
 import { scratchDir } from "../../../../tests/helpers/scratchDirs";
-import { gitOperationKey } from "../../hostEnv";
+import { gitOperationKey, gitRouteEnv, gitRouteParameters } from "../../hostEnv";
 import { operationRefs } from "./appOperation";
 import { type GitRouteHandle, openGitRoute } from "./openGitRoute";
 
@@ -35,6 +35,11 @@ import { type GitRouteHandle, openGitRoute } from "./openGitRoute";
  *    and the endpoint reads the repository's default branch before a push;
  * 4. Git LFS batch replies' same-host links and headers.
  *
+ * Git reaches the host as a crewmate's shell does: by its `https://`
+ * address, sent to the endpoint by the route `gitRouteParameters` gives
+ * every child, with each git on this computer (the one on the search path,
+ * and Apple's on a Mac).
+ *
  * The host is `git http-backend` behind a local HTTP server that asks for a
  * sign-in the way GitHub does, standing where `git.example.test` stands.
  * The sign-in is made up.
@@ -47,6 +52,24 @@ const HELPER = join(__dirname, "../../../../resources/git-credential-infinitary"
 const BASIC = `Basic ${Buffer.from(`${PERSON}:${SIGN_IN}`).toString("base64")}`;
 const TASK = "task-1";
 const OWNED = "inf/task-branch";
+
+/** Each git on this computer, by the folder that holds it ("" for the search path's). */
+const GITS: { name: string; dir: string }[] = (() => {
+  const found: { name: string; dir: string }[] = [];
+  for (const dir of ["", ...(process.platform === "darwin" ? ["/usr/bin"] : [])]) {
+    try {
+      const version = execFileSync(dir ? join(dir, "git") : "git", ["--version"], {
+        encoding: "utf8",
+        env: cleanGitEnv(),
+      }).trim();
+      if (!found.some((git) => git.name === version)) found.push({ name: version, dir });
+    } catch {
+      // Apple's git is a stand-in that asks to install the developer tools when they are missing.
+    }
+  }
+  return found;
+})();
+const PATH_GIT = GITS[0] as { name: string; dir: string };
 
 /** Headers that differ by connection or clock, never by what was said. */
 const PER_CONNECTION = new Set([
@@ -157,8 +180,28 @@ function baseEnv(home: string): NodeJS.ProcessEnv {
   };
 }
 
-/** A run's own folder: the host's repositories and git's home and work, copied from the template. */
-function prepare(name: string, through: "direct" | "endpoint") {
+/**
+ * The crew route with the recorder standing between git and the endpoint:
+ * `gitRouteParameters` as every child gets it, its endpoint address
+ * replaced by the recorder's for the address git dials, and the endpoint's
+ * own entries kept for the Git LFS links the endpoint hands out.
+ */
+function crewRoute(): string {
+  const routed = gitRouteParameters();
+  expect(routed.join(" ")).toContain(`insteadOf=https://${HOST}/`);
+  return [
+    ...routed.map((entry) => entry.replaceAll(route.endpoint.address, gitSide.origin)),
+    ...routed.filter((entry) => entry.includes(`'credential.${route.endpoint.address}`)),
+  ].join(" ");
+}
+
+/**
+ * A run's own folder: the host's repositories and git's home and work,
+ * copied from the template. Straight to the host, git signs in with the
+ * person's own helper; through the endpoint, it has only the crew route and
+ * the task's key.
+ */
+function prepare(name: string, through: "direct" | "endpoint", using = PATH_GIT) {
   const dir = join(work, name, through);
   cpSync(template, dir, { recursive: true });
   const home = join(dir, "home");
@@ -166,21 +209,26 @@ function prepare(name: string, through: "direct" | "endpoint") {
     "[pack]\n\tthreads = 1\n",
     '[protocol "file"]\n\tallow = always\n',
     "[init]\n\tdefaultBranch = main\n",
-    through === "direct"
-      ? `[credential]\n\thelper = "!f() { test \\"$1\\" = get && echo username=${PERSON} && echo password=${SIGN_IN}; }; f"\n`
-      : `[credential]\n\thelper = "!sh '${HELPER.replace(/\\/g, "/")}'"\n`,
+    ...(through === "direct"
+      ? [
+          `[credential]\n\thelper = "!f() { test \\"$1\\" = get && echo username=${PERSON} && echo password=${SIGN_IN}; }; f"\n`,
+          `[url "${gitSide.origin}/"]\n\tinsteadOf = https://${HOST}/\n`,
+        ]
+      : []),
   ].join("");
   writeFileSync(join(home, ".gitconfig"), config);
-  const env = {
+  const env: NodeJS.ProcessEnv = {
     ...baseEnv(home),
-    ...(through === "endpoint" ? { INFINITARY_GIT_KEY: route.endpoint.taskKey(TASK) } : {}),
+    ...(using.dir ? { PATH: `${using.dir}${delimiter}${process.env.PATH ?? ""}` } : {}),
+    ...(through === "endpoint"
+      ? { INFINITARY_GIT_KEY: route.endpoint.taskKey(TASK), GIT_CONFIG_PARAMETERS: crewRoute() }
+      : {}),
   };
   host.setRoot(join(dir, "host"));
   gitSide.setTarget(through === "direct" ? host.origin : route.endpoint.address);
   host.seen.length = 0;
   gitSide.seen.length = 0;
-  const remote =
-    through === "direct" ? `${gitSide.origin}/o/r.git` : `${gitSide.origin}/forge/${HOST}/o/r.git`;
+  const remote = `https://${HOST}/o/r.git`;
   return { dir, home, env, remote, client: join(dir, "client") };
 }
 
@@ -190,15 +238,21 @@ type Run = { host: Exchange[]; git: Exchange[]; out: string };
 async function both(
   name: string,
   operation: (run: ReturnType<typeof prepare>) => Promise<string>,
+  using = PATH_GIT,
 ): Promise<{ direct: Run; endpoint: Run }> {
   const runs: Partial<Record<"direct" | "endpoint", Run>> = {};
   for (const through of ["direct", "endpoint"] as const) {
-    const run = prepare(name, through);
+    const run = prepare(`${name} ${GITS.indexOf(using)}`, through, using);
     const out = await operation(run);
     runs[through] = {
       host: [...host.seen].filter((exchange) => exchange.status !== 401),
       git: [...gitSide.seen].filter((exchange) => exchange.status !== 401),
-      out: out.replaceAll(run.remote, "<remote>").replaceAll(run.dir, "<dir>"),
+      // Git names the address it dialled, the endpoint's or the host's.
+      out: out
+        .replaceAll(`${gitSide.origin}/forge/${HOST}`, "<host>")
+        .replaceAll(gitSide.origin, "<host>")
+        .replaceAll(run.remote, "<remote>")
+        .replaceAll(run.dir, "<dir>"),
     };
   }
   return runs as { direct: Run; endpoint: Run };
@@ -423,12 +477,18 @@ const FETCHES: { name: string; run: (r: ReturnType<typeof prepare>) => Promise<s
   },
 ];
 
+const EACH_GIT = <T extends object>(cases: T[]) =>
+  GITS.flatMap((using) => cases.map((entry) => ({ ...entry, using, git: using.name })));
+
 describe("crew fetches through the endpoint", () => {
-  it.each(FETCHES)("$name: the host and git see the same bytes", async ({ name, run }) => {
-    const runs = await both(name, run);
-    expect(runs.direct.host.length).toBeGreaterThan(0);
-    expectSameBytes(runs);
-  });
+  it.each(EACH_GIT(FETCHES))(
+    "$name with $git: the host and git see the same bytes",
+    async ({ name, run, using }) => {
+      const runs = await both(name, run, using);
+      expect(runs.direct.host.length).toBeGreaterThan(0);
+      expectSameBytes(runs);
+    },
+  );
 });
 
 const PUSHES: { name: string; args: string[] }[] = [
@@ -443,19 +503,26 @@ const PUSHES: { name: string; args: string[] }[] = [
 ];
 
 describe("crew pushes of its own branches through the endpoint", () => {
-  it.each(PUSHES)("$name: the host and git see the same bytes", async ({ name, args }) => {
-    const runs = await both(name, async (r) => {
-      const push = await inClient(r, args);
-      const refs = await git(
-        ["for-each-ref", "--format=%(refname) %(objectname)"],
-        join(r.dir, "host", "o", "r.git"),
-        r.env,
+  it.each(EACH_GIT(PUSHES))(
+    "$name with $git: the host and git see the same bytes",
+    async ({ name, args, using }) => {
+      const runs = await both(
+        name,
+        async (r) => {
+          const push = await inClient(r, args);
+          const refs = await git(
+            ["for-each-ref", "--format=%(refname) %(objectname)"],
+            join(r.dir, "host", "o", "r.git"),
+            r.env,
+          );
+          return `${push.code}\n${push.stderr}\n${refs.stdout}`;
+        },
+        using,
       );
-      return `${push.code}\n${push.stderr}\n${refs.stdout}`;
-    });
-    expect(runs.direct.host.some((e) => e.url.endsWith("/git-receive-pack"))).toBe(true);
-    expectSameBytes(runs);
-  });
+      expect(runs.direct.host.some((e) => e.url.endsWith("/git-receive-pack"))).toBe(true);
+      expectSameBytes(runs);
+    },
+  );
 
   it("lets a task update a branch it created through the endpoint, and no other task", async () => {
     const run = prepare("created here", "endpoint");
@@ -566,6 +633,24 @@ describe("the app's own git through the endpoint", () => {
   });
 });
 
+describe("any other child's git through the endpoint", () => {
+  // A Git LFS download in the app's checkout, a hook, a package manager's
+  // git dependency: each runs with the key every child carries.
+  it("fetches with the key every child carries, which pushes nothing", async () => {
+    const run = prepare("child", "endpoint");
+    const env = { ...run.env, INFINITARY_GIT_KEY: gitRouteEnv().INFINITARY_GIT_KEY };
+    expect(env.INFINITARY_GIT_KEY).not.toBe(run.env.INFINITARY_GIT_KEY);
+    const clone = await git(["clone", "-q", run.remote, "c"], run.dir, env);
+    expect(clone.code, clone.stderr).toBe(0);
+    await git(["remote", "set-url", "origin", run.remote], run.client, env);
+    const push = await git(["push", "origin", OWNED], run.client, env);
+    expect(push.stderr).toContain(
+      `[remote rejected] ${OWNED} -> ${OWNED} (refused: this key fetches only, it pushes nothing)`,
+    );
+    expect(host.seen.some((e) => e.url.endsWith("/git-receive-pack"))).toBe(false);
+  });
+});
+
 describe("other paths on the host", () => {
   it("refuses an API path such as GitLab's, and the host never hears of it", async () => {
     prepare("api", "endpoint");
@@ -620,6 +705,90 @@ describe.runIf(hasLfs)("Git LFS through the endpoint", () => {
     });
     expect(clone.code, clone.stderr).toBe(0);
     expect(readFileSync(join(run.dir, "c", "art.psd")).equals(Buffer.alloc(50_000, 3))).toBe(true);
+  });
+});
+
+describe.runIf(hasLfs)("Git LFS locks through the endpoint", () => {
+  it("lists locks filtered by a path, whose query git-lfs percent-encodes", async () => {
+    const run = prepare("lfs locks", "endpoint");
+    await git(["remote", "set-url", "origin", run.remote], run.client, run.env);
+    const locks = await git(["lfs", "locks", "--path", "art/one.psd"], run.client, run.env);
+    expect(locks.code, locks.stderr).toBe(0);
+    expect(host.seen.map((e) => `${e.method} ${e.url}`)).toEqual([
+      "GET /o/r.git/info/lfs/locks?path=art%2Fone.psd&refspec=refs%2Fheads%2Fmain",
+    ]);
+  });
+});
+
+describe("redirects from the host", () => {
+  it("follows a renamed repository's redirect on the same host back through the endpoint", async () => {
+    const run = prepare("renamed", "endpoint");
+    // Git dials the endpoint itself here: curl keeps a sign-in only for a redirect to the address it dialled.
+    const env = { ...run.env, GIT_CONFIG_PARAMETERS: gitRouteParameters().join(" ") };
+    host.redirects.set("/o/old-name.git/", "/o/r.git/");
+    try {
+      const listed = await git(["ls-remote", `https://${HOST}/o/old-name.git`], run.dir, env);
+      expect(listed.code, listed.stderr).toBe(0);
+      const main = gitSync(["rev-parse", "main"], join(run.dir, "host", "o", "r.git"), run.env);
+      expect(listed.stdout).toContain(`${main}\trefs/heads/main`);
+      const answered = host.seen.filter((e) => e.status !== 401);
+      expect(answered[0]?.url).toBe("/o/old-name.git/info/refs?service=git-upload-pack");
+      expect(answered[0]?.headers.authorization).toBeUndefined();
+      expect(answered.slice(1).map((e) => e.url.split("/").slice(0, 3).join("/"))).toEqual(
+        answered.slice(1).map(() => "/o/r.git"),
+      );
+      expect(answered.slice(1).every((e) => e.headers.authorization === BASIC)).toBe(true);
+    } finally {
+      host.redirects.clear();
+    }
+  });
+
+  it("refuses a redirect to another host, which never gets the sign-in", async () => {
+    const run = prepare("redirected away", "endpoint");
+    const away = await recorder();
+    away.setTarget(host.origin);
+    host.redirects.set("/o/away.git/", `${away.origin}/o/r.git/`);
+    try {
+      const listed = await git(["ls-remote", `https://${HOST}/o/away.git`], run.dir, run.env);
+      expect(listed.code).not.toBe(0);
+      expect(away.seen).toEqual([]);
+      expect(gitSide.seen.every((e) => e.status !== 301)).toBe(true);
+      expect(logs.join("\n")).toContain("the host redirected to another host");
+      expect(logs.join("\n")).not.toContain(SIGN_IN);
+    } finally {
+      host.redirects.clear();
+      await new Promise<void>((resolve) => away.server.close(() => resolve()));
+    }
+  });
+});
+
+describe("a SHA-256 repository through the endpoint", () => {
+  it("clones it and pushes the task's own branch, and refuses its default branch", async () => {
+    const run = prepare("sha256", "endpoint");
+    const bare = join(run.dir, "host", "o", "sha.git");
+    const seed = join(run.dir, "sha-seed");
+    gitSync(["init", "-q", "--bare", "--object-format=sha256", bare], run.dir, run.env);
+    gitSync(["init", "-q", "--object-format=sha256", seed], run.dir, run.env);
+    writeFileSync(join(seed, "a.txt"), "one\n");
+    gitSync(["add", "."], seed, run.env);
+    gitSync(["commit", "-qm", "first"], seed, run.env);
+    gitSync(["push", "-q", bare, "main"], seed, run.env);
+
+    const clone = await git(["clone", "-q", `https://${HOST}/o/sha.git`, "sha"], run.dir, run.env);
+    expect(clone.code, clone.stderr).toBe(0);
+    const copy = join(run.dir, "sha");
+    expect(gitSync(["rev-parse", "--show-object-format"], copy, run.env)).toBe("sha256");
+    writeFileSync(join(copy, "a.txt"), "the task's change\n");
+    gitSync(["commit", "-qam", "the task's change"], copy, run.env);
+    const own = await git(["push", "origin", `HEAD:refs/heads/${OWNED}`], copy, run.env);
+    expect(own.code, own.stderr).toBe(0);
+    expect(gitSync(["rev-parse", OWNED], bare, run.env)).toBe(
+      gitSync(["rev-parse", "HEAD"], copy, run.env),
+    );
+    const main = await git(["push", "origin", "HEAD:main"], copy, run.env);
+    expect(main.stderr).toContain(
+      "[remote rejected] HEAD -> main (refused: main is the default branch",
+    );
   });
 });
 

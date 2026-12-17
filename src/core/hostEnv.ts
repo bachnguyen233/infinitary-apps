@@ -206,8 +206,9 @@ function settingsSearchPath(
  *   through the same route, instead of its own library.
  *
  * No child gets the sign-in, a helper that prints it, or the folder it is
- * kept in. The key file is the task's (`TaskShell`) or, for the app's own
- * git, one operation's (`workspace/git.ts`).
+ * kept in. The key file is the task's (`TaskShell`), one pushing
+ * operation's of the app's own git (`workspace/git.ts`), or, for every
+ * other child, one that only fetches.
  *
  * Unset until the composition root opens the endpoint (a unit test's child
  * gets none of it).
@@ -223,6 +224,8 @@ export type GitRoute = {
   resetHosts: () => readonly string[];
   /** A task's key file, kept while the task runs here. */
   taskKey: (taskId: string) => string;
+  /** The key file every other child carries: it fetches and pushes nothing. */
+  fetchKey: () => string;
   /** A key for one operation of the app's own git that may push `refs` (`workspace/git.ts`). */
   operationKey: (
     refs: ReadonlySet<string> | "any",
@@ -311,7 +314,8 @@ export function gitOperationKey(
   refs: ReadonlySet<string> | "any" | undefined,
   operation: string,
 ): { env: NodeJS.ProcessEnv; done: () => void } | undefined {
-  if (!gitRoute || refs === undefined) return undefined;
+  // A command that pushes nothing fetches with the key `hostEnv` gives every child.
+  if (!gitRoute || refs === undefined || (refs !== "any" && refs.size === 0)) return undefined;
   const key = gitRoute.operationKey(refs, operation);
   return { env: { [GIT_KEY_ENV]: key.file }, done: key.done };
 }
@@ -327,6 +331,7 @@ export function personEnv(extra: NodeJS.ProcessEnv = {}): NodeJS.ProcessEnv {
   const own = inheritedParameters();
   if (own.length > 0) env.GIT_CONFIG_PARAMETERS = own.join(" ");
   else delete env.GIT_CONFIG_PARAMETERS;
+  delete env[GIT_KEY_ENV];
   for (const name of ["GIT_TERMINAL_PROMPT", "CARGO_NET_GIT_FETCH_WITH_CLI"] as const) {
     if (process.env[name] === undefined) delete env[name];
     else env[name] = process.env[name];
@@ -342,6 +347,10 @@ export function gitRouteEnv(): NodeJS.ProcessEnv {
     GIT_TERMINAL_PROMPT: "0",
     CARGO_NET_GIT_FETCH_WITH_CLI: "true",
     GIT_CONFIG_PARAMETERS: parameters.join(" "),
+    // Git started by any child - a hook, a Git LFS download in a checkout, a
+    // package manager's git dependency - fetches; a task's shell and a
+    // pushing operation of the app's git name their own key over this one.
+    [GIT_KEY_ENV]: gitRoute.fetchKey(),
   };
 }
 

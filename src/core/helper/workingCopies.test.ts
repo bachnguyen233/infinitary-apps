@@ -96,6 +96,47 @@ function readBundle(copies: WorkingCopies, task: string, ref: "branch" | "kept",
 }
 
 describe("the working copies a computer that runs work keeps", () => {
+  // What the git endpoint lets a task's push move here (docs/forge.md,
+  // "Crew git through the app", "The push rule"): the branches the home
+  // named, never the repository's own mark, which the crew can write.
+  it("keeps the branch and working branch the home named, whatever the repository's mark says", async () => {
+    const { origin, seed } = await project();
+    await git(seed, ["push", "--quiet", "origin", "HEAD:staging"]);
+    // The project lives at an https address, which git here reads from the bare repository on disk.
+    const at = "https://git.example.test/octo/site.git";
+    const settings = join(scratchDir("infinitary-copies-settings-"), "gitconfig");
+    writeFileSync(settings, `[url "${origin}"]\n\tinsteadOf = ${at}\n`);
+    const before = process.env.GIT_CONFIG_GLOBAL;
+    process.env.GIT_CONFIG_GLOBAL = settings;
+    try {
+      const { copies } = computer();
+      const made = await copies.prepare(
+        "t-named",
+        { origin: at },
+        undefined,
+        undefined,
+        "inf/named-by-home",
+        "staging",
+      );
+      expect(made.branch).toBe("inf/named-by-home");
+      // The crewmate moves the task's mark onto main in the shared repository.
+      const repo = await git(made.dir, ["rev-parse", "--path-format=absolute", "--git-common-dir"]);
+      await git(repo, ["config", "branch.main.infinitaryTask", "t-named"]);
+      await git(made.dir, ["checkout", "--quiet", "-B", "main"]);
+      expect(await copies.branchOf("t-named")).toBe("inf/named-by-home");
+      expect(await copies.workingBranchesOf("git.example.test", "octo/site.git")).toEqual([
+        "staging",
+      ]);
+      expect(await copies.workingBranchesOf("git.example.test", "octo/site")).toEqual(["staging"]);
+      expect(await copies.workingBranchesOf("git.example.test", "octo/other")).toEqual([]);
+      await copies.discard("t-named");
+      expect(await copies.branchOf("t-named")).toBeNull();
+    } finally {
+      if (before === undefined) delete process.env.GIT_CONFIG_GLOBAL;
+      else process.env.GIT_CONFIG_GLOBAL = before;
+    }
+  });
+
   it("starts a new working copy from the working branch the prepare order names", async () => {
     const { origin, main, seed } = await project();
     await git(seed, ["checkout", "-b", "staging"]);
