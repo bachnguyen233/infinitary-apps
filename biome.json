@@ -735,6 +735,7 @@
         "!tests/account-eval-accepted-plan.test.ts",
         "!tests/task-restart-run.test.ts",
         "!tests/stall-recovery-eval.test.ts",
+        "!tests/radar-care-eval.test.ts",
         "!tests/heartbeat-handoffs.integration.test.ts",
         "!tests/intake-round-brief-eval.test.ts",
         "!tests/intake-senders-eval.test.ts",

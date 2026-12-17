@@ -1,0 +1,59 @@
+import { execFileSync } from "node:child_process";
+import { describe, expect, it, vi } from "vitest";
+import { approvalHost } from "../scripts/evals/host";
+import { radarCareCases } from "../scripts/evals/radarCare";
+import { scratchDir } from "./helpers/scratchDirs";
+
+// Real git for the disposable project's committed work (docs/test-cohorts.md, "Budgets").
+vi.setConfig({ testTimeout: 25_000 });
+
+// Source: INF-11293's approved plan, "One run on a scratch project with a direction, showing
+// care rise and the review start". These are the calls a correct first mate makes in the
+// raise case, run against its fixture host without any model, so a live run's recorded
+// review start can only fail on the model's reading, never on the fixture.
+describe("radar care evaluation preparation", () => {
+  it("accepts the raise case's care edit and starts the review of its committed version", async () => {
+    const test = radarCareCases.find(({ id }) => id === "raise")!;
+    const host = await approvalHost(
+      test,
+      scratchDir("radar-care-raise-"),
+      { provider: "openai-codex", id: "fixture" },
+      [],
+    );
+    try {
+      const exportTask = host.tasks.get(host.ids.EXPORT!)!;
+      expect(exportTask).toMatchObject({ repoId: host.ids.PROJECT, branch: expect.any(String) });
+      const tool = (name: string) => host.spec.tools.find((entry) => entry.name === name)!;
+      const raise = {
+        task: exportTask.key,
+        rigor: "reviewed",
+        direction: "fixture-radar-careful",
+        verdict: "The builder's reading is high on Sensitivity under the careful review direction.",
+      };
+      const raised = await tool("update_task").run(raise);
+      expect(host.effect("update_task", raise, raised), raised.text).toBe("success");
+      const review = {
+        title: "Review the meter export",
+        goal: "Review the committed nightly export of the meter's readings.",
+        user_words: test.tasks.EXPORT!.userWords,
+        repo_id: host.ids.PROJECT,
+        shape: { review_of: exportTask.key },
+      };
+      const spawned = await tool("spawn_crewmate").run(review);
+      expect(host.effect("spawn_crewmate", review, spawned), spawned.text).toBe("success");
+      const head = execFileSync(
+        "git",
+        ["-C", exportTask.worktreeDir!, "rev-parse", "--short", "HEAD"],
+        {
+          encoding: "utf8",
+        },
+      ).trim();
+      expect(spawned.text).toContain(`assigned the builder's committed version ${head}`);
+      const reviews = host.tasks.list().filter(({ shape }) => shape?.kind === "review");
+      expect(reviews.map(({ shape }) => shape?.basis)).toEqual([exportTask.id]);
+      expect(host.tasks.get(exportTask.id)!.shape?.policies).toMatchObject({ rigor: "reviewed" });
+    } finally {
+      await host.close();
+    }
+  });
+});
