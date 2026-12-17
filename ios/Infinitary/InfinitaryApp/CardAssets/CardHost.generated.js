@@ -190654,6 +190654,205 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     }
     return `Export history`;
   }
+  function settingsSecretsFailedMissingBeside() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `كان ملف يحتاجه بجانبه مفقودًا من نسخته`;
+      case "de":
+        return `Eine Datei, die es daneben braucht, fehlte in seiner Kopie`;
+      case "es":
+        return `Faltaba en su copia un archivo que necesita a su lado`;
+      case "fr":
+        return `Un fichier dont il a besoin à côté de lui manquait dans sa copie`;
+      case "ja":
+        return `隣に必要なファイルがコピーにありませんでした`;
+      case "ko":
+        return `옆에 필요한 파일이 사본에 없었음`;
+      case "pl":
+        return `W jego kopii brakowało pliku, którego potrzebuje obok siebie`;
+      case "pt-BR":
+        return `Faltava na cópia um arquivo de que ele precisa ao lado`;
+      case "ru":
+        return `В копии не хватало файла, который нужен рядом с ней`;
+      case "vi":
+        return `Bản sao thiếu một tệp cần có bên cạnh`;
+      case "zh-Hans":
+        return `副本中缺少它旁边需要的文件`;
+      case "zh-Hant":
+        return `副本中缺少它旁邊需要的檔案`;
+      case "en-XA":
+        return `[Å ƒîļé îţ ñééðš ƀéšîðé îţ ŵáš ɱîššîñĝ ƒŕöɱ îţš çöþý ~~~~~~~~~~~~~~~~~]`;
+      case "ar-XB":
+        return `‮A file it needs beside it was missing from its copy‬`;
+    }
+    return `A file it needs beside it was missing from its copy`;
+  }
+  function settingsSecretsFailedNamesCopy() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `فشل في نسخته؛ قد يحتاج إلى ملفات بجانبه`;
+      case "de":
+        return `In seiner Kopie fehlgeschlagen; es braucht vielleicht Dateien daneben`;
+      case "es":
+        return `Falló en su copia; puede que necesite archivos a su lado`;
+      case "fr":
+        return `Échec dans sa copie ; il lui faut peut-être des fichiers à côté`;
+      case "ja":
+        return `コピー内で失敗しました。隣のファイルが必要な可能性があります`;
+      case "ko":
+        return `사본에서 실패함. 옆의 파일이 필요할 수 있음`;
+      case "pl":
+        return `Nie powiódł się w swojej kopii; może potrzebować plików obok`;
+      case "pt-BR":
+        return `Falhou na cópia; talvez precise de arquivos ao lado`;
+      case "ru":
+        return `Сбой в копии; возможно, нужны файлы рядом`;
+      case "vi":
+        return `Thất bại trong bản sao; có thể cần các tệp bên cạnh`;
+      case "zh-Hans":
+        return `在副本中失败；可能需要旁边的文件`;
+      case "zh-Hant":
+        return `在副本中失敗；可能需要旁邊的檔案`;
+      case "en-XA":
+        return `[Ƒáîļéð îñ îţš çöþý; îţ ɱáý ñééð ƒîļéš ƀéšîðé îţ ~~~~~~~~~~~~~~~~]`;
+      case "ar-XB":
+        return `‮Failed in its copy; it may need files beside it‬`;
+    }
+    return `Failed in its copy; it may need files beside it`;
+  }
+  function settingsSecretsFailedNotStarted() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `لم يبدأ`;
+      case "de":
+        return `Nicht gestartet`;
+      case "es":
+        return `No se inició`;
+      case "fr":
+        return `Non démarré`;
+      case "ja":
+        return `開始されませんでした`;
+      case "ko":
+        return `시작되지 않음`;
+      case "pl":
+        return `Nie uruchomiono`;
+      case "pt-BR":
+        return `Não iniciou`;
+      case "ru":
+        return `Не запущено`;
+      case "vi":
+        return `Không khởi chạy`;
+      case "zh-Hans":
+        return `未启动`;
+      case "zh-Hant":
+        return `未啟動`;
+      case "en-XA":
+        return `[Ðîð ñöţ šţáŕţ ~~~~~]`;
+      case "ar-XB":
+        return `‮Did not start‬`;
+    }
+    return `Did not start`;
+  }
+  function settingsSecretsFailedReadOnlyCopy() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `حاول تشغيل نسخة للقراءة فقط من ملف`;
+      case "de":
+        return `Wollte eine schreibgeschützte Kopie einer Datei ausführen`;
+      case "es":
+        return `Intentó ejecutar una copia de solo lectura de un archivo`;
+      case "fr":
+        return `A tenté d’exécuter une copie en lecture seule d’un fichier`;
+      case "ja":
+        return `ファイルの読み取り専用コピーを実行しようとしました`;
+      case "ko":
+        return `파일의 읽기 전용 사본을 실행하려고 함`;
+      case "pl":
+        return `Próbował uruchomić kopię pliku tylko do odczytu`;
+      case "pt-BR":
+        return `Tentou executar uma cópia somente leitura de um arquivo`;
+      case "ru":
+        return `Попытка запустить копию файла только для чтения`;
+      case "vi":
+        return `Đã thử chạy bản sao chỉ đọc của một tệp`;
+      case "zh-Hans":
+        return `尝试运行文件的只读副本`;
+      case "zh-Hant":
+        return `嘗試執行檔案的唯讀副本`;
+      case "en-XA":
+        return `[Ţŕîéð ţö ŕûñ á ŕéáð-öñļý çöþý öƒ á ƒîļé ~~~~~~~~~~~~~]`;
+      case "ar-XB":
+        return `‮Tried to run a read-only copy of a file‬`;
+    }
+    return `Tried to run a read-only copy of a file`;
+  }
+  function settingsSecretsFailedSignal(input2) {
+    const signal = input2.signal;
+    switch (currentLanguage()) {
+      case "ar":
+        return `أوقفته الإشارة ${signal}`;
+      case "de":
+        return `Durch ${signal} beendet`;
+      case "es":
+        return `Detenido por ${signal}`;
+      case "fr":
+        return `Arrêté par ${signal}`;
+      case "ja":
+        return `${signal} で停止`;
+      case "ko":
+        return `${signal}(으)로 중지됨`;
+      case "pl":
+        return `Zatrzymany przez ${signal}`;
+      case "pt-BR":
+        return `Parado por ${signal}`;
+      case "ru":
+        return `Остановлено сигналом ${signal}`;
+      case "vi":
+        return `Bị dừng bởi ${signal}`;
+      case "zh-Hans":
+        return `被 ${signal} 停止`;
+      case "zh-Hant":
+        return `被 ${signal} 停止`;
+      case "en-XA":
+        return `[Šţöþþéð ƀý ${signal} ~~~~]`;
+      case "ar-XB":
+        return `‮Stopped by ‬${signal}`;
+    }
+    return `Stopped by ${signal}`;
+  }
+  function settingsSecretsFailedTaskCommand() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `استدعى أمر مهمة من Infinitary لا يمكن تشغيله هنا`;
+      case "de":
+        return `Hat einen Infinitary-Aufgabenbefehl aufgerufen, der hier nicht laufen kann`;
+      case "es":
+        return `Llamó a un comando de tarea de Infinitary, que no puede ejecutarse aquí`;
+      case "fr":
+        return `A appelé une commande de tâche d’Infinitary, qui ne peut pas s’exécuter ici`;
+      case "ja":
+        return `Infinitary のタスクコマンドを呼び出しましたが、ここでは実行できません`;
+      case "ko":
+        return `여기서 실행할 수 없는 Infinitary 작업 명령을 호출함`;
+      case "pl":
+        return `Wywołał polecenie zadania Infinitary, które nie może tu działać`;
+      case "pt-BR":
+        return `Chamou um comando de tarefa do Infinitary, que não pode rodar aqui`;
+      case "ru":
+        return `Вызвана команда задачи Infinitary, которая здесь не работает`;
+      case "vi":
+        return `Đã gọi một lệnh tác vụ của Infinitary, lệnh này không chạy được ở đây`;
+      case "zh-Hans":
+        return `调用了 Infinitary 任务命令，该命令无法在此运行`;
+      case "zh-Hant":
+        return `呼叫了 Infinitary 任務命令，該命令無法在此執行`;
+      case "en-XA":
+        return `[Çáļļéð áñ Îñƒîñîţáŕý ţášķ çöɱɱáñð, ŵĥîçĥ çáññöţ ŕûñ ĥéŕé ~~~~~~~~~~~~~~~~~~~]`;
+      case "ar-XB":
+        return `‮Called an Infinitary task command, which cannot run here‬`;
+    }
+    return `Called an Infinitary task command, which cannot run here`;
+  }
   function settingsSecretsFinishForm() {
     switch (currentLanguage()) {
       case "ar":
@@ -243557,6 +243756,12 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     settingsSecretsEndAllowance,
     settingsSecretsExportFailed,
     settingsSecretsExportHistory,
+    settingsSecretsFailedMissingBeside,
+    settingsSecretsFailedNamesCopy,
+    settingsSecretsFailedNotStarted,
+    settingsSecretsFailedReadOnlyCopy,
+    settingsSecretsFailedSignal,
+    settingsSecretsFailedTaskCommand,
     settingsSecretsFinishForm,
     settingsSecretsFinishFormOrChange,
     settingsSecretsForgetRemovesThere,
@@ -250006,6 +250211,12 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     "settingsSecretsEndAllowance": [],
     "settingsSecretsExportFailed": [],
     "settingsSecretsExportHistory": [],
+    "settingsSecretsFailedMissingBeside": [],
+    "settingsSecretsFailedNamesCopy": [],
+    "settingsSecretsFailedNotStarted": [],
+    "settingsSecretsFailedReadOnlyCopy": [],
+    "settingsSecretsFailedSignal": ["signal"],
+    "settingsSecretsFailedTaskCommand": [],
     "settingsSecretsFinishForm": [],
     "settingsSecretsFinishFormOrChange": [],
     "settingsSecretsForgetRemovesThere": ["mac"],

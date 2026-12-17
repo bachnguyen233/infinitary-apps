@@ -710,6 +710,133 @@ describe("protected Secrets owner", () => {
   });
 });
 
+// Intent: INF-7917's approved plan, part 2 - a failed run's receipt and Use
+// history carry a reason from a closed list that Infinitary works out from
+// strings it made itself, never the run's output (docs/secrets.md, "Why a run
+// failed"). Each script below is the shape a lab run met: #1516's script that
+// runs a file beside it and its wrapper passed as a file argument, the npm
+// launcher's require beside it, #505's helper, #589's abort and a task
+// command called inside a run.
+describe("a failed run's reason", () => {
+  /** A line each script prints to both outputs; no answer may hold it. */
+  const MARKER = "private-output-line-4b1f";
+
+  async function failedRun(
+    scripts: Record<string, string>,
+    argv: string[],
+    options: { environment?: () => NodeJS.ProcessEnv } = {},
+  ) {
+    const cwd = project();
+    for (const [name, text] of Object.entries(scripts)) {
+      writeFileSync(join(cwd, "scripts", name), text);
+      chmodSync(join(cwd, "scripts", name), 0o755);
+    }
+    const { backend, requests } = await owner(
+      options.environment ? { environment: options.environment } : {},
+    );
+    const receipt = await requests.inject({ ...deploy(cwd), argv });
+    expect(receipt.state).toBe("waiting");
+    const proof = await approveLocally(backend, requests, receipt.request);
+    await requests.approve(receipt.request, proof);
+    const status = requests.status(receipt.request);
+    const answers = JSON.stringify([requests.receipts(), backend.history()]);
+    expect(answers).not.toContain(MARKER);
+    expect(leaks(answers)).toBe(false);
+    return { status, history: backend.history() };
+  }
+
+  const prints = `echo "${MARKER} $STAGING_DEPLOY_TOKEN"; echo "${MARKER}" >&2`;
+
+  it("names a file the script needed beside it when its copy left it out (#1516)", async () => {
+    const { status, history } = await failedRun(
+      {
+        "run-sibling.sh": `#!/bin/bash\n${prints}\n"$(dirname "$0")/tool"\n`,
+        tool: "#!/bin/sh\nexit 0\n",
+      },
+      ["scripts/run-sibling.sh"],
+    );
+    expect(status).toMatchObject({
+      state: "completed",
+      exitCode: 127,
+      failure: { reason: "missing-beside" },
+    });
+    expect(history).toMatchObject([{ exitCode: 127, failure: { reason: "missing-beside" } }]);
+  });
+
+  it("names a file argument's read-only copy run as a program, exit 126 (#1516)", async () => {
+    const { status } = await failedRun(
+      {
+        "run-wrapper.sh": `#!/bin/bash\n${prints}\n"$1"\n`,
+        "wrapper.sh": "#!/bin/sh\nexit 0\n",
+      },
+      ["scripts/run-wrapper.sh", "scripts/wrapper.sh"],
+    );
+    expect(status).toMatchObject({ exitCode: 126, failure: { reason: "read-only-copy" } });
+  });
+
+  it("says only that it failed in its copy when the error names a copy that is there (npm's launcher)", async () => {
+    const { status } = await failedRun(
+      {
+        "npm-cli.js": `#!/usr/bin/env node\nconsole.log("${MARKER}");\nrequire("../lib/cli.js");\n`,
+      },
+      ["scripts/npm-cli.js"],
+    );
+    expect(status).toMatchObject({ exitCode: 1, failure: { reason: "names-copy" } });
+  });
+
+  it("names a helper the script sources beside it as missing (#505)", async () => {
+    const { status } = await failedRun(
+      {
+        "release.sh": `#!/bin/bash\n${prints}\nsource "$(dirname "$0")/lib.sh"\n`,
+        "lib.sh": "helper() { :; }\n",
+      },
+      ["scripts/release.sh"],
+    );
+    expect(status).toMatchObject({ exitCode: 1, failure: { reason: "missing-beside" } });
+  });
+
+  it("names a task command the run called, which has no channel inside it", async () => {
+    const launcher = resolve("resources/axi-bin/infinitary-axi");
+    const { status } = await failedRun(
+      { "report.sh": `#!/bin/sh\n${prints}\n"${launcher}" report --text done\n` },
+      ["scripts/report.sh"],
+    );
+    expect(status).toMatchObject({ exitCode: 1, failure: { reason: "task-command" } });
+  });
+
+  it("names the signal that stopped it and leaves the state unknown (#589)", async () => {
+    const { status, history } = await failedRun(
+      { "abort.sh": `#!/bin/sh\n${prints}\nkill -ABRT $$\n` },
+      ["scripts/abort.sh"],
+    );
+    expect(status).toMatchObject({
+      state: "unknown",
+      failure: { reason: "signal", signal: "SIGABRT", copied: true },
+    });
+    expect(history).toMatchObject([{ state: "unknown", failure: { reason: "signal" } }]);
+  });
+
+  it("ends unavailable with the system's code when the program cannot start", async () => {
+    // A file no user can change runs in place; one without a run permission never starts.
+    const { status, history } = await failedRun({}, ["/etc/hosts"]);
+    expect(status).toMatchObject({
+      state: "unavailable",
+      failure: { reason: "not-started", code: "EACCES" },
+    });
+    expect(history).toMatchObject([
+      { state: "unavailable", failure: { reason: "not-started", code: "EACCES" } },
+    ]);
+  });
+
+  it("gives no reason when nothing Infinitary made is named", async () => {
+    const { status } = await failedRun(
+      { "fails.sh": `#!/bin/sh\n${prints}\necho "no such file: /tmp/elsewhere" >&2\nexit 3\n` },
+      ["scripts/fails.sh"],
+    );
+    expect(status).toEqual({ request: expect.any(String), state: "completed", exitCode: 3 });
+  });
+});
+
 // Intent: INF-6315's approved plan - Copy value puts one secret's value on
 // this computer's clipboard only after a fresh system confirmation, journals
 // the copy before the value moves and refuses when it cannot, and keeps the

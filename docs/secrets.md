@@ -677,12 +677,13 @@ Infinitary works it out itself, inside the recipient, before the run's folder is
 
 1. `not-started`, with the system's code (`ENOENT`, `EACCES`, `ENOEXEC` or `other`): the system refused the start, so nothing ran, and the use ends `unavailable` rather than `unknown`.
 2. `signal`, with the signal's name: the use stays `unknown`, since a killed run may have done part of its work; `copied` says its program or interpreter ran from a private copy, which a native program that stops as it starts may need the libraries beside.
-3. `task-command`: the error output holds the lines Infinitary's own task command launcher prints when its shell has no channel to a task (`NO_CHANNEL_LEADS`, each followed by `code: NO_CHANNEL`), so the run called one.
+3. `task-command`: the error output or standard output holds the lines Infinitary's own task command launcher prints when its shell has no channel to a task (`NO_CHANNEL_LEADS`, each followed by `code: NO_CHANNEL`), so the run called one.
 4. `missing-beside`: the error output names a path inside the run's private `inputs/program` or `inputs/interpreter` folder that is not there before removal, so the program or script needed a file beside it that its copy left out.
 5. `read-only-copy`: exit 126, and the error output names a file argument's read-only copy, which the run tried to run as a program.
 6. `names-copy`: the error output names the private copy of the program or interpreter and nothing above matched; its words hedge, since a shell names its script's path in every error.
 
-The recipient reads at most the last 64 KB of the run's error output (`FAILURE_TAIL_BYTES`), through the handle the run wrote and never by path, once the program ends, and looks only for strings Infinitary itself made: the run's own random folder and the launcher's fixed lines.
+The recipient reads at most the last 64 KB of the run's error output and of its standard output (`FAILURE_TAIL_BYTES`), each through the handle the run wrote and never by path; standard output counts only for the launcher's lines, which it prints there.
+It reads them once the program ends, and looks only for strings Infinitary itself made: the run's own random folder and the launcher's fixed lines.
 It keeps nothing it read, and only the reason's name and code leave: no output text, path from the output or count.
 A run that exited 0, or whose output holds none of these, carries no reason; the crewmate's words for exit 126 and 127 without one say what those codes usually mean, for the crewmate to judge.
 Some failures, such as a service refusing a token, are the program's own, and no reason names them.

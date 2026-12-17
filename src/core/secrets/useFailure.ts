@@ -17,10 +17,12 @@ export const FAILURE_TAIL_BYTES = 64 * 1024;
  * protected run never has that channel, so a script inside it that calls one
  * prints them.
  */
+// i18n-exempt: the launcher's own lines, matched in a run's output, never shown
 export const NO_CHANNEL_LEADS = [
   "error: this shell has no channel to an Infinitary task, so ",
   "error: this shell has no Git Bash configured, so ",
 ] as const;
+// i18n-exempt: the launcher's own line, matched in a run's output, never shown
 export const NO_CHANNEL_CODE = "code: NO_CHANNEL";
 
 /** The system error codes a failed start keeps; any other is `other`. */
@@ -87,17 +89,19 @@ function noChannel(tail: string): boolean {
 }
 
 /**
- * The reason a run that ended failed, in the plan's order of precedence
- * (INF-7917's plan, part 2): a signal; the launcher's no-channel lines; a
- * missing file the error names beside the private copy; exit 126 naming a
- * file argument's read-only copy; the private copy itself. `tail` is the end
- * of the run's error output, read only here and never kept; `exists` says
- * whether a path is in the run's folder now, before its removal. A run that
- * exited 0, or whose output names none of these, has no reason.
+ * The reason a run that ended failed, in this order of precedence: a
+ * signal; the launcher's no-channel lines; a missing file the error output
+ * names beside the private copy; exit 126 naming a file argument's read-only
+ * copy; the private copy itself. `tails` are the ends of the run's error
+ * output and its standard output, read only here and never kept; standard
+ * output counts only for the no-channel lines, which the launcher prints
+ * there. `exists` says whether a path is in the run's folder now, before its
+ * removal. A run that exited 0, or whose output names none of these, has no
+ * reason.
  */
 export async function failureOf(
   ended: { exitCode: number } | { signal: string },
-  tail: string,
+  tails: { errors: string; output: string },
   copies: RunCopies,
   exists: (path: string) => Promise<boolean>,
 ): Promise<SecretUseFailure | undefined> {
@@ -110,7 +114,8 @@ export async function failureOf(
     };
   }
   if (ended.exitCode === 0) return undefined;
-  if (noChannel(tail)) return { reason: "task-command" };
+  if (noChannel(tails.errors) || noChannel(tails.output)) return { reason: "task-command" };
+  const tail = tails.errors;
   const named = namedInside(tail, copies.slotFolders);
   for (const path of named) if (!(await exists(path))) return { reason: "missing-beside" };
   if (ended.exitCode === 126 && copies.inputs.some((input) => tail.includes(input)))
@@ -119,7 +124,7 @@ export async function failureOf(
   return undefined;
 }
 
-/** The last `FAILURE_TAIL_BYTES` of the error output the run wrote through `handle`. */
+/** The last `FAILURE_TAIL_BYTES` of the output the run wrote through `handle`. */
 export async function errorTail(handle: FileHandle): Promise<string> {
   const { size } = await handle.stat();
   const length = Math.min(size, FAILURE_TAIL_BYTES);

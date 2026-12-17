@@ -111,8 +111,8 @@ export function usesForComputer<
       const answer = await uses.use(inPlace ? { ...computer, inPlace: true } : computer, input);
       const read = confirmation ? answer : forOlderComputer(answer);
       const shaped = runFiles ? read : withoutRunFiles(read);
-      const placed = firstInPlace ? shaped : withoutFirstInPlace(shaped);
-      return failure ? placed : withoutFailure(placed);
+      const started = firstInPlace ? shaped : withoutFirstInPlace(shaped);
+      return failure ? started : withoutFailure(started);
     },
     // An older computer's strict schema refuses the field: it starts the run as bound.
     ...(take && !firstInPlace

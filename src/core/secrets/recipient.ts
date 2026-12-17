@@ -549,10 +549,10 @@ export async function prepareRecipient(
           ? { exitCode: output.failed.exitCode }
           : { signal: output.failed.signal ?? "unknown" };
       }
-      const stdout = await open(join(runDir, "out", "stdout"), "w", 0o600);
+      // Readable too: the reason is read back through the handles the run
+      // wrote, never by their paths, which the run could replace.
+      const stdout = await open(join(runDir, "out", "stdout"), "w+", 0o600);
       try {
-        // Readable too: the reason is read back through the handle the run
-        // wrote, never by its path, which the run could replace.
         const stderr = await open(join(runDir, "out", "stderr"), "w+", 0o600);
         try {
           // Finish every awaited launch check before the owner's synchronous
@@ -581,10 +581,10 @@ export async function prepareRecipient(
             );
           });
           if ("notStarted" in ended) return { notStarted: startCode(ended.notStarted) };
-          // Read before the folder goes: the error output and the files beside the copies.
+          // Read before the folder goes: the output's ends and the files beside the copies.
           const failure = await failureOf(
             ended,
-            await errorTail(stderr),
+            { errors: await errorTail(stderr), output: await errorTail(stdout) },
             await runCopies(),
             presentHere,
           ).catch(() => undefined);
