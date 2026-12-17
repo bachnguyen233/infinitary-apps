@@ -14,6 +14,7 @@
   "integrationsAskChangeProject": "更改项目本身的设置",
   "integrationsAskChangeTitle": "允许在 {place} 上进行更改吗？",
   "integrationsAskDeny": "暂不",
+  "integrationsAskFirstLine": "船员操作设为先询问，因此每次更改或发送都会询问你一次。",
   "integrationsAskOnce": "仅此一次",
   "integrationsAskOnceLine": "仅这一个请求",
   "integrationsAskProject": "项目",

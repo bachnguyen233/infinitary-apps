@@ -1165,6 +1165,10 @@ export const INTEGRATION_ASK_WORDS = {
   get stillScreened() {
     return m.integrationsAskStillScreened();
   },
+  /** Why a card asked under Ask first offers Only this time alone (`IntegrationAsk.once`). */
+  get askFirst() {
+    return m.integrationsAskFirstLine();
+  },
 };
 
 /**

@@ -2,6 +2,8 @@ import { sep } from "node:path";
 import type { GateAction, GatePass, GateRuntime } from "@shared/actionGate";
 import { GATE_CALL_MAX, GATE_INPUT_MAX } from "@shared/actionGate";
 import { bridgedToolFromShellCommand } from "../axi/appToolRegistry";
+import { ownTaskCommand } from "../axi/names";
+import { INTEGRATIONS_COMMAND } from "../integrations/commandWords";
 import { outsideWorkingCopy, workingCopyPath } from "../session/fencedReads";
 import { CLAUDE_SEAT_TOOL_SERVER } from "../storage/sessionReader";
 import { keyOf } from "./actionOrder";
@@ -80,13 +82,16 @@ export function singleCommandWords(line: string): string[] | undefined {
 
 /**
  * Whether a command line is exactly one of the app's task commands that
- * serve its own tools, named bare: a path could name a program the
- * crewmate wrote under the same name.
+ * serve its own tools, or the integrations command, named bare: a path
+ * could name a program the crewmate wrote under the same name. The
+ * integrations command passes because the one consent check applies the
+ * crew's mode to each outside write it asks (docs/action-gate.md, step 3).
  */
 export function runsAppCommand(line: string): boolean {
   const words = singleCommandWords(line.trim());
   const program = words?.[0];
   if (!words || !program || /[\\/]/.test(program)) return false;
+  if (ownTaskCommand(program) === INTEGRATIONS_COMMAND) return true;
   return bridgedToolFromShellCommand(words.join(" ")) !== undefined;
 }
 

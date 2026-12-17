@@ -86,6 +86,7 @@ import { shellGroupsOf } from "./placed/shellGroups";
 import { startHomePlugins } from "./plugins/homePlugins";
 import { createMediatedFetch } from "./plugins/mediatedFetch";
 import { actionGateAtHome } from "./policy/actionGateAtHome";
+import type { ActionGate } from "./policy/actionGateService";
 import { policyOnComputer, SaidPolicies } from "./policy/computerPolicies";
 import { crewApprovals } from "./policy/crewApprovals";
 import { startLocalYes } from "./policy/localYesWiring";
@@ -108,7 +109,7 @@ import { readSelfSource, readSelfSourceIdentity, resolveSelfSourceDir } from "./
 import { SessionBinder } from "./session/binding";
 import { JobEnds, type Told } from "./session/conversationRules";
 import { startHomeSessionFactories } from "./session/homeSessionFactories";
-import type { SessionFactories } from "./session/session";
+import { LOCAL_MACHINE_ID, type SessionFactories } from "./session/session";
 import { startHomeSharing } from "./sharing/homeSharing";
 import { newestProvider, OutputReports } from "./sharing/outputReport";
 import { SqlService } from "./sql/sqlService";
@@ -725,6 +726,8 @@ export async function createServices(
     use: async (input) =>
       (await integrationSecrets?.use(input)) ?? { state: "unavailable" as const },
   });
+  // The home's action gate, built once the decision models exist below.
+  let actionGate: ActionGate;
   // Integrations (docs/integrations.md): every binding, the inbox and the asks.
   const {
     integrations,
@@ -751,6 +754,13 @@ export async function createServices(
     port: () => computerPort,
     directionYeses: () => directionYeses(knowledge.directions, (repoId) => repos.get(repoId)?.name),
     audit: (owner, call) => org.telemetry.audit(owner, call),
+    // The one consent check reads the crew's mode where the task runs, and
+    // under Automatic review the action gate's reviewer, built below.
+    crewMode: {
+      mode: (taskId) => crewApproval(tasks.get(taskId)?.deviceId ?? LOCAL_MACHINE_ID).mode,
+      review: (taskId, call) =>
+        actionGate.reviewWrite(taskId, tasks.get(taskId)?.deviceId ?? LOCAL_MACHINE_ID, call),
+    },
   });
   forges.attachIntegrations(() => integrations.changed());
   // Personal extensions: seed the workspace, compile what is there, watch it
@@ -918,8 +928,9 @@ export async function createServices(
   // scheduler only once the supervisor exists: until then the line names each
   // rule by its file, and reading the scheduler itself would fail the start.
   let automationScheduler: ReturnType<typeof startHomeAutomation>["scheduler"] | undefined;
+  actionGate = actionGateAtHome(tasks, crewApproval, crewRecords, decisions);
   const supervisor: CrewSupervisor = startHomeCrew({
-    actionGate: actionGateAtHome(tasks, crewApproval, crewRecords, decisions),
+    actionGate,
     webSearch,
     images,
     captainPlaces,

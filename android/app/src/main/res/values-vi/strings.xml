@@ -2409,6 +2409,7 @@
     <string name="integrationsAskChangeProject">Thay đổi cài đặt riêng của dự án</string>
     <string name="integrationsAskChangeTitle">Cho phép thay đổi trên %1$s?</string>
     <string name="integrationsAskDeny">Để sau</string>
+    <string name="integrationsAskFirstLine">Thao tác của thủy thủ đoàn đang là Hỏi trước, nên mỗi thay đổi hoặc lần gửi sẽ hỏi bạn một lần.</string>
     <string name="integrationsAskOnce">Chỉ lần này</string>
     <string name="integrationsAskOnceLine">Chỉ một yêu cầu này</string>
     <string name="integrationsAskProject">Dự án</string>

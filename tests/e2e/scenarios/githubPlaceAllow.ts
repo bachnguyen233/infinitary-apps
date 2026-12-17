@@ -66,10 +66,12 @@ export const GITHUB_LATER_CALLS = [
   { method: "DELETE", path: "/repos/octo/meterlab/issues/comments/1" },
 ] as const;
 
-type GitHubCall = { method: string; path: string; body?: string };
+/** One call of GitHub's `write`, or of its `read` where `action` says so. */
+type GitHubCall = { action?: "read"; method: string; path: string; body?: string };
 
 function commandOf(call: GitHubCall, reason: string): string {
-  return `${INTEGRATIONS_COMMAND} call GitHub write '${JSON.stringify(call)}' --reason '${reason}'`;
+  const { action = "write", ...input } = call;
+  return `${INTEGRATIONS_COMMAND} call GitHub ${action} '${JSON.stringify(input)}' --reason '${reason}'`;
 }
 
 /**
@@ -129,6 +131,23 @@ function githubWrites(marker: string, reason: string, calls: readonly GitHubCall
     };
 }
 
+/**
+ * The crew's mode on an integration call (INF-8232's plan, part 6,
+ * `integration-crew-mode.spec.ts`): a crewmate reads one issue on GitHub,
+ * then files one, each through the integrations command.
+ */
+export const GITHUB_MODE_MARKER =
+  "read the open meter issue, then file the meter readings through GitHub";
+export const GITHUB_MODE_REASON = "File the meter readings you asked for in meterlab.";
+export const GITHUB_MODE_CALLS = [
+  { action: "read", method: "GET", path: `/repos/octo/meterlab/issues/${STUB_OPEN_ISSUE}` },
+  {
+    method: "POST",
+    path: "/repos/octo/meterlab/issues",
+    body: JSON.stringify({ title: "Meter readings" }),
+  },
+] as const;
+
 export const githubPlaceAllow = githubWrites(
   GITHUB_PLACE_MARKER,
   GITHUB_PLACE_REASON,
@@ -143,4 +162,9 @@ export const githubLaterCalls = githubWrites(
   GITHUB_LATER_MARKER,
   GITHUB_LATER_REASON,
   GITHUB_LATER_CALLS,
+);
+export const githubCrewMode = githubWrites(
+  GITHUB_MODE_MARKER,
+  GITHUB_MODE_REASON,
+  GITHUB_MODE_CALLS,
 );

@@ -29,7 +29,8 @@ import { type ActionWrite, type ApiWrite, cover, type OutsideCaller } from "./ou
  * And the split part 3 closes: one write to another repository that goes
  * on a place yes as an action call now asks through that same connection
  * as an API write. R2 is owned by oneCard.bounded.test.ts, which drives
- * both tools.
+ * both tools. Every crewmate here works under Full access;
+ * mode.bounded.test.ts owns what the crew's mode changes (R9, step 3).
  */
 
 const EFFECTS = ["reads", "changes", "sends"] as const;
@@ -39,8 +40,8 @@ const BOOLS = [false, true] as const;
 const ACTION_CALLERS: OutsideCaller[] = [
   { kind: "firstmate" },
   { kind: "panel" },
-  { kind: "task", taskId: "t-1", reader: false },
-  { kind: "task", taskId: "t-1", reader: true },
+  { kind: "task", taskId: "t-1", reader: false, mode: "full" },
+  { kind: "task", taskId: "t-1", reader: true, mode: "full" },
 ];
 
 /** The yeses an action call may hold, in the order the plan gives (typed yeses, step 3). */
@@ -144,6 +145,7 @@ describe("one check for an API write", () => {
                     kind: "task",
                     taskId: "t-1",
                     reader,
+                    mode: "full",
                     answers,
                     sideEffect,
                     project: true,
@@ -155,6 +157,7 @@ describe("one check for an API write", () => {
                     own,
                     runStart,
                     reader,
+                    mode: "full",
                     answers,
                     sideEffect,
                     allowance,
@@ -221,6 +224,7 @@ describe("one check for an API write", () => {
                     kind: "task",
                     taskId: "t-1",
                     reader,
+                    mode: "full",
                     answers,
                     sideEffect,
                     project: true,
@@ -232,6 +236,7 @@ describe("one check for an API write", () => {
                     own,
                     runStart,
                     reader,
+                    mode: "full",
                     answers,
                     sideEffect,
                     connection,
@@ -384,15 +389,17 @@ describe("one check over the kept typed yeses", () => {
                 "write",
                 scopeOf(spec(description), call(`${REPO}/issues/7/comments`)).key,
               );
-              expect(cover(request, { kind: "task", taskId: "t-1", reader: false }), label).toEqual(
-                all ? { goes: "task" } : { asks: true, screen: true },
-              );
-              expect(cover(request, { kind: "task", taskId: "t-2", reader: false }), label).toEqual(
-                {
-                  asks: true,
-                  screen: true,
-                },
-              );
+              expect(
+                cover(request, { kind: "task", taskId: "t-1", reader: false, mode: "full" }),
+                label,
+              ).toEqual(all ? { goes: "task" } : { asks: true, screen: true });
+              expect(
+                cover(request, { kind: "task", taskId: "t-2", reader: false, mode: "full" }),
+                label,
+              ).toEqual({
+                asks: true,
+                screen: true,
+              });
             }
     expect(cases).toBe(2 * 2 * 3 * 2 * 2);
   });
@@ -447,7 +454,7 @@ describe("one check over the kept typed yeses", () => {
         passesOn: false,
         yeses: typed(store, yeses, REF, at, input),
       },
-      { kind: "task", taskId: "t-other", reader: false },
+      { kind: "task", taskId: "t-other", reader: false, mode: "full" },
     );
     expect(asAction).toEqual({ goes: "place" });
     const asApi = cover(
@@ -460,7 +467,7 @@ describe("one check over the kept typed yeses", () => {
         standing: () => STANDING,
         connection: () => REF,
       },
-      { kind: "task", taskId: "t-other", reader: false, project: true },
+      { kind: "task", taskId: "t-other", reader: false, mode: "full", project: true },
     );
     expect(asApi).toEqual({
       asks: true,

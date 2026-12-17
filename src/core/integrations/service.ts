@@ -1,4 +1,6 @@
 import { randomBytes, randomUUID } from "node:crypto";
+import type { ReviewVerdict } from "@shared/actionGate";
+import type { ApprovalMode } from "@shared/approvalMode";
 import * as m from "@shared/i18n/messages.generated";
 import {
   INTEGRATION_KIND_NAMES,
@@ -37,7 +39,7 @@ import {
   signatureHolds,
   type YesRow,
 } from "../yeses/integrationYeses";
-import { type ActionCover, cover, type OutsideCaller } from "../yeses/outsideYeses";
+import { coverReviewed, MODE_WORDS, modeKeepOf, type OutsideCaller } from "../yeses/outsideYeses";
 import { APP_EVENTS, appEventSource } from "./appEvents";
 import { AHEAD_WORDS, type AheadAnswer, askAhead } from "./askAhead";
 import type { IntegrationAskSent, IntegrationAskTaken } from "./askStore";
@@ -60,6 +62,7 @@ import {
   callOutcome,
   takenApproval,
 } from "./callAudit";
+import { CallConsent } from "./callConsent";
 import { IntegrationConnectionNames, type IntegrationRow as Row } from "./connectionNames";
 import {
   checkGrant,
@@ -168,10 +171,12 @@ export class IntegrationsService {
   private readonly yeses: IntegrationYeses;
   private readonly names: IntegrationConnectionNames;
   private readonly keeps: IntegrationPlaceKeeps;
+  private readonly consent: CallConsent;
 
   constructor(private readonly options: IntegrationsServiceOptions) {
     this.yeses = new IntegrationYeses(options.store, options.asks, options.now ?? Date.now);
     this.keeps = new IntegrationPlaceKeeps(options.store, options.now ?? Date.now);
+    this.consent = new CallConsent(this.yeses, options);
     this.names = new IntegrationConnectionNames(options.bindings, options.store, () => this.rows());
   }
 
@@ -384,6 +389,12 @@ export class IntegrationsService {
     input: unknown,
     reason?: string,
     standing?: string,
+    /**
+     * The reviewer's answer on this same write, which github_write already
+     * asked before handing it on (`KeptWriteHand.ask`), so it reads each
+     * write once.
+     */
+    reviewed?: ReviewVerdict,
   ): Promise<IntegrationAnswer> {
     const checked = await this.checked(caller, name, action, input);
     if (!("spec" in checked)) return checked;
@@ -394,17 +405,27 @@ export class IntegrationsService {
     };
     const unexplained = reasonRefusal(row, view.name, spec.name, this.callerKind(caller), reason);
     if (unexplained) return audit(unexplained, checked, "none", "refused");
+    // The yes is read once, before the run, so a rule changed while a slow call runs does not rewrite what let it run.
+    const covered = await coverReviewed(
+      this.consent.write(row, spec, parsed),
+      this.consent.outside(caller),
+      reviewed !== undefined
+        ? async () => reviewed
+        : () => this.consent.reviewCall(caller, view.name, spec, parsed, reason),
+    );
+    if ("refused" in covered)
+      return audit({ text: MODE_WORDS.refused, refused: "refused" }, checked, "none", "refused");
+    const mode = modeKeepOf(covered);
     const asks = () =>
       keepAsk(
         {
           ...this.asked(caller, row, view.name, spec, parsed),
           reason: caller.kind === "panel" ? this.panelUse(caller.panel, row)?.why : reason,
           ...(standing !== undefined ? { standing } : {}),
+          ...(mode ? { mode } : {}),
         },
         this.options.asks,
       );
-    // The yes is read once, before the run, so a rule changed while a slow call runs does not rewrite what let it run.
-    const covered = this.cover(this.outside(caller), row, spec, parsed);
     const yes = "goes" in covered ? covered.goes : undefined;
     const runs = yes !== undefined;
     const placed =
@@ -451,32 +472,14 @@ export class IntegrationsService {
     if (at) this.options.audit?.(caller, callAudit(caller, at, input, "words", outcome));
   }
 
-  /**
-   * What the one check (`cover`, src/core/yeses/outsideYeses.ts) answers
-   * for this call: the facts of this connection and action, and the yeses
-   * kept for it, each read only when the check's order reaches it.
-   */
-  private cover(
-    caller: OutsideCaller,
-    row: Row,
-    spec: IntegrationActionSpec,
-    input: unknown,
-  ): ActionCover {
-    return cover(
-      {
-        kind: "action",
-        effect: spec.effect,
-        // An MCP server receives what the call asks and may pass it on.
-        passesOn: row.binding.kind === "mcp",
-        yeses: {
-          rule: () => this.yeses.ruleAllows(row.ref, spec),
-          placeAsks: () => placeAsks(this.options.store, row, spec),
-          place: () => this.yeses.placeAllows(row.ref, spec, input),
-          task: (taskId) => this.yeses.taskAllows(taskId, row.ref, spec, input),
-        },
-      },
-      caller,
-    );
+  /** The crew's mode on the computer a task runs on, as the one check reads it. */
+  crewMode(taskId: string): ApprovalMode {
+    return this.consent.mode(taskId);
+  }
+
+  /** The action gate's reviewer on a task's kept github_write, before a yes in words lets it go. */
+  reviewWrite(taskId: string, call: { tool: string; input: string }): Promise<ReviewVerdict> {
+    return this.consent.review(taskId, call);
   }
 
   /**
@@ -503,7 +506,7 @@ export class IntegrationsService {
     if (actionSignature(nowSpec) !== actionSignature(spec)) return undefined;
     const view = this.viewOf(now);
     const caller: IntegrationCaller = { kind: "task", taskId };
-    const fits = nowSpec.input.safeParse(input).success && !this.isReader(caller);
+    const fits = nowSpec.input.safeParse(input).success && !this.consent.isReader(caller);
     if (!fits || this.fileRefusal(caller, view.name, nowSpec)) return undefined;
     return stillHeld(host, taskId, now.ref, nowSpec, placed.yes)
       ? { ...placed, row: now, view, spec: nowSpec }
@@ -543,7 +546,7 @@ export class IntegrationsService {
       const unnamed = this.panelRefusal(caller.panel, row, { action });
       if (unnamed) return unnamed;
     }
-    if (this.isReader(caller) && READER_REFUSED_KINDS.has(row.binding.kind))
+    if (this.consent.isReader(caller) && READER_REFUSED_KINDS.has(row.binding.kind))
       return { text: READER_WORDS.forge, refused: "refused" };
     if (row.settings.paused)
       return {
@@ -608,33 +611,24 @@ export class IntegrationsService {
   private ahead(taskId: string, rows: unknown): Promise<AheadAnswer> {
     const caller: IntegrationCaller = { kind: "task", taskId };
     return askAhead(taskId, rows, {
-      reader: this.isReader(caller),
+      reader: this.consent.isReader(caller),
       asks: this.options.asks,
       check: async (one) => {
         const checked = await this.checked(caller, one.name, one.action, one.input);
         if (!("spec" in checked)) return { refused: checked };
         const { row, view, spec, parsed } = checked;
-        if ("goes" in this.cover(this.outside(caller), row, spec, parsed))
-          return { covered: scopeOf(spec, parsed).words };
+        const covered = this.consent.cover(this.consent.outside(caller), row, spec, parsed);
+        if ("goes" in covered) return { covered: scopeOf(spec, parsed).words };
+        // Under Ask first no yes lets a change or send go, so none is kept ahead.
+        if ("once" in covered)
+          return { refused: { text: AHEAD_WORDS.askFirst, refused: "refused" } };
         return { call: this.asked(caller, row, view.name, spec, parsed) };
       },
     });
   }
 
   private callerKind(caller: IntegrationCaller): "task" | "firstmate" | "reader" | "panel" {
-    return this.isReader(caller) ? "reader" : caller.kind;
-  }
-
-  /** The caller as the one check reads it. */
-  private outside(caller: IntegrationCaller): OutsideCaller {
-    return caller.kind === "task"
-      ? { kind: "task", taskId: caller.taskId, reader: this.isReader(caller) }
-      : { kind: caller.kind };
-  }
-
-  /** The caller is an unsafe data reader's task (docs/agents-reach.md, "An unsafe data reader"). */
-  private isReader(caller: IntegrationCaller): boolean {
-    return caller.kind === "task" && this.options.readers?.is(caller.taskId) === true;
+    return this.consent.isReader(caller) ? "reader" : caller.kind;
   }
 
   /**
@@ -714,6 +708,8 @@ export class IntegrationsService {
         kind: "refused",
         why: READER_WORDS.onlyOnce,
       });
+    // Nor does one asked under Ask first, whose card offers the same.
+    if (ask.once && choice !== "once") return done({ kind: "refused", why: MODE_WORDS.onlyOnce });
     let row = this.rows().find((entry) => entry.connection.id === ask.integration);
     if (!row) return done({ kind: "refused", why: `${ask.place} is no longer connected` });
     try {
@@ -863,7 +859,7 @@ export class IntegrationsService {
     // An unsafe data reader's answer is marked whole, its binding's refusals
     // and errors too, since a server's own words can carry a stranger's; and
     // once an answer reaches it, the reader holds something of the captain's.
-    const reader = this.isReader(caller);
+    const reader = this.consent.isReader(caller);
     const served = (fenced: string): string => {
       if (!reader || caller.kind !== "task") return fenced;
       if (fenced.length > READER_INTEGRATION_ANSWER_MAX)
@@ -924,7 +920,7 @@ Do not repeat this call; read ${name} to check what happened first.`
     spec: IntegrationActionSpec,
   ): string | undefined {
     if (spec.delivers !== "file") return undefined;
-    if (this.isReader(caller)) return READER_WORDS.file(name, spec.name);
+    if (this.consent.isReader(caller)) return READER_WORDS.file(name, spec.name);
     if (caller.kind === "firstmate")
       return `Not run: ${name}'s ${spec.name} saves a file into a task's hand-over folder, so only a crewmate can call it. Start a crewmate whose brief names the call and its reason.`;
     if (caller.kind === "panel")
@@ -956,7 +952,7 @@ Do not repeat this call; read ${name} to check what happened first.`
     spec: IntegrationActionSpec,
     input: unknown,
   ): Omit<AskedCall, "reason"> {
-    const reader = this.isReader(caller);
+    const reader = this.consent.isReader(caller);
     return {
       caller,
       integration: row.connection.id,
@@ -1227,8 +1223,13 @@ Do not repeat this call; read ${name} to check what happened first.`
     // A file-saving action is refused for a reader (`fileRefusal`) whatever the captain set.
     if (spec.delivers === "file") return "closed";
     if (row.settings.off?.includes(spec.name)) return integrationRule(false, false);
-    const reader: OutsideCaller = { kind: "task", taskId, reader: true };
-    return integrationRule("goes" in this.cover(reader, row, spec, undefined), true);
+    const reader: OutsideCaller = {
+      kind: "task",
+      taskId,
+      reader: true,
+      mode: this.consent.mode(taskId),
+    };
+    return integrationRule("goes" in this.consent.cover(reader, row, spec, undefined), true);
   }
 
   /**

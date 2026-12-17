@@ -14,6 +14,7 @@
   "integrationsAskChangeProject": "Cambiar la configuración del propio proyecto",
   "integrationsAskChangeTitle": "¿Permitir un cambio en {place}?",
   "integrationsAskDeny": "Ahora no",
+  "integrationsAskFirstLine": "Acciones de la tripulación está en Preguntar antes, así que cada cambio o envío te pregunta una vez.",
   "integrationsAskOnce": "Solo esta vez",
   "integrationsAskOnceLine": "Solo esta solicitud",
   "integrationsAskProject": "Proyecto",

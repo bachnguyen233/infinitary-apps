@@ -1,3 +1,5 @@
+import type { ReviewVerdict } from "@shared/actionGate";
+import type { ApprovalMode } from "@shared/approvalMode";
 import type { ApiRoute } from "../forge";
 import type { TaskService } from "../tasks/taskService";
 import type { ApiCover, KeepReason } from "../yeses/outsideYeses";
@@ -19,14 +21,26 @@ export type KeptWriteHand = {
    * build keeps today's ask (docs/contract.md).
    */
   connection: (taskId: string, signIn: string) => string | undefined;
-  /** Call that connection's write action for the task, as its integrations command would. */
+  /**
+   * Call that connection's write action for the task, as its integrations
+   * command would; `reviewed` is the reviewer's answer github_write already
+   * read on this write, so the reviewer is not asked again.
+   */
   ask: (
     taskId: string,
     connection: string,
     input: WriteCall,
     reason: string,
     standing?: string,
+    reviewed?: ReviewVerdict,
   ) => Promise<{ text: string; refused?: string; asking?: boolean }>;
+  /**
+   * The crew's mode on the computer the task runs on, and the action gate's
+   * reviewer for its write, which the one check reads before a yes in
+   * words lets a kept write go (`coverReviewed`).
+   */
+  mode: (taskId: string) => ApprovalMode;
+  review: (taskId: string, call: { tool: string; input: string }) => Promise<ReviewVerdict>;
   /** Record a write sent on a yes in words on the audit stream, as that connection's write. */
   sentOnWords?: (
     taskId: string,
@@ -73,6 +87,7 @@ export async function askThrough(
     writeCall(route, call.body),
     reason,
     standing,
+    "review" in covered ? covered.review : undefined,
   );
   const lines = [answer.text];
   // i18n-exempt: served to the crewmate as a tool answer

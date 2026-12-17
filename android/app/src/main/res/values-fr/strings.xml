@@ -2579,6 +2579,7 @@
     <string name="integrationsAskChangeProject">Modifier les réglages du projet lui-même</string>
     <string name="integrationsAskChangeTitle">Autoriser une modification sur %1$s ?</string>
     <string name="integrationsAskDeny">Pas maintenant</string>
+    <string name="integrationsAskFirstLine">Actions de l’équipage est sur Demander d’abord : chaque modification ou envoi demande votre accord une fois.</string>
     <string name="integrationsAskOnce">Cette fois seulement</string>
     <string name="integrationsAskOnceLine">Cette seule requête</string>
     <string name="integrationsAskProject">Projet</string>

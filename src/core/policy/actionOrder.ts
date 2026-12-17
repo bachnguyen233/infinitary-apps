@@ -144,6 +144,11 @@ const REVIEW_WHY: Record<Exclude<ReviewVerdict, "allow">, string> = {
   failed: "the reviewer gave no answer in time, and a call it cannot review does not run",
 };
 
+/** Why the reviewer did not allow a call, in the words the crewmate reads. */
+export function reviewWhy(verdict: Exclude<ReviewVerdict, "allow">): string {
+  return REVIEW_WHY[verdict];
+}
+
 /** Why a call too long to review was stopped, in the words the crewmate reads. */
 // i18n-exempt: served to the crewmate's model, never shown
 const CUT_WHY = `its input is longer than the ${String(GATE_INPUT_MAX).replace(/\B(?=(\d{3})+$)/g, ",")} characters the reviewer reads, and a call it cannot read whole does not run`;

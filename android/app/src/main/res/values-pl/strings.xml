@@ -2664,6 +2664,7 @@
     <string name="integrationsAskChangeProject">Zmiana ustawień samego projektu</string>
     <string name="integrationsAskChangeTitle">Zezwolić na zmianę w %1$s?</string>
     <string name="integrationsAskDeny">Nie teraz</string>
+    <string name="integrationsAskFirstLine">Działania załogi są ustawione na „Najpierw pytaj”, więc każda zmiana lub wysyłka pyta o zgodę jeden raz.</string>
     <string name="integrationsAskOnce">Tylko tym razem</string>
     <string name="integrationsAskOnceLine">To jedno żądanie</string>
     <string name="integrationsAskProject">Projekt</string>

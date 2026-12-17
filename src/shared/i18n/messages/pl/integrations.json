@@ -14,6 +14,7 @@
   "integrationsAskChangeProject": "Zmiana ustawień samego projektu",
   "integrationsAskChangeTitle": "Zezwolić na zmianę w {place}?",
   "integrationsAskDeny": "Nie teraz",
+  "integrationsAskFirstLine": "Działania załogi są ustawione na „Najpierw pytaj”, więc każda zmiana lub wysyłka pyta o zgodę jeden raz.",
   "integrationsAskOnce": "Tylko tym razem",
   "integrationsAskOnceLine": "To jedno żądanie",
   "integrationsAskProject": "Projekt",

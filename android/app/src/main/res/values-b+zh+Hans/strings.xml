@@ -2409,6 +2409,7 @@
     <string name="integrationsAskChangeProject">更改项目本身的设置</string>
     <string name="integrationsAskChangeTitle">允许在 %1$s 上进行更改吗？</string>
     <string name="integrationsAskDeny">暂不</string>
+    <string name="integrationsAskFirstLine">船员操作设为先询问，因此每次更改或发送都会询问你一次。</string>
     <string name="integrationsAskOnce">仅此一次</string>
     <string name="integrationsAskOnceLine">仅这一个请求</string>
     <string name="integrationsAskProject">项目</string>

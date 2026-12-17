@@ -14,6 +14,7 @@
   "integrationsAskChangeProject": "Change the project’s own settings",
   "integrationsAskChangeTitle": "Allow a change on {place}?",
   "integrationsAskDeny": "Not now",
+  "integrationsAskFirstLine": "Crew actions is Ask first, so every change or send asks you once.",
   "integrationsAskOnce": "Only this time",
   "integrationsAskOnceLine": "This one request",
   "integrationsAskProject": "Project",

@@ -2579,6 +2579,7 @@
     <string name="integrationsAskChangeProject">Alterar as configurações do próprio projeto</string>
     <string name="integrationsAskChangeTitle">Permitir uma alteração no %1$s?</string>
     <string name="integrationsAskDeny">Agora não</string>
+    <string name="integrationsAskFirstLine">Ações da tripulação está em Perguntar antes, então cada alteração ou envio pede sua permissão uma vez.</string>
     <string name="integrationsAskOnce">Só desta vez</string>
     <string name="integrationsAskOnceLine">Só esta solicitação</string>
     <string name="integrationsAskProject">Projeto</string>

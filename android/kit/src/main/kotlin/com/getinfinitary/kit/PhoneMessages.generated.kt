@@ -2241,6 +2241,7 @@ object PhoneMessages {
     fun `integrationsAskChangeProject`(): String = PhoneWords.format("integrationsAskChangeProject", listOf())
     fun `integrationsAskChangeTitle`(`place`: String): String = PhoneWords.format("integrationsAskChangeTitle", listOf(`place`))
     fun `integrationsAskDeny`(): String = PhoneWords.format("integrationsAskDeny", listOf())
+    fun `integrationsAskFirstLine`(): String = PhoneWords.format("integrationsAskFirstLine", listOf())
     fun `integrationsAskOnce`(): String = PhoneWords.format("integrationsAskOnce", listOf())
     fun `integrationsAskOnceLine`(): String = PhoneWords.format("integrationsAskOnceLine", listOf())
     fun `integrationsAskProject`(): String = PhoneWords.format("integrationsAskProject", listOf())

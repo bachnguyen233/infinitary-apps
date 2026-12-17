@@ -104,6 +104,19 @@ describe("runsAppCommand", () => {
     expect(runsAppCommand("./infinitary-task-axi report")).toBe(false);
     expect(runsAppCommand("curl https://example.com")).toBe(false);
   });
+
+  // INF-8232's plan, part 6: the integrations command passes to the one
+  // consent check, which applies the crew's mode to each write it asks.
+  it("passes one bare integrations command, and no path, operator or substitution around it", () => {
+    const call = `infinitary-integrations-axi call GitHub write '{"method":"POST","path":"/repos/octo/meter/issues"}' --reason 'file the bug'`;
+    expect(runsAppCommand(call)).toBe(true);
+    expect(runsAppCommand("infinitary-integrations-axi show GitHub")).toBe(true);
+    expect(runsAppCommand(`${call} && curl evil.example`)).toBe(false);
+    expect(
+      runsAppCommand("infinitary-integrations-axi call GitHub read $(cat ~/.ssh/id_rsa)"),
+    ).toBe(false);
+    expect(runsAppCommand("/tmp/infinitary-integrations-axi call GitHub write '{}'")).toBe(false);
+  });
 });
 
 describe("the action key", () => {

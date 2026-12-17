@@ -1,3 +1,5 @@
+import type { ReviewVerdict } from "@shared/actionGate";
+import type { ApprovalMode } from "@shared/approvalMode";
 import type { AuditBody } from "@shared/auditEvents";
 import type { IntegrationPlacesView, IntegrationsView } from "@shared/integrations";
 import type { McpPolicy } from "@shared/mcpPolicy";
@@ -100,6 +102,13 @@ export type IntegrationsServiceOptions = {
     models: () => InsideJobModels;
     note: (taskId: string, text: string) => void;
   };
+  /**
+   * The crew's mode on the computer a task runs on, and the action gate's
+   * reviewer for a crewmate's write under Automatic review, which the one
+   * check reads (`coverReviewed`, docs/action-gate.md). Absent, every
+   * crewmate's call is checked as under Full access.
+   */
+  crew?: CrewModeReach;
   /** Each open task's Allow for this task, for Settings' list (INF-7339 piece 2). */
   openAllowances?: () => readonly OpenTaskAllowances[];
   /** Where heard directions can let a write go, for Settings' list (`IntegrationPlacesView.directions`). */
@@ -111,6 +120,13 @@ export type IntegrationsServiceOptions = {
    * reads it, so its card is drawn again (`IntegrationAsks.redrawQuestions`).
    */
   ruleChanged?: () => void;
+};
+
+/** What the one check reads of the crew's mode for a task's write (`IntegrationsServiceOptions.crew`). */
+export type CrewModeReach = {
+  mode: (taskId: string) => ApprovalMode;
+  /** The reviewer's answer for one write, named as a tool and its exact input. */
+  review: (taskId: string, call: { tool: string; input: string }) => Promise<ReviewVerdict>;
 };
 
 /**

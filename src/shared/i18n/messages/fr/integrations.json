@@ -14,6 +14,7 @@
   "integrationsAskChangeProject": "Modifier les réglages du projet lui-même",
   "integrationsAskChangeTitle": "Autoriser une modification sur {place} ?",
   "integrationsAskDeny": "Pas maintenant",
+  "integrationsAskFirstLine": "Actions de l’équipage est sur Demander d’abord : chaque modification ou envoi demande votre accord une fois.",
   "integrationsAskOnce": "Cette fois seulement",
   "integrationsAskOnceLine": "Cette seule requête",
   "integrationsAskProject": "Projet",

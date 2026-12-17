@@ -234,6 +234,12 @@ export type IntegrationAsk = {
    */
   always?: "place" | "none";
   /**
+   * Asked under Ask first (the one consent check's step 3): the card offers
+   * Only this time alone, and no other choice runs it. A build that
+   * predates the field reads it as an ordinary ask.
+   */
+  once?: true;
+  /**
    * The approval card that lists it (INF-2993 piece 2): a crewmate's ask
    * that arrives while an unanswered card of its task waits for the same
    * connection joins that card. Absent on asks kept before cards listed

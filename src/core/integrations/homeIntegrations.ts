@@ -38,7 +38,7 @@ import { mcpIntegration } from "./providers/mcp/mcpIntegration";
 import { standInIntegration } from "./providers/standIn";
 import type { IntegrationKeys } from "./secrets";
 import { IntegrationsService } from "./service";
-import type { IntegrationCallAudit } from "./serviceTypes";
+import type { CrewModeReach, IntegrationCallAudit } from "./serviceTypes";
 import { IntegrationSettingsStore } from "./store";
 
 /**
@@ -108,6 +108,8 @@ export function startHomeIntegrations(options: {
   port: () => ComputerPort;
   /** The home's sender of the organization's audit events (`OrgTelemetry.audit`, docs/audit-stream.md). */
   audit?: (owner: string, call: IntegrationCallAudit) => void;
+  /** The crew's mode and the action gate's reviewer, which the one consent check reads. */
+  crewMode?: CrewModeReach;
 }): HomeIntegrations {
   const { host, paths, standIns, forgeSignIns, gateway: githubGateway, tasks, now } = options;
   // The administrator's MCP limits (docs/managed-policy.md, "MCP servers"):
@@ -300,6 +302,7 @@ export function startHomeIntegrations(options: {
           : [];
       }),
     ...(options.directionYeses ? { directionYeses: options.directionYeses } : {}),
+    ...(options.crewMode ? { crew: options.crewMode } : {}),
     now,
     push: (view) => options.emit("inf:integrations", view),
     ruleChanged: () => options.crew().integrationAsks.redrawQuestions(),

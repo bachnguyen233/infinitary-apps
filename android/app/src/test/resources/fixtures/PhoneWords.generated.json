@@ -2277,6 +2277,7 @@
   {"said":{"m":"integrationsAskChangeProject"},"words":"Change the project’s own settings"},
   {"said":{"m":"integrationsAskChangeTitle","a":{"place":"‹place›"}},"words":"Allow a change on ‹place›?"},
   {"said":{"m":"integrationsAskDeny"},"words":"Not now"},
+  {"said":{"m":"integrationsAskFirstLine"},"words":"Crew actions is Ask first, so every change or send asks you once."},
   {"said":{"m":"integrationsAskOnce"},"words":"Only this time"},
   {"said":{"m":"integrationsAskOnceLine"},"words":"This one request"},
   {"said":{"m":"integrationsAskProject"},"words":"Project"},

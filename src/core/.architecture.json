@@ -2605,6 +2605,11 @@
     },
     {
       "from": "policy",
+      "to": "integrations",
+      "why": "passes the integrations command, whose writes the one consent check holds to the crew's mode"
+    },
+    {
+      "from": "policy",
       "to": "connection",
       "why": "reads whether a computer lists the policy change"
     },

@@ -1,4 +1,5 @@
-import type { GateAction, GateRecord, GateVerdict } from "@shared/actionGate";
+import type { GateAction, GateRecord, GateVerdict, ReviewVerdict } from "@shared/actionGate";
+import { GATE_INPUT_MAX } from "@shared/actionGate";
 import type { CrewApproval } from "@shared/approvalMode";
 import type { CrewLine } from "@shared/crewTranscript";
 import { cutTextEnd } from "@shared/textCut";
@@ -219,9 +220,28 @@ export class ActionGate {
     return verdict;
   }
 
+  /**
+   * The reviewer on one outside write of a task's crewmate, which the one
+   * consent check reads before any yes under Automatic review
+   * (`coverReviewed`), under the review rules of the computer the task runs
+   * on. A write longer than the reviewer reads is not asked about: it fails
+   * the review, as a cut call does here.
+   */
+  async reviewWrite(
+    taskId: string,
+    machineId: string,
+    call: { tool: string; input: string },
+    signal?: AbortSignal,
+  ): Promise<ReviewVerdict> {
+    const task = this.options.task(taskId);
+    if (!task || call.input.length > GATE_INPUT_MAX) return "failed";
+    const approval = this.options.approval(machineId);
+    return (await this.review(task, call, approval, signal)).verdict;
+  }
+
   private async review(
     task: TaskRecord,
-    action: GateAction,
+    action: Pick<GateAction, "tool" | "input">,
     approval: CrewApproval,
     signal?: AbortSignal,
   ): Promise<ReviewAnswer> {

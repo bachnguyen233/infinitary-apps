@@ -14,6 +14,7 @@
   "integrationsAskChangeProject": "變更專案本身的設定",
   "integrationsAskChangeTitle": "允許在 {place} 上進行變更嗎？",
   "integrationsAskDeny": "暫時不要",
+  "integrationsAskFirstLine": "船員操作設為先問過你，因此每次變更或傳送都會詢問你一次。",
   "integrationsAskOnce": "僅此一次",
   "integrationsAskOnceLine": "僅這一個請求",
   "integrationsAskProject": "專案",

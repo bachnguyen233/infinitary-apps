@@ -2494,6 +2494,7 @@
     <string name="integrationsAskChangeProject">Change the project’s own settings</string>
     <string name="integrationsAskChangeTitle">Allow a change on %1$s?</string>
     <string name="integrationsAskDeny">Not now</string>
+    <string name="integrationsAskFirstLine">Crew actions is Ask first, so every change or send asks you once.</string>
     <string name="integrationsAskOnce">Only this time</string>
     <string name="integrationsAskOnceLine">This one request</string>
     <string name="integrationsAskProject">Project</string>

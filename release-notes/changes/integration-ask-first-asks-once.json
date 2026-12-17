@@ -1,0 +1,19 @@
+{
+  "entries": [
+    {
+      "id": "integration-ask-first-asks-once",
+      "kind": "improvement",
+      "area": "crewmates",
+      "title": "Under Ask first, a crewmate's integration change asks you once on one card",
+      "body": "With Crew actions set to Ask first, a crewmate's reads through an integration now run as usual, and each change or send it makes on GitHub or another integration comes on one approval card that offers only Only this time and Not now, even where you chose Always allow before. Before, the same call stopped first on a separate card for the whole command. Under Automatic review, the reviewer checks each change or send first, and one it stops waits for you on the approval card.",
+      "picture": {
+        "dark": "integration-ask-first-asks-once-dark.webp",
+        "light": "integration-ask-first-asks-once-light.webp",
+        "alt": "An approval card asking to change something on GitHub in octo/meterlab, with the crewmate's reason, a line saying Crew actions is Ask first, and only Not now and Only this time."
+      },
+      "docsSite": ["integrations"],
+      "provenance": { "origin": "change" }
+    }
+  ],
+  "exclusions": []
+}

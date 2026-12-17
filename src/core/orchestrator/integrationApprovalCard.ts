@@ -62,8 +62,11 @@ export function integrationApprovalCard(
   // Always allow draws it between Only this time and Always allow.
   const scope = task && ask.by === undefined ? ask.scope : undefined;
   // Always allow keeps what `ask.always` says: a place, nothing, or the whole action.
+  // An ask kept under Ask first offers Only this time alone.
   const choices = (["deny", "once", "always", "task"] as const).filter(
-    (choice) => (choice !== "always" || ask.always !== "none") && (choice !== "task" || scope),
+    (choice) =>
+      (choice !== "always" || (ask.always !== "none" && !ask.once)) &&
+      (choice !== "task" || (scope && !ask.once)),
   );
   const words = task
     ? "the crewmate's words"
@@ -73,7 +76,7 @@ export function integrationApprovalCard(
   const place = placeOf(scope);
   // A kept github_write that offered words to make standing (docs/forge.md,
   // "A write that asks"): the same send, and the words the first mate keeps.
-  const standing = task && ask.by === undefined ? ask.standing : undefined;
+  const standing = task && ask.by === undefined && !ask.once ? ask.standing : undefined;
   return {
     id: options.id ?? `integration-ask-${ask.id}`,
     ...(task ? { taskId: task.id } : {}),
@@ -95,7 +98,7 @@ export function integrationApprovalCard(
             `<p>${asker} wants to use this action. ${effect}</p>`,
             `<p>${text(ask.description ?? "")}</p>`,
             `<h3>Why, in ${words}</h3><blockquote>${text(ask.reason ?? "")}</blockquote>`,
-            alwaysParagraph(ask),
+            ask.once ? askFirstParagraph() : alwaysParagraph(ask),
             writeAskStrip(ask),
           ].join("")) +
       (standing ? standingStrip(standing) : "") +
@@ -134,6 +137,11 @@ function choiceLabel(choice: IntegrationApprovalChoice, always: IntegrationAsk["
   return choice === "always" && always === "place"
     ? INTEGRATION_ASK_WORDS.alwaysHere
     : integrationApprovalLabel(choice);
+}
+
+/** Why a card kept under Ask first offers Only this time alone. */
+function askFirstParagraph(): string {
+  return `<p class="inf-grants-note" data-inf-ask-first>${escapeCardText(INTEGRATION_ASK_WORDS.askFirst)}</p>`;
 }
 
 /**
@@ -191,7 +199,6 @@ function scopedAskBody(ask: IntegrationAsk, scope: SavedScope): string {
               ? words.taskProject
               : words.taskExact,
       );
-  const still = stillAsks([scope]);
   return [
     '<dl class="inf-grants" data-inf-ask-facts>',
     place?.container
@@ -206,6 +213,16 @@ function scopedAskBody(ask: IntegrationAsk, scope: SavedScope): string {
     "</dl>",
     '<dl class="inf-asks-buttons" data-inf-ask-reach>',
     `<dt>${text(integrationApprovalLabel("once"))}</dt><dd>${text(words.onceLine)}</dd>`,
+    ...(ask.once ? ["</dl>", askFirstParagraph()] : [onceLater(ask, reach)]),
+  ].join("");
+}
+
+/** The lasting yeses' lines on a scoped ask's card, and what its task yes leaves asking. */
+function onceLater(ask: IntegrationAsk, reach: string): string {
+  const text = escapeCardText;
+  const words = INTEGRATION_ASK_WORDS;
+  const still = stillAsks([ask.scope]);
+  return [
     `<dt>${text(integrationApprovalLabel("task"))}</dt><dd>${reach}</dd>`,
     ask.always === "none"
       ? ""
@@ -298,8 +315,10 @@ function integrationApprovalsCard(
     : listed.some((ask) => ask.effect === "sends")
       ? "Some send something to other people."
       : "They change something outside your project.";
-  // Every row must name its scope for the rest of the task to be offered.
-  const scoped = listed.every((ask) => ask.by === undefined && ask.scope !== undefined);
+  // Every row must name its scope for the rest of the task to be offered,
+  // and a row asked under Ask first leaves the card Only this time alone.
+  const once = listed.some((ask) => ask.once);
+  const scoped = !once && listed.every((ask) => ask.by === undefined && ask.scope !== undefined);
   const covers = [
     ...new Map(
       listed.map((ask) => [
@@ -311,7 +330,7 @@ function integrationApprovalsCard(
   // Always allow is offered only when it keeps the same size for every row:
   // the whole action for each, or each row's own place (INF-7339 piece 2).
   const always = new Set(listed.map((ask) => ask.always));
-  const lasting = always.size === 1 && !always.has("none");
+  const lasting = !once && always.size === 1 && !always.has("none");
   const here = lasting && always.has("place");
   const choices = (["deny", "once", "always", "task"] as const).filter(
     (choice) => (choice !== "always" || lasting) && (choice !== "task" || scoped),
@@ -357,6 +376,7 @@ function integrationApprovalsCard(
           `<dt>${escapeCardText(choiceLabel(choice, here ? "place" : undefined))}</dt><dd>${words}</dd>`,
       ),
       "</dl>",
+      ...(once ? [askFirstParagraph()] : []),
       ...(scoped
         ? [
             `<p class="inf-grants-note" data-inf-ask-still>${text(

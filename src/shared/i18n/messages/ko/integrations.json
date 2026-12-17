@@ -14,6 +14,7 @@
   "integrationsAskChangeProject": "프로젝트 자체의 설정 변경",
   "integrationsAskChangeTitle": "{place}에서 변경을 허용할까요?",
   "integrationsAskDeny": "나중에",
+  "integrationsAskFirstLine": "선원들의 동작이 먼저 묻기로 되어 있어, 변경이나 전송마다 한 번씩 묻습니다.",
   "integrationsAskOnce": "이번만",
   "integrationsAskOnceLine": "이 요청 하나만",
   "integrationsAskProject": "프로젝트",

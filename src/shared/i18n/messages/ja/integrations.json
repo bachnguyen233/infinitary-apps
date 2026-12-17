@@ -14,6 +14,7 @@
   "integrationsAskChangeProject": "プロジェクト自体の設定を変更",
   "integrationsAskChangeTitle": "{place} での変更を許可しますか？",
   "integrationsAskDeny": "今はしない",
+  "integrationsAskFirstLine": "乗組員の操作が「先に確認」なので、変更や送信は毎回一度ずつ確認します。",
   "integrationsAskOnce": "今回のみ",
   "integrationsAskOnceLine": "このリクエストのみ",
   "integrationsAskProject": "プロジェクト",

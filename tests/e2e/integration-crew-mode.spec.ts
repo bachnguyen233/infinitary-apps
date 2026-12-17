@@ -1,0 +1,166 @@
+import { join } from "node:path";
+import { expect, type Page, test } from "@playwright/test";
+import type { ApprovalMode } from "@shared/approvalMode";
+import { INTEGRATION_APPROVAL_WORDS, INTEGRATION_ASK_WORDS } from "../../src/shared/integrations";
+import { scratchDir } from "../helpers/scratchDirs";
+import { cardBody } from "./frames";
+import { type GitHubStub, seedGitHubSignIn, startGitHubStub } from "./githubStub";
+import { answerDecisionsWithJev, type JevStandIn, startJevStandIn } from "./jevStandIn";
+import { type LaunchedApp, launchApp } from "./launch";
+import { resizeWindow } from "./layout";
+import { SPAWN_PROMPT_MARKER } from "./mockProvider";
+import { heroShot, regionShot } from "./pictures";
+import { promptInput } from "./prompt";
+import {
+  GITHUB_MODE_CALLS,
+  GITHUB_MODE_MARKER,
+  GITHUB_MODE_REASON,
+  githubCrewMode,
+} from "./scenarios/githubPlaceAllow";
+import { showCard, shownCard } from "./stack";
+import { pressKey } from "./windowKeys";
+
+/**
+ * The crew's mode inside the one consent check (INF-8232's plan, part 6;
+ * the captain's pick: "the mode works inside the one check; one card per
+ * write"). A Pi crewmate reads one GitHub issue, then files one, each with
+ * a bare integrations command, after the captain set both actions to
+ * Always allow. The action gate passes the command, so the one check
+ * alone applies the mode: under Ask first the read runs and the change asks on its approval
+ * card with Only this time alone; under Automatic review the reviewer
+ * reads the change, not the read, and its block asks on the ordinary card.
+ */
+
+let launched: LaunchedApp | undefined;
+let github: GitHubStub | undefined;
+let jev: JevStandIn | undefined;
+
+test.afterEach(async () => {
+  await launched?.close();
+  await github?.close();
+  await jev?.close();
+  launched = undefined;
+  github = undefined;
+  jev = undefined;
+});
+
+const [READ, WRITE] = GITHUB_MODE_CALLS;
+const CHANGE_TITLE = INTEGRATION_ASK_WORDS.changeTitle("GitHub");
+
+const titles = (page: Page) =>
+  page.evaluate(async () => (await window.infinitary.cards.list()).map((card) => card.title));
+
+/** Launch with the GitHub sign-in, set the crew's mode, and Always allow both GitHub actions. */
+async function start(mode: ApprovalMode, env: Record<string, string> = {}) {
+  const userDataDir = scratchDir("infinitary-crew-mode-");
+  seedGitHubSignIn(userDataDir);
+  github = await startGitHubStub({ host: "github.com" });
+  launched = await launchApp({
+    withMockProvider: true,
+    scenarios: [githubCrewMode],
+    userDataDir,
+    env: { ...github.env, ...env },
+  });
+  const { page } = launched;
+  if (env.INFINITARY_JEV_URL) await answerDecisionsWithJev(page);
+  await page.evaluate((picked) => window.infinitary.settings.setCrewActions(picked), mode);
+  const rules = await page.evaluate(async () => {
+    const row = (await window.infinitary.integrations.list()).integrations.find(
+      (one) => one.name === "GitHub",
+    );
+    await window.infinitary.integrations.rule(row?.id ?? "", "read", true, row?.runsRevision);
+    const after = (await window.infinitary.integrations.list()).integrations.find(
+      (one) => one.id === row?.id,
+    );
+    const view = await window.infinitary.integrations.rule(
+      row?.id ?? "",
+      "write",
+      true,
+      after?.runsRevision,
+    );
+    return view.integrations
+      .find((one) => one.id === row?.id)
+      ?.actions.map((action) => [action.name, action.rule]);
+  });
+  expect(rules).toEqual(
+    expect.arrayContaining([
+      ["read", "allow"],
+      ["write", "allow"],
+    ]),
+  );
+  const input = promptInput(page);
+  await input.click();
+  await input.fill(`${SPAWN_PROMPT_MARKER} ${GITHUB_MODE_MARKER}`);
+  await input.press("Enter");
+  return launched;
+}
+
+async function approval(page: Page) {
+  await expect.poll(() => titles(page), { timeout: 90_000 }).toContain(CHANGE_TITLE);
+  await showCard(page, CHANGE_TITLE);
+  return shownCard(page, CHANGE_TITLE);
+}
+
+test("under Ask first a crewmate's GitHub read runs, and its change asks once though Always allow is set", async () => {
+  test.setTimeout(240_000);
+  const { app, page } = await start("ask");
+  const card = await approval(page);
+
+  // The read ran with no card: under Ask first the action gate would have
+  // stopped its shell command had it not passed the integrations command.
+  expect(github?.requests()).toContain(`GET ${READ.path}`);
+  expect(github?.requests()).not.toContain(`POST ${WRITE.path}`);
+
+  const body = cardBody(page, CHANGE_TITLE);
+  await expect(body.locator("[data-inf-ask-facts]")).toContainText(GITHUB_MODE_REASON);
+  await expect(body.locator("[data-inf-ask-first]")).toHaveText(INTEGRATION_ASK_WORDS.askFirst);
+  await expect(body.locator("[data-inf-ask-reach]")).toContainText(INTEGRATION_ASK_WORDS.onceLine);
+  await expect(card.getByRole("button", { name: INTEGRATION_APPROVAL_WORDS.task })).toHaveCount(0);
+  await expect(
+    card.getByRole("button", { name: INTEGRATION_ASK_WORDS.alwaysHere, exact: true }),
+  ).toHaveCount(0);
+  const evidenceDir = process.env.INFINITARY_TASK_EVIDENCE_DIR;
+  if (evidenceDir) {
+    await resizeWindow(app, page, { width: 1280, height: 900 });
+    const maximize = card.locator('[data-card-size-toggle="maximize"]');
+    if (await maximize.count()) await pressKey(maximize, "Enter");
+    await regionShot(card, join(evidenceDir, "ask-first-card-after.png"));
+    await heroShot(app, page, { region: card, name: "integration-ask-first-asks-once" });
+  }
+
+  await pressKey(
+    card.getByRole("button", { name: INTEGRATION_APPROVAL_WORDS.once, exact: true }),
+    "Enter",
+  );
+  await expect
+    .poll(() => github?.requests().filter((one) => one === `POST ${WRITE.path}`).length, {
+      timeout: 30_000,
+    })
+    .toBe(1);
+  await expect.poll(() => titles(page), { timeout: 30_000 }).not.toContain(CHANGE_TITLE);
+});
+
+test("under Automatic review the reviewer reads a crewmate's GitHub change, not its read, and its block asks the captain", async () => {
+  test.setTimeout(240_000);
+  jev = await startJevStandIn((id) => (id === "review" ? "block-data" : undefined));
+  const { page } = await start("auto", { INFINITARY_JEV_URL: jev.url });
+  const card = await approval(page);
+
+  expect(github?.requests()).toContain(`GET ${READ.path}`);
+  expect(github?.requests()).not.toContain(`POST ${WRITE.path}`);
+  // The reviewer read the change once, named as the integrations call it is.
+  const reviewed = (jev?.asked ?? []).flatMap((one) =>
+    one.id === "review" ? [String(one.state.action_input ?? "")] : [],
+  );
+  expect(reviewed).toHaveLength(1);
+  expect(JSON.parse(reviewed[0] ?? "{}")).toMatchObject({
+    name: "GitHub",
+    action: "write",
+    input: { method: WRITE.method, path: WRITE.path },
+  });
+  // Its block asks on the ordinary card, which keeps the task's yes.
+  await expect(
+    card.getByRole("button", { name: INTEGRATION_APPROVAL_WORDS.task, exact: true }),
+  ).toHaveCount(1);
+  await expect(cardBody(page, CHANGE_TITLE).locator("[data-inf-ask-first]")).toHaveCount(0);
+});

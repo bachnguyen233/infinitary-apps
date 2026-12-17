@@ -14,6 +14,7 @@
   "integrationsAskChangeProject": "Thay đổi cài đặt riêng của dự án",
   "integrationsAskChangeTitle": "Cho phép thay đổi trên {place}?",
   "integrationsAskDeny": "Để sau",
+  "integrationsAskFirstLine": "Thao tác của thủy thủ đoàn đang là Hỏi trước, nên mỗi thay đổi hoặc lần gửi sẽ hỏi bạn một lần.",
   "integrationsAskOnce": "Chỉ lần này",
   "integrationsAskOnceLine": "Chỉ một yêu cầu này",
   "integrationsAskProject": "Dự án",

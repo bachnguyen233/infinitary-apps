@@ -51,6 +51,9 @@ export const AHEAD_WORDS = {
     "What this row would allow changed since it was asked, so no yes was kept. Ask ahead again. Nothing ran.",
   // i18n-exempt: words served to the crew, which stay English
   notKept: "The app cannot keep a yes for this task here, so no yes was kept. Nothing ran.",
+  // i18n-exempt: words served to the crew, which stay English
+  askFirst:
+    "Crew actions is Ask first, so no yes for this task lets this change or send go: make the call when it is needed, and it asks the captain once then. Nothing was kept.",
 } as const;
 
 // i18n-exempt: words served to the crew, which stay English

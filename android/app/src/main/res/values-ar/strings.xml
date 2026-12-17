@@ -2834,6 +2834,7 @@
     <string name="integrationsAskChangeProject">تغيير إعدادات المشروع نفسه</string>
     <string name="integrationsAskChangeTitle">هل تسمح بتغيير على %1$s؟</string>
     <string name="integrationsAskDeny">ليس الآن</string>
+    <string name="integrationsAskFirstLine">إجراءات الطاقم مضبوطة على السؤال أولًا، لذلك يطلب كل تغيير أو إرسال إذنك مرة واحدة.</string>
     <string name="integrationsAskOnce">هذه المرة فقط</string>
     <string name="integrationsAskOnceLine">هذا الطلب وحده</string>
     <string name="integrationsAskProject">المشروع</string>

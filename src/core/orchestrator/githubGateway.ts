@@ -46,7 +46,14 @@ import { progressCounter } from "../session/requestLimit";
 import { storyLedgers } from "../storage/changeProjection";
 import type { TaskService } from "../tasks/taskService";
 import type { RepoRegistry } from "../workspace/repoRegistry";
-import { type ApiCover, cover, type KeepReason, standingYes } from "../yeses/outsideYeses";
+import {
+  type ApiCover,
+  coverReviewed,
+  type KeepReason,
+  MODE_WORDS,
+  modeKeepOf,
+  standingYes,
+} from "../yeses/outsideYeses";
 import { render, rendered } from "./gatewayAnswer";
 import { askThrough, auditSentOnWords, type KeptWriteHand } from "./keptWriteThrough";
 import {
@@ -611,7 +618,7 @@ export class GithubGatewayService {
         const covered =
           integrationAllowed && target.integration && !reader
             ? undefined
-            : this.cover(taskId, route, target, input.allowance, !input.validationEffect);
+            : await this.cover(taskId, route, target, input, !input.validationEffect);
         if (covered && !isOwnProject(covered))
           return this.keepOrPass(taskId, target, route, covered, {
             body,
@@ -675,7 +682,7 @@ export class GithubGatewayService {
       );
     }
     // The connection's write action carries no file, so a release file keeps today's ask.
-    const covered = this.cover(taskId, route, target, input.allowance, false);
+    const covered = await this.cover(taskId, route, target, input, false);
     if (!isOwnProject(covered))
       return this.keepOrPass(taskId, target, route, covered, { file: located.rel });
     const response = await this.sendFile(taskId, api, route, located);
@@ -956,9 +963,10 @@ export class GithubGatewayService {
     taskId: string,
     route: ApiRoute,
     target: Target,
-    allowance: string | undefined,
+    input: GithubWriteInput,
     plain: boolean,
-  ): ApiCover {
+  ): Promise<ApiCover> {
+    const allowance = input.allowance;
     const record = this.options.tasks.get(taskId);
     // A JSON write alone fits the connection's write action; a reader's
     // writes keep its own approval card (docs/agents-reach.md).
@@ -967,7 +975,7 @@ export class GithubGatewayService {
       keptWrites && plain && !target.integration && !this.isReader(taskId)
         ? () => keptWrites.connection(taskId, sendingSignIn(target))
         : undefined;
-    return cover(
+    return coverReviewed(
       {
         kind: "api",
         signIn: target.integration
@@ -986,10 +994,23 @@ export class GithubGatewayService {
         kind: "task",
         taskId,
         reader: this.isReader(taskId),
+        mode: keptWrites?.mode(taskId) ?? "full",
         answers: record?.shape?.deliverable === "answer",
         sideEffect: record?.shape?.side_effect === true,
         project: Boolean(record?.repoId),
       },
+      () =>
+        keptWrites?.review(taskId, {
+          tool: appTool("github_write"),
+          input: JSON.stringify({
+            method: route.method,
+            path: route.path,
+            ...(input.body !== undefined ? { body: input.body } : {}),
+            ...(input.file !== undefined ? { file: input.file } : {}),
+            ...(allowance !== undefined ? { allowance } : {}),
+            ...(input.reason !== undefined ? { reason: input.reason } : {}),
+          }),
+        }) ?? Promise.resolve("failed"),
     );
   }
 
@@ -1026,17 +1047,27 @@ export class GithubGatewayService {
     },
   ): Promise<string> | string {
     if ("refused" in covered)
-      return covered.refused === "gate-yes"
-        ? gateYesWords(covered.allowance)
-        : notStandingWords(covered.allowance);
+      return covered.refused === "hard-deny"
+        ? MODE_WORDS.refused
+        : covered.refused === "gate-yes"
+          ? gateYesWords(covered.allowance)
+          : notStandingWords(covered.allowance);
     if ("goes" in covered) return this.passOnYes(taskId, target, route, covered.yes, call);
+    // A named yes the crew's mode kept passed nothing because of the mode, which the
+    // line says in place of where a yes in words may pass.
+    const mode = modeKeepOf(covered);
     const passed =
-      covered.passedNothing === undefined ? "" : `\n${passedNothingWords(covered.passedNothing)}`;
+      covered.passedNothing === undefined
+        ? ""
+        : `\n${mode ? MODE_WORDS.passedNothing(covered.passedNothing, mode) : passedNothingWords(covered.passedNothing)}`;
     if (covered.through !== undefined && this.keptWrites)
       return askThrough(this.keptWrites, this.options.tasks, taskId, route, covered, call).then(
         (answer) => `${answer}${passed}`,
       );
-    return `${this.keepAsk(taskId, target, route, covered.keep, call)}${passed}`;
+    const kept = this.keepAsk(taskId, target, route, covered.keep, call);
+    const modeLine =
+      mode && covered.passedNothing === undefined ? `\n${MODE_WORDS.keep(mode)}` : "";
+    return `${kept}${modeLine}${passed}`;
   }
 
   private async passOnYes(

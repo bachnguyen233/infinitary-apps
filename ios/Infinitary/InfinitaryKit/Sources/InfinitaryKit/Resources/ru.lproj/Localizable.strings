@@ -2151,6 +2151,7 @@
 "integrationsAskChangeProject" = "Изменить настройки самого проекта";
 "integrationsAskChangeTitle" = "Разрешить изменение в %1$@?";
 "integrationsAskDeny" = "Не сейчас";
+"integrationsAskFirstLine" = "Действия экипажа стоят на «Сначала спрашивать», поэтому каждое изменение или отправка запрашивает ваше разрешение один раз.";
 "integrationsAskOnce" = "Только в этот раз";
 "integrationsAskOnceLine" = "Только этот запрос";
 "integrationsAskProject" = "Проект";

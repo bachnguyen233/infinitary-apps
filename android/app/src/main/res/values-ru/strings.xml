@@ -2664,6 +2664,7 @@
     <string name="integrationsAskChangeProject">Изменить настройки самого проекта</string>
     <string name="integrationsAskChangeTitle">Разрешить изменение в %1$s?</string>
     <string name="integrationsAskDeny">Не сейчас</string>
+    <string name="integrationsAskFirstLine">Действия экипажа стоят на «Сначала спрашивать», поэтому каждое изменение или отправка запрашивает ваше разрешение один раз.</string>
     <string name="integrationsAskOnce">Только в этот раз</string>
     <string name="integrationsAskOnceLine">Только этот запрос</string>
     <string name="integrationsAskProject">Проект</string>

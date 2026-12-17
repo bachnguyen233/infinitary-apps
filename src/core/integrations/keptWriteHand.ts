@@ -10,13 +10,16 @@ import type { IntegrationsService } from "./service";
  * today's ask.
  */
 export function keptWriteHand(
-  integrations: Pick<IntegrationsService, "call" | "connectionSending" | "auditWords">,
+  integrations: Pick<
+    IntegrationsService,
+    "call" | "connectionSending" | "auditWords" | "crewMode" | "reviewWrite"
+  >,
   takesReason: (taskId: string) => boolean,
 ): KeptWriteHand {
   return {
     connection: (taskId, signIn) =>
       takesReason(taskId) ? integrations.connectionSending(signIn) : undefined,
-    ask: async (taskId, connection, input, reason, standing) => {
+    ask: async (taskId, connection, input, reason, standing, reviewed) => {
       const answer = await integrations.call(
         { kind: "task", taskId },
         connection,
@@ -24,6 +27,7 @@ export function keptWriteHand(
         input,
         reason,
         standing,
+        reviewed,
       );
       return {
         text: answer.text,
@@ -31,6 +35,8 @@ export function keptWriteHand(
         ...(answer.asking ? { asking: true } : {}),
       };
     },
+    mode: (taskId) => integrations.crewMode(taskId),
+    review: (taskId, call) => integrations.reviewWrite(taskId, call),
     sentOnWords: (taskId, connection, input, outcome) =>
       integrations.auditWords(taskId, connection, input, outcome),
   };

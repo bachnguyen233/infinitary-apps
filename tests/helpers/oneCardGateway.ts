@@ -6,6 +6,8 @@
  * the asks it presents, and its audit stream the calls it records.
  */
 import { join } from "node:path";
+import type { ReviewVerdict } from "@shared/actionGate";
+import type { ApprovalMode } from "@shared/approvalMode";
 import type { IntegrationAsk } from "@shared/writeAsk";
 import { keptWriteHand } from "../../src/core/integrations/keptWriteHand";
 import { githubIntegration } from "../../src/core/integrations/providers/github";
@@ -20,6 +22,9 @@ import { scratchDir } from "./scratchDirs";
 /**
  * `takesReason` false stands for a task on a computer whose build gives no
  * reason; `directions` are the project directions a named yes is read from.
+ * Every task works under the crew's mode `setMode` last set, Full access
+ * at first, and the action gate's reviewer answers with `setVerdict`'s
+ * verdict, counting each reading in `reviews`.
  */
 export async function oneCard(
   takesReason = true,
@@ -29,6 +34,8 @@ export async function oneCard(
   const { service, tasks } = built;
   const presented: IntegrationAsk[] = [];
   const audits: IntegrationCallAudit[] = [];
+  const crew = { mode: "full" as ApprovalMode, verdict: "allow" as ReviewVerdict };
+  const reviews: { taskId: string; tool: string }[] = [];
   const integrations = new IntegrationsService({
     bindings: [
       githubIntegration({
@@ -47,6 +54,13 @@ export async function oneCard(
       }),
     ],
     store: new IntegrationSettingsStore(join(scratchDir("fm-one-card-"), "integrations")),
+    crew: {
+      mode: () => crew.mode,
+      review: async (taskId, call) => {
+        reviews.push({ taskId, tool: call.tool });
+        return crew.verdict;
+      },
+    },
     audit: (_caller, call) => {
       audits.push(call);
     },
@@ -68,5 +82,11 @@ export async function oneCard(
     (tasks.get(taskId)?.delivery?.writeAsks ?? []).filter(
       (ask): ask is IntegrationAsk => ask.kind === "integration",
     );
-  return { ...built, integrations, presented, asksOf, audits };
+  const setMode = (mode: ApprovalMode) => {
+    crew.mode = mode;
+  };
+  const setVerdict = (verdict: ReviewVerdict) => {
+    crew.verdict = verdict;
+  };
+  return { ...built, integrations, presented, asksOf, audits, reviews, setMode, setVerdict };
 }

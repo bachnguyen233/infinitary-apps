@@ -176,7 +176,8 @@ describe("a yes the action gate kept passes no write (R8)", () => {
 });
 
 describe("an intake send task's reply on its own project", () => {
-  it("goes with no card when it names a heard direction, and waits on the approval card when it names none", async () => {
+  /** The project direction the captain said in their own words, heard on a turn. */
+  function heardDirection() {
     const meter = { id: "repo-1", name: "meter", path: "/projects/meter" };
     const knowledge = new KnowledgeService({
       projects: { get: (id) => (id === meter.id ? meter : undefined), list: () => [meter] },
@@ -189,12 +190,16 @@ describe("an intake send task's reply on its own project", () => {
       reason: "The captain said so in their own words.",
       heard: { from: "turn" },
     });
-    const { writeAs, presented, seen } = await oneCard(true, knowledge.directions);
-    const reply = {
-      method: "POST",
-      path: "/repos/octo/meter/issues/1/comments",
-      body: '{"body":"Thanks."}',
-    };
+    return knowledge.directions;
+  }
+  const reply = {
+    method: "POST",
+    path: "/repos/octo/meter/issues/1/comments",
+    body: '{"body":"Thanks."}',
+  };
+
+  it("goes with no card when it names a heard direction, and waits on the approval card when it names none", async () => {
+    const { writeAs, presented, seen } = await oneCard(true, heardDirection());
     const before = seen.length;
     const named = (
       await writeAs("task-side-effect").run({ ...reply, allowance: "d:intake-replies" })
@@ -208,5 +213,50 @@ describe("an intake send task's reply on its own project", () => {
     expect(unnamed).toContain("asks the captain");
     expect(presented.map((ask) => ask.reason)).toEqual([REASON]);
     expect(seen).toHaveLength(before + 1);
+  });
+
+  // INF-8232's plan, part 6: under Ask first no yes in words passes a change
+  // or send, and under Automatic review the reviewer reads it first.
+  it("asks once under Ask first, and under Automatic review asks when the reviewer blocks it, though it names the direction", async () => {
+    const world = await oneCard(true, heardDirection());
+    const { writeAs, presented, seen, reviews } = world;
+    const before = seen.length;
+    world.setMode("ask");
+    const asked = (
+      await writeAs("task-side-effect").run({
+        ...reply,
+        allowance: "d:intake-replies",
+        reason: REASON,
+      })
+    ).text;
+    expect(asked).toContain("Crew actions is Ask first");
+    expect(presented.map((ask) => ask.once)).toEqual([true]);
+    expect(reviews).toEqual([]);
+
+    world.setMode("auto");
+    world.setVerdict("block-data");
+    const blocked = (
+      await writeAs("task-side-effect").run({
+        ...reply,
+        allowance: "d:intake-replies",
+        reason: REASON,
+      })
+    ).text;
+    expect(blocked).toContain("Crew actions is Automatic review");
+    expect(presented.map((ask) => ask.once)).toEqual([true, undefined]);
+    // The reviewer read the write once, as github_write; its connection's call reused that answer.
+    expect(reviews.map((review) => review.tool)).toEqual(["github_write"]);
+    expect(seen).toHaveLength(before);
+
+    world.setVerdict("allow");
+    await writeAs("task-side-effect").run({
+      ...reply,
+      allowance: "d:intake-replies",
+      reason: REASON,
+    });
+    expect(presented).toHaveLength(2);
+    expect(seen.slice(before).map((request) => `${request.method} ${request.path}`)).toEqual([
+      "POST /repos/octo/meter/issues/1/comments",
+    ]);
   });
 });

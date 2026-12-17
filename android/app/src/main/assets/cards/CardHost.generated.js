@@ -82032,6 +82032,39 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     }
     return `Not now`;
   }
+  function integrationsAskFirstLine() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `إجراءات الطاقم مضبوطة على السؤال أولًا، لذلك يطلب كل تغيير أو إرسال إذنك مرة واحدة.`;
+      case "de":
+        return `Crew-Aktionen steht auf Vorher fragen, daher fragt jede Änderung und jedes Senden dich einmal.`;
+      case "es":
+        return `Acciones de la tripulación está en Preguntar antes, así que cada cambio o envío te pregunta una vez.`;
+      case "fr":
+        return `Actions de l’équipage est sur Demander d’abord : chaque modification ou envoi demande votre accord une fois.`;
+      case "ja":
+        return `乗組員の操作が「先に確認」なので、変更や送信は毎回一度ずつ確認します。`;
+      case "ko":
+        return `선원들의 동작이 먼저 묻기로 되어 있어, 변경이나 전송마다 한 번씩 묻습니다.`;
+      case "pl":
+        return `Działania załogi są ustawione na „Najpierw pytaj”, więc każda zmiana lub wysyłka pyta o zgodę jeden raz.`;
+      case "pt-BR":
+        return `Ações da tripulação está em Perguntar antes, então cada alteração ou envio pede sua permissão uma vez.`;
+      case "ru":
+        return `Действия экипажа стоят на «Сначала спрашивать», поэтому каждое изменение или отправка запрашивает ваше разрешение один раз.`;
+      case "vi":
+        return `Thao tác của thủy thủ đoàn đang là Hỏi trước, nên mỗi thay đổi hoặc lần gửi sẽ hỏi bạn một lần.`;
+      case "zh-Hans":
+        return `船员操作设为先询问，因此每次更改或发送都会询问你一次。`;
+      case "zh-Hant":
+        return `船員操作設為先問過你，因此每次變更或傳送都會詢問你一次。`;
+      case "en-XA":
+        return `[Çŕéŵ áçţîöñš îš Åšķ ƒîŕšţ, šö éṽéŕý çĥáñĝé öŕ šéñð ášķš ýöû öñçé. ~~~~~~~~~~~~~~~~~~~~~~]`;
+      case "ar-XB":
+        return `‮Crew actions is Ask first, so every change or send asks you once.‬`;
+    }
+    return `Crew actions is Ask first, so every change or send asks you once.`;
+  }
   function integrationsAskOnce() {
     switch (currentLanguage()) {
       case "ar":
@@ -244719,6 +244752,7 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     integrationsAskChangeProject,
     integrationsAskChangeTitle,
     integrationsAskDeny,
+    integrationsAskFirstLine,
     integrationsAskOnce,
     integrationsAskOnceLine,
     integrationsAskProject,
@@ -251277,6 +251311,7 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     "integrationsAskChangeProject": [],
     "integrationsAskChangeTitle": ["place"],
     "integrationsAskDeny": [],
+    "integrationsAskFirstLine": [],
     "integrationsAskOnce": [],
     "integrationsAskOnceLine": [],
     "integrationsAskProject": [],

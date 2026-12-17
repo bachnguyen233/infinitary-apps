@@ -1,6 +1,7 @@
 import { randomUUID } from "node:crypto";
 import { savedScope } from "@shared/placeFacts";
 import type { IntegrationAsk, IntegrationScope, WriteAsk, WriteAskOutcome } from "@shared/writeAsk";
+import { MODE_WORDS, type ModeKeep } from "../yeses/outsideYeses";
 import type { IntegrationAskStore } from "./askStore";
 import type {
   IntegrationActionSpec,
@@ -34,6 +35,11 @@ export type AskedCall = {
    * (`IntegrationAsk.standing`).
    */
   standing?: string;
+  /**
+   * Why the crew's mode kept it (the one check's step 3): under Ask first
+   * its card offers Only this time alone (`IntegrationAsk.once`).
+   */
+  mode?: ModeKeep;
   /** The caller is an unsafe data reader's task (docs/agents-reach.md, "An unsafe data reader"). */
   reader: boolean;
   /** What a grant binds to (`IntegrationsService.signature`). */
@@ -124,8 +130,9 @@ export function keepAsk(call: AskedCall, asks: IntegrationAskStore | undefined):
       refused: "refused",
       ...(caller.kind === "task" ? { asking: ask.id } : {}),
     };
+  const mode = call.mode ? ` ${MODE_WORDS.keep(call.mode)}` : "";
   return {
-    text: `Not run: ${name}'s ${spec.name} asks the captain. ${joined ? `The app added ask ${ask.id} to the approval card already waiting for your asks to ${name}.` : `The app raised its approval card for ask ${ask.id}.`} Do not emit another card or repeat the call. You will hear the outcome once through write-answered.`,
+    text: `Not run: ${name}'s ${spec.name} asks the captain.${mode} ${joined ? `The app added ask ${ask.id} to the approval card already waiting for your asks to ${name}.` : `The app raised its approval card for ask ${ask.id}.`} Do not emit another card or repeat the call. You will hear the outcome once through write-answered.`,
     refused: "refused",
     ...(caller.kind === "task" ? { asking: ask.id } : {}),
     ...(card ? { card } : {}),
@@ -159,6 +166,7 @@ export function askOf(call: AskedCall): IntegrationAsk {
     // A reader's card offers no Allow for the rest of this task.
     ...(call.scope ? { scope: savedScope(call.scope) } : {}),
     ...(call.always ? { always: call.always } : {}),
+    ...(call.mode && "once" in call.mode ? { once: true as const } : {}),
     at: call.now(),
   };
 }
