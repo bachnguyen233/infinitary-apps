@@ -94,6 +94,8 @@ const ALWAYS = [
   "worktree-pool",
   "worktree-trash",
   "task-channel",
+  // The branches the home named for each task, which only this computer's git endpoint reads.
+  "task-branches",
   HOME_ARRIVING_DIR,
   "personal",
   STANDBY_DIR,

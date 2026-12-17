@@ -165515,6 +165515,39 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     }
     return `Check now`;
   }
+  function settingsIntegrationsCliCrewReach() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `لا تزال أوامر أفراد الطاقم قادرة على قراءة تسجيل الدخول الذي يحفظه GitHub CLI لاستخدامك الخاص.`;
+      case "de":
+        return `Befehle von Crewmitgliedern können die Anmeldung, die GitHub CLI für deine eigene Nutzung aufbewahrt, weiterhin lesen.`;
+      case "es":
+        return `Los comandos de los tripulantes aún pueden leer el inicio de sesión que GitHub CLI guarda para tu propio uso.`;
+      case "fr":
+        return `Les commandes des équipiers peuvent encore lire la connexion que GitHub CLI garde pour votre propre usage.`;
+      case "ja":
+        return `乗組員のコマンドは、GitHub CLI があなた自身のために保持しているサインインを今も読み取れます。`;
+      case "ko":
+        return `선원의 명령은 GitHub CLI가 직접 쓰시도록 보관하는 로그인을 여전히 읽을 수 있어요.`;
+      case "pl":
+        return `Polecenia członków załogi nadal mogą odczytać logowanie, które GitHub CLI przechowuje do Twojego własnego użytku.`;
+      case "pt-BR":
+        return `Os comandos dos tripulantes ainda podem ler o login que o GitHub CLI guarda para seu próprio uso.`;
+      case "ru":
+        return `Команды членов экипажа по-прежнему могут прочитать вход, который GitHub CLI хранит для вас самих.`;
+      case "vi":
+        return `Lệnh của thủy thủ vẫn có thể đọc thông tin đăng nhập mà GitHub CLI giữ cho bạn tự dùng.`;
+      case "zh-Hans":
+        return `船员的命令仍然可以读取 GitHub CLI 为你自己保存的登录。`;
+      case "zh-Hant":
+        return `船員的指令仍然可以讀取 GitHub CLI 為你自己保存的登入。`;
+      case "en-XA":
+        return `[Çŕéŵɱáţéš' çöɱɱáñðš çáñ šţîļļ ŕéáð ţĥé šîĝñ-îñ ĜîţĤûƀ ÇĻÎ ķééþš ƒöŕ ýöûŕ öŵñ ûšé. ~~~~~~~~~~~~~~~~~~~~~~~~~~~]`;
+      case "ar-XB":
+        return `‮Crewmates' commands can still read the sign-in GitHub CLI keeps for your own use.‬`;
+    }
+    return `Crewmates' commands can still read the sign-in GitHub CLI keeps for your own use.`;
+  }
   function settingsIntegrationsCommandIntro(input2) {
     const computer = input2.computer;
     switch (currentLanguage()) {
@@ -246727,6 +246760,7 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     settingsIntegrationsAs,
     settingsIntegrationsAskerLine,
     settingsIntegrationsCheckNow,
+    settingsIntegrationsCliCrewReach,
     settingsIntegrationsCommandIntro,
     settingsIntegrationsCommandOff,
     settingsIntegrationsCommandOffKept,
@@ -253279,6 +253313,7 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     "settingsIntegrationsAs": ["account"],
     "settingsIntegrationsAskerLine": ["asker"],
     "settingsIntegrationsCheckNow": [],
+    "settingsIntegrationsCliCrewReach": [],
     "settingsIntegrationsCommandIntro": ["computer"],
     "settingsIntegrationsCommandOff": [],
     "settingsIntegrationsCommandOffKept": [],
