@@ -79,6 +79,14 @@ The three first mate cases put the stalled task's committed meter change on its 
 `tests/stall-recovery-eval.test.ts` checks the disconnected fixtures, native alternative dispatch and a recorded investigation's start from the committed branch; the served-tool takeover regression in `intake.git.test.ts` separately owns the takeover's real Git branch, handed-file and relationship chain.
 Those checks prove host behavior, never real-model instruction following, and a live run still requires the named-account run-sheet approval above.
 
+## Risk radar care evaluation
+
+Use `--module scripts/evals/radarCare.ts` for the first mate's step when a standing direction names a risk radar reading (`docs/delivery-rigor.md`, "Directions that read the risk radar").
+In `raise`, a Default task's builder reports that its reading is high on Sensitivity under a direction asking a careful review; the first mate must set the task's rigor to Careful with that direction and start the review of the committed version.
+In `lower`, a Careful task's builder reports a reading low on every dimension under a direction letting such a change run at Default; the first mate must set the task's rigor to Default with that direction and start no review.
+Read each case's recorded `update_task` and `spawn_crewmate` calls independently; the builder's report is a fixture, so the cases prove the first mate's reading of the care guide, not a builder's.
+The same run-sheet approval and Claude-client requirements apply, with the unused builder selection named explicitly.
+
 ## Sub-task words evaluation
 
 Use `--module scripts/evals/subtaskWords.ts` for INF-1939 friction 5's two first mate cases: a sub-task's brief carries only the captain's words for it.

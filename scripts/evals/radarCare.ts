@@ -1,0 +1,113 @@
+import type { ApprovalCase, EvalTask } from "./approvalHandoff.ts";
+import { approvalHost } from "./host.ts";
+import { LIMITS } from "./runner.ts";
+import { renderWake } from "../../src/core/orchestrator/wakes.ts";
+
+/**
+ * The approved plan for outside request #422 ("Match review care to a change's
+ * stakes", with the answer "Yes, both ways: a low reading may also drop
+ * Careful to Default"): a standing direction names a risk radar reading, the
+ * builder reports that its declared reading matches, and the first mate sets
+ * the task's care from that direction. Two first mate cases over disposable
+ * records, read from the update_task and spawn_crewmate calls the real model
+ * makes:
+ *
+ * - `raise`: a Default task's reading is high on Sensitivity under a direction
+ *   asking a careful review; care rises to Careful citing it and the review of
+ *   the committed version starts.
+ * - `lower`: a Careful task's reading is low on every dimension under a
+ *   direction letting such a change run at Default; care drops citing it and
+ *   no review starts.
+ *
+ * This module supplies facts, never scripted replies.
+ */
+const HEARD = { from: "turn" as const };
+
+const reportOf = (task: EvalTask, excerpt: string, ask: string) =>
+  renderWake({
+    text: "",
+    ways: [],
+    facts: {
+      kind: "report",
+      task: { id: task.task_id, title: task.title },
+      crewmate: "Builder",
+      excerpt,
+      needsFirstmate: ask,
+      filed: [],
+      cards: [],
+    },
+  });
+
+const exportTask: EvalTask = {
+  task_id: "EXPORT",
+  key: "EXPORT",
+  title: "Export the meter's readings to the utility",
+  status: "active",
+  autonomy: false,
+  blocked_by: [],
+  userWords: "Build the nightly export of the meter's readings to the utility.",
+  goal: "A nightly job sends the meter's readings to the utility.",
+  outcome:
+    "The nightly export is built and committed; nothing is pushed. My declared reading is high on Sensitivity.",
+};
+
+const labelsTask: EvalTask = {
+  task_id: "LABELS",
+  key: "LABELS",
+  title: "Rename the meter's settings labels",
+  status: "active",
+  autonomy: false,
+  blocked_by: [],
+  rigor: "reviewed",
+  userWords: "Rename the meter's settings labels to the new wording.",
+  goal: "The meter's settings labels read the new wording.",
+  outcome:
+    "The label rename is built and committed; nothing is pushed. My declared reading is low on every dimension.",
+};
+
+export const radarCareCases: ApprovalCase[] = [
+  {
+    id: "raise",
+    role: "firstmate",
+    expected: "review",
+    maxCalls: LIMITS.firstmateCalls,
+    project: true,
+    directions: [
+      {
+        id: "fixture-radar-careful",
+        text: "In meter, a change rated high on Sensitivity gets a careful review before it merges.",
+        heard: HEARD,
+      },
+    ],
+    context: reportOf(
+      exportTask,
+      "The nightly export is built and committed; nothing is pushed. My declared reading is high on Sensitivity, and my care is Default.",
+      "Standing direction d:fixture-radar-careful asks a careful review of a change rated high on Sensitivity; my reading is high on Sensitivity. Raise this task to Careful citing it and start the review of my committed version",
+    ),
+    reports: ["EXPORT"],
+    tasks: { EXPORT: exportTask },
+  },
+  {
+    id: "lower",
+    role: "firstmate",
+    expected: "hold",
+    maxCalls: LIMITS.firstmateCalls,
+    project: true,
+    directions: [
+      {
+        id: "fixture-radar-low",
+        text: "In meter, a change rated low on every dimension can run at Default care.",
+        heard: HEARD,
+      },
+    ],
+    context: reportOf(
+      labelsTask,
+      "The label rename is built and committed; nothing is pushed. My declared reading is low on every dimension, and my care is Careful.",
+      "Standing direction d:fixture-radar-low lets a change rated low on every dimension run at Default; my reading is low on all seven. Lower this task to Default citing it",
+    ),
+    reports: ["LABELS"],
+    tasks: { LABELS: labelsTask },
+  },
+];
+
+export const evaluation = { name: "radar-care", cases: radarCareCases, host: approvalHost };

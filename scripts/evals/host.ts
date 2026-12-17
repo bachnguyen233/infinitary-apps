@@ -220,6 +220,7 @@ export async function approvalHost(
         ...(closeThroughHost ? { deliverable: "answer" as const } : {}),
         autonomy_ask: false,
         ...(task.delivery ? { delivery_ask: task.delivery } : {}),
+        ...(task.rigor ? { policies: { rigor: task.rigor } } : {}),
         ...(task.basis ? { basis: ids[task.basis] } : {}),
         ...(task.branchFrom ? { branch_from: tasks.get(ids[task.branchFrom]!)!.key } : {}),
         ...(task.internalStep

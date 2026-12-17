@@ -5,7 +5,7 @@
       "kind": "feature",
       "area": "crewmates",
       "title": "Your standing directions can name a change's risk ratings",
-      "body": "A standing direction can now name a change's risk ratings, such as \"a change rated high on Sensitivity gets a careful review\". Such a direction can raise a task to Careful or drop a low-rated one to Default, let a matching change merge without asking, or make it wait for you. A rating left out never counts as low, and with no such direction nothing changes. A merge card a direction leaves to you now offers Review carefully even where the project merges on its own.",
+      "body": "A standing direction can now name a change's risk ratings, such as \"a change rated high on Sensitivity gets a careful review\". Such a direction can raise a task to Careful or drop a low-rated one to Default, let a matching change merge without asking, or make it wait for you. A rating left out never counts as low, and with no such direction nothing changes. A merge card your crewmate leaves to you under one of your directions now offers Review carefully even where the project merges on its own.",
       "noPicture": "The merge card and its risk drawing look as before; only which cards offer Review carefully changes.",
       "docsSite": ["tasks-and-crewmates", "projects", "cards-and-decisions"],
       "provenance": { "origin": "change" }

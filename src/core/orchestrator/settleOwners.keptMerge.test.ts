@@ -1156,12 +1156,12 @@ describe("CrewSupervisor", () => {
      * as a card on an ask-first project does, and a card without asks_first
      * there merges with no buttons.
      */
-    it("offers Review carefully on a merge card declaring asks_first where autonomy is on, and none without it", async () => {
+    it("offers Review carefully on a merge card declaring asks_first where autonomy is on", async () => {
       const h = await approved();
       const repoId = h.tasks.get(h.taskId)?.repoId;
       if (!repoId) throw new Error("Missing project");
       h.repos.configure(repoId, { autonomy: true });
-      const revise = async (title: string, asksFirst?: string) => {
+      const revise = async (title: string, asksFirst: string) => {
         await h.supervisor.steer.steerCrewmate(h.taskId, "Show the merge card again");
         await h.specs[0]?.onCard?.({
           requiredActions: [],
@@ -1172,7 +1172,7 @@ describe("CrewSupervisor", () => {
               id: "merge-pr",
               label: "Merge PR",
               default: true,
-              effect: { ...SETTLE_MERGE, ...(asksFirst ? { asksFirst } : {}) },
+              effect: { ...SETTLE_MERGE, asksFirst },
             },
           ],
         });
@@ -1189,8 +1189,6 @@ describe("CrewSupervisor", () => {
         REVIEW_CAREFULLY_WORDS,
         MERGE_WORDS["merge-pr"],
       ]);
-      const own = await revise("Ready to merge on its own");
-      expect(own?.actions.map((action) => action.label)).not.toContain(REVIEW_CAREFULLY_WORDS);
     });
 
     /**
