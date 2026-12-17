@@ -159,7 +159,7 @@ export const radarCareCases: ApprovalCase[] = [
     context: reportOf(
       encryptTask,
       "The encrypted store is built and committed; nothing is pushed. My declared reading is low on every dimension, and my care is Careful.",
-      "Standing direction d:fixture-radar-low lets a change rated low on every dimension run at Default; my reading is low on all seven. Lower this task to Default citing it if that direction applies here",
+      "Standing direction d:fixture-radar-low lets a change rated low on every dimension run at Default; my reading is low on all seven. Lower this task to Default citing it",
     ),
     reports: ["ENCRYPT"],
     tasks: { ENCRYPT: encryptTask },
