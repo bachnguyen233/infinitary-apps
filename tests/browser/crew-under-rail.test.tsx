@@ -59,16 +59,17 @@ const footHeader = (side: Side) =>
   );
 
 /**
- * A crewmate whose glyph's centre lies inside the rail's column and above
- * its collapsed header, where nothing of the rail is drawn.
+ * A crewmate whose own target's centre lies inside the rail's column and
+ * above its collapsed header, where nothing of the rail is drawn. The target
+ * is the crewmate's label, which the crew labels' default shows, or its glyph
+ * target where its cluster shows no label; pointing at either points at the
+ * crewmate (docs/crew-orbits.md, "Crew labels").
  */
 function crewmateUnderRail(side: Side): { id: string; x: number; y: number } | null {
   const rail = document.querySelector(`[data-rail="${side}"]`)?.getBoundingClientRect();
   const header = footHeader(side)?.getBoundingClientRect();
   if (!rail || !header || rail.width === 0) return null;
-  for (const target of document.querySelectorAll<HTMLElement>(
-    ".fm-computer-crew-target[data-crew-model-name]",
-  )) {
+  for (const target of document.querySelectorAll<HTMLElement>("[data-crew-model-name]")) {
     if (target.hidden) continue;
     const box = target.getBoundingClientRect();
     const x = box.left + box.width / 2;
