@@ -107,10 +107,14 @@ export function verdictLine(record: GateRecord): string {
  * yeses, so it may still wait for a click.
  */
 export function writeReviewLine(record: GateRecord): string {
-  const read = record.cut
-    ? "too long for the reviewer to read"
-    : `the reviewer answered ${record.review ?? "failed"}`;
-  const next = record.run ? "it goes on to the captain's yeses" : "it does not go without a click";
+  // i18n-exempt: a timeline row's words, like the app's other record rows, kept in English with typed data
+  const cut = "too long for the reviewer to read";
+  // i18n-exempt: a timeline row's words, like the app's other record rows, kept in English with typed data
+  const read = record.cut ? cut : `the reviewer answered ${record.review ?? "failed"}`;
+  // i18n-exempt: a timeline row's words, like the app's other record rows, kept in English with typed data
+  const goes = "it goes on to the captain's yeses";
+  // i18n-exempt: a timeline row's words, like the app's other record rows, kept in English with typed data
+  const next = record.run ? goes : "it does not go without a click";
   // i18n-exempt: a timeline row's words, like the app's other record rows, kept in English with typed data
   return `Action gate: reviewed the outside write ${record.tool} (${record.key}): ${read}; ${next}.`;
 }
