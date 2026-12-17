@@ -108,7 +108,10 @@ describe("the count of files a Secrets run leaves to be removed", () => {
       );
       const count = run.left.size > 0 ? { filesRemoved: run.left.size } : {};
       expect(ended, script).toEqual(
-        run.ends === "signal" ? { signal: "SIGKILL", ...count } : { exitCode: 3, ...count },
+        // A signal's end also carries its reason (INF-7917's plan, part 2).
+        run.ends === "signal"
+          ? { signal: "SIGKILL", failure: { reason: "signal", signal: "SIGKILL" }, ...count }
+          : { exitCode: 3, ...count },
       );
       await recipient.dispose();
       expect(readdirSync(dirname(runDir)).sort(), script).toEqual(["kept", "project"]);
