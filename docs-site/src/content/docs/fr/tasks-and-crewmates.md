@@ -17,7 +17,7 @@ source:
   "#steering-a-crewmate":
     "1d3f51a22bed8474"
   "#rigor":
-    "a12cd0b2c3ac82ae"
+    "033c3ab27c1f5bdc"
   "#when-a-new-review-runs":
     "6a247cbcabfa7cff"
   "#when-a-live-check-cannot-run":
@@ -214,6 +214,7 @@ Sur une carte de fusion, **Revoir minutieusement** fait passer cette tâche à M
 
 Une [consigne permanente](/fr/knowledge/) peut régler le Soin à partir du dessin du risque d’une carte de fusion, par exemple « un changement noté élevé en Sensibilité a droit à une revue minutieuse » ou « un changement noté faible partout peut passer en Par défaut ».
 L’équipier compare ses propres notes à vos consignes avant de publier, et votre second change le Soin de cette tâche en citant la consigne.
+Une consigne qui abaisse le Soin ne l’abaisse jamais sur une tâche où vous avez demandé ce Soin vous-même ou où une autre consigne l’a réglé.
 Une note que l’équipier a omise ne compte jamais comme faible, et sans une telle consigne le dessin ne change rien.
 
 ### Quand une nouvelle revue a lieu {#when-a-new-review-runs}

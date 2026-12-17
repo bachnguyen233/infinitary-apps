@@ -137,11 +137,15 @@ export async function approvalHost(
   mkdirSync(paths.firstmateHomeDir, { recursive: true });
   mkdirSync(paths.defaultWorkspaceDir, { recursive: true });
   const db = openInMemoryDatabase();
-  const tasks = new TaskService({ db, ...(test.taskClock ? { now: test.taskClock } : {}) });
+  const repos = new RepoRegistry(db, paths.fleetDir);
+  const tasks = new TaskService({
+    db,
+    repos,
+    ...(test.taskClock ? { now: test.taskClock } : {}),
+  });
   const cards = new CardStore(db);
   const settings = new SettingsStore(db);
   const inbox = new InboxStore(db);
-  const repos = new RepoRegistry(db, paths.fleetDir);
   const knowledge = test.directions
     ? new KnowledgeService({
         projects: { get: () => undefined, list: () => [] },
@@ -162,6 +166,7 @@ export async function approvalHost(
       ? (await repos.setup({ kind: "init", name: test.projectName ?? "meter" })).repo
     : undefined;
   if (project) aliases[project.id] = "PROJECT";
+  if (project && test.projectRigor) repos.configure(project.id, { rigor: test.projectRigor });
   for (const name of test.projects ?? []) {
     const other = (await repos.setup({ kind: "init", name })).repo;
     aliases[other.id] = name;
@@ -220,7 +225,6 @@ export async function approvalHost(
         ...(closeThroughHost ? { deliverable: "answer" as const } : {}),
         autonomy_ask: false,
         ...(task.delivery ? { delivery_ask: task.delivery } : {}),
-        ...(task.rigor ? { policies: { rigor: task.rigor, revision: 1 } } : {}),
         ...(task.basis ? { basis: ids[task.basis] } : {}),
         ...(task.branchFrom ? { branch_from: tasks.get(ids[task.branchFrom]!)!.key } : {}),
         ...(task.internalStep

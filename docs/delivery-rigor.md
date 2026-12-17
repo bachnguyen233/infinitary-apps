@@ -175,6 +175,7 @@ What such a direction can ask, and who carries it out:
 
 - **Care.**
   A careful review while care is below Careful, or a lower care for a low reading: the crewmate commits, opens no pull request, shows no merge card and reports with `needs_firstmate`; the first mate sets the care with `update_task` `rigor` and `direction`, and on a rise to Careful starts the review with `review_of`.
+  A lowering direction never lowers a care the captain asked for on that task in their own words or another direction set (the captain's answer on INF-14691's review: "Never lower care you or another direction set for that task").
   The care edit follows "Changing policy on open work" like any other.
 - **The person first.**
   The crewmate declares `asks_first` on its merge effect, citing the direction, and the card waits for the captain's click with Review carefully on it ("Raising care from a merge card").

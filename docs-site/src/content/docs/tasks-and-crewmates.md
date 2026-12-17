@@ -181,6 +181,7 @@ On a merge card, **Review carefully** raises that task to Careful.
 
 A [standing direction](/knowledge/) can set Rigor from the risk drawing on a merge card, such as "a change rated high on Sensitivity gets a careful review" or "a change rated low on everything can run at Default".
 The crewmate checks its own ratings against your directions before it publishes, and your first mate changes that task's Rigor, naming the direction.
+A direction that lowers Rigor never lowers it on a task where you asked for that Rigor yourself or another direction set it.
 A rating the crewmate left out never counts as low, and with no such direction the drawing changes nothing.
 
 ### When a new review runs

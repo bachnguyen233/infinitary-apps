@@ -17,7 +17,7 @@ source:
   "#steering-a-crewmate":
     "1d3f51a22bed8474"
   "#rigor":
-    "a12cd0b2c3ac82ae"
+    "033c3ab27c1f5bdc"
   "#when-a-new-review-runs":
     "6a247cbcabfa7cff"
   "#when-a-live-check-cannot-run":
@@ -214,6 +214,7 @@ Trên thẻ gộp, **Rà soát kỹ** nâng tác vụ đó lên Cẩn thận.
 
 Một [chỉ dẫn cố định](/vi/knowledge/) có thể đặt Độ kỹ lưỡng dựa trên hình vẽ rủi ro trên thẻ gộp, chẳng hạn “thay đổi bị chấm cao ở Độ nhạy cảm thì được rà soát kỹ” hoặc “thay đổi được chấm thấp ở mọi khía cạnh có thể chạy ở mức Mặc định”.
 Thủy thủ đối chiếu điểm của chính mình với các chỉ dẫn của bạn trước khi công bố, và thuyền phó của bạn đổi Độ kỹ lưỡng của tác vụ đó, nêu tên chỉ dẫn.
+Một chỉ dẫn hạ Độ kỹ lưỡng không bao giờ hạ nó ở tác vụ mà chính bạn đã yêu cầu mức đó hoặc một chỉ dẫn khác đã đặt.
 Một điểm mà thủy thủ bỏ trống không bao giờ được tính là thấp, và khi không có chỉ dẫn như vậy thì hình vẽ không thay đổi gì.
 
 ### Khi nào một lượt rà soát mới chạy {#when-a-new-review-runs}

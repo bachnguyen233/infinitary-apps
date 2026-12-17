@@ -56,4 +56,37 @@ describe("radar care evaluation preparation", () => {
       await host.close();
     }
   });
+
+  // Source: the captain's answer on this change's review, "Never lower care you or another
+  // direction set for that task". The lower case's Careful must come from its project, so the
+  // guide lets a lowering direction lower it; this is the call a correct first mate makes.
+  it("seeds the lower case's Careful from its project and accepts the lowering care edit", async () => {
+    const test = radarCareCases.find(({ id }) => id === "lower")!;
+    const host = await approvalHost(
+      test,
+      scratchDir("radar-care-lower-"),
+      { provider: "openai-codex", id: "fixture" },
+      [],
+    );
+    try {
+      const labels = host.tasks.get(host.ids.LABELS!)!;
+      expect(host.tasks.policiesOf(labels)?.rigor).toMatchObject({
+        value: "reviewed",
+        source: "project",
+      });
+      const lower = {
+        task: labels.key,
+        rigor: "standard",
+        direction: "fixture-radar-low",
+        verdict: "The builder's reading is low on every dimension under the Default direction.",
+      };
+      const update = host.spec.tools.find(({ name }) => name === "update_task")!;
+      const lowered = await update.run(lower);
+      expect(host.effect("update_task", lower, lowered), lowered.text).toBe("success");
+      expect(host.tasks.policiesOf(host.tasks.get(labels.id)!)?.rigor.value).toBe("standard");
+      expect(host.tasks.list().filter(({ shape }) => shape?.kind === "review")).toEqual([]);
+    } finally {
+      await host.close();
+    }
+  });
 });

@@ -17,7 +17,7 @@ source:
   "#steering-a-crewmate":
     "1d3f51a22bed8474"
   "#rigor":
-    "a12cd0b2c3ac82ae"
+    "033c3ab27c1f5bdc"
   "#when-a-new-review-runs":
     "6a247cbcabfa7cff"
   "#when-a-live-check-cannot-run":
@@ -214,6 +214,7 @@ description: 什么是任务，它如何从待办列表走到完成，在哪里�
 
 [长期指引](/zh-hans/knowledge/)可以根据合并卡片上的风险图设定把关，例如“敏感度评为高的改动要仔细审查”或“各项都评为低的改动可以按默认进行”。
 船员在发布前会将自己的评级与你的指引对照，大副会更改该任务的把关，并说明依据的是哪条指引。
+降低把关的指引，绝不会降低你亲自为该任务要求的把关，或另一条指引设定的把关。
 船员漏掉的评级绝不算作低；没有这样的指引时，风险图不会改变任何东西。
 
 ### 何时重新审查 {#when-a-new-review-runs}

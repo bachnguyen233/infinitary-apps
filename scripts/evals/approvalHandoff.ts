@@ -34,8 +34,6 @@ export type EvalTask = {
   kind?: WorkKind;
   /** The task's own delivery ask, as a person's words set it, over its project's. */
   delivery?: RepoDelivery;
-  /** The task's care, as a policy set on its record; absent takes its project's. */
-  rigor?: Rigor;
 
   /** Open a real inert owner session before evaluating Firstmate. */
   availableOwner?: boolean;
@@ -96,6 +94,8 @@ export type ApprovalCase = {
   project?: boolean;
   /** The disposable project's name, when its served words name the project; "meter" when absent. */
   projectName?: string;
+  /** The disposable project's own care, which its tasks take when they set none. */
+  projectRigor?: Rigor;
   /** More disposable projects by name beside it, for parts filed in another project. */
   projects?: string[];
   firstmateThread?: { title: string; body: string; reply: string };

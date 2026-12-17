@@ -17,7 +17,7 @@ source:
   "#steering-a-crewmate":
     "1d3f51a22bed8474"
   "#rigor":
-    "a12cd0b2c3ac82ae"
+    "033c3ab27c1f5bdc"
   "#when-a-new-review-runs":
     "6a247cbcabfa7cff"
   "#when-a-live-check-cannot-run":
@@ -214,6 +214,7 @@ description: 任務是什麼、它如何從待辦清單走到完成、在哪裡�
 
 [長期指引](/zh-hant/knowledge/)可以依合併卡片上的風險圖設定謹慎度，例如「敏感度評為高的變更要仔細審查」或「各面向都評為低的變更可以用預設進行」。
 船員在發布前會把自己的評分和你的指引對照，你的大副會變更那項任務的謹慎度，並說明依據的是哪項指引。
+降低謹慎度的指引，絕不會降低你親自為那項任務要求的謹慎度，或另一項指引設定的謹慎度。
 船員漏掉的評分絕不算低；沒有這類指引時，風險圖不會改變任何事。
 
 ### 何時重新審查 {#when-a-new-review-runs}
