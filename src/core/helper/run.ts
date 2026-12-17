@@ -320,7 +320,8 @@ export function startHelper(options: StartHelperOptions): StartHelperOutcome {
     managedSettings,
   }).telemetry;
   if (orgTelemetry) options.processesGone?.((gone) => orgTelemetry.processGone(gone));
-  // On Linux, task programs in groups under one memory ceiling (docs/helper.md).
+  // Task programs under one memory ceiling: in groups on Linux (docs/helper.md), in
+  // one crew job on Windows (docs/windows.md).
   const crewWatch = startCrewWatch({ isolated: isolatedResources === true });
   const { line: loadLine, answer: answerLoad } = workLoadLine({
     stateFile: join(dataDir, "load", "holds.json"),

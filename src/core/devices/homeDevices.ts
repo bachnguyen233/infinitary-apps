@@ -241,7 +241,8 @@ export async function startHomeDevices(options: {
   };
   // A move waiting for its safe pause takes the task's waiting runs out of
   // the line it leaves (docs/heavy-runs.md, "A task that moves").
-  // On Linux, task programs in groups under one memory ceiling (docs/helper.md).
+  // Task programs under one memory ceiling: in groups on Linux (docs/helper.md), in
+  // one crew job on Windows (docs/windows.md).
   const crewWatch = startCrewWatch({ isolated: standIns.isolatedResources === true });
   const loadLine = new LoadLine({
     stateFile: join(paths.userData, "load", "holds.json"),

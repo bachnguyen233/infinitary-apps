@@ -801,8 +801,9 @@ export class WindowsJobs {
           kind === JOB_OBJECT_MSG_EXIT_PROCESS ||
           kind === JOB_OBJECT_MSG_ABNORMAL_EXIT_PROCESS
         ) {
-          // The crew's own message for an ending program comes after any refusal it had.
-          if (leader === CREW_KEY) this.leaders.delete(pid);
+          // The crew's own message for an ending program comes after any refusal
+          // it had; a job outside the crew has no other.
+          if (leader === CREW_KEY || !this.tasks.has(leader)) this.leaders.delete(pid);
         } else if (kind === JOB_OBJECT_MSG_MEMORY_REFUSED) {
           const task = this.tasks.get(leader) ?? this.tasks.get(this.leaders.get(pid) ?? -1);
           if (task) refused.push({ pid, task });
@@ -853,10 +854,12 @@ export class WindowsJobs {
           // job a child of the crew job: a program can only nest a new job
           // inside one it is already in.
           const crew = task ? this.crew : undefined;
-          if (crew && associate(job, crew.port, pid)) {
-            this.tasks.set(pid, task as CrewTask);
-            assign(crew.job, process);
-          }
+          // A program Windows keeps out of the crew job, such as one already
+          // in a job of another hierarchy, is no crew task: nothing holds it,
+          // so its memory stays the app's to count.
+          if (crew && task && associate(job, crew.port, pid) && assign(crew.job, process))
+            this.tasks.set(pid, task);
+          else this.tasks.delete(pid);
           // The job sets no rule, not even leaving on request: Git Bash's
           // programs leave every job that allows it, which would let a
           // program a shell left running escape its group.

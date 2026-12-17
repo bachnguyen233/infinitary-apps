@@ -45,7 +45,7 @@ export const HELD_QUIET_MS = 120_000;
 /** How long an event stays in the readings, so a home that missed a few still reads it. */
 export const CREW_EVENT_KEEP_MS = 10 * 60_000;
 /** The app's peak is read again this often, which may lower the ceiling. */
-const RESERVE_REFRESH_MS = 60_000;
+export const RESERVE_REFRESH_MS = 60_000;
 /** systemd's message id for "systemd-oomd killed some process(es) in this unit". */
 export const OOMD_KILL_MESSAGE = "d989611b15e44c9dbf31e3c81256e4ed";
 /** The most events one reading carries, newest kept (`crewMemoryEventSchema`). */

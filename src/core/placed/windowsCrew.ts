@@ -1,11 +1,12 @@
 import { totalmem } from "node:os";
 import type { CrewMemoryEvent, LoadSnapshot } from "@shared/load";
-import { crewCeiling } from "../crewGroups";
+import { crewCeiling, RESERVE_STEP_BYTES } from "../crewGroups";
 import {
   CREW_EVENT_KEEP_MS,
   CREW_EVENTS_MAX,
   CREW_MEMORY_INTERVAL_MS,
   HELD_QUIET_MS,
+  RESERVE_REFRESH_MS,
 } from "./crewMemory";
 import {
   type CrewTask,
@@ -35,10 +36,6 @@ import {
  * per stretch of refusals, and again only after `HELD_QUIET_MS` without one.
  */
 
-/** The app's own memory is read again this often, which may lower the ceiling. */
-const RESERVE_REFRESH_MS = 60_000;
-/** A reserve that grew by less than this leaves the limit as it is. */
-const RESERVE_STEP_BYTES = 64 * 1024 * 1024;
 /** Names this run of the app: its start time, which no later run repeats. */
 const RUN = Date.now().toString(36);
 
@@ -60,6 +57,12 @@ export class WindowsCrew {
   private appMost = 0;
   private lastRefresh = 0;
   private readonly refusedAt = new Map<string, number>();
+  /**
+   * Each task's programs' private memory together at the last look:
+   * a program refused memory usually ends on it, taking its job's
+   * programs with it, before the look that reads the refusal.
+   */
+  private readonly taskMemory = new Map<string, number>();
   private kept: Kept[] = [];
   private sequence = 0;
   private timer: ReturnType<typeof setInterval> | undefined;
@@ -114,20 +117,14 @@ export class WindowsCrew {
       this.lastRefresh = now;
       this.refresh(ceiling);
     }
-    if (refused.length === 0) return;
+    const measured = this.measure();
     const byTask = new Map<string, { task: CrewTask; pid: number }>();
     for (const refusal of refused) byTask.set(refusal.task.owner, refusal);
-    const commits = this.host.commits();
-    const members = this.host.jobs.members();
-    const tasks = this.host.jobs.crewTasks();
     for (const [owner, { task }] of byTask) {
       const quietSince = this.refusedAt.get(owner);
       this.refusedAt.set(owner, now);
       if (quietSince !== undefined && now - quietSince <= HELD_QUIET_MS) continue;
-      let memoryBytes = 0;
-      for (const [leader, pids] of members ?? [])
-        if (tasks.get(leader)?.owner === owner)
-          for (const pid of pids) memoryBytes += commits?.get(pid) ?? 0;
+      const memoryBytes = Math.max(measured.get(owner) ?? 0, this.taskMemory.get(owner) ?? 0);
       this.keep({
         taskId: owner,
         kind: "held",
@@ -137,6 +134,26 @@ export class WindowsCrew {
         ceilingBytes: this.ceiling?.ceilingBytes ?? ceiling.ceilingBytes,
       });
     }
+    this.taskMemory.clear();
+    for (const [owner, bytes] of measured) this.taskMemory.set(owner, bytes);
+  }
+
+  /** Each task's programs' private memory together now, for the tasks with a program in the crew. */
+  private measure(): Map<string, number> {
+    const measured = new Map<string, number>();
+    const tasks = this.host.jobs.crewTasks();
+    if (tasks.size === 0) return measured;
+    const members = this.host.jobs.members();
+    const commits = this.host.commits();
+    if (!members || !commits) return measured;
+    for (const [leader, pids] of members) {
+      const owner = tasks.get(leader)?.owner;
+      if (owner === undefined) continue;
+      let bytes = measured.get(owner) ?? 0;
+      for (const pid of pids) bytes += commits.get(pid) ?? 0;
+      measured.set(owner, bytes);
+    }
+    return measured;
   }
 
   /** The app's most private memory so far, outside every task program's job. */
@@ -172,17 +189,14 @@ export class WindowsCrew {
 
 /** This process and every program it started, outside a task program's job. */
 export function appProcesses(
-  rows: readonly { pid: number; parent: number; bornMs?: number }[],
+  // Rows read as `readWindowsProcesses` reads them, where a parent number
+  // Windows gave a newer program already reads as no parent.
+  rows: readonly { pid: number; parent: number }[],
   root: number,
   taskPids: ReadonlySet<number>,
 ): number[] {
-  const born = new Map(rows.map((row) => [row.pid, row.bornMs]));
   const children = new Map<number, number[]>();
   for (const row of rows) {
-    // Windows keeps a program's parent number after the parent ends and may
-    // give it to a newer program, which is then no parent of this one.
-    const parentBorn = born.get(row.parent);
-    if (parentBorn !== undefined && row.bornMs !== undefined && parentBorn > row.bornMs) continue;
     const list = children.get(row.parent);
     if (list) list.push(row.pid);
     else children.set(row.parent, [row.pid]);
@@ -222,7 +236,11 @@ export function startWindowsCrew():
     }
   | undefined {
   const crew = new WindowsCrew();
-  if (!crew.open()) return undefined;
+  if (!crew.open()) {
+    console.info("[crew-job] off: Windows would not make or limit the crew job");
+    return undefined;
+  }
+  console.info(`[crew-job] on: task programs held to ${crew.ceilingBytes()} bytes together`);
   crew.start();
   return { crew: () => crew.reading(), ceiling: () => crew.ceilingBytes() };
 }

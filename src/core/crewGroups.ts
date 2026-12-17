@@ -58,7 +58,7 @@ export const SWAP_SHARE = 1 / 8;
  */
 export const APP_RESERVE_MAX_SHARE = 0.5;
 /** A reserve that grew by less than this leaves the slice as it is. */
-const RESERVE_STEP_BYTES = 64 * MIB;
+export const RESERVE_STEP_BYTES = 64 * MIB;
 
 export type CrewCeiling = {
   /** Installed memory, or the lower limit of a container or slice above the person's systemd. */

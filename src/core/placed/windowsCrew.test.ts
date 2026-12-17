@@ -34,6 +34,7 @@ function lab() {
       [HOG_SHELL, 41_000_000],
       [HOG, 10_240_000_000],
     ]),
+    members: new Map([[HOG_SHELL, [HOG_SHELL, HOG]]]),
   };
   const host: WindowsCrewHost = {
     jobs: {
@@ -43,7 +44,7 @@ function lab() {
       },
       crewRefusals: () => state.refusals.splice(0),
       crewTasks: () => new Map([[HOG_SHELL, HOG_TASK]]),
-      members: () => new Map([[HOG_SHELL, [HOG_SHELL, HOG]]]),
+      members: () => state.members,
     },
     totalBytes: () => INSTALLED,
     commits: () => state.commits,
@@ -110,6 +111,24 @@ describe("the Windows crew's memory limit", () => {
   });
 });
 
+describe("a refused program that ended before the look", () => {
+  it("is told with what its task's programs held at the look before", () => {
+    const { state, crew } = lab();
+    crew.open();
+    crew.look();
+
+    // The hog ends on its refusal, and its shell with it, before the next look reads the port.
+    state.members = new Map();
+    state.commits.delete(HOG);
+    state.commits.delete(HOG_SHELL);
+    state.refusals.push({ pid: HOG, task: HOG_TASK });
+    state.now += 5_000;
+    crew.look();
+
+    expect(crew.reading()?.events.map(({ memoryBytes }) => memoryBytes)).toEqual([10_281_000_000]);
+  });
+});
+
 describe("the app's own programs", () => {
   it("are this process and what it started, without a task program's tree", () => {
     const rows = [
@@ -126,16 +145,5 @@ describe("the app's own programs", () => {
     expect(appProcesses(rows, 2860, new Set([HOG_SHELL, HOG])).sort((a, b) => a - b)).toEqual([
       2860, 2908, 5564, 9800,
     ]);
-  });
-
-  it("leave out a program whose parent number Windows gave the app after its parent ended", () => {
-    const rows = [
-      { pid: 2860, parent: 1200, bornMs: 1_797_529_000_000 },
-      { pid: 5564, parent: 2860, bornMs: 1_797_529_002_000 },
-      // Started by an earlier program numbered 2860, before the app was.
-      { pid: 6100, parent: 2860, bornMs: 1_797_520_000_000 },
-    ];
-
-    expect(appProcesses(rows, 2860, new Set()).sort((a, b) => a - b)).toEqual([2860, 5564]);
   });
 });

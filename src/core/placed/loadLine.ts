@@ -335,12 +335,16 @@ export class LoadLine {
       /** Sends a cancelled run's whole group a signal (`stopLoadGroup`). */
       stopGroup?: (group: number, signal: "SIGTERM" | "SIGKILL") => void;
       /**
-       * On Linux where task programs run in groups, the crew's memory ceiling
-       * (`crewCeilingBytes`): the kernel holds every task program under it, so
-       * without a recorded override the line never reserves past it.
+       * Where task programs run under the crew's memory ceiling, in groups on
+       * Linux or the crew job on Windows, that ceiling (`startCrewWatch`): the
+       * system holds every task program under it, so without a recorded
+       * override the line never reserves past it.
        */
       crewCeiling?: () => number | undefined;
-      /** What the kernel did in the crew's groups, which the line's answers carry (`CrewMemory.reading`). */
+      /**
+       * What the system did to task programs at the ceiling, which the line's
+       * answers carry (`CrewMemory.reading`, `WindowsCrew.reading`).
+       */
       crew?: () => LoadSnapshot["crew"];
     },
   ) {
