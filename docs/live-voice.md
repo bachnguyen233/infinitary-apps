@@ -240,7 +240,7 @@ A call that ended without End, or could not start, leaves one line under the mes
 While the message box is out of sight a small chip stands for the row.
 A message said on a call wears a voice mark before its bubble.
 
-`PhoneCallTest` (Android) also tries every order of up to three computers a phone reaches, an alpha, a stable release and one from before calls, and checks that a call is offered only while the one in reach offers calls.
+`PhoneCallTests` (iOS) and `PhoneCallTest` (Android) also try every order of up to three computers a phone reaches, an alpha, a stable release and one from before calls, and check that a call is offered only while the one in reach offers calls.
 `PhoneCallTests` (iOS, orders of up to three events from eight starting points) and `PhoneCallTest` (Android, up to four from seven) try every order of a call's nine events, and check that speech leaves only while the call is live and not muted, and that the microphone is shut after every end.
 
 ## The record and usage
