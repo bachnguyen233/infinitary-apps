@@ -19,7 +19,7 @@ The merge question the app asks at a merge offer now also reads the declared rea
 Homes: the guide index line and the Rigor levels guide for the first mate; `radar.md` and the `risk` parameter for a crewmate.
 The first mate's fixed context grows by about 9 tokens (the index line, characters / 4); the guide is read only when its moment comes.
 
-Served sentences removed or altered (`node scripts/served-sentences.ts`):
+Served sentences removed or altered, listed by hand: `node scripts/served-sentences.ts` reports no first mate change, and only added sentences for a crewmate.
 
 1. guide index · care
    - Before: before you start, review or steer work by its rigor (Quick, Default or Careful), and on a Careful builder's or reviewer's report or handoff.
