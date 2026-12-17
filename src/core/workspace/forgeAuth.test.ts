@@ -2,13 +2,31 @@ import { describe, expect, it } from "vitest";
 import { forgeAuthRequired } from "./forgeAuth";
 
 describe("forgeAuthRequired", () => {
-  it("classifies the known GitHub askpass username refusal", () => {
+  // Git's words with no credential helper for a host the app signs in to
+  // but holds no sign-in for (docs/forge.md, "Crew git through the app").
+  it("classifies git's username refusal for a host with no sign-in yet", () => {
     expect(
       forgeAuthRequired("https://github.com/acme/project.git", {
         stderr:
-          "error: unable to read askpass response from helper\nfatal: could not read Username for 'https://github.com': terminal prompts disabled",
+          "fatal: could not read Username for 'https://github.com': terminal prompts disabled",
       }),
     ).toMatchObject({ host: "github.com", name: "ForgeAuthRequiredError" });
+  });
+
+  // The host refused the sign-in the app's git endpoint added: git names the endpoint's address for it.
+  it("classifies the host's refusal of the sign-in through the app's git endpoint", () => {
+    expect(
+      forgeAuthRequired("https://github.com/acme/project.git", {
+        stderr:
+          "remote: Invalid username or token.\nfatal: Authentication failed for 'http://127.0.0.1:52811/forge/github.com/acme/project.git/'",
+      }),
+    ).toMatchObject({ host: "github.com", name: "ForgeAuthRequiredError" });
+    expect(
+      forgeAuthRequired("https://github.com/acme/project.git", {
+        stderr:
+          "fatal: Authentication failed for 'http://127.0.0.1:52811/forge/gitlab.com/acme/project.git/'",
+      }),
+    ).toBeUndefined();
   });
 
   it("classifies GitHub's explicit HTTPS credential rejection", () => {
@@ -87,7 +105,7 @@ describe("forgeAuthRequired", () => {
   it("classifies the same refusal on a host on the person's own server it knows, keyed by that host", () => {
     const refused = {
       stderr:
-        "error: unable to read askpass response from helper\nfatal: could not read Username for 'https://github.corp.example': terminal prompts disabled",
+        "fatal: could not read Username for 'https://github.corp.example': terminal prompts disabled",
     };
     const origin = "https://github.corp.example/acme/project.git";
     const known = [{ host: "github.corp.example", kind: "github" as const }];

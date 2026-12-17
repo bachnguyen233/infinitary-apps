@@ -6,7 +6,7 @@ import { expect, type Page, test } from "@playwright/test";
 import { startComputerAccounts } from "../../src/core/helper/accounts";
 import { joinHome } from "../../src/core/helper/join";
 import { startSignIns } from "../../src/core/helper/signIns";
-import { configureGitSignIn } from "../../src/core/hostEnv";
+import { configureGitRoute } from "../../src/core/hostEnv";
 import { catalogRefreshesSettled } from "../../src/core/pi/modelRuntime";
 import {
   DEVICE_SETUP_ACTIONS,
@@ -46,7 +46,7 @@ import { expectNoCard, shownCard } from "./stack";
  */
 
 const KEY = "sk-or-v1-e2e-setup-key-1350";
-const ASKPASS = join(process.cwd(), "resources", "git-askpass");
+const HELPER = join(process.cwd(), "resources", "git-credential-infinitary");
 const BUILDER = { name: "builder", uid: (process.getuid?.() ?? userInfo().uid) + 1000 };
 const PLACE = signInPlace({ name: "Mac mini", user: BUILDER.name, onThisMac: true });
 const CARD = deviceSetupTitle(PLACE);
@@ -62,7 +62,7 @@ test.afterEach(async () => {
   github = undefined;
   delete process.env.INFINITARY_GITHUB_OAUTH_URL;
   delete process.env.INFINITARY_GITHUB_API_URL;
-  configureGitSignIn(undefined);
+  configureGitRoute(undefined);
 });
 
 function githubProject(): string {
@@ -101,7 +101,7 @@ async function homeAndComputer() {
       say: () => {},
       retryMs: [50],
       log: () => {},
-      gitAskpass: ASKPASS,
+      gitHelper: HELPER,
       signIns: (start) =>
         startSignIns({
           ...start,

@@ -179,58 +179,169 @@ function settingsSearchPath(
 }
 
 /**
- * Git that never prompts, and never answers for GitHub with anything but the
- * app's own sign-in (git integration PR 1.2, `docs/forge.md`). Every child
- * the core starts - host git, a crewmate's shell, Claude's client and
- * whatever it runs - carries:
+ * Git that never prompts, and reaches a code host the app signs in to only
+ * through the app's git endpoint (`docs/forge.md`, "Crew git through the
+ * app"). Every child the core starts - host git, a crewmate's shell,
+ * Claude's client and whatever it runs - carries:
  *
  * - `GIT_TERMINAL_PROMPT=0`: no child ever waits on a terminal nobody sees.
- * - `GIT_ASKPASS`: the app's own helper (`resources/git-askpass`), which
- *   answers a host's "who is this" from `INFINITARY_GIT_SIGNIN_DIR/<host>/`
- *   when the person signed in to that host here, and says nothing
- *   otherwise. The sign-in is read from its 0600 file by the helper; it is
- *   never in the environment or an argument.
- * - `GIT_CONFIG_PARAMETERS`: the credential helpers are emptied for the
- *   hosts that offer the app's sign-in (github.com) and for each host on
- *   the person's own server the app holds a sign-in for (a GitHub
- *   Enterprise host), so neither the Mac's keychain helper nor another
- *   program's sign-in ever answers for them under the app (the owner's
- *   "ignore the existing gh sign-in"). Every other host keeps the person's
- *   own helpers; an SSH origin is the person's own agent, untouched. The
- *   hosts are read at each spawn, so a sign-in made since counts.
+ * - `GIT_CONFIG_PARAMETERS`, read at each spawn, so a sign-in made since
+ *   counts:
+ *   - for each host with a sign-in here, `url.<endpoint>/forge/<host>/.insteadOf`
+ *     `https://<host>/`, so git sends that host's requests to the endpoint,
+ *     which adds the sign-in in the app's process;
+ *   - `http.<endpoint>/.proxy` empty, since a proxy the person set for git
+ *     or in `http_proxy`/`HTTPS_PROXY` cannot reach this computer's loopback;
+ *   - every credential helper emptied for the endpoint, then the shipped
+ *     helper (`resources/git-credential-infinitary`), which prints only the
+ *     key in the file `INFINITARY_GIT_KEY` names: a person's own helper
+ *     would otherwise save that key, or prompt;
+ *   - the credential helpers emptied for each host git answers with the
+ *     app's sign-in alone (`ForgeSignIns.gitHosts`), so neither the
+ *     keychain's helper nor another program's sign-in answers for one the
+ *     app has no sign-in to yet, and git fails at once instead.
+ *   Every other host keeps the person's own helpers; an SSH origin is the
+ *   person's own agent, untouched.
+ * - `CARGO_NET_GIT_FETCH_WITH_CLI=true`, so Cargo fetches with git, and so
+ *   through the same route, instead of its own library.
  *
- * Unset until the composition root names the helper (a unit test's child
+ * No child gets the sign-in, a helper that prints it, or the folder it is
+ * kept in. The key file is the task's (`TaskShell`) or, for the app's own
+ * git, one operation's (`workspace/git.ts`).
+ *
+ * Unset until the composition root opens the endpoint (a unit test's child
  * gets none of it).
  */
-export type GitSignInEnv = {
-  askpass: string;
-  signInDir: string;
-  hosts: readonly string[] | (() => readonly string[]);
+export type GitRoute = {
+  /** The endpoint's base, `http://127.0.0.1:<port>`. */
+  endpoint: string;
+  /** The shipped credential helper's path. */
+  helper: string;
+  /** The hosts git reaches through the endpoint: those with a sign-in here. */
+  hosts: () => readonly string[];
+  /** The hosts whose own credential helpers are set aside (`ForgeSignIns.gitHosts`). */
+  resetHosts: () => readonly string[];
+  /** A task's key file, kept while the task runs here. */
+  taskKey: (taskId: string) => string;
+  /** A key for one operation of the app's own git that may push `refs` (`workspace/git.ts`). */
+  operationKey: (
+    refs: ReadonlySet<string> | "any",
+    operation: string,
+  ) => { file: string; done: () => void };
 };
 
-let gitSignIn: GitSignInEnv | undefined;
+let gitRoute: GitRoute | undefined;
 
-export function configureGitSignIn(config: GitSignInEnv | undefined): void {
-  gitSignIn = config;
+export function configureGitRoute(config: GitRoute | undefined): void {
+  gitRoute = config;
 }
 
-/** The `GIT_CONFIG_PARAMETERS` entries that empty the credential helpers for the app's hosts. */
-export function gitHelperResetParameters(): string[] {
-  const hosts =
-    typeof gitSignIn?.hosts === "function" ? gitSignIn.hosts() : (gitSignIn?.hosts ?? []);
-  return hosts.map((host) => `'credential.https://${host}.helper='`);
+/** Sets the route aside once its endpoint closes, unless another endpoint's route replaced it. */
+export function clearGitRoute(endpoint: string): void {
+  if (gitRoute?.endpoint === endpoint) gitRoute = undefined;
 }
 
-/** The git half of every child's environment (see `configureGitSignIn`). */
-export function gitSignInEnv(): NodeJS.ProcessEnv {
-  if (!gitSignIn) return {};
+/** The variable naming a child's key file for the endpoint (`resources/git-credential-infinitary`). */
+export const GIT_KEY_ENV = "INFINITARY_GIT_KEY";
+
+/** Variables an app started from another app's shell must not hand on: a route to that app's sign-in or key. */
+const INHERITED_GIT_ROUTE = ["INFINITARY_GIT_SIGNIN_DIR", GIT_KEY_ENV];
+
+/** One `GIT_CONFIG_PARAMETERS` entry, quoted as git reads them. */
+function configEntry(key: string, value: string): string {
+  return `'${`${key}=${value}`.replace(/'/g, "'\\''")}'`;
+}
+
+/** The helper as git runs it: through the shell, so a path with spaces is quoted. */
+function helperCommand(path: string): string {
+  const posix = path.replace(/\\/g, "/").replace(/(["\\$`])/g, "\\$1");
+  return `!sh "${posix}"`;
+}
+
+/** The `GIT_CONFIG_PARAMETERS` entries of the app's git route (see `configureGitRoute`). */
+export function gitRouteParameters(): string[] {
+  if (!gitRoute) return [];
+  const { endpoint, helper } = gitRoute;
+  return [
+    ...gitRoute.resetHosts().map((host) => configEntry(`credential.https://${host}.helper`, "")),
+    ...gitRoute
+      .hosts()
+      .map((host) => configEntry(`url.${endpoint}/forge/${host}/.insteadOf`, `https://${host}/`)),
+    configEntry(`http.${endpoint}/.proxy`, ""),
+    configEntry(`credential.${endpoint}.helper`, ""),
+    configEntry(`credential.${endpoint}.helper`, helperCommand(helper)),
+  ];
+}
+
+/**
+ * The settings the app was started with, less another app's route: an app
+ * started from a crewmate's shell (a test run) would otherwise send its
+ * children's git to that app's endpoint, since git keeps the first of two
+ * equal `insteadOf` matches.
+ */
+function inheritedParameters(): string[] {
   const inherited = process.env.GIT_CONFIG_PARAMETERS?.trim();
-  const parameters = [...(inherited ? [inherited] : []), ...gitHelperResetParameters()];
+  if (!inherited) return [];
+  const entries = inherited.match(/'(?:[^']|'\\'')*'(?:='(?:[^']|'\\'')*')?/g);
+  if (!entries || entries.join(" ") !== inherited.replace(/\s+/g, " ")) return [inherited];
+  return entries.filter((entry) => !/^'url\.http:\/\/127\.0\.0\.1:\d+\/forge\//.test(entry));
+}
+
+/**
+ * A task's shell with its key for the app's git endpoint laid in: every
+ * crewmate's shell, whatever its client, takes its environment through
+ * `withTaskShell`, so the key reaches each command the task runs. Unchanged
+ * before the endpoint opens.
+ */
+export function withTaskGitKey(
+  shell: { env: Readonly<Record<string, string>>; path: readonly string[] } | undefined,
+  taskId: string,
+): { env: Readonly<Record<string, string>>; path: readonly string[] } | undefined {
+  if (!gitRoute) return shell;
+  const file = gitRoute.taskKey(taskId);
+  return { env: { ...shell?.env, [GIT_KEY_ENV]: file }, path: shell?.path ?? [] };
+}
+
+/**
+ * The key one operation of the app's own git carries, and its close, for a
+ * command that can reach a code host (`gitEndpoint/appOperation.ts`);
+ * nothing for one that cannot, or before the endpoint opens.
+ */
+export function gitOperationKey(
+  refs: ReadonlySet<string> | "any" | undefined,
+  operation: string,
+): { env: NodeJS.ProcessEnv; done: () => void } | undefined {
+  if (!gitRoute || refs === undefined) return undefined;
+  const key = gitRoute.operationKey(refs, operation);
+  return { env: { [GIT_KEY_ENV]: key.file }, done: key.done };
+}
+
+/**
+ * `hostEnv` for a program the person uses themselves, such as a terminal a
+ * step opens: their own git, without the app's route, which would refuse
+ * them for want of a task's key.
+ */
+export function personEnv(extra: NodeJS.ProcessEnv = {}): NodeJS.ProcessEnv {
+  const env = hostEnv(extra);
+  if (!gitRoute) return env;
+  const own = inheritedParameters();
+  if (own.length > 0) env.GIT_CONFIG_PARAMETERS = own.join(" ");
+  else delete env.GIT_CONFIG_PARAMETERS;
+  for (const name of ["GIT_TERMINAL_PROMPT", "CARGO_NET_GIT_FETCH_WITH_CLI"] as const) {
+    if (process.env[name] === undefined) delete env[name];
+    else env[name] = process.env[name];
+  }
+  return env;
+}
+
+/** The git half of every child's environment (see `configureGitRoute`). */
+export function gitRouteEnv(): NodeJS.ProcessEnv {
+  if (!gitRoute) return {};
+  const parameters = [...inheritedParameters(), ...gitRouteParameters()];
   return {
     GIT_TERMINAL_PROMPT: "0",
-    GIT_ASKPASS: gitSignIn.askpass,
-    INFINITARY_GIT_SIGNIN_DIR: gitSignIn.signInDir,
-    ...(parameters.length > 0 ? { GIT_CONFIG_PARAMETERS: parameters.join(" ") } : {}),
+    CARGO_NET_GIT_FETCH_WITH_CLI: "true",
+    GIT_CONFIG_PARAMETERS: parameters.join(" "),
   };
 }
 
@@ -383,9 +494,12 @@ export function hostEnv(extra: NodeJS.ProcessEnv = {}): NodeJS.ProcessEnv {
   // starts, such as a crewmate's test run, never reads its session or asks it to update.
   for (const prefix of SETTING_PREFIXES) delete inherited[`${prefix}${DEV_STARTER_SETTING}`];
   for (const name of REPOSITORY_GIT_VARIABLES) delete inherited[name];
+  for (const name of INHERITED_GIT_ROUTE) delete inherited[name];
+  // An older app's helper printed its sign-in; a child of this one never names it.
+  if (/git-askpass$/.test(inherited.GIT_ASKPASS ?? "")) delete inherited.GIT_ASKPASS;
   return {
     ...inherited,
-    ...gitSignInEnv(),
+    ...gitRouteEnv(),
     ...(bundled ? { INFINITARY_GIT_DIR: bundled.dir } : {}),
     ...extra,
     PATH: hostPath(),

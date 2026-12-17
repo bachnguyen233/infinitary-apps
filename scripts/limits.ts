@@ -387,6 +387,24 @@ export const LIMITS: Record<string, Record<string, LimitEntry>> = {
       "watch answers what it has with its cursor; the next watch --after reads on",
     ),
   },
+  // The app's git endpoint (docs/forge.md, "Crew git through the app")
+  // holds what it must read whole in memory, and git's own packet size.
+  "src/core/forge/gitEndpoint/gitEndpoint.ts": {
+    READ_WHOLE_MAX: physical(
+      "a host's advertisement or Git LFS reply over 64 MiB is refused with a 502 git shows, and its health line; the person reaches that repository over SSH",
+    ),
+    PUSH_OPENING_MAX: physical(
+      "a push naming more than 8 MiB of ref commands is refused in git's own words; the crewmate pushes its refs in smaller pushes",
+    ),
+    REPORT_COPY_MAX: physical(
+      "a push whose reply passes 4 MiB still goes through, but the branches it created are not recorded as the task's; the crewmate opens its change from that branch through the app, which declares it",
+    ),
+  },
+  "src/core/forge/gitEndpoint/pktLine.ts": {
+    PKT_MAX: outside(
+      "git's protocol caps a packet line at 65520 bytes; a longer one is git's or the host's fault and is refused in words",
+    ),
+  },
   "src/core/axi/channel.ts": {
     CAP_MARGIN_MS: physical("the op keeps running; the shell's next command gets its kept answer"),
     REQUEST_MAX: physical("refused in words: arguments too long; the 1 MiB bound is not named"),

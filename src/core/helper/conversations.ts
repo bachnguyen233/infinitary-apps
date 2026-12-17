@@ -278,6 +278,11 @@ export async function startConversations(options: {
   /** This computer's own sign-ins, which a Pi conversation binds to. */
   accounts?: () => Promise<ComputerAccounts>;
   /**
+   * This computer's git endpoint (`openGitRoute`), awaited before any work
+   * starts so no git runs outside it; it reads each task's branch here.
+   */
+  gitRoute?: Promise<import("../forge/gitEndpoint/openGitRoute").GitRouteHandle>;
+  /**
    * Those sign-ins when this computer keeps or is making any, without loading
    * them: a Claude conversation runs on this user's login either way, and
    * names its Claude account only when there is one.
@@ -324,11 +329,20 @@ export async function startConversations(options: {
   const ticker = new Ticker();
   ticker.start();
   // Its clones and pushes answer where a project lives with this
-  // computer's own sign-in there, when it has one (`configureComputerGit`).
+  // computer's own sign-in there, when it has one, through its git endpoint.
   const copies = new WorkingCopies(options.dataDir, {
     signedInTo: (host) =>
       new ForgeSignInStore(computerForgesDir(options.dataDir)).hosts().includes(host),
     knownHosts: () => computerKnownHosts(options.dataDir),
+  });
+  // Here the task's own branch is the one its working copy was made on. Its
+  // mark sits in the repository's settings, which the crew can write: the
+  // default and working branches are refused whatever it says.
+  (await options.gitRoute?.catch(() => undefined))?.attach({
+    ownedBranches: async (task) => {
+      const branch = await copies.branchOf(task).catch(() => null);
+      return branch ? [branch] : [];
+    },
   });
   copies.sweep();
   const tasks = options.tasks;

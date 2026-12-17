@@ -29,7 +29,8 @@ import {
   preparePolicyOnlyRoute,
 } from "../../../tests/helpers/policyOnlyRouting";
 import { scratchDir } from "../../../tests/helpers/scratchDirs";
-import { captureLoginPath, configureGitSignIn } from "../hostEnv";
+import { type GitRouteHandle, openGitRoute } from "../forge/gitEndpoint/openGitRoute";
+import { captureLoginPath } from "../hostEnv";
 import { AutomaticPlacement } from "../placed/automaticPlacement";
 import { ComputerResourceFeed } from "../placed/computerResourceFeed";
 import { ComputerResources } from "../placed/computerResources";
@@ -56,16 +57,17 @@ vi.mock("../utilityQos", async (importOriginal) =>
  * task on the sign-in and raised its card.
  *
  * Real git asks a local HTTPS host that refuses an anonymous read the way
- * GitHub does, a 401 with a Basic challenge, through the app's own helper
+ * GitHub does, a 401 with a Basic challenge, under the app's own git route
  * with no sign-in on file. The host is 127.0.0.1, known as a GitHub server
  * on the person's own network, standing where github.com stands.
  */
 
-const ASKPASS = join(__dirname, "../../../resources/git-askpass");
+const HELPER = join(__dirname, "../../../resources/git-credential-infinitary");
 const HOST = "127.0.0.1";
 
 let tls: { key: string; cert: string };
 let server: Server | undefined;
+let route: GitRouteHandle | undefined;
 let nativeDeadlines: (() => void) | undefined;
 
 beforeAll(async () => {
@@ -100,7 +102,8 @@ beforeAll(async () => {
 afterEach(async () => {
   nativeDeadlines?.();
   nativeDeadlines = undefined;
-  configureGitSignIn(undefined);
+  route?.close();
+  route = undefined;
   vi.unstubAllEnvs();
   await new Promise<void>((resolve) => (server ? server.close(() => resolve()) : resolve()));
   server = undefined;
@@ -230,11 +233,19 @@ async function commission(
   vi.stubEnv("GIT_CONFIG_GLOBAL", "/dev/null");
   vi.stubEnv("GIT_CONFIG_NOSYSTEM", "1");
   vi.stubEnv("GIT_SSL_NO_VERIFY", "1");
-  // A fresh install: the app's helper, and no sign-in on file for the host.
-  configureGitSignIn({
-    askpass: ASKPASS,
-    signInDir: scratchDir("infinitary-signin-wait-forges-"),
-    hosts: () => [`${HOST}:${port}`],
+  // A fresh install: the app's git route, and no sign-in on file for the
+  // host, whose own credential helpers are set aside all the same.
+  route = await openGitRoute({
+    dir: scratchDir("infinitary-signin-wait-git-"),
+    helper: HELPER,
+    signIns: {
+      gitSignIn: async () => undefined,
+      routedGitHosts: () => [],
+      noteGit: () => {},
+      rejected: () => {},
+    },
+    resetHosts: () => [`${HOST}:${port}`],
+    packaged: true,
   });
   const here = thisDeviceSystem().system;
   const there = here === "linux" ? "macos" : "linux";

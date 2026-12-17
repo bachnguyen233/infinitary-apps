@@ -10,12 +10,13 @@
  * (`src/core/workspace/commitName.ts`), which git ranks above the names a
  * test's own commits pass or save. And every child the app starts, a
  * crewmate's shell among them, carries the app's git half
- * (`gitSignInEnv` in `src/core/hostEnv.ts`): its askpass helper and sign-in
- * folder would answer a test's git with the real app's sign-ins, and
- * `gitSignInEnv` keeps an inherited `GIT_CONFIG_PARAMETERS` ahead of its own
- * credential-helper resets, so a test reading which hosts the app resets
- * would read the shell's as well (#1148). A test that wants one names it in
- * the environment it builds.
+ * (`gitRouteEnv` in `src/core/hostEnv.ts`): its route to the real app's git
+ * endpoint and the task's key would send a test's git through the real
+ * app, and an inherited `GIT_CONFIG_PARAMETERS` stays ahead of the app's
+ * own credential-helper resets, so a test reading which hosts the app
+ * resets would read the shell's as well (#1148). An older app's shell
+ * carries its askpass helper and sign-in folder instead. A test that wants
+ * one names it in the environment it builds.
  */
 const COMMIT_NAME_VARIABLES = new Set([
   "GIT_AUTHOR_NAME",
@@ -25,9 +26,11 @@ const COMMIT_NAME_VARIABLES = new Set([
 ]);
 
 const APP_GIT_VARIABLES = new Set([
+  "CARGO_NET_GIT_FETCH_WITH_CLI",
   "GIT_ASKPASS",
   "GIT_CONFIG_PARAMETERS",
   "GIT_TERMINAL_PROMPT",
+  "INFINITARY_GIT_KEY",
   "INFINITARY_GIT_SIGNIN_DIR",
 ]);
 

@@ -371,6 +371,8 @@ export function signedInTo(
     },
     signOut: () => {},
     checkHealth: async () => {},
+    // No sign-in where projects live there: its git endpoint adds none.
+    git: { gitSignIn: async () => undefined, rejected: () => {} },
     close: () => {},
   } satisfies HeldForges;
   return (start: Parameters<typeof startSignIns>[0]) =>

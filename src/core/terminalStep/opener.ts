@@ -6,7 +6,7 @@ import { delimiter, join } from "node:path";
 import * as m from "@shared/i18n/messages.generated";
 import { outputTail, type TerminalStepResult, type TerminalStepRun } from "@shared/terminalStep";
 import { getWorkDisplay, type WorkDisplay } from "../helper/workDisplay";
-import { hostEnv } from "../hostEnv";
+import { personEnv } from "../hostEnv";
 import { withoutModulePath } from "../storage/ownerOnly";
 import { posixWrapper, powershellWrapper, readStatus, type WrapperWords } from "./wrapper";
 
@@ -133,7 +133,7 @@ export async function runInTerminal(
   // none: the person's own module folders, then Windows', as when they open it themselves. A path
   // handed down from PowerShell 7 names PowerShell 7's copies of modules both ship first, and
   // Windows PowerShell cannot load the Security one (`windowsPowerShellEnv`).
-  const own = options.platform === "win32" ? withoutModulePath(hostEnv()) : hostEnv();
+  const own = options.platform === "win32" ? withoutModulePath(personEnv()) : personEnv();
   const env = terminalEnv(own, getWorkDisplay());
   const dir = await mkdtemp(join(tmpdir(), "infinitary-step-"));
   try {

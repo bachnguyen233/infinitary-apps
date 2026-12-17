@@ -109,7 +109,7 @@ export type CliContext = Pick<
     /** Where its data lives, and whether it runs from a packaged app. */
     place: HelperPlace;
     /** The app's own git helper, which every git it starts answers a host's sign-in with. */
-    gitAskpass?: string;
+    gitHelper?: string;
     /** The app's own automatic fseventsd restart program, on a Mac (`placed/fseventsdAutoRestart.ts`). */
     fseventsdHelper?: string;
     /**
@@ -757,7 +757,7 @@ async function runCommand(
         ...(context.source ? { source: context.source } : {}),
         ...(verifier ? { verifier } : {}),
         background: inBackground ? { context: inBackground, env: context.backgroundEnv } : null,
-        ...(context.gitAskpass ? { gitAskpass: context.gitAskpass } : {}),
+        ...(context.gitHelper ? { gitHelper: context.gitHelper } : {}),
         ...(context.fseventsdHelper ? { fseventsdHelper: context.fseventsdHelper } : {}),
         ...(context.appGit ? { commandFolders: appCommandFolders(context.appGit) } : {}),
         ...(context.keychain ? { keychain: context.keychain } : {}),

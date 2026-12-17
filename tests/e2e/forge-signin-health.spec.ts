@@ -1,4 +1,3 @@
-import { execFileSync } from "node:child_process";
 import { existsSync, readFileSync, statSync } from "node:fs";
 import { join } from "node:path";
 import { expect, type Page, test } from "@playwright/test";
@@ -282,14 +281,6 @@ test("a sign-in GitHub makes short-lived renews itself when its eight hours run 
   await page.keyboard.press("Escape");
   await expectNoCard(page, SIGN_IN_AGAIN);
 
-  const answer = execFileSync(
-    join(process.cwd(), "resources", "git-askpass"),
-    ["Password for 'https://x-access-token@github.com': "],
-    {
-      env: { PATH: process.env.PATH ?? "", INFINITARY_GIT_SIGNIN_DIR: join(userDataDir, "forges") },
-    },
-  ).toString();
-  expect(answer).toBe(`${stubRenewedToken(1)}\n`);
   expect(healthLines()).toContainEqual(
     expect.stringMatching(/^github\.com sign-in renewed, short-lived until \d{4}-\d\d-\d\dT/),
   );
@@ -370,14 +361,6 @@ test("a GitHub Enterprise host: signed in with a key made there, its projects ar
   );
   expect(healthLines()).toContain(
     `${ENTERPRISE} sign-in none -> ok (signed in with a key, answered 200)`,
-  );
-  const askpass = (prompt: string) =>
-    execFileSync(join(process.cwd(), "resources", "git-askpass"), [prompt], {
-      env: { PATH: process.env.PATH ?? "", INFINITARY_GIT_SIGNIN_DIR: join(userDataDir, "forges") },
-    }).toString();
-  expect(askpass(`Username for 'https://${ENTERPRISE}': `)).toBe("x-access-token\n");
-  expect(askpass(`Password for 'https://x-access-token@${ENTERPRISE}': `)).toBe(
-    `${ENTERPRISE_KEY}\n`,
   );
 
   expect((await addedProjects(page)).map((repo) => repo.host)).toEqual([

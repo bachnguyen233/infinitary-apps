@@ -268,9 +268,9 @@ export function runWorkMode(args: readonly string[], mainDir: string): void {
     homeDir: homedir(),
     backgroundEnv,
     // The app's own git helper, outside the archive in a packaged app.
-    gitAskpass: app.isPackaged
-      ? join(process.resourcesPath, "git-askpass")
-      : join(app.getAppPath(), "resources", "git-askpass"),
+    gitHelper: app.isPackaged
+      ? join(process.resourcesPath, "git-credential-infinitary")
+      : join(app.getAppPath(), "resources", "git-credential-infinitary"),
     ...(hostPlatform() === "darwin"
       ? {
           fseventsdHelper: fseventsdHelperPath({

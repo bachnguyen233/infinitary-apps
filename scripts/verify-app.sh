@@ -73,10 +73,10 @@ plist_get() {
 # that exclusion regressed, and about 600 MB with it.
 [[ ! -e "$APP_DIR/Contents/Resources/app.asar.unpacked/node_modules/@anthropic-ai" ]] \
   || fail "a Claude client is bundled under app.asar.unpacked/node_modules/@anthropic-ai (F14: the machine's own install serves it)"
-# The app's own git helper (docs/forge.md): git runs it by path, so it must
-# be on disk outside the archive and executable.
-[[ -x "$APP_DIR/Contents/Resources/git-askpass" ]] \
-  || fail "the git helper (Contents/Resources/git-askpass) is missing or not executable"
+# The app's own git credential helper (docs/forge.md): git runs it by path,
+# so it must be on disk outside the archive and executable.
+[[ -x "$APP_DIR/Contents/Resources/git-credential-infinitary" ]] \
+  || fail "the git helper (Contents/Resources/git-credential-infinitary) is missing or not executable"
 # The automatic fseventsd restart's job runs this program, and macOS names its
 # Login Items entry after the program's signature (docs/fseventsd.md).
 FSEVENTSD_HELPER="$APP_DIR/Contents/Resources/load-bin/infinitary-fseventsd-restart"

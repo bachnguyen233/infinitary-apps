@@ -10,7 +10,7 @@ import { startComputerAccounts } from "../../src/core/helper/accounts";
 import { joinHome } from "../../src/core/helper/join";
 import { startSignIns } from "../../src/core/helper/signIns";
 import type { HostKeychain, HostKeychainQuery } from "../../src/core/host";
-import { configureGitSignIn, hostEnv } from "../../src/core/hostEnv";
+import { configureGitRoute } from "../../src/core/hostEnv";
 import { captainTurn, renderWake } from "../../src/core/orchestrator/wakes";
 import { catalogRefreshesSettled } from "../../src/core/pi/modelRuntime";
 import type { QuotaHttp } from "../../src/core/quota/http";
@@ -33,6 +33,7 @@ import { INTEGRATIONS_WORDS } from "../../src/shared/integrations";
 import { CLAUDE_PROVIDER_ID } from "../../src/shared/providers";
 import type { AccountSpend } from "../../src/shared/quota";
 import { type DeviceSignIns, signInPlace } from "../../src/shared/signIns";
+import { signInsGitSends } from "../helpers/gitUpstream";
 import { scratchDir } from "../helpers/scratchDirs";
 import type { ScriptedCall } from "../helpers/scriptedCalls";
 import { seedAccountRegistry, seedAccountRoot, seedAccountStore } from "./accountFixtures";
@@ -102,7 +103,7 @@ const CLAUDE_CODE_PAGE =
 const COMPUTER_GITHUB = "gho_e2e_computer_7731";
 /** What GitHub CLI on the computer prints for github.com: its own sign-in, never one the app made. */
 const COMPUTER_GITHUB_CLI = "gho_e2e_computer_cli_7731";
-const ASKPASS = join(process.cwd(), "resources", "git-askpass");
+const HELPER = join(process.cwd(), "resources", "git-credential-infinitary");
 /** Another macOS user on this Mac, as the computer says it runs as. */
 const BUILDER = { name: "builder", uid: (process.getuid?.() ?? userInfo().uid) + 1000 };
 /** How the home names that computer in its sign-ins ("Builder"). */
@@ -383,8 +384,8 @@ test.afterEach(async () => {
   for (const name of Object.keys(github?.env ?? {})) delete process.env[name];
   await github?.close();
   github = undefined;
-  // The computer in this process pointed its git at its own store.
-  configureGitSignIn(undefined);
+  // The computer in this process pointed its git at its own endpoint.
+  configureGitRoute(undefined);
 });
 
 /** The home, and a computer joined to it as another user on this Mac, running. */
@@ -434,8 +435,8 @@ async function homeAndComputer(
     say: () => {},
     retryMs: [50],
     log: () => {},
-    // Every git it starts answers GitHub with its own sign-in.
-    gitAskpass: ASKPASS,
+    // Every git it starts reaches GitHub through its own endpoint, with its own sign-in.
+    gitHelper: HELPER,
     ...(options.sameVersion
       ? {
           appVersion: JSON.parse(readFileSync(join(builtAppDir(), "package.json"), "utf8")).version,
@@ -913,10 +914,10 @@ test("a computer signs in to GitHub for its own clones and pushes from Settings 
     feedLineOf(page, { type: "device_signed_in", deviceId, who: "Builder", provider: "GitHub" }),
   ).toBeVisible();
 
-  const answer = (prompt: string) =>
-    execFileSync("sh", [ASKPASS, prompt], { env: hostEnv(), encoding: "utf8" }).trim();
-  expect(answer("Username for 'https://github.com':")).toBe("x-access-token");
-  expect(answer("Password for 'https://x-access-token@github.com':")).toBe(COMPUTER_GITHUB);
+  // The computer's git reaches GitHub through its own endpoint, which adds its own sign-in.
+  expect(await signInsGitSends("https://github.com/acme/app.git")).toContain(
+    `x-access-token:${COMPUTER_GITHUB}`,
+  );
   expect(savedText(app.userDataDir).filter(({ text }) => text.includes(COMPUTER_GITHUB))).toEqual(
     [],
   );
@@ -1042,10 +1043,8 @@ test("a computer signs in to GitHub Enterprise with a key typed here, by keys, a
   expect(
     savedText(join(dataDir, "forges")).some(({ text }) => text.includes(COMPUTER_ENTERPRISE)),
   ).toBe(true);
-  const answer = (prompt: string) =>
-    execFileSync("sh", [ASKPASS, prompt], { env: hostEnv(), encoding: "utf8" }).trim();
-  expect(answer("Password for 'https://x-access-token@github.example.com':")).toBe(
-    COMPUTER_ENTERPRISE,
+  expect(await signInsGitSends("https://github.example.com/acme/api.git")).toContain(
+    `x-access-token:${COMPUTER_ENTERPRISE}`,
   );
 
   await pressKey(row.getByRole("button", { name: /actions$/ }), "Enter");
@@ -1109,9 +1108,9 @@ test("a computer signs in to GitHub through its own GitHub CLI from Settings -> 
   expect(cli.calls()).toContain("auth token --hostname github.com");
 
   // Its git asks that computer's GitHub CLI each time; nobody keeps its sign-in.
-  const answer = (prompt: string) =>
-    execFileSync("sh", [ASKPASS, prompt], { env: hostEnv(), encoding: "utf8" }).trim();
-  expect(answer("Password for 'https://x-access-token@github.com':")).toBe(COMPUTER_GITHUB_CLI);
+  expect(await signInsGitSends("https://github.com/acme/app.git")).toContain(
+    `x-access-token:${COMPUTER_GITHUB_CLI}`,
+  );
   const file = readFileSync(join(dataDir, "forges", "github.com", "sign-in.json"), "utf8");
   expect(JSON.parse(file)).toMatchObject({ way: "cli", program: cli.path });
   expect(savedText(dataDir).filter(({ text }) => text.includes(COMPUTER_GITHUB_CLI))).toEqual([]);

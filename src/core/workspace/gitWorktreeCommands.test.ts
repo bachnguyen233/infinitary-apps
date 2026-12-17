@@ -26,7 +26,8 @@ vi.mock("node:fs/promises", async () => {
 vi.mock("../hostEnv", () => ({
   bundledGit: () => undefined,
   hostEnv: () => ({}),
-  gitHelperResetParameters: () => [],
+  gitRouteParameters: () => [],
+  gitOperationKey: () => undefined,
 }));
 vi.mock("../utilityQos", () => ({
   atUtilityQos: (file: string, args: string[]) => ({ file, args }),

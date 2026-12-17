@@ -107,11 +107,11 @@ extraResources:
   # hash, and `pnpm build` leaves the folder empty.
   - from: packaging/generated/release-notes
     to: release-notes
-  # The app's own git helper (git integration PR 1.2, docs/forge.md): git
-  # runs it by path (GIT_ASKPASS), so it ships outside the archive, where
-  # a spawn can execute it, with its executable mode.
-  - from: resources/git-askpass
-    to: git-askpass
+  # The app's own git credential helper (docs/forge.md, "Crew git through
+  # the app"): git runs it by path for the app's git endpoint, so it ships
+  # outside the archive, where a spawn can execute it, with its executable mode.
+  - from: resources/git-credential-infinitary
+    to: git-credential-infinitary
   # The app's own git (git integration phase 2, docs/forge.md): dugite-native's
   # git for both architectures, vendored by scripts/ensure-bundled-git.ts
   # (postinstall) and picked at run time by process.arch

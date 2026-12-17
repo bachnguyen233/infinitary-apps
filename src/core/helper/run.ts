@@ -66,6 +66,7 @@ import { ownFirewallLook } from "../devices/firewall";
 import { HomeLink, type HomeLinkState } from "../devices/homeLink";
 import { JoinedHome } from "../devices/joinedHome";
 import { FileReach, protectedPlaces } from "../files/fileReach";
+import { type GitRouteHandle, openGitRoute } from "../forge/gitEndpoint/openGitRoute";
 import { HOME_ARRIVING_DIR, IncomingHomeMove } from "../homeMove/arriving";
 import { JOIN_SAVE_MS, joinNotedBeside } from "../homeMove/joinHere";
 import { takeSignInsLeftHere } from "../homeMove/leavingSignIns";
@@ -117,7 +118,7 @@ import { runInTerminal } from "../terminalStep/opener";
 import { readAutomaticStartup, retireStrays, separateMac } from "./background";
 import { type CleanUpResult, LEFT_CLAUDE_ACCOUNTS, signOutLeftClaude } from "./cleanUp";
 import type { Conversations } from "./conversations";
-import { configureComputerGit, holdsForgeSignIn } from "./forges";
+import { computerGitSource, holdsForgeSignIn } from "./forges";
 import { HandOverEnd } from "./handOverEnd";
 import { homePlace, workKindsOf } from "./homePlace";
 import { homeDialAddress } from "./join";
@@ -169,8 +170,9 @@ const HANDED_OVER_WORDS = "This computer's work went to the first mate that runs
  * docs/helper.md "Holding a conversation"), loaded once there is one, and
  * this computer's own sign-ins (`SignInHost`, docs/helper.md "Its own
  * sign-ins"), loaded once the home asks about them or there is one. Every
- * git it starts answers a host the app signs in to with this computer's own
- * sign-in there, and never prompts (`configureComputerGit`).
+ * git it starts reaches a host the app signs in to through this computer's
+ * own git endpoint, which adds its own sign-in there, and never prompts
+ * (`openGitRoute`).
  */
 
 export function startHelper(options: StartHelperOptions): StartHelperOutcome {
@@ -373,7 +375,27 @@ export function startHelper(options: StartHelperOptions): StartHelperOutcome {
     observed: (observation, processes, started, window, cpuWindow) =>
       loadLine.observe(observation, processes, started, window, cpuWindow),
   });
-  if (options.gitAskpass) configureComputerGit({ dataDir, askpass: options.gitAskpass, packaged });
+  // Its git reaches where projects live through its own endpoint, which adds
+  // this computer's own sign-in there (docs/forge.md, "Crew git through the
+  // app"); the sign-ins load on the first request that needs one.
+  const gitSource = computerGitSource({
+    dataDir,
+    packaged,
+    held: async () => (await signingIn()).forges,
+  });
+  const gitRoute: Promise<GitRouteHandle> | undefined = options.gitHelper
+    ? openGitRoute({
+        dir: join(dataDir, "git-endpoint"),
+        helper: options.gitHelper,
+        signIns: gitSource,
+        packaged,
+        resetHosts: gitSource.gitHosts,
+      })
+    : undefined;
+  gitRoute?.catch((error: unknown) =>
+    // i18n-exempt: a line of the work log, never shown
+    log(`the git endpoint did not open: ${String(error)}`),
+  );
   // This computer's own files, as the home reads them for a crewmate on
   // another computer (docs/files.md), with the app's sign-ins and keys
   // refused here and in the app data folder this one sits in.
@@ -661,6 +683,7 @@ export function startHelper(options: StartHelperOptions): StartHelperOutcome {
               }
             : {}),
           accounts: async () => (await signingIn()).accounts,
+          ...(gitRoute ? { gitRoute } : {}),
           signedIn: () => signIns?.then((held) => held.accounts),
           ...(options.mediaProbe ? { mediaProbe: options.mediaProbe } : {}),
           ...(options.source ? { source: options.source } : {}),
@@ -742,6 +765,7 @@ export function startHelper(options: StartHelperOptions): StartHelperOutcome {
           })
           .catch(() => undefined),
         signIns?.then((held) => held.close()).catch(() => undefined),
+        gitRoute?.then((route) => route.close()).catch(() => undefined),
         files.close().catch(() => undefined),
       ]),
       new Promise<void>((resolve) => {

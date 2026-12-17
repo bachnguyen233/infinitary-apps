@@ -523,12 +523,15 @@ describe("electron-builder configuration", () => {
   });
 
   it("ships the app's own git helper outside the archive, executable", () => {
-    // Git runs GIT_ASKPASS by path; a file inside app.asar cannot be spawned.
+    // Git runs its credential helper by path; a file inside app.asar cannot be spawned.
     const entries = (parsed.extraResources as Array<{ from?: unknown; to?: unknown }>).map(
       (entry) => ({ from: entry.from, to: entry.to }),
     );
-    expect(entries).toContainEqual({ from: "resources/git-askpass", to: "git-askpass" });
-    expect(statSync(join(root, "resources/git-askpass")).mode & 0o111).toBe(0o111);
+    expect(entries).toContainEqual({
+      from: "resources/git-credential-infinitary",
+      to: "git-credential-infinitary",
+    });
+    expect(statSync(join(root, "resources/git-credential-infinitary")).mode & 0o111).toBe(0o111);
   });
 });
 
@@ -777,8 +780,8 @@ describe("verify-app single-arch allowance is mac.x64ArchFiles", () => {
 `,
     );
     writeFileSync(join(contents, "Resources", "app.asar"), "");
-    const askpass = join(contents, "Resources", "git-askpass");
-    writeFileSync(askpass, readFileSync(join(root, "resources", "git-askpass")));
+    const askpass = join(contents, "Resources", "git-credential-infinitary");
+    writeFileSync(askpass, readFileSync(join(root, "resources", "git-credential-infinitary")));
     chmodSync(askpass, 0o755);
     plantAppGit(contents);
     plantAppTailscale(contents);
@@ -981,15 +984,15 @@ describe("verify-app and the git helper", () => {
         writeFileSync(executable, "#!/bin/sh\n");
         chmodSync(executable, 0o755);
       }
-      const askpass = join(contents, "Resources", "git-askpass");
-      writeFileSync(askpass, readFileSync(join(root, "resources", "git-askpass")));
+      const askpass = join(contents, "Resources", "git-credential-infinitary");
+      writeFileSync(askpass, readFileSync(join(root, "resources", "git-credential-infinitary")));
       chmodSync(askpass, 0o644);
       const result = spawnSync(join(root, "scripts", "verify-app.sh"), [app], {
         encoding: "utf8",
       });
       expect(result.status).toBe(1);
       expect(result.stderr).toContain(
-        "the git helper (Contents/Resources/git-askpass) is missing or not executable",
+        "the git helper (Contents/Resources/git-credential-infinitary) is missing or not executable",
       );
     },
   );

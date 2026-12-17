@@ -6,7 +6,8 @@ import { resolve } from "node:path";
 import { pipeline } from "node:stream/promises";
 import { cutText } from "@shared/textCut";
 import { RENAMED_FROM_LIMIT, UNPUSHED_LIMIT, type Unpushed } from "@shared/workCopies";
-import { bundledGit, gitHelperResetParameters, hostEnv } from "../hostEnv";
+import { operationRefs } from "../forge/gitEndpoint/appOperation";
+import { bundledGit, gitOperationKey, gitRouteParameters, hostEnv } from "../hostEnv";
 import { atUtilityQos } from "../utilityQos";
 import { fetchFailureKind } from "./fetchFailure";
 import { GitCleanups } from "./gitCleanup";
@@ -425,6 +426,8 @@ async function runGit(
   const app = bundledGit();
   // Checkouts and removals can touch tens of thousands of files: below the UI.
   const command = atUtilityQos(app?.binary ?? "git", ["-C", repoDir, ...args]);
+  // A command that can reach a code host carries a key for itself alone.
+  const key = gitOperationKey(operationRefs(args), args.join(" ").slice(0, 120));
   const stdout = await runGitProcess(command.file, command.args, {
     maxBuffer: 16 * 1024 * 1024,
     ...(options.timeoutMs ? { timeoutMs: options.timeoutMs } : {}),
@@ -441,15 +444,16 @@ async function runGit(
       // meanwhile fails. What has to write the index still locks it.
       GIT_OPTIONAL_LOCKS: "0",
       // Worktree/commit plumbing must not stall on user hooks or signing,
-      // and GitHub answers only to the app's own sign-in (`hostEnv.ts`).
+      // and a host the app signs in to answers only through its git endpoint (`hostEnv.ts`).
       GIT_CONFIG_PARAMETERS: [
         "'commit.gpgsign=false'",
         "'core.hooksPath=/dev/null'",
         ...(options.noCleanup || cleanups.held ? ["'maintenance.auto=false'"] : []),
-        ...gitHelperResetParameters(),
+        ...gitRouteParameters(),
       ].join(" "),
+      ...key?.env,
     },
-  });
+  }).finally(() => key?.done());
   return options.trim === false ? stdout : stdout.trim();
 }
 

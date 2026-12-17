@@ -182,6 +182,12 @@ export class WorkingCopies {
     }
   }
 
+  /** The branch the task's working copy here was made on, or null without one. */
+  async branchOf(task: string): Promise<string | null> {
+    if (!placedTaskIdSchema.safeParse(task).success) return null;
+    return (await this.workspaceOf(task))?.branch ?? null;
+  }
+
   dir(task: string): string {
     return join(this.worktreesDir, checked(task));
   }

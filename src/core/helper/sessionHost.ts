@@ -38,7 +38,7 @@ import {
   HomeRefusalError,
   WorkRequestAbortedError,
 } from "../devices/homeLink";
-import { hostEnv } from "../hostEnv";
+import { hostEnv, withTaskGitKey } from "../hostEnv";
 import {
   ClaudeFiles,
   conversationFiles,
@@ -897,7 +897,11 @@ export class SessionHost {
               ),
             )
           : undefined;
-      const baseShell = appShell ?? granted?.shell;
+      // Its git reaches a code host only through this computer's endpoint,
+      // with this task's own key (docs/forge.md, "Crew git through the app").
+      const baseShell = spec.fenced
+        ? (appShell ?? granted?.shell)
+        : withTaskGitKey(appShell ?? granted?.shell, held.task);
       const sessionSpec: SessionSpec = {
         machine: LOCAL_MACHINE_ID,
         owner: held.task,

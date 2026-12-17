@@ -85,6 +85,13 @@ export type AppPaths = {
    */
   taskChannelDir: string;
   /**
+   * The app's git endpoint (docs/forge.md, "Crew git through the app"):
+   * 0700, its keys in `keys/` (one 0600 file per task, emptied at each
+   * open) and `created.json`, the branches each open task created through
+   * it, written only by `GitEndpoint`.
+   */
+  gitEndpointDir: string;
+  /**
    * The phone's door (docs/devices.md, "A phone that joins by its address"):
    * 0700, its loopback address and key in two 0600 files, emptied each time
    * the app opens and closes the door, written only by `PhoneDoor`. Its name
@@ -207,6 +214,7 @@ export function appPathsFor(userData: string): AppPaths {
     claudeRenewalRecordPath: join(userData, "logs", "claude-renewals.jsonl"),
     updateFailureRecordPath: join(userData, "logs", "update-failures.jsonl"),
     taskChannelDir: join(userData, "task-channel"),
+    gitEndpointDir: join(userData, "git-endpoint"),
     phoneDoorDir: join(userData, PHONE_DOOR_FOLDER),
     localDoorDir: join(userData, LOCAL_DOOR_FOLDER),
     piAgentDir: join(userData, "pi-agent"),

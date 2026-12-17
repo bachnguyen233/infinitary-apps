@@ -66,12 +66,13 @@ export type StartHelperOptions = {
   /** Whether it runs from a packaged app; the dev and test endpoint overrides are read only off one. */
   packaged?: boolean;
   /**
-   * The app's own git helper (`resources/git-askpass`), which every child
-   * it starts is given to answer a host with this computer's own sign-in.
+   * The app's own git credential helper (`resources/git-credential-infinitary`),
+   * which every child it starts names for this computer's git endpoint, so
+   * its git reaches a host with this computer's own sign-in (`openGitRoute`).
    * A test that starts no git leaves it out, and the process's git is left
    * as it is.
    */
-  gitAskpass?: string;
+  gitHelper?: string;
   /**
    * The app's own automatic fseventsd restart program on a Mac, which turning
    * the job on copies for root and every reading compares root's copy with.

@@ -45,11 +45,18 @@ export function forgeAuthRequired(
     .filter((part): part is string => typeof part === "string")
     .join("\n");
   const host = where.host.replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
-  const https = new RegExp(`https://(?:[^\\s/'@]+@)?${host}(?::\\d+)?(?:/|['"\\s])`, "i");
+  // The host's own address, or the app's git endpoint's for it
+  // (`gitEndpoint/`), which git names when the host refused the sign-in the
+  // endpoint added.
+  const https = new RegExp(
+    `(?:https://(?:[^\\s/'@]+@)?${host}(?::\\d+)?|http://127\\.0\\.0\\.1:\\d+/forge/${host})(?:/|['"\\s])`,
+    "i",
+  );
+  // No credential helper answers a host the app signs in to but has no
+  // sign-in for yet, and git may not ask the person.
   const unableToPrompt =
     /could not read Username for/i.test(message) &&
     https.test(message) &&
-    /unable to read askpass response/i.test(message) &&
     /terminal prompts disabled/i.test(message);
   const rejectedCredential = /Authentication failed for/i.test(message) && https.test(message);
   if (!unableToPrompt && !rejectedCredential) return undefined;

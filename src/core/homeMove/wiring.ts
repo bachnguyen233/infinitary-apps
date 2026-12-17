@@ -72,6 +72,7 @@ async function quiesce(services: CoreServices, stopCopies: () => void): Promise<
   services.sql.dispose();
   services.automaticPlacement.dispose();
   await Promise.all([firstmate, crew, placedCopies, services.recordReader.dispose(), usageSent]);
+  services.stopGitRoute();
 }
 
 /**
