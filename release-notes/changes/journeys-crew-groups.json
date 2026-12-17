@@ -1,0 +1,9 @@
+{
+  "entries": [],
+  "exclusions": [
+    {
+      "id": "journeys-crew-groups",
+      "reason": "Test-only: a journey that starts a computer's work mode in the test runner's own process now runs with stand-in resources, as a launched app does, so on a Linux runner it never sets the runner's own crew slice."
+    }
+  ]
+}

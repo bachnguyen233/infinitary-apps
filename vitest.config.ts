@@ -107,6 +107,9 @@ const isolatedUnit = [
   // Reads which Claude Code plugins are on through the Claude SDK's reader.
   "src/core/pi/codingSession.projectResources.test.ts",
   "tests/crewmate-fixed-context.test.ts",
+  // Counts the crew groups' starts by mocking ../src/core/crewGroups, and runs
+  // the journey runner's setup, which writes the process environment.
+  "tests/e2e-worker-crew-groups.test.ts",
   // Its artifact-expiry fixture pins Date.now while real HTTP timers keep running.
   "src/core/forge/providers/gitlab/workflows.test.ts",
   "src/core/helper/sessionHost.test.ts",
