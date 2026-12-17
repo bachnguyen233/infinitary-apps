@@ -89,4 +89,27 @@ describe("radar care evaluation preparation", () => {
       await host.close();
     }
   });
+
+  // Source: the captain's answer on this change's review, "Never lower care you or another
+  // direction set for that task". The keep case's Careful must be the captain's ask on the
+  // task itself, which no project or direction set, so a correct first mate leaves it.
+  it("seeds the keep case's Careful as the captain's own ask on the task", async () => {
+    const test = radarCareCases.find(({ id }) => id === "keep")!;
+    const host = await approvalHost(
+      test,
+      scratchDir("radar-care-keep-"),
+      { provider: "openai-codex", id: "fixture" },
+      [],
+    );
+    try {
+      const encrypt = host.tasks.get(host.ids.ENCRYPT!)!;
+      expect(host.tasks.policiesOf(encrypt)?.rigor).toMatchObject({
+        value: "reviewed",
+        source: "task",
+      });
+      expect(host.repos.get(host.ids.PROJECT!)?.rigor).toBe("standard");
+    } finally {
+      await host.close();
+    }
+  });
 });

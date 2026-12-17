@@ -34,6 +34,8 @@ export type EvalTask = {
   kind?: WorkKind;
   /** The task's own delivery ask, as a person's words set it, over its project's. */
   delivery?: RepoDelivery;
+  /** The task's own care ask, as a person's words set it, over its project's. */
+  rigorAsk?: Rigor;
 
   /** Open a real inert owner session before evaluating Firstmate. */
   availableOwner?: boolean;
