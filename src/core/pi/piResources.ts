@@ -36,7 +36,12 @@ import { GUIDE_READ } from "../prompts/firstmateGuides";
 import { FLEET_WORK } from "../prompts/fleetWork";
 import { PUBLIC_WRITING } from "../prompts/publicWriting";
 import { rigorSafety } from "../prompts/validationResources";
-import { deliveryGuide, namingGuide, testingGuide } from "../runbooks/fallback.generated";
+import {
+  careRadarGuide,
+  deliveryGuide,
+  namingGuide,
+  testingGuide,
+} from "../runbooks/fallback.generated";
 import {
   CREWMATE_SECRETS_CATALOG_LINE,
   CREWMATE_SECRETS_LINE,
@@ -295,11 +300,11 @@ export function careGuideFor(procedure?: CrewmateProcedureFacts): string[] {
   switch (procedure?.rigor) {
     case undefined:
     case "standard":
-      return [careDefaultGuide.trim()];
+      return [careDefaultGuide.trim(), careRadarGuide];
     case "reviewed":
-      return [careDefaultGuide.trim(), careCarefulGuide.trim()];
+      return [careDefaultGuide.trim(), careCarefulGuide.trim(), careRadarGuide];
     case "quick":
-      return [careQuickGuide.trim()];
+      return [careQuickGuide.trim(), careRadarGuide];
     case "none":
       return [];
   }

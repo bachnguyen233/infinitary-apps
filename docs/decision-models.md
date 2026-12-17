@@ -223,7 +223,8 @@ The listed uses are:
   It is on by default like task classification, whose facts it reads, and asks nothing while no project has a tag.
 - `inside-job`, Screen approval requests: when a crewmate's ordinary add or change in a project would raise a card and its task already holds the person's Allow for this task on adds and changes in another project, the question reads one such yes at a time, its lines and the reason on the card it was given on, and the new request's method, project and path, never its own reason, and answers `inside`, `outside` or `unsure` within one 15-second screening; only `inside` runs the call, once, after the captain's checks are read again (`docs/integrations.md`, "Inside a job you allowed").
   It needs the person's OK because a yes they gave then reaches a request they never saw.
-- `merge`, Merge under your directions: at a merge offer the app compares the card’s account with the status and added and deleted line counts of every changed file, the task’s recorded origin, care and review at the offered version, the person’s words and the applicable standing directions.
+- `merge`, Merge under your directions: at a merge offer the app compares the card’s account with the status and added and deleted line counts of every changed file, the task’s recorded origin, care and review at the offered version, the risk radar the crewmate declared on the card, the person’s words and the applicable standing directions.
+  The radar is its own fact, one level per dimension and "not assessed" for any left out, which never counts as low, so a direction naming a reading, such as one letting a change rated low on every dimension merge, is judged on the declared levels (`riskRadarFact`).
   For an instructed batch rebuild the app measures the offered commit from the batch or practice version it was rebuilt on, excluding other members’ work; an ordinary change is measured against its merge destination.
   Showing the same version with unchanged card words and facts reuses the recorded answer without another model call or Activity line.
   An explicit abstention counts as an answer; a timeout or failed call does not, so the next offer tries again.
@@ -236,7 +237,7 @@ The listed uses are:
   No patch text goes to the model, and no change category has special standing.
   Only one current, heard direction from the person can permit the whole change; a contrary requirement to ask keeps the decision on the card.
   The project setting stands when no direction decides, including after a timeout, failure or turning the use off.
-  `pnpm score:merge` asks the real low-tier Claude adapter about held-out public changes; `--split development` selects the separate tuning cases, and `--out` writes each outcome, including the model’s reply on a miss when one arrived.
+  `pnpm score:merge` asks the real low-tier Claude adapter about held-out public changes, some read under directions that name a risk radar reading, both letting a change merge and leaving it to the person; `--split development` selects the separate tuning cases, and `--out` writes each outcome, including the model’s reply on a miss when one arrived.
   Precision and recall count correctly attributed merges against all predicted and expected merges respectively; F1 combines them, and accuracy requires the exact option and direction.
   Disposition accuracy counts how often the resulting merge or wait matches the expected disposition, regardless of the option's spelling.
   Failed calls count as misses for exact-option accuracy.

@@ -17,7 +17,7 @@ source:
   "#focus-on-one-project":
     "063e21dd28f4633a"
   "#how-changes-reach-your-project":
-    "6d56aec8addb1f46"
+    "e671258aa3097ca0"
   "#settings-from-a-projects-files":
     "4ec23274f83c72d3"
   "#the-accounts-a-project-uses":
@@ -233,6 +233,7 @@ Esses arquivos mantêm a cópia do lote, o lote os reescreve, e a descrição da
 **Perguntar antes de mesclar** decide quem mescla.
 Essa opção vem ativada em novos projetos.
 Ao receber uma proposta de mesclagem, o modelo compara o cartão e a lista de arquivos alterados com suas diretrizes permanentes, sem ler o diff.
+Ele também lê o desenho de risco do cartão, então uma diretriz pode citar as avaliações dele, como “mescle sem perguntar uma mudança avaliada como baixa em tudo” ou “me pergunte antes sobre qualquer mudança avaliada como alta em Desfazer”; uma avaliação que o tripulante deixou de fora nunca conta como baixa.
 Se uma diretriz permitir a mudança, o aplicativo mescla a versão proposta e informa qual diretriz seguiu.
 Se você pediu para decidir, o cartão espera seu clique.
 Se nenhuma diretriz decidir, vale a configuração do projeto.

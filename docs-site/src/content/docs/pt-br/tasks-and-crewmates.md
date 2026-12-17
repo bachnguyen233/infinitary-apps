@@ -17,7 +17,7 @@ source:
   "#steering-a-crewmate":
     "1d3f51a22bed8474"
   "#rigor":
-    "ef3bd6c097ab587b"
+    "a12cd0b2c3ac82ae"
   "#when-a-new-review-runs":
     "6a247cbcabfa7cff"
   "#when-a-live-check-cannot-run":
@@ -211,6 +211,10 @@ Ele tem três níveis:
 Cada projeto tem o próprio Cuidado, em Ajustes → Projetos.
 Para uma tarefa só, diga quanto cuidado ter quando pedir, como “tenha cuidado com esta”.
 Em um cartão de mesclagem, **Revisar com cuidado** eleva essa tarefa para Cuidadoso.
+
+Uma [diretriz permanente](/pt-br/knowledge/) pode definir o Cuidado a partir do desenho de risco de um cartão de mesclagem, como “uma mudança avaliada como alta em Sensibilidade recebe uma revisão cuidadosa” ou “uma mudança avaliada como baixa em tudo pode rodar no Padrão”.
+O tripulante confere as próprias avaliações com suas diretrizes antes de publicar, e seu imediato muda o Cuidado dessa tarefa, citando a diretriz.
+Uma avaliação que o tripulante deixou de fora nunca conta como baixa, e sem uma diretriz assim o desenho não muda nada.
 
 ### Quando acontece uma nova revisão {#when-a-new-review-runs}
 

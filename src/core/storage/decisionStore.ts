@@ -1,4 +1,5 @@
 import type { QuotaBudget } from "@shared/budget";
+import { riskDeclarationSchema } from "@shared/cards";
 import {
   type DecisionAnswer,
   decisionAnswerSchema,
@@ -49,7 +50,15 @@ const mergeReceiptSchema = z.object({
   choice: z.string(),
   direction: z.object({ id: z.string(), revision: z.number(), words: z.string() }).optional(),
   /** The card's words the question read, so it can be asked again at the same version. */
-  card: z.object({ title: z.string(), text: z.string() }).optional(),
+  card: z
+    .object({
+      title: z.string(),
+      text: z.string(),
+      // A reading another version saved in a shape this one cannot read drops
+      // alone, so the receipt and its words stay readable.
+      risk: riskDeclarationSchema.optional().catch(undefined),
+    })
+    .optional(),
   /** Each fact the question read, digested apart, so a later reading can name what changed. */
   digest: z
     .object({

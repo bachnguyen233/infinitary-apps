@@ -1,4 +1,5 @@
 import { createHash } from "node:crypto";
+import type { RiskDeclaration } from "@shared/cards";
 import { cardWords } from "@shared/cardWords";
 import { readyPresentation } from "@shared/changePresentation";
 import { inLanguage } from "@shared/i18n/current";
@@ -29,6 +30,8 @@ export type MergeDecisionInputs = {
   directions(repo: string): MergeDirection[];
 };
 type Host = Pick<CrewSupervisorOptions, "tasks" | "repos" | "copiesOf" | "now">;
+/** What the question read of the offered card: its words and the risk radar it declared. */
+type OfferedCard = { title: string; text: string; risk?: RiskDeclaration };
 const sha = (value: unknown) => createHash("sha256").update(JSON.stringify(value)).digest("hex");
 const short = (value: unknown) => sha(value).slice(0, 16);
 
@@ -223,8 +226,13 @@ export class MergeDirections {
     record: TaskRecord,
     review: string | undefined,
     card: { title: string; body: string },
+    risk?: RiskDeclaration,
   ): Promise<MergeReceipt | undefined> {
-    return this.ask(record, review, { title: card.title, text: cardWords(card.body) });
+    return this.ask(record, review, {
+      title: card.title,
+      text: cardWords(card.body),
+      ...(risk ? { risk } : {}),
+    });
   }
 
   /**
@@ -276,7 +284,7 @@ export class MergeDirections {
   private async ask(
     record: TaskRecord,
     review: string | undefined,
-    offeredCard: { title: string; text: string },
+    offeredCard: OfferedCard,
   ): Promise<MergeReceipt | undefined> {
     const t = target(record, review);
     if (!t) return undefined;
@@ -325,7 +333,8 @@ export class MergeDirections {
           .copiesOf?.(record.deviceId ?? null)
           .fileStats(record.id, t.head, branch, batchBases);
         if (!files || controller.signal.aborted) return fallback;
-        const input = { ...facts, card: offeredCard, files };
+        const { risk, ...card } = offeredCard;
+        const input = { ...facts, card, files, ...(risk ? { risk } : {}) };
         // Compare the actual question inputs, never the random fence around the card.
         stateSha = sha(input);
         return (

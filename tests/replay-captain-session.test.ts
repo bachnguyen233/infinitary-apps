@@ -25,9 +25,11 @@ import {
 import { CardActions } from "../src/core/orchestrator/cardActions.ts";
 import { CardService } from "../src/core/orchestrator/cardService.ts";
 import { FirstmateContext } from "../src/core/orchestrator/firstmateContext.ts";
+import { IntakeReviews } from "../src/core/orchestrator/intakeReviews.ts";
 import { CrewStarts } from "../src/core/orchestrator/starts.ts";
 import { SessionRecordStore } from "../src/core/storage/sessionRecordStore.ts";
 import { TaskDeliveries } from "../src/core/tasks/taskDeliveries.ts";
+import { TaskService } from "../src/core/tasks/taskService.ts";
 import { TaskTurns } from "../src/core/tasks/taskTurns.ts";
 import { frameServedInput, type ServedSegmentInput } from "../src/shared/servedFrame.ts";
 import { claudeCrewTwin, crewSessionsDir, crewTwinTime, piCrewTwin } from "./helpers/crewTwins.ts";
@@ -58,6 +60,7 @@ let handoffStart: SessionReport;
 let oct22Program: SessionReport;
 let answerFinding: SessionReport;
 let planNeeds: SessionReport;
+let radarCare: SessionReport;
 
 function fixture(name: string) {
   const found = discoverFixtures(FIXTURES).find((sources) => sources.name === name);
@@ -87,6 +90,7 @@ beforeAll(async () => {
   oct22Program = await replaySession(fixture("oct22-program"));
   answerFinding = await replaySession(fixture("answer-finding"));
   planNeeds = await replaySession(fixture("plan-needs"));
+  radarCare = await replaySession(fixture("radar-care"));
 }, 240_000);
 
 describe("the fixtures replay against the current code", () => {
@@ -370,6 +374,54 @@ describe("a plan's part needs", () => {
       ]);
     } finally {
       declared.mockRestore();
+    }
+  }, 60_000);
+});
+
+/**
+ * INF-11293's plan, with the captain's answer "Yes, both ways: a low reading
+ * may also drop Careful to Default": a crewmate whose declared risk radar
+ * matches a standing direction reports it with needs_firstmate, and the
+ * first mate sets the care citing that direction, starting a review on a
+ * rise; a reading no direction names changes nothing. The authored
+ * recording (`tests/fixtures/replay/README.md`, `radar-care`) holds a rise,
+ * a drop and a reading with no direction.
+ */
+describe("standing directions that read the risk radar", () => {
+  it("raises care with a review, lowers care with none, and leaves a reading no direction names alone", async () => {
+    const edits = vi.spyOn(TaskService.prototype, "updateFields");
+    const reviews = vi.spyOn(IntakeReviews.prototype, "commissionReview");
+    try {
+      const report = await replaySession(fixture("radar-care"));
+      expect(report.fidelity).toMatchObject({
+        recorded_op_turns: 3,
+        played_op_turns: 3,
+        unrecorded_firstmate_wakes: 0,
+        missing_tools: [],
+        settle_timeouts: 0,
+      });
+      expect(report.details.unplayed_crewmate_turns).toEqual([]);
+      const care = edits.mock.calls
+        .filter(([, patch]) => patch.policies?.rigor !== undefined)
+        .map(([id, patch]) => [id, patch.policies?.rigor, patch.direction]);
+      expect(care).toEqual([
+        ["r1100001", "reviewed", "d:d-meter-careful"],
+        ["r1100002", "standard", "d:d-meter-low"],
+      ]);
+      expect(reviews.mock.calls.map((call) => call[1])).toEqual(["r1100001"]);
+      expect(
+        report.details.escalations.map((escalation) => [
+          escalation.wake.match(/task (r11000\d\d)/)?.[1],
+          escalation.handled,
+        ]),
+      ).toEqual([
+        ["r1100001", true],
+        ["r1100002", true],
+        ["r1100003", false],
+      ]);
+    } finally {
+      edits.mockRestore();
+      reviews.mockRestore();
     }
   }, 60_000);
 });
@@ -801,6 +853,7 @@ describe("the CLI", () => {
       oct22Program,
       answerFinding,
       planNeeds,
+      radarCare,
     ];
     const unchanged = structuredClone(replayed);
     const replay = vi.fn<Engine["replaySession"]>(async (sources) => {
@@ -823,6 +876,7 @@ describe("the CLI", () => {
       "handoff-start",
       "oct22-program",
       "plan-needs",
+      "radar-care",
       "sep04",
       "sep14",
       "sep26-claude",

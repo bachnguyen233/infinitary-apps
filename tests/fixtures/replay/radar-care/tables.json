@@ -1,0 +1,39 @@
+{
+  "tasks": [
+    {
+      "id": "r1100001",
+      "title": "Export the meter's readings to the utility",
+      "kind": "work",
+      "repo_id": "repo-meter",
+      "status": "active",
+      "start_policy": "on-request",
+      "created_at": 1794247200000,
+      "started_at": 1794247213000,
+      "shape_json": "{\"kind\": \"implement\"}"
+    },
+    {
+      "id": "r1100002",
+      "title": "Rename the meter's settings labels",
+      "kind": "work",
+      "repo_id": "repo-meter",
+      "status": "active",
+      "start_policy": "on-request",
+      "created_at": 1794247200000,
+      "started_at": 1794247333000,
+      "shape_json": "{\"kind\": \"implement\", \"policies\": {\"rigor\": \"reviewed\"}}"
+    },
+    {
+      "id": "r1100003",
+      "title": "Store the meter's readings encrypted",
+      "kind": "work",
+      "repo_id": "repo-meter",
+      "status": "active",
+      "start_policy": "on-request",
+      "created_at": 1794247200000,
+      "started_at": 1794247453000,
+      "shape_json": "{\"kind\": \"implement\"}"
+    }
+  ],
+  "cards": [],
+  "card_messages": []
+}

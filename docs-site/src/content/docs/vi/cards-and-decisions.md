@@ -33,7 +33,7 @@ source:
   "#links-in-a-card":
     "385e226415cbfc72"
   "#merge-cards":
-    "2d88f0eeb6edcf79"
+    "e706b95081a0ee7b"
   "#critique-a-plan":
     "b0dd380476e9a04a"
   "#things-only-you-can-do":
@@ -277,6 +277,7 @@ Một bản ghi minh họa có nút phát.
 Mỗi khía cạnh là thấp, trung bình hoặc cao, và hình vẽ phình ra về phía các khía cạnh cao hơn.
 Đặt con trỏ lên một chấm để đọc lý do của thủy thủ.
 Không có điểm tổng.
+Các chỉ dẫn cố định của bạn có thể nêu các điểm này để đặt [Độ kỹ lưỡng](/vi/tasks-and-crewmates/#rigor) của một tác vụ hoặc [ai gộp](/vi/projects/).
 
 **Tệp để lưu.**
 Một thay đổi có thể mang theo tệp để bạn giữ, chẳng hạn một tài liệu mà nó sửa hoặc một bức ảnh được tạo từ nó.
@@ -287,6 +288,7 @@ Một tệp trong thay đổi lấy từ phiên bản đang được đề xuấ
 
 **Các nút.**
 **Gộp pull request** gộp nó, **Rà soát kỹ** yêu cầu một lượt rà soát độc lập trước, và **Hủy bỏ** bỏ đi công việc.
+**Rà soát kỹ** cũng hiện trên một dự án tự gộp khi một chỉ dẫn của bạn để lần gộp này cho bạn quyết định.
 Khi máy chủ dự án vẫn cần một người rà soát, nút ghi **Gộp ngay khi được phê duyệt**: lần nhấp của bạn được giữ lại, tác vụ chờ những người rà soát mà nó nêu tên, và thay đổi được gộp ngay khi họ phê duyệt. Nếu GitHub cho phép tài khoản đăng nhập của bạn gộp mà không cần rà soát, nút vẫn là **Gộp pull request**, dòng Phê duyệt cho biết tài khoản đăng nhập của bạn có thể gộp mà không cần rà soát, và lần nhấp của bạn gộp ngay lập tức.
 Khi việc gộp của một dự án cần rà soát, pull request của nó mở dưới dạng bản nháp, và nút ghi **Gửi đi rà soát**: lần nhấp của bạn đánh dấu nó sẵn sàng cho những người rà soát mà thẻ nêu tên, hoặc cho biết ai có thể phê duyệt khi máy chủ không yêu cầu ai cả, và thay đổi được gộp ngay khi được phê duyệt.
 Xem [Tác vụ đầu tiên của bạn](/vi/your-first-task/) để biết mỗi nút làm gì trong khi các kiểm tra đang chạy hoặc sau khi chúng thất bại.

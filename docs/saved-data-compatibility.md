@@ -1188,6 +1188,8 @@ No published view reads the column; undoing it drops the column and removes the 
 A merge question's answer row in `decisions.facts_json` may carry an optional `card`, the merge card's title and words it was asked with, and `digest`, a short hash of each fact it read: the person's words, the task's rigor, the review, the project's other merge facts and each applicable direction's words beside its id and revision (`mergeReceiptSchema`, `docs/decision-models.md`, "merge").
 Both are optional keys in JSON the column already holds, so no migration adds them, and an answer saved before them asks again with nothing to compare: an approval the app took under a direction on such an answer ends when its facts change, in words saying its directions could not be read again (`MergeDirections.recheck`).
 An older build's receipt schema strips both on read and reads the row as before; the hash over all the facts that decides whether an answer is current is unchanged, so neither build asks again for an answer the other recorded at the same facts.
+The `card` may also carry `risk`, the risk radar the crewmate declared on that card, so a question asked again at the same version reads the same reading (INF-11293); an older build strips it, and a reading in a shape this build cannot read drops alone, leaving the rest of the row readable.
+An answer recorded before the question read the radar names the earlier question version, `merge1`, so it is never reused for the new question, `merge2`.
 The format revision stays at 1.
 
 ## How a folder's fetch failed

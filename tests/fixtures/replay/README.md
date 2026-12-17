@@ -54,6 +54,16 @@ The 2.4 release plan's announcement waits for the release that ships offline mod
 `tests/replay-captain-session.test.ts` checks that both cards keep their chains as declared; a merged need without a `why` would be refused and keep nothing.
 Its cards carry no plain-language labels, so it adds nothing to the copy rows.
 
+## The risk radar recording: `radar-care`
+
+`radar-care/` is an independently authored recording about a fictional meter app, written by hand for INF-11293.
+Three builders each report their declared risk radar reading.
+The first matches a standing direction asking a careful review of a change rated high on Sensitivity and asks the first mate, with `needs_firstmate`, to raise its care; the recorded answer sets its rigor to Careful citing that direction and starts its review with `review_of`.
+The second matches a direction letting a change rated low on every dimension run at Default; the recorded answer sets its rigor to Default citing it and starts no review.
+The third reads high on Sensitivity with no direction naming a reading, and the recorded answer takes no action.
+`tests/replay-captain-session.test.ts` checks both care edits with their directions, the one review, and that the third wake stays unacted.
+Its cards carry no plain-language labels, so it adds nothing to the copy rows.
+
 ## The Claude-served recording: `sep26-claude`
 
 `sep26-claude/` is a Firstmate session served by the Claude seat (a hermetic recording with authored inputs). It was recorded by `tests/replay-claude-session.test.ts`, which plays a scripted captain session through the REAL Firstmate agent on the Claude seat, over the SDK's own client boxed by the seat's hermetic harness (`tests/helpers/claudeSeatHarness.ts`: a throwaway config dir, a dummy token, a local stub of the Anthropic API). Only the model's answers are scripted:

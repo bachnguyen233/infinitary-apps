@@ -155,6 +155,8 @@ The order is fixed and short (captain rulings, 2026-09-19); the first rule that 
    For each, `rigorFor` answers no care at all rather than a quick one, the brief's care line reads none, and nothing is stamped on the shape.
 1. **The captain's ask.**
    The user said in words how careful to be, and the first mate passed it as `rigor_ask` at creation or `rigor` on `update_task` for open work; a live edit supersedes the original ask, while `project` explicitly resets it.
+   A standing direction of theirs counts as that ask, cited with `update_task`'s `direction`, including one that names a risk radar reading (INF-11293, the captain's answer "Yes, both ways: a low reading may also drop Careful to Default").
+   Such a direction raises or lowers care only once the work is built and its crewmate declares the reading: the crewmate reads its directions against that reading before its first push or review request and reports a match with `needs_firstmate`, naming the direction and the matching dimensions, and the first mate edits the care citing it ("Directions that read the risk radar" below).
 2. **The repository's own rigor.**
    The `rigor` its own applied `.infinitary/settings.json` sets comes first (`docs/project-files.md`, "Settings"); while it does, Settings and `app_change project-settings` refuse a rigor edit, naming the file.
    Where the file sets none, `repos.rigor` (migration 36) applies, set by talking - `app_change project-settings` with `changes.rigor: quick|standard|reviewed`, on the user's words alone, and `default` to hand the repository back to this derivation.
@@ -162,7 +164,23 @@ The order is fixed and short (captain rulings, 2026-09-19); the first rule that 
 3. **Standard.**
    Every repository's default, whatever its posture.
 
+No agent picks a care on its own: the crewmate's reading only decides when a direction's words apply, and with no direction naming a reading, a reading moves nothing.
 Nothing else moves the rigor: not the intelligence tier - the tier routes models, never ceremony - and not an escalation, because rejecting a result is a signal to try a stronger model, not to add review rounds.
+
+### Directions that read the risk radar
+
+A person's standing direction may name a reading of the risk radar a crewmate declares on its story and merge card (`docs/card-authoring.md`, "The risk chart"), such as "a change rated high on Sensitivity or Undo gets a careful review before it merges".
+The radar has no overall level, so a direction names dimensions; a dimension not assessed never counts as low.
+What such a direction can ask, and who carries it out:
+
+- **Care.** A careful review while care is below Careful, or a lower care for a low reading: the crewmate commits, opens no pull request, shows no merge card and reports with `needs_firstmate`; the first mate sets the care with `update_task` `rigor` and `direction`, and on a rise to Careful starts the review with `review_of`. The care edit follows "Changing policy on open work" like any other.
+- **The person first.** The crewmate declares `asks_first` on its merge effect, citing the direction, and the card waits for the captain's click with Review carefully on it ("Raising care from a merge card").
+- **Merge without asking, or ask first.** The app's own merge decision reads the declared reading at the merge offer, beside the card's words and the other facts it reads ("Changing policy on open work"), so a direction naming a reading can let a matching change merge on a project that asks first, or make it ask on one that merges by itself. There is no second path, and the merge still waits for every hold, check and review.
+- **Findings and comments answered.** The crewmate shows its merge card only once an independent review passed at the offered version and every comment on its pull request is answered. Reading comments needs the Pull request comments runbook, which starts off and is one switch for every project; when it is off, the crewmate reports the direction with `needs_firstmate` and the first mate asks the captain to switch it on.
+
+The crew guidance is the Rigor levels runbook's `radar.md` section, served at every care, and its first-mate guide; the merge card's `risk` parameter points at it.
+The crewmate rates its own change, so a low self-rating can leave a direction unapplied; the reading stays on every story and merge card for the captain to read.
+A direction naming the work itself, such as "changes to sign-in code", still applies when the task starts, as before.
 
 ### The deliverable axis (Task B)
 
@@ -239,6 +257,7 @@ Queued or waiting work does not start merely because a policy changed, and activ
 `tests/e2e/task-policies.spec.ts` exercises keyboard edits, sources, Activity, reset/restart and an already-ready result under passing and failed checks; the supervisor and workspace tests cover the asynchronous cancellation boundaries.
 
 The merge gate checks direction-issued approvals at the offered version, not at Start.
+The merge question reads the risk radar the crewmate declared on the offered card as its own fact, `risk_radar`, one level per dimension and "not assessed" for any it left out (`riskRadarFact`, `src/core/decisions/mergeQuestion.ts`), so a direction naming a reading is judged on the declared levels rather than the card's words.
 A direction cannot pass asks-first, pending checks, review, proof or other holds.
 When a direction is added, revised or retired, or another fact the merge question read changes, while an approval the app took under a direction waits, the app asks the merge question again at the same version with the card's words it answered, rather than ending the approval (`MergeDirections.recheck`, `KeptMerge.runFront`).
 The approval stands on an answer naming a current direction heard from the captain, now recorded against the new answer; any other answer, a timeout or a failed call ends it as invalidated, in words naming each direction added, changed or no longer applying, each other fact that changed, and the new answer ("Ends" below).
@@ -247,6 +266,7 @@ Each recorded or changed direction runs every such approval at once (`KeptMerge.
 ### Raising care from a merge card
 
 Every merge card on a Quick or Default pull request the captain merges personally carries a Review carefully button between Discard and Merge, keyed ⌘2 (INF-562; Merge keeps ⌘1 and Discard moves to ⌘3).
+That includes a card whose merge effect declares `asks_first` on a task whose autonomy is on, since a standing direction left that merge to the captain's click (INF-11293; `reviewCarefullyOffered`, `src/core/orchestrator/crewmateCards.ts`).
 Local merges, work that merges on its own, Careful tasks, requests to merge another pull request and the first mate's own cards get no button.
 The host adds it in `CrewmateCards.withCompletionActions` as an action with `care: reviewed` and no effect; the card lint does not count it among the author's two or three choices.
 The captain's click closes the card and mints no merge approval.
@@ -470,6 +490,7 @@ The host never infers a stop from a wait on the captain and keeps no round count
 
 **Risk never holds (Q4).**
 The reviewer's risk is recorded on the builder and rendered beside CI; autonomy on is consent to merge at any risk, so a green reviewed PR on an autonomy-on repository merges like any other, and the first mate settles after a pass without reading it.
+Only a person's standing direction naming a reading makes a reading count, through the crew and the merge decision ("Directions that read the risk radar"); the host holds nothing on a risk level by itself.
 
 ### When a change outgrows its plan
 

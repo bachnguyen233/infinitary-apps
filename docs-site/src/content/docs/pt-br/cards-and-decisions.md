@@ -33,7 +33,7 @@ source:
   "#links-in-a-card":
     "385e226415cbfc72"
   "#merge-cards":
-    "2d88f0eeb6edcf79"
+    "e706b95081a0ee7b"
   "#critique-a-plan":
     "b0dd380476e9a04a"
   "#things-only-you-can-do":
@@ -277,6 +277,7 @@ No canto superior direito do cartão, um pequeno desenho avalia a mudança em se
 Cada um é baixo, médio ou alto, e a forma cresce na direção dos mais altos.
 Pare o ponteiro sobre um ponto para ler o motivo do tripulante.
 Não há uma nota geral.
+Suas diretrizes permanentes podem citar essas avaliações para definir o [Cuidado](/pt-br/tasks-and-crewmates/#rigor) de uma tarefa ou [quem mescla](/pt-br/projects/).
 
 **Arquivos para salvar.**
 Uma mudança pode trazer arquivos para você guardar, como um documento que ela edita ou uma imagem feita a partir dela.
@@ -287,6 +288,7 @@ Um arquivo da mudança vem da versão oferecida, e a linha diz quando um arquivo
 
 **Os botões.**
 **Mesclar a solicitação de pull** mescla a mudança, **Revisar com cuidado** pede antes uma revisão independente, e **Descartar** abandona o trabalho.
+**Revisar com cuidado** também aparece em um projeto que mescla sozinho quando uma das suas diretrizes deixou essa mesclagem com você.
 Quando o servidor do projeto ainda precisa da revisão de uma pessoa, o botão diz **Mesclar quando for aprovada**: seu clique fica guardado, a tarefa espera pelos revisores indicados, e a mudança é mesclada assim que eles aprovam. Se o GitHub deixa sua conta conectada mesclar sem a revisão, o botão continua **Mesclar a solicitação de pull**, a linha **Aprovação** diz que sua conta pode mesclar sem ela, e seu clique mescla na hora.
 Quando as mesclagens de um projeto precisam de revisão, a solicitação de pull abre como um rascunho, e o botão diz **Enviar para revisão**: seu clique a marca como pronta para quem o cartão nomeia, ou o cartão diz quem pode aprovar quando o serviço não chama ninguém, e a mudança é mesclada quando aprovada.
 Veja [Sua primeira tarefa](/pt-br/your-first-task/) para saber o que cada botão faz enquanto as verificações rodam ou depois que elas falham.

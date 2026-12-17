@@ -17,7 +17,7 @@ source:
   "#focus-on-one-project":
     "063e21dd28f4633a"
   "#how-changes-reach-your-project":
-    "6d56aec8addb1f46"
+    "e671258aa3097ca0"
   "#settings-from-a-projects-files":
     "4ec23274f83c72d3"
   "#the-accounts-a-project-uses":
@@ -233,6 +233,7 @@ Esos archivos conservan la copia del lote, el lote los vuelve a escribir y la de
 **Preguntar antes de fusionar** decide quién fusiona.
 Esta opción está activada en los proyectos nuevos.
 Cuando se propone una fusión, el modelo compara la tarjeta y la lista de archivos modificados con tus directrices permanentes, sin leer el contenido del diff.
+También lee el dibujo del riesgo de la tarjeta, así que una directriz puede nombrar sus calificaciones, como «fusiona sin preguntar un cambio calificado bajo en todo» o «pregúntame primero por cualquier cambio calificado alto en Deshacer»; una calificación que el tripulante omitió nunca cuenta como baja.
 Si una directriz permite el cambio, la aplicación fusiona la versión propuesta e indica qué directriz siguió.
 Si pediste decidir tú, la tarjeta espera tu clic.
 Si ninguna directriz decide, se aplica el ajuste del proyecto.

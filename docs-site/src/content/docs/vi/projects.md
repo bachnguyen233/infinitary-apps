@@ -17,7 +17,7 @@ source:
   "#focus-on-one-project":
     "063e21dd28f4633a"
   "#how-changes-reach-your-project":
-    "6d56aec8addb1f46"
+    "e671258aa3097ca0"
   "#settings-from-a-projects-files":
     "4ec23274f83c72d3"
   "#the-accounts-a-project-uses":
@@ -233,6 +233,7 @@ Những tệp đó giữ bản của lô, lô viết lại chúng, và phần m�
 **Hỏi trước khi gộp** quyết định ai gộp.
 Tuỳ chọn này bật trong dự án mới.
 Khi có đề nghị gộp, mô hình quyết định đối chiếu thẻ và danh sách tệp đã đổi với các chỉ dẫn thường trực của bạn, không đọc nội dung thay đổi.
+Nó cũng đọc hình vẽ rủi ro của thẻ, nên một chỉ dẫn có thể nêu các điểm trong đó, chẳng hạn “gộp mà không hỏi một thay đổi được chấm thấp ở mọi khía cạnh” hoặc “hỏi tôi trước về bất kỳ thay đổi nào bị chấm cao ở Hoàn tác”; một điểm mà thủy thủ bỏ trống không bao giờ được tính là thấp.
 Nếu một chỉ dẫn cho phép thay đổi này, ứng dụng gộp phiên bản được đề nghị và cho biết đã làm theo chỉ dẫn nào.
 Nếu bạn muốn tự quyết định, thẻ sẽ chờ bạn nhấn.
 Nếu không có chỉ dẫn nào quyết định, cài đặt của dự án được áp dụng.

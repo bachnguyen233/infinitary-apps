@@ -56,7 +56,8 @@ let launched: LaunchedApp;
 let github: GitHubStub;
 let repoDir: string;
 
-test.beforeEach(async () => {
+/** The app on a Default direct-pr project, which merges on its own when `autonomy` is true. */
+async function start(autonomy?: boolean) {
   const userDataDir = scratchDir("infinitary-review-carefully-");
   const repo = seedRepo(userDataDir);
   repoDir = repo.repoDir;
@@ -78,6 +79,7 @@ test.beforeEach(async () => {
     runsOn: null,
     delivery: "direct-pr",
     rigor: "standard",
+    ...(autonomy ? { autonomy } : {}),
   });
   seedHostedOrigins(db, userDataDir);
   db.close();
@@ -87,7 +89,7 @@ test.beforeEach(async () => {
     userDataDir,
     env: github.env,
   });
-});
+}
 
 test.afterEach(async () => {
   await launched.close();
@@ -102,6 +104,7 @@ async function taskRow(match: (task: TaskView) => boolean): Promise<TaskView> {
 }
 
 test("a Default pull request's merge card is made Careful by ⌘2, reviewed, and comes back to merge", async () => {
+  await start();
   const { page, app, mockProvider } = launched;
   await resizeWindow(app, page, { width: 1200, height: 800 });
   const input = promptInput(page);
@@ -221,5 +224,38 @@ test("a Default pull request's merge card is made Careful by ⌘2, reviewed, and
       encoding: "utf8",
     }).trim(),
   ).toBe(builderHead);
+  expect(github.merges()).toEqual([]);
+});
+
+/**
+ * INF-11293's plan: a standing direction can leave a merge to the captain on
+ * a project that merges on its own; the crewmate declares asks_first, as the
+ * scripted card does, and the card waits for their click with Review
+ * carefully beside Merge, as on a project that asks first.
+ */
+test("a merge card a direction leaves to the captain offers Review carefully where the project merges on its own", async () => {
+  await start(true);
+  const { page, app } = launched;
+  await resizeWindow(app, page, { width: 1200, height: 800 });
+  const input = promptInput(page);
+  await input.click();
+  await input.fill(`${SPAWN_PROMPT_MARKER} ${TITLE}`);
+  await input.press("Enter");
+  const builder = await taskRow((task) => task.title === TITLE);
+  await expect(startedLine(page, builder.key)).toBeVisible({ timeout: 30_000 });
+  const card = shownCard(page, MOCK_CAREFUL_CARD_TITLE);
+  await expect(card).toBeVisible({ timeout: 30_000 });
+  for (const theme of ["dark", "light"] as const) {
+    await setThemeViaSettings(page, theme);
+    await regionShot(card, test.info().outputPath(`held-merge-card-${theme}.png`));
+  }
+  const footer = card.getByRole("button", {
+    name: new RegExp(`^(Discard|${REVIEW_CAREFULLY_WORDS}|${MERGE_WORDS["merge-pr"]})`),
+  });
+  await expect(footer).toHaveText([
+    /^Discard/,
+    new RegExp(`^${REVIEW_CAREFULLY_WORDS}`),
+    new RegExp(`^${MERGE_WORDS["merge-pr"]}`),
+  ]);
   expect(github.merges()).toEqual([]);
 });

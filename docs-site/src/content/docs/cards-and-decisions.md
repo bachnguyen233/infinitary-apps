@@ -236,6 +236,7 @@ At the card's top right, a small drawing rates the change on seven things: Blast
 Each is low, medium or high, and the shape grows toward the higher ones.
 Rest on a dot to read the crewmate's reason.
 There is no overall score.
+Your standing directions can name these ratings to set a task's [Rigor](/tasks-and-crewmates/#rigor) or [who merges](/projects/).
 
 **Files to save.**
 A change can bring files for you to keep, such as a document it edits or a picture made from it.
@@ -246,6 +247,7 @@ A file in the change comes from the version on offer, and the row says when a fi
 
 **The buttons.**
 **Merge the pull request** merges it, **Review carefully** asks for an independent review first, and **Discard** drops the work.
+**Review carefully** also shows on a project that merges on its own when one of your directions left this merge to you.
 When the project's host still needs a person's review, the button reads **Merge once approved**: your click is kept, the task waits on the reviewers it names, and the change merges once they approve. If GitHub lets your sign-in merge without the review, the button keeps **Merge the pull request**, the Approval line says your sign-in may merge without it, and your click merges at once.
 When a project's merges need a review, its pull request opens as a draft, and the button reads **Send for review**: your click marks it ready for the reviewers the card names, or says who may approve where the host asks no one, and the change merges once approved.
 See [Your first task](/your-first-task/) for what each button does while the checks run or after they fail.

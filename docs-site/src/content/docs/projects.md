@@ -206,6 +206,7 @@ Those files keep the batch's copy, the batch writes them again, and the batch pu
 **Ask before merging** decides who merges.
 It is on for a new project.
 When a crewmate offers a merge, the decision model checks your standing directions against the card and the list of changed files, not the diff.
+It also reads the card's risk drawing, so a direction can name its ratings, such as "merge a change rated low on everything without asking" or "ask me first about any change rated high on Undo"; a rating the crewmate left out never counts as low.
 If one of your directions permits this change, the app merges the offered version and shows you which direction it followed.
 If your directions say to ask, the merge waits for your click.
 When no direction decides, the project setting applies.

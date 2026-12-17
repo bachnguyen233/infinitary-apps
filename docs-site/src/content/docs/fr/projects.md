@@ -17,7 +17,7 @@ source:
   "#focus-on-one-project":
     "063e21dd28f4633a"
   "#how-changes-reach-your-project":
-    "6d56aec8addb1f46"
+    "e671258aa3097ca0"
   "#settings-from-a-projects-files":
     "4ec23274f83c72d3"
   "#the-accounts-a-project-uses":
@@ -233,6 +233,7 @@ Ces fichiers gardent la copie du lot, le lot les réécrit, et la description de
 **Demander avant de fusionner** décide qui fusionne.
 Cette option est activée pour tout nouveau projet.
 Lors d’une proposition de fusion, le modèle compare la carte et la liste des fichiers modifiés à vos directives permanentes, sans lire le diff.
+Il lit aussi le dessin du risque de la carte, si bien qu’une directive peut citer ses notes, par exemple « fusionne sans demander un changement noté faible partout » ou « demande-moi d’abord pour tout changement noté élevé en Annulation » ; une note que l’équipier a omise ne compte jamais comme faible.
 Si une directive autorise ce changement, l’application fusionne la version proposée et indique la directive suivie.
 Si vous avez demandé à décider, la carte attend votre clic.
 Si aucune directive ne tranche, le réglage du projet s’applique.
