@@ -769,7 +769,7 @@ class PhoneSession(
             "viewFloor" to JsonPrimitive(PhoneContract.viewFloor),
             "system" to JsonPrimitive(PinnedTransport.SYSTEM),
             "spellings" to JsonArray(listOf(JsonPrimitive("inf"))),
-            "changes" to JsonArray(HELLO_CHANGES.map(::JsonPrimitive)),
+            "changes" to JsonArray(PhoneHello.CHANGES.map(::JsonPrimitive)),
         )
         epoch?.let { fields["cursor"] = PhoneJson.obj("epoch" to JsonPrimitive(it), "seq" to JsonPrimitive(sequence)) }
         appVersion?.let { fields["appVersion"] = JsonPrimitive(it) }
@@ -1780,31 +1780,6 @@ class PhoneSession(
         const val LEAVE_WAIT_MS = 15_000L
         /** How long a session the app left keeps its connection: about the background time iOS gives the iPhone app. */
         const val AWAY_KEEP_MS = 30_000L
-
-        /** The contract changes this phone understands, which the computer reads in its hello. */
-        val HELLO_CHANGES = listOf(
-            PhoneContract.frameParts, PhoneContract.cardAnswerSkipped, PhoneContract.cardDrafts,
-            PhoneContract.cardAnsweredByCrewmate, PhoneContract.catchUpShown, PhoneContract.removalNotice,
-            PhoneContract.planStepsInBody, PhoneContract.sentPictures, PhoneContract.sentFiles, PhoneContract.pastCardFiles,
-            PhoneContract.secretsAsk, PhoneContract.secretsBring,
-            // A picked voice from a later provider, which a computer calls no pick for a phone that does not list it.
-            PhoneContract.liveVoiceSources,
-            PhoneContract.crewmateTranscriptTails, // A read naming the revision it holds gets only the lines after it.
-            // A past card's `carried`, the notes, pictures and files that went with its closing choice, which the computer
-            // leaves out for a phone that does not list it.
-            PhoneContract.choiceAttachments,
-            // A card line's notes come as notes for the thread to draw; a phone without this reads them folded into words.
-            PhoneContract.cardAnnotations,
-            // A panel that reads the computer's settings is sent to a phone that says it reads them.
-            PhoneContract.settingsCurrent,
-            PhoneGoogleWords.signInReturn,
-            // The look's crew grouping, which a computer leaves out of the look for a phone that does not list it, and
-            // No grouping in it, which a computer sends a phone that does not list it as by computer.
-            PhoneContract.crewGrouping,
-            PhoneContract.crewGroupingNone,
-            // A phone that lists it is asked to dial a move's addresses before the move.
-            PhoneContract.homeMoveReachPhone,
-        )
 
         /**
          * Update and Update later of the computer's own update, with no arguments: the other changes a reading-only phone
