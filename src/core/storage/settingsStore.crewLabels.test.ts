@@ -2,8 +2,8 @@ import { type CrewLabels, crewLabelsOf } from "@shared/preferences";
 import { describe, expect, it } from "vitest";
 import {
   exploreLabels,
-  type LabelsOp,
   LABELS_STARTS,
+  type LabelsOp,
   labelsAtStart,
   opWords,
 } from "../../../tests/helpers/crewLabelsMove";
@@ -129,7 +129,12 @@ describe("Short title as the crew labels' default", () => {
       expect(olderRead(db), opWords(path)).toBe(expected.label);
     };
     const starts = [
-      { name: "a fresh install", seed: () => undefined, state: labelsAtStart(LABELS_STARTS[0]) },
+      // A fresh install saved nothing, which an older build reads as Model.
+      {
+        name: "a fresh install",
+        seed: () => undefined,
+        state: labelsAtStart({ name: "a fresh install", showNames: true, kept: null }),
+      },
       ...LABELS_STARTS.map((start) => ({
         name: start.name,
         seed: () => olderSaved(db, start.showNames, start.kept),

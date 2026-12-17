@@ -12,8 +12,8 @@ import { expect, it, vi } from "vitest";
 import { z } from "zod";
 import {
   exploreLabels,
-  type LabelsOp,
   LABELS_STARTS,
+  type LabelsOp,
   labelsAtStart,
   opWords,
 } from "../../../tests/helpers/crewLabelsMove";
@@ -517,7 +517,8 @@ function olderLabelsSaved(dir: string, showNames: boolean, kept: "key" | "short"
     }),
   );
   writeFileSync(join(dir, "wash-default-forty.json"), JSON.stringify({ version: 1 }));
-  if (kept) writeFileSync(join(dir, "crew-labels.json"), JSON.stringify({ version: 1, labels: kept }));
+  if (kept)
+    writeFileSync(join(dir, "crew-labels.json"), JSON.stringify({ version: 1, labels: kept }));
 }
 
 /**
@@ -574,19 +575,18 @@ it.each([
   { saved: "Task key", showNames: true, kept: "key", reads: "key" },
   { saved: "Short title", showNames: true, kept: "short", reads: "short" },
   { saved: "Off", showNames: false, kept: null, reads: "off" },
-] as const)("reads $reads for this window's look an older version saved on $saved", ({
-  showNames,
-  kept,
-  reads,
-}) => {
-  const dir = scratchDir("joined-labels-default-");
-  olderLabelsSaved(dir, showNames, kept);
-  expect(labelsShown(dir)).toBe(reads);
-  // An older version reading the same files sees the same choice.
-  expect(olderLabelsRead(dir)).toBe(reads);
-  pickLabels(dir, "model");
-  expect(labelsShown(dir)).toBe("model");
-});
+] as const)(
+  "reads $reads for this window's look an older version saved on $saved",
+  ({ showNames, kept, reads }) => {
+    const dir = scratchDir("joined-labels-default-");
+    olderLabelsSaved(dir, showNames, kept);
+    expect(labelsShown(dir)).toBe(reads);
+    // An older version reading the same files sees the same choice.
+    expect(olderLabelsRead(dir)).toBe(reads);
+    pickLabels(dir, "model");
+    expect(labelsShown(dir)).toBe("model");
+  },
+);
 
 it("keeps answering Short title when the move cannot be saved, and moves it on a later read", () => {
   const dir = scratchDir("joined-labels-full-");
