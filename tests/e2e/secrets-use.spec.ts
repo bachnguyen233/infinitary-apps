@@ -301,9 +301,13 @@ check_token
       `${SECRETS_USE_ENDED_LEAD} [\\w-]+: completed\\. The recipient exited with status [1-9]\\d*\\. ${SECRETS_FAILURE_WORDS["missing-beside"].replace(/[.*+?^${}()|[\]\\]/g, "\\$&")}`,
     );
     expect(traffic).toMatch(notice);
-    // Once in the end notice, once more as the help beside the status receipt.
-    const told = traffic.split(SECRETS_FAILURE_WORDS["missing-beside"]).length - 1;
-    expect(told).toBeGreaterThanOrEqual(2);
+    // The crewmate's last request holds the end notice and the status it read
+    // after it, each once: every later request repeats both.
+    const last =
+      (launched.mockProvider?.requestBodies() ?? [])
+        .filter((body) => body.includes(SECRETS_USE_ENDED_LEAD))
+        .at(-1) ?? "";
+    expect(last.split(SECRETS_FAILURE_WORDS["missing-beside"]).length - 1).toBe(2);
     expect(traffic).not.toContain(printed);
     expect(traffic).not.toContain(TOKEN);
     for (const { file, text } of savedText(userDataDir)) expect(text, file).not.toContain(printed);
