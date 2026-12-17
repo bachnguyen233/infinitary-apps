@@ -81680,7 +81680,7 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
       case "ko":
         return `허용은 이 작업과 그 일을 이어받는 작업에 대해 체크한 줄에 적용됩니다. 그 밖의 것은 계속 묻습니다.`;
       case "pl":
-        return `Twoja zgoda obejmuje zaznaczone wiersze do zamknięcia tego zadania. O wszystko inne nadal pojawi się pytanie.`;
+        return `Twoja zgoda obejmuje zaznaczone wiersze dla tego zadania i każdego zadania, które przejmie jego pracę. O wszystko inne nadal pojawi się pytanie.`;
       case "pt-BR":
         return `Seu sim cobre as linhas marcadas para esta tarefa e qualquer tarefa que assuma o trabalho dela. Todo o resto continua perguntando.`;
       case "ru":
@@ -165833,6 +165833,17 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
           default:
             return `지침 ${count}개`;
         }
+      case "pl":
+        switch (pluralCategory(input2.count)) {
+          case "one":
+            return `${count} wytyczna`;
+          case "few":
+            return `${count} wytyczne`;
+          case "many":
+            return `${count} wytycznych`;
+          default:
+            return `${count} wytycznej`;
+        }
       case "pt-BR":
         switch (pluralCategory(input2.count)) {
           case "one":
@@ -165904,6 +165915,8 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
         return `すべてのプロジェクト`;
       case "ko":
         return `모든 프로젝트`;
+      case "pl":
+        return `Dla każdego projektu`;
       case "pt-BR":
         return `Para todos os projetos`;
       case "ru":
@@ -165935,6 +165948,8 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
         return `表示`;
       case "ko":
         return `보기`;
+      case "pl":
+        return `Pokaż`;
       case "pt-BR":
         return `Mostrar`;
       case "ru":
@@ -165967,6 +165982,8 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
         return `${project}`;
       case "ko":
         return `${project}`;
+      case "pl":
+        return `Dla ${project}`;
       case "pt-BR":
         return `Para ${project}`;
       case "ru":
@@ -165998,6 +166015,8 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
         return `あなたの方針で許可済み`;
       case "ko":
         return `내 지침으로 허용됨`;
+      case "pl":
+        return `Dozwolone przez twoje wytyczne`;
       case "pt-BR":
         return `Permitido pelas suas diretrizes`;
       case "ru":
@@ -166029,6 +166048,8 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
         return `乗組員の書き込みは、その内容を言葉で認める方針を挙げたとき、確認なしで実行されます。`;
       case "ko":
         return `선원이 쓰기를 포함하는 지침을 지목하면 그 쓰기는 묻지 않고 진행됩니다.`;
+      case "pl":
+        return `Zapis członka załogi przechodzi bez pytania, gdy wskazuje wytyczną, której słowa go obejmują.`;
       case "pt-BR":
         return `Uma escrita de um tripulante é feita sem perguntar quando ele cita uma diretriz cujas palavras a cobrem.`;
       case "ru":
@@ -167126,7 +167147,7 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
       case "ko":
         return `각각 해당 작업이 열려 있는 동안 유지되며, 그 일을 이어받는 작업에도 이어집니다.`;
       case "pl":
-        return `Każda zgoda trwa do zamknięcia swojego zadania.`;
+        return `Każda trwa, dopóki jej zadanie jest otwarte, i przechodzi na zadanie, które przejmuje jego pracę.`;
       case "pt-BR":
         return `Cada uma dura enquanto a tarefa dela está aberta e passa para uma tarefa que assuma o trabalho dela.`;
       case "ru":
