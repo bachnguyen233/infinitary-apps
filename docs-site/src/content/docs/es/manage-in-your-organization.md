@@ -9,7 +9,7 @@ source:
   "#ask-the-person-before-another-device-drives-a-computer":
     "afd182ab4ca0e4e3"
   "#approval-modes-and-automatic-review":
-    "ef33f09f6cd2c46b"
+    "74c2ed780ebd2606"
   "#the-reviewers-rules":
     "e5a1fb566fedc593"
   "#run-your-organizations-hooks":
@@ -150,6 +150,7 @@ Cada persona elige **Acciones de la tripulación** en Configuración → **Gener
 Leer archivos, y editar dentro de la copia del proyecto propia del tripulante, se ejecutan en todos los modos.
 El modo rige para cada modelo que usa la tripulación, sea cual sea el proveedor que lo ejecuta.
 Las llamadas de una integración y las escrituras en GitHub se someten al modo dentro de la propia comprobación de consentimiento de la app: sus lecturas se ejecutan en todos los modos, con **Revisión automática** el revisor comprueba cada cambio o envío antes de que un sí anterior lo deje pasar, y con **Preguntar antes** cada cambio o envío se ejecuta solo tras el sí de la persona en su propia tarjeta, una vez.
+En todos los modos, una tarea que entrega su trabajo sigue escribiendo en su propio proyecto en GitHub sin tarjeta y sin revisión.
 
 Mientras ningún lugar establezca `allowedApprovalModes`, todos los modos están permitidos y **Acceso total** es el predeterminado.
 En cuanto un lugar establece esa clave, un modo sigue permitido solo cuando cada lugar que la establece incluye ese modo.

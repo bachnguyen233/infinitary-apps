@@ -9,7 +9,7 @@ source:
   "#ask-the-person-before-another-device-drives-a-computer":
     "afd182ab4ca0e4e3"
   "#approval-modes-and-automatic-review":
-    "ef33f09f6cd2c46b"
+    "74c2ed780ebd2606"
   "#the-reviewers-rules":
     "e5a1fb566fedc593"
   "#run-your-organizations-hooks":
@@ -150,6 +150,7 @@ Windows에서 이 정책을 **사용 안 함**으로 설정하거나 줄 없이 
 파일 읽기, 그리고 선원 자신의 프로젝트 사본 안에서의 편집은 모든 모드에서 실행돼요.
 모드는 선원들이 쓰는 모든 모델에, 어느 제공자가 실행하든 똑같이 적용돼요.
 연동 호출과 GitHub 쓰기는 앱 자체의 동의 확인 안에서 모드를 따라요. 읽기는 모든 모드에서 실행되고, **자동 검토**에서는 이전의 허락으로 진행되기 전에 검토자가 변경이나 전송을 하나씩 확인하며, **먼저 묻기**에서는 각 변경이나 전송이 그 전용 카드에서 본인이 한 번 허락한 뒤에만 실행돼요.
+어느 모드에서든, 결과물을 내보내는 작업은 카드도 검토도 없이 GitHub의 자기 프로젝트에 계속 써요.
 
 어느 곳도 `allowedApprovalModes`를 설정하지 않은 동안에는 모든 모드가 허용되고 **전체 권한**이 기본값이에요.
 한 곳이라도 설정하면, 그 키를 설정한 모든 곳이 나열한 모드만 계속 허용돼요.

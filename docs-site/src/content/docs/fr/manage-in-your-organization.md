@@ -9,7 +9,7 @@ source:
   "#ask-the-person-before-another-device-drives-a-computer":
     "afd182ab4ca0e4e3"
   "#approval-modes-and-automatic-review":
-    "ef33f09f6cd2c46b"
+    "74c2ed780ebd2606"
   "#the-reviewers-rules":
     "e5a1fb566fedc593"
   "#run-your-organizations-hooks":
@@ -150,6 +150,7 @@ Chaque personne choisit **Actions de l’équipage** dans Réglages → **Géné
 Lire des fichiers, et modifier à l’intérieur de la copie du projet propre à l’équipier, s’exécutent dans tous les modes.
 Le mode vaut pour chaque modèle qu’utilise l’équipage, quel que soit le fournisseur qui le fait tourner.
 Les appels d’une intégration et les écritures sur GitHub sont soumis au mode dans la vérification de consentement propre à l’app : leurs lectures s’exécutent dans tous les modes, en **Revue automatique** le relecteur examine chaque modification ou envoi avant qu’un oui antérieur ne le laisse passer, et en **Demander d’abord** chaque modification ou envoi ne s’exécute qu’après le oui de la personne sur sa propre carte, une fois.
+Dans tous les modes, une tâche qui livre son travail écrit toujours dans son propre projet sur GitHub sans carte ni relecture.
 
 Tant qu’aucun endroit ne fixe `allowedApprovalModes`, chaque mode est autorisé et **Accès complet** est le mode par défaut.
 Dès qu’un endroit fixe cette clé, un mode ne reste autorisé que si chaque endroit qui la fixe liste ce mode.

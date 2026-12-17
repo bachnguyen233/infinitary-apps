@@ -9,7 +9,7 @@ source:
   "#ask-the-person-before-another-device-drives-a-computer":
     "afd182ab4ca0e4e3"
   "#approval-modes-and-automatic-review":
-    "ef33f09f6cd2c46b"
+    "74c2ed780ebd2606"
   "#the-reviewers-rules":
     "e5a1fb566fedc593"
   "#run-your-organizations-hooks":
@@ -150,6 +150,7 @@ Jede Person wählt **Crew-Aktionen** in Einstellungen → **Allgemein**: wie vie
 Dateien lesen und innerhalb der eigenen Projektkopie des Crewmitglieds bearbeiten läuft in jedem Modus.
 Der Modus gilt für jedes Modell, das die Crew nutzt, egal welcher Anbieter es ausführt.
 Aufrufe einer Integration und Schreibvorgänge auf GitHub unterliegen dem Modus in der eigenen Zustimmungsprüfung der App: Ihre Lesezugriffe laufen in jedem Modus, unter **Automatisches Review** prüft der Reviewer jede Änderung oder Sendung, bevor ein früheres Ja sie durchlässt, und unter **Vorher fragen** läuft jede Änderung oder Sendung erst nach dem Ja der Person auf ihrer eigenen Karte, einmal.
+In jedem Modus schreibt eine Aufgabe, die ihre Arbeit ausliefert, weiterhin ohne Karte und ohne Review in ihr eigenes Projekt auf GitHub.
 
 Solange kein Ort `allowedApprovalModes` setzt, ist jeder Modus erlaubt, und **Voller Zugriff** ist die Voreinstellung.
 Sobald ein Ort den Schlüssel setzt, bleibt ein Modus nur erlaubt, wenn jeder Ort, der ihn setzt, diesen Modus aufführt.

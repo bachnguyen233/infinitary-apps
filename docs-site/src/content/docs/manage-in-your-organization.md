@@ -77,6 +77,7 @@ Each person picks **Crew actions** in Settings → **General**: how much their c
 Reading files, and editing inside the crewmate's own copy of the project, run in every mode.
 The mode holds for every model the crew uses, whichever provider runs it.
 An integration's calls and GitHub writes meet the mode inside the app's own consent check: their reads run in every mode, under **Automatic review** the reviewer checks each change or send before any earlier yes lets it go, and under **Ask first** each change or send runs only after the person's yes on its own card, once.
+In every mode, a task that delivers its work still writes to its own project on GitHub with no card and no review.
 
 While no place sets `allowedApprovalModes`, every mode is allowed and **Full access** is the default.
 Once a place sets it, a mode stays allowed only when every place that sets it lists that mode.
