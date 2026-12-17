@@ -1165,6 +1165,7 @@
   "settingsIntegrationsAs": "以 {account} 身分",
   "settingsIntegrationsAskerLine": "{asker} 詢問：Infinitary 不再詢問；在讀取或變更他人擁有或可見的內容之前，{asker} 會詢問你。",
   "settingsIntegrationsCheckNow": "立即檢查",
+  "settingsIntegrationsCliCrewReach": "船員的指令仍然可以讀取 GitHub CLI 為你自己保存的登入。",
   "settingsIntegrationsCommandIntro": "{computer} 上的程式和你自己的 AI 代理程式，可以用一條指令以你的身分讀取和處理你的卡片與任務，並和你的大副對話。船員永遠拿不到它，而且便條只是資訊，從來不是指令。",
   "settingsIntegrationsCommandOff": "開啟後即可看到要執行的指令列。",
   "settingsIntegrationsCommandOffKept": "已關閉。已儲存的便條會保留，在你開啟之前，這條指令會回傳錯誤。",

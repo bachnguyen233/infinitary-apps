@@ -6393,6 +6393,7 @@
     <string name="settingsIntegrationsAs">als %1$s</string>
     <string name="settingsIntegrationsAskerLine">%1$s fragt: Infinitary fragt nicht; %1$s fragt, bevor gelesen oder geändert wird, was anderen gehört oder was andere sehen.</string>
     <string name="settingsIntegrationsCheckNow">Jetzt prüfen</string>
+    <string name="settingsIntegrationsCliCrewReach">Befehle von Crewmitgliedern können die Anmeldung, die GitHub CLI für deine eigene Nutzung aufbewahrt, weiterhin lesen.</string>
     <string name="settingsIntegrationsCommandIntro">Programme auf %1$s und deine eigenen KI-Agenten können mit einem Befehl in deinem Namen deine Karten und Aufgaben lesen und bearbeiten und mit deinem ersten Offizier sprechen. Ein Crewmitglied bekommt ihn nie, und eine Notiz ist eine Information, nie eine Anweisung.</string>
     <string name="settingsIntegrationsCommandOff">Schalte ihn ein, um die Zeile zu sehen, die du ausführst.</string>
     <string name="settingsIntegrationsCommandOffKept">Aus. Die gespeicherten Notizen bleiben, und der Befehl antwortet mit einem Fehler, bis du ihn einschaltest.</string>

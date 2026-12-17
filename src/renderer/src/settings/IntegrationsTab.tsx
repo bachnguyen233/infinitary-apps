@@ -687,6 +687,12 @@ export function IntegrationsTab() {
                 : m.integrationsMcpBlockedDetail()}
           </p>
         )}
+        {open === integration.id && forge?.way === "cli" && (
+          // The app's git keeps its own sign-ins from crewmates; GitHub CLI's stays readable to them.
+          <p className="fm-integrations-renamed" data-integration-cli-reach={integration.id}>
+            {m.settingsIntegrationsCliCrewReach()}
+          </p>
+        )}
         {integration.renamed && (
           <p className="fm-integrations-renamed" data-integration-renamed={integration.id}>
             {integrationRenameWords(integration.renamed)}

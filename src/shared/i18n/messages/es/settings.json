@@ -1217,6 +1217,7 @@
   "settingsIntegrationsAs": "como {account}",
   "settingsIntegrationsAskerLine": "Pregunta {asker}: Infinitary no pregunta; {asker} pregunta antes de leer o cambiar lo que otros poseen o ven.",
   "settingsIntegrationsCheckNow": "Comprobar ahora",
+  "settingsIntegrationsCliCrewReach": "Los comandos de los tripulantes aún pueden leer el inicio de sesión que GitHub CLI guarda para tu propio uso.",
   "settingsIntegrationsCommandIntro": "Los programas en {computer}, y tus propios agentes de IA, pueden leer y actuar sobre tus tarjetas y tareas y hablar con tu primer oficial en tu nombre, con un solo comando. Un tripulante nunca lo recibe, y una nota es información, nunca una instrucción.",
   "settingsIntegrationsCommandOff": "Actívalo para ver la línea que hay que ejecutar.",
   "settingsIntegrationsCommandOffKept": "Desactivado. Las notas guardadas se conservan, y el comando responde con un error hasta que lo actives.",

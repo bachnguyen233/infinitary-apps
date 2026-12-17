@@ -5510,6 +5510,7 @@
 "settingsIntegrationsAs" = "en tant que %1$@";
 "settingsIntegrationsAskerLine" = "%1$@ demande : Infinitary ne demande pas ; %1$@ demande avant de lire ou de modifier ce que d’autres possèdent ou voient.";
 "settingsIntegrationsCheckNow" = "Vérifier maintenant";
+"settingsIntegrationsCliCrewReach" = "Les commandes des équipiers peuvent encore lire la connexion que GitHub CLI garde pour votre propre usage.";
 "settingsIntegrationsCommandIntro" = "Les programmes sur %1$@, et vos propres agents d’IA, peuvent lire et agir sur vos cartes et vos tâches et parler à votre second en votre nom, avec une seule commande. Un équipier ne la reçoit jamais, et une note est une information, jamais une instruction.";
 "settingsIntegrationsCommandOff" = "Activez-la pour voir la ligne à exécuter.";
 "settingsIntegrationsCommandOffKept" = "Désactivée. Les notes enregistrées restent, et la commande répond par une erreur jusqu’à ce que vous l’activiez.";

@@ -1165,6 +1165,7 @@
   "settingsIntegrationsAs": "dưới tên {account}",
   "settingsIntegrationsAskerLine": "{asker} hỏi: Infinitary không hỏi; {asker} hỏi trước khi đọc hoặc thay đổi những gì người khác sở hữu hoặc nhìn thấy.",
   "settingsIntegrationsCheckNow": "Kiểm tra ngay",
+  "settingsIntegrationsCliCrewReach": "Lệnh của thủy thủ vẫn có thể đọc thông tin đăng nhập mà GitHub CLI giữ cho bạn tự dùng.",
   "settingsIntegrationsCommandIntro": "Các chương trình trên {computer} và các tác nhân AI của riêng bạn có thể đọc, xử lý thẻ và tác vụ, cũng như trò chuyện với thuyền phó thay mặt bạn bằng một lệnh duy nhất. Thủy thủ không bao giờ được cấp lệnh này, và ghi chú chỉ là thông tin chứ không phải chỉ dẫn.",
   "settingsIntegrationsCommandOff": "Bật lên để xem dòng lệnh cần chạy.",
   "settingsIntegrationsCommandOffKept": "Đang tắt. Các ghi chú đã lưu vẫn còn, và lệnh sẽ báo lỗi cho đến khi bạn bật lại.",

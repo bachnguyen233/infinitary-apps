@@ -5510,6 +5510,7 @@
 "settingsIntegrationsAs" = "%1$@ として";
 "settingsIntegrationsAskerLine" = "%1$@ が確認：Infinitary は確認しません。ほかの人が所有する、または見られるものを読む前や変更する前に %1$@ が確認します。";
 "settingsIntegrationsCheckNow" = "今すぐ確認";
+"settingsIntegrationsCliCrewReach" = "乗組員のコマンドは、GitHub CLI があなた自身のために保持しているサインインを今も読み取れます。";
 "settingsIntegrationsCommandIntro" = "%1$@上のプログラムやあなた自身の AI エージェントは、1つのコマンドで、あなたとしてカードやタスクを読んで操作し、一等航海士と話せます。乗組員がこれを受け取ることはなく、メモは情報であって指示にはなりません。";
 "settingsIntegrationsCommandOff" = "オンにすると、実行する行が表示されます。";
 "settingsIntegrationsCommandOffKept" = "オフです。保存されたメモは残り、オンにするまでコマンドはエラーを返します。";

@@ -1295,6 +1295,7 @@
   "settingsIntegrationsAs": "باسم {account}",
   "settingsIntegrationsAskerLine": "يسأل {asker}: لا يسأل Infinitary؛ يسأل {asker} قبل قراءة ما يملكه الآخرون أو يرونه أو تغييره.",
   "settingsIntegrationsCheckNow": "التحقق الآن",
+  "settingsIntegrationsCliCrewReach": "لا تزال أوامر أفراد الطاقم قادرة على قراءة تسجيل الدخول الذي يحفظه GitHub CLI لاستخدامك الخاص.",
   "settingsIntegrationsCommandIntro": "تستطيع البرامج على {computer} ووكلاء الذكاء الاصطناعي الخاصون بك قراءة بطاقاتك ومهامك والتصرف فيها والتحدث إلى نائب القبطان باسمك، بأمر واحد. لا يحصل عليه فرد الطاقم أبدًا، والملاحظة معلومة وليست تعليمات أبدًا.",
   "settingsIntegrationsCommandOff": "فعّله لترى السطر الذي تشغّله.",
   "settingsIntegrationsCommandOffKept": "متوقف. تبقى الملاحظات المحفوظة، ويجيب الأمر بخطأ إلى أن تفعّله.",

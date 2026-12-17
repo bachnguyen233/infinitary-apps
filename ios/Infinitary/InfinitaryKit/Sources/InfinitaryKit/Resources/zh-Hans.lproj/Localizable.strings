@@ -5510,6 +5510,7 @@
 "settingsIntegrationsAs" = "以 %1$@ 身份";
 "settingsIntegrationsAskerLine" = "%1$@ 询问：Infinitary 不再询问；在读取或更改他人拥有或可见的内容之前，%1$@ 会询问你。";
 "settingsIntegrationsCheckNow" = "立即检查";
+"settingsIntegrationsCliCrewReach" = "船员的命令仍然可以读取 GitHub CLI 为你自己保存的登录。";
 "settingsIntegrationsCommandIntro" = "%1$@ 上的程序和你自己的 AI 智能体，可以用一条命令以你的身份读取和处理你的卡片与任务，并和你的大副对话。船员永远拿不到它，而且便条只是信息，从来不是指令。";
 "settingsIntegrationsCommandOff" = "开启后即可看到要运行的命令行。";
 "settingsIntegrationsCommandOffKept" = "已关闭。已保存的便条会保留，在你开启之前，这条命令会返回错误。";

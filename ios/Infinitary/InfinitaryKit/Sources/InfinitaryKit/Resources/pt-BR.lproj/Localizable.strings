@@ -5510,6 +5510,7 @@
 "settingsIntegrationsAs" = "como %1$@";
 "settingsIntegrationsAskerLine" = "%1$@ pergunta: o Infinitary não pergunta; o %1$@ pergunta antes de ler ou mudar o que outras pessoas possuem ou veem.";
 "settingsIntegrationsCheckNow" = "Verificar agora";
+"settingsIntegrationsCliCrewReach" = "Os comandos dos tripulantes ainda podem ler o login que o GitHub CLI guarda para seu próprio uso.";
 "settingsIntegrationsCommandIntro" = "Programas em %1$@, e seus próprios agentes de IA, podem ler e agir sobre seus cartões e tarefas e falar com seu imediato como você, com um só comando. Um tripulante nunca o recebe, e uma nota é informação, nunca uma instrução.";
 "settingsIntegrationsCommandOff" = "Ative para ver a linha a executar.";
 "settingsIntegrationsCommandOffKept" = "Desativado. As notas salvas continuam, e o comando responde com um erro até você ativá-lo.";

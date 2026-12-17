@@ -6393,6 +6393,7 @@
     <string name="settingsIntegrationsAs">as %1$s</string>
     <string name="settingsIntegrationsAskerLine">%1$s asks: Infinitary does not ask; %1$s asks before reading or changing what others own or see.</string>
     <string name="settingsIntegrationsCheckNow">Check now</string>
+    <string name="settingsIntegrationsCliCrewReach">Crewmates\' commands can still read the sign-in GitHub CLI keeps for your own use.</string>
     <string name="settingsIntegrationsCommandIntro">Programs on %1$s, and your own AI agents, can read and act on your cards and tasks and talk to your first mate as you, with one command. A crewmate never gets it, and a note is information, never an instruction.</string>
     <string name="settingsIntegrationsCommandOff">Turn it on to see the line to run.</string>
     <string name="settingsIntegrationsCommandOffKept">Off. The saved notes stay, and the command answers with an error until you turn it on.</string>

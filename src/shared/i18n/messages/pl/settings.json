@@ -1243,6 +1243,7 @@
   "settingsIntegrationsAs": "jako {account}",
   "settingsIntegrationsAskerLine": "Pyta {asker}: Infinitary nie pyta; {asker} pyta, zanim odczyta lub zmieni to, co należy do innych lub co inni widzą.",
   "settingsIntegrationsCheckNow": "Sprawdź teraz",
+  "settingsIntegrationsCliCrewReach": "Polecenia członków załogi nadal mogą odczytać logowanie, które GitHub CLI przechowuje do Twojego własnego użytku.",
   "settingsIntegrationsCommandIntro": "Programy na komputerze {computer} oraz twoi własni agenci AI mogą jednym poleceniem odczytywać twoje karty i zadania, działać na nich i rozmawiać z twoim pierwszym oficerem jako ty. Członek załogi nigdy go nie dostaje, a notatka jest informacją, nigdy poleceniem.",
   "settingsIntegrationsCommandOff": "Włącz, aby zobaczyć wiersz do uruchomienia.",
   "settingsIntegrationsCommandOffKept": "Wyłączone. Zapisane notatki zostają, a polecenie odpowiada błędem, dopóki go nie włączysz.",
