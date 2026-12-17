@@ -289,6 +289,30 @@ test("a task program that fills the commit limit: what happens to the installed 
       await new Promise((r) => setTimeout(r, 1000));
     }
     verdict.hogAliveAfterHold = alive(hogPid);
+    // What the change under test tells: the task's Activity line and the crewmate's wake.
+    const told = await within(
+      30_000,
+      page.evaluate(async (wanted) => {
+        const board = await window.infinitary.tasks.board();
+        const row = board.tasks.find((task) => task.title === wanted);
+        if (!row) return { activity: [] as string[] };
+        const detail = await window.infinitary.tasks.detail(row.id);
+        return {
+          id: row.id,
+          activity: detail.activityLog.map((line) => line.text).filter((text) => /memory/i.test(text)),
+        };
+      }, title),
+    );
+    verdict.activityWhileHeld = told;
+    verdict.crewmateWake = app.mockProvider
+      .requestBodies()
+      .filter((body) => body.includes("asked for more memory"))
+      .map((body) => {
+        const at = body.indexOf("asked for more memory");
+        return body.slice(Math.max(0, at - 200), at + 700);
+      })
+      .slice(0, 2);
+    note({ phase: "told", told, wakes: (verdict.crewmateWake as string[]).length });
     verdict.worstHealthMsWhileHeld = worstHealthMs;
     verdict.failedProbesWhileHeld = failedProbes;
 
