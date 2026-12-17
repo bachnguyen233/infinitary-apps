@@ -5,7 +5,11 @@ import type { AutomationList } from "@shared/automation";
 import type { RunbookView } from "@shared/runbooks";
 import { expect, test, vi } from "vitest";
 import { startPhoneHome } from "./helpers/phoneHome";
-import { PHONE_SETTINGS_ACCOUNTS, PHONE_SETTINGS_PROJECTS } from "./helpers/phoneSettings";
+import {
+  PHONE_PROJECT_RUNBOOKS,
+  PHONE_SETTINGS_ACCOUNTS,
+  PHONE_SETTINGS_PROJECTS,
+} from "./helpers/phoneSettings";
 import { scratchDir } from "./helpers/scratchDirs";
 
 // INF-3563 puts Intelligence, Automation, Usage, Projects and Runbooks in the phone's Settings, each
@@ -69,7 +73,16 @@ type PhoneProjects = {
 };
 type PhoneRunbooks = {
   summary: string;
-  groups: { books: { id: string; enabled: boolean }[] }[];
+  groups: {
+    label: string;
+    books: {
+      id: string;
+      enabled: boolean;
+      from?: string;
+      notes?: string[];
+      apply?: { commit: string; label: string };
+    }[];
+  }[];
 };
 
 test("the phone's Settings pages say what the computer holds, in the computer's words", async () => {
@@ -268,6 +281,25 @@ test("the phone's Settings pages say what the computer holds, in the computer's 
     ).toEqual(books.map((book) => [book.id, book.enabled]));
     const on = books.filter((book) => book.enabled).length;
     expect(runbooks.summary).toContain(`${on} on`);
+    // INF-14675's approved plan, part 1, done-when 7: a project's own runbooks are a group of their
+    // own, each naming its repository and commit, and one whose change waits carries Apply at it.
+    const waiting = books.find((book) => book.id === PHONE_PROJECT_RUNBOOKS.release)?.project;
+    const commit = waiting?.waiting?.commit ?? "";
+    expect(commit).toMatch(/^[0-9a-f]{40}$/);
+    expect(runbooks.groups.at(-1)?.label).toBe("From your projects: Website");
+    const [release, review] = runbooks.groups.at(-1)?.books ?? [];
+    expect(release).toMatchObject({
+      id: PHONE_PROJECT_RUNBOOKS.release,
+      enabled: true,
+      from: `From Website at ${waiting?.commit?.slice(0, 7)}`,
+      notes: [
+        `Its folder changed at ${commit.slice(0, 7)} in a change you did not merge. The version you added serves until you apply this change.`,
+        ".infinitary/runbooks/release/crew.md changed",
+      ],
+      apply: { commit, label: "Apply" },
+    });
+    expect(review).toMatchObject({ id: PHONE_PROJECT_RUNBOOKS.review, enabled: false });
+    expect(review).not.toHaveProperty("apply");
   } finally {
     await home.close();
     vi.unstubAllEnvs();

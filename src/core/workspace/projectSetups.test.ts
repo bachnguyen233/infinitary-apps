@@ -103,6 +103,46 @@ describe("a proposed folder", () => {
 });
 
 /**
+ * INF-14675's approved plan, part 1: the setup card for a folder whose own
+ * `.infinitary/runbooks/` brings runbooks says how many, and that they arrive
+ * off; a folder bringing none, or one git cannot read, gets no such line.
+ */
+describe("the setup card for a folder that brings runbooks", () => {
+  const LINE = "Its files bring 2 runbooks, which arrive off; Settings, Runbooks turns each on.";
+
+  const bodyWith = async (runbooksIn: (path: string) => Promise<number>) => {
+    const home = scratchDir("infinitary-setup-home-");
+    mkdirSync(join(home, "harbour"));
+    const bodies: string[] = [];
+    const setups = new ProjectSetups({
+      repos: {
+        check: async () => ({ name: "harbour", origin: null, host: null, startsGit: false }),
+        batchesOffered: () => false,
+        list: () => [],
+      },
+      devices: () => [],
+      raiseCard: (card) => bodies.push(card.body),
+      tell: () => undefined,
+      broadcast: () => undefined,
+      home,
+      runbooksIn,
+    });
+    await setups.propose({ kind: "adopt", path: "~/harbour" });
+    return bodies[0] ?? "";
+  };
+
+  it("counts them as arriving off, and says nothing when there are none or the read fails", async () => {
+    expect(await bodyWith(async () => 2)).toContain(LINE);
+    expect(await bodyWith(async () => 0)).not.toContain("Its files bring");
+    expect(
+      await bodyWith(async () => {
+        throw new Error("not a git repository");
+      }),
+    ).not.toContain("Its files bring");
+  });
+});
+
+/**
  * Adding back a removed project (docs/fleet.md, "Adding a removed project
  * back"): the setup card for a project whose folder is still in the projects
  * folder names that folder, says it is linked where it is, and offers no

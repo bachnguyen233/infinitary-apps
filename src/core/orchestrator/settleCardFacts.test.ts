@@ -19,6 +19,7 @@ import { inLanguage } from "@shared/i18n/current";
 import * as m from "@shared/i18n/messages.generated";
 import { wordSaidBody } from "@shared/i18n/said";
 import type { ProjectSettingChange } from "@shared/projectFiles";
+import { projectRunbookId } from "@shared/runbooks";
 import { BATCH_CHECK_WORDS, CHECK_WORDS, REVIEW_WORDS, RUN_WATCH_WORDS } from "@shared/vocabulary";
 import { describe, expect, it } from "vitest";
 import {
@@ -925,6 +926,21 @@ describe("a merge card's project files line", () => {
             source: { repoId: "repo-harbour", key: "outside-intake", commit: HEAD },
           },
         ],
+        projectRunbooks: {
+          projectOf: () => ({ id: "project-harbour", name: "Harbour" }),
+          folderOf: (id: string) =>
+            id === projectRunbookId("repo-harbour", "release")
+              ? {
+                  manifest: {
+                    id,
+                    name: "Release",
+                    description: "How a release goes out.",
+                    firstmate: "firstmate.md",
+                    crew: { file: "crew.md" },
+                  },
+                }
+              : undefined,
+        },
       } as unknown as CrewSupervisorOptions,
       { now: () => now, taskDelivery: () => "queue-pr", reviewOpen: () => false },
     );
@@ -949,6 +965,24 @@ describe("a merge card's project files line", () => {
       "Merging adds the triage rule, turned off.",
       "Merging changes the project's settings file.",
       "Merging changes .infinitary/notes.txt, which the app does not read.",
+    ]);
+  });
+
+  // INF-14675's approved plan, part 1, the merge card: each runbook a change reaches is named, an added
+  // one as arriving off in its project, and a changed one by the parts the change reaches.
+  it("says a runbook the change adds arrives off, and names the parts of one it changes", () => {
+    expect(
+      strip([
+        { path: ".infinitary/runbooks/deploys/crew.md", change: "add" },
+        { path: ".infinitary/runbooks/deploys/runbook.json", change: "add" },
+        { path: ".infinitary/runbooks/old/runbook.json", change: "remove" },
+        { path: ".infinitary/runbooks/release/crew.md", change: "edit" },
+        { path: ".infinitary/runbooks/release/firstmate.md", change: "edit" },
+      ]),
+    ).toEqual([
+      "Merging adds the deploys runbook to Harbour; it arrives off.",
+      "Merging removes the old runbook.",
+      "Merging changes the Release runbook's first-mate guide and crew sections.",
     ]);
   });
 

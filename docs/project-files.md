@@ -142,10 +142,11 @@ The editor's schema is published at `https://docs.getinfinitary.com/schemas/proj
 A runbook arrives off and serves nothing.
 Turning it on in Settings → Runbooks, or the first mate's `app_change runbook`, puts up the host's add card, which names the repository and commit (From), what it reaches (Reaches) and any built-in it turns off for the project (Turns off).
 The captain's Add it copies the version the card showed into the data folder (`<userData>/project-runbooks/`, written only by `ProjectRunbooks`), and only that kept copy serves.
-A card whose folder changed since adds nothing.
+A version that landed since the card went up is not the one it adds.
 
 A later version replaces the kept copy at once only when every commit that touched the runbook's folder since the kept one landed through a merge the captain clicked, the rules' own rule ("Which text runs").
 Any other change waits for Apply in Settings → Runbooks, which shows each changed file Before and After; the kept copy serves meanwhile, and Apply is refused when the change moved since.
+A change that landed while the add card was up is judged the same way at the next look, since Add it adds the version the card showed.
 A removed folder of a runbook that is on waits for Apply the same way, and Apply turns it off; one that is off goes at once.
 A faulty version holds back only its own runbook, whose kept copy keeps serving, and the fault shows with the others.
 
@@ -162,6 +163,7 @@ They arrive turned off with no captain behind them, as a repository joining a pr
 A repository taken off the app retires its rules with their history.
 A repository joining the app brings its rules turned off, each waiting for the captain to turn it on.
 Its runbooks follow it the same way: a move forgets each one's switch and kept copy, so it arrives off in the new project and its add card asks again, and the move card and the setup card count them.
+An add card still up names the project it was raised in, so it goes with the move and its Add it adds nothing.
 A repository taken off the app stops its runbooks at once, their copies and switches gone, with one feed line.
 
 ## In Settings and on the phone

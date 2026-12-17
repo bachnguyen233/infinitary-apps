@@ -121,11 +121,12 @@ class PhoneSettingsTest {
         "turn a draft on" to { turnOn() },
         "set a project's rigor" to { configure("phone-website", PhoneJson.obj("rigor" to JsonPrimitive("reviewed"))) },
         "turn a runbook off" to { setRunbook("delivery", false) },
+        "apply a project runbook's change" to { applyRunbook("release@phone-website", "4f1c2d9") },
     )
 
     /**
      * Formal verification, bounded check: every page action × each access the computer gives (full, read) × in reach or
-     * out of reach, 24 cases, on the real session. The rule: a phone the computer lets only read, or one out of reach,
+     * out of reach, 28 cases, on the real session. The rule: a phone the computer lets only read, or one out of reach,
      * sends no change from the Settings pages, whichever page action is asked; a phone that may change things in reach
      * sends exactly the one it asked.
      */

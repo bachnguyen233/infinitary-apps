@@ -311,6 +311,7 @@ describe("the move card's words for rules in a repository's files", () => {
           tasksJoining: () => [],
           automationsAbout: () => 4,
           fileRulesOf: (repoId) => (repoId === "repo-website" ? 2 : 0),
+          runbooksOf: (repoId) => (repoId === "repo-website" ? 1 : 0),
         }),
       raiseCard: (card) => raised.push(card),
       tell: () => {},
@@ -328,5 +329,9 @@ describe("the move card's words for rules in a repository's files", () => {
       ">2 automations from the moving repositories' files move to Sea turned off; turn each on again there.<",
     );
     expect(body).not.toContain("leave the list");
+    // INF-14675's approved plan, part 1: its runbooks move too, arriving off.
+    expect(body).toContain(
+      ">1 runbook from the moving repositories' files arrives in Sea off; add it again there to use it.<",
+    );
   });
 });

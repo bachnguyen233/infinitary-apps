@@ -311,6 +311,46 @@ describe("runbooks from a repository's own files", { timeout: 10_000 }, () => {
     expect(w.view(id)?.project?.waiting).toBeUndefined();
   });
 
+  // Plan, done-when 2 and 3: Add it adds the version its card showed, so a change that landed while the
+  // card was up waits for Apply at the next look, with no further commit.
+  it("holds a change that landed while the add card was up for Apply", async () => {
+    const repo = repository("harbour");
+    repo.push(RELEASE);
+    const w = world([repo], new Map([["harbour", "Harbour"]]));
+    await w.read(repo);
+    const id = projectRunbookId("harbour", "release");
+    w.runbooks.set(id, true);
+    repo.push(runbookFiles("release", { crew: "Tag whatever is there." }));
+    await w.read(repo);
+    await w.addIt(id);
+    expect(w.crewText("harbour")).toContain("Tag each release from main.");
+    await w.read(repo);
+    expect(w.view(id)?.project?.waiting?.commit).toBe(repo.head());
+    expect(w.crewText("harbour")).not.toContain("Tag whatever is there.");
+  });
+
+  // Plan, done-when 2 and 5: the add card names the project it reaches, so one whose repository moved
+  // while it was up adds nothing in the project it never named, and goes.
+  it("adds nothing from a card whose repository moved to another project", async () => {
+    const repo = repository("harbour");
+    repo.push(RELEASE);
+    const projects = new Map([["harbour", "Harbour"]]);
+    const w = world([repo], projects);
+    await w.read(repo);
+    const id = projectRunbookId("harbour", "release");
+    w.runbooks.set(id, true);
+    projects.set("harbour", "Lighthouse");
+    await w.addIt(id);
+    expect(w.view(id)).toMatchObject({ enabled: false, project: { id: "Lighthouse" } });
+    expect(w.crewText("harbour")).not.toContain("Tag each release from main.");
+    w.runbooks.set(id, true);
+    projects.set("harbour", "Harbour");
+    const gone = w.withdrawn.length;
+    await w.read(repo);
+    expect(w.withdrawn).toHaveLength(gone + 1);
+    expect(w.view(id)?.project?.asking).toBeUndefined();
+  });
+
   // Plan, done-when 4: a manifest naming wakes is refused by name, and nothing in it serves.
   it("refuses a manifest naming wakes by name, and nothing in it can be added", async () => {
     const repo = repository("harbour");
@@ -356,6 +396,11 @@ describe("runbooks from a repository's own files", { timeout: 10_000 }, () => {
     w.reader.tick();
     expect(w.view(id)).toBeUndefined();
     expect(w.lines.at(-1)).toBe("removed the runbook from harbour");
+    // Its switch went with it: the same repository added back arrives off, as new.
+    w.here.add("harbour");
+    await w.read(repo);
+    expect(w.view(id)).toMatchObject({ enabled: false });
+    expect(w.crewText("harbour")).not.toContain("Tag each release from main.");
   });
 
   // The captain's stand_in answer on INF-14675 (in-place): `replaces` switches a built-in off

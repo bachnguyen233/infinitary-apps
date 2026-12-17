@@ -1,7 +1,8 @@
 import { execFileSync } from "node:child_process";
-import { mkdirSync } from "node:fs";
-import { join } from "node:path";
+import { mkdirSync, writeFileSync } from "node:fs";
+import { dirname, join } from "node:path";
 import type { Core } from "@core/index";
+import { PROJECT_RUNBOOK_CONSENT } from "@core/projectFiles/projectRunbooks";
 import { openDatabase } from "@core/storage/db";
 import { repoProjectId } from "@core/storage/projectStore";
 import { UsageStore } from "@core/storage/usageStore";
@@ -11,6 +12,7 @@ import type { AutomationSave } from "@shared/automation";
 import type { FmEvent } from "@shared/events";
 import { checkOwnTheme, type OwnThemeAsk } from "@shared/ownColorThemes";
 import type { WorkKind } from "@shared/routingPolicy";
+import { projectRunbookId } from "@shared/runbooks";
 import {
   seedAccountAuth,
   seedAccountRegistry,
@@ -389,7 +391,7 @@ function firstmateTook(core: Core, ruleId: string): Promise<void> {
  * the computer's own schedule pass fires it at its minute, with no wait, and
  * the computer is handed on once the first mate's turn on it has ended.
  */
-export async function seedPhoneAutomations(core: Core): Promise<Record<string, string>> {
+async function seedPhoneAutomations(core: Core): Promise<Record<string, string>> {
   // A rule names its project as the tasks do, by the project's own id.
   const website = repoProjectId(PHONE_SETTINGS_PROJECTS.website);
   const save = (rule: AutomationSave) => core.dispatch("inf:automation:save", [rule]);
@@ -426,6 +428,55 @@ export async function seedPhoneAutomations(core: Core): Promise<Record<string, s
   return { morning: morning.id, weekly: weekly.id, draft: draft.id, once: once.id };
 }
 
+/** The website project's own runbooks: Release, added and on with a change waiting for Apply, and Review, only offered. */
+export const PHONE_PROJECT_RUNBOOKS = {
+  release: projectRunbookId(PHONE_SETTINGS_PROJECTS.website, "release"),
+  review: projectRunbookId(PHONE_SETTINGS_PROJECTS.website, "review"),
+} as const;
+
+/**
+ * Once the computer runs: the runbooks the website project's own files bring
+ * (INF-14675's approved plan, part 1, done-when 7), read by the computer's
+ * own reader. Release is added as its add card's Add it adds it, then
+ * changed straight on the default branch, so its change waits for Apply.
+ */
+async function seedPhoneProjectRunbooks(core: Core): Promise<void> {
+  const { projectFiles, projectRunbooks, repos } = core.services;
+  const repoId = PHONE_SETTINGS_PROJECTS.website;
+  const dir = repos.get(repoId)?.path;
+  if (!dir) throw new Error("The website project has no folder here.");
+  const commit = (files: Record<string, string>) => {
+    for (const [path, body] of Object.entries(files)) {
+      mkdirSync(dirname(join(dir, path)), { recursive: true });
+      writeFileSync(join(dir, path), body);
+    }
+    execFileSync("git", ["-C", dir, "add", "-A"], { stdio: "pipe" });
+    execFileSync("git", ["-C", dir, "commit", "-m", "Change the runbooks"], { stdio: "pipe" });
+    return execFileSync("git", ["-C", dir, "rev-parse", "HEAD"], { encoding: "utf8" }).trim();
+  };
+  const manifest = (id: string, name: string, description: string) =>
+    JSON.stringify({ id, name, description, crew: { file: "crew.md" } });
+  const release = ".infinitary/runbooks/release";
+  const review = ".infinitary/runbooks/review";
+  const added = commit({
+    [`${release}/runbook.json`]: manifest("release", "Release", "How a website release goes out."),
+    [`${release}/crew.md`]: "Tag each release from main.\n",
+    [`${review}/runbook.json`]: manifest("review", "Review", "What a website review looks at."),
+    [`${review}/crew.md`]: "Read each page on a phone too.\n",
+  });
+  await projectFiles.read(repoId, { fetch: false });
+  projectRunbooks.set(PHONE_PROJECT_RUNBOOKS.release, true);
+  await projectRunbooks.add(`${PROJECT_RUNBOOK_CONSENT}${PHONE_PROJECT_RUNBOOKS.release}#${added}`);
+  commit({ [`${release}/crew.md`]: "Tag each release from main after its checks pass.\n" });
+  await projectFiles.read(repoId, { fetch: false });
+}
+
+/** What Settings needs seeded once the computer runs; answers the automations' ids by name. */
+export async function seedRunningPhoneSettings(core: Core): Promise<Record<string, string>> {
+  await seedPhoneProjectRunbooks(core);
+  return seedPhoneAutomations(core);
+}
+
 /** What the computer holds now, for a journey to compare with what the phone asked it to change. */
 export async function phoneSettingsState(core: Core, rules: Record<string, string>) {
   const list = await core.dispatch("inf:automation:list", []);
@@ -451,5 +502,11 @@ export async function phoneSettingsState(core: Core, rules: Record<string, strin
       ]),
     ),
     runbooks: Object.fromEntries(books.map((book) => [book.id, book.enabled])),
+    /** Whether each project runbook has a change waiting for Apply, by its folder's name. */
+    runbookChanges: Object.fromEntries(
+      books.flatMap(({ project }) =>
+        project ? [[project.folder, project.waiting ? "waiting" : "none"]] : [],
+      ),
+    ),
   };
 }

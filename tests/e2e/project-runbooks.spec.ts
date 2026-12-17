@@ -19,9 +19,12 @@ import { expectNoCard, shownCard } from "./stack";
 import { pressKey } from "./windowKeys";
 
 const GUIDE_WHEN = "When a release of the harbour site comes up.";
+/** What the folder tells a crewmate when it is added, and after a push changes it. */
+const CREW_ADDED = "Tag each release from main and write its notes.";
+const CREW_CHANGED = "Tag each release from main after its checks pass.";
 
 /** A project folder on `main` whose own files bring one runbook, Release. */
-function harbour(): { dir: string; head: string } {
+function harbour(): { dir: string; head: string; push(path: string, body: string): string } {
   const dir = realpathSync(scratchDir("infinitary-project-runbooks-harbour-"));
   const git = (...args: string[]) =>
     execFileSync(
@@ -41,7 +44,7 @@ function harbour(): { dir: string; head: string } {
       crew: { file: "crew.md" },
     }),
     ".infinitary/runbooks/release/firstmate.md": "Plan each release with its notes first.\n",
-    ".infinitary/runbooks/release/crew.md": "Tag each release from main and write its notes.\n",
+    ".infinitary/runbooks/release/crew.md": `${CREW_ADDED}\n`,
   };
   for (const [path, body] of Object.entries(files)) {
     mkdirSync(dirname(join(dir, path)), { recursive: true });
@@ -49,17 +52,27 @@ function harbour(): { dir: string; head: string } {
   }
   git("add", "-A");
   git("commit", "-q", "-m", "Add the release runbook");
-  return { dir, head: git("rev-parse", "HEAD") };
+  return {
+    dir,
+    head: git("rev-parse", "HEAD"),
+    /** One file changed straight on `main`, as a teammate's push lands; answers its commit. */
+    push(path, body) {
+      writeFileSync(join(dir, path), body);
+      git("commit", "-q", "-a", "-m", "Change the release runbook");
+      return git("rev-parse", "HEAD");
+    },
+  };
 }
 
 // Intent: INF-14675's approved plan, part 1 (INF-14682), done-when 1 and 2: a runbook in a
 // repository's own .infinitary/runbooks arrives off under its project in Settings, Runbooks,
 // serves nothing until the captain's Add it on the add card, which names where it comes from
-// and what it reaches, and then guides the first mate for that project. Real git folder,
+// and what it reaches, and then guides the first mate for that project. Done-when 3: a change the
+// captain did not merge waits beside it, Before and After, until Apply. Real git folder,
 // isolated home, scripted first mate; no account or shared resource.
 // biome-ignore lint/correctness/noEmptyPattern: Playwright requires a destructured fixture argument before testInfo.
 test("a project's own runbook arrives off and turns on only through its add card", async ({}, testInfo) => {
-  test.setTimeout(240_000);
+  test.setTimeout(360_000);
   const source = harbour();
   const at = await launchApp({ withMockProvider: true });
   const { page } = at;
@@ -133,6 +146,31 @@ test("a project's own runbook arrives off and turns on only through its add card
     expect(
       served.some((text) => text.includes(`- ${id} (Release): for project harbour; ${GUIDE_WHEN}`)),
     ).toBe(true);
+
+    const changed = source.push(".infinitary/runbooks/release/crew.md", `${CREW_CHANGED}\n`);
+    await expect
+      .poll(async () => (await book())?.project?.waiting?.commit, { timeout: 90_000 })
+      .toBe(changed);
+    expect((await book())?.project?.commit).toBe(source.head);
+    await page.getByRole("button", { name: "Settings", exact: true }).click();
+    await page.getByRole("tab", { name: "Runbooks", exact: true }).click();
+    const waiting = row.locator("[data-runbook-waiting]");
+    await expect(waiting).toContainText(
+      m.settingsRunbooksProjectWaiting({ commit: changed.slice(0, 7) }),
+    );
+    const file = waiting.locator('[data-runbook-file=".infinitary/runbooks/release/crew.md"]');
+    await expect(file.locator('[data-runbook-side="before"]')).toContainText(CREW_ADDED);
+    await expect(file.locator('[data-runbook-side="after"]')).toContainText(CREW_CHANGED);
+    await regionShot(group, testInfo.outputPath("project-runbooks-waiting.png"));
+    await pressKey(
+      waiting.getByRole("button", { name: m.projectFilesApply(), exact: true }),
+      "Enter",
+    );
+    await expect(waiting).toHaveCount(0);
+    await expect(row.locator("[data-runbook-from]")).toHaveText(
+      m.settingsRunbooksProjectFrom({ repository: "harbour", commit: changed.slice(0, 7) }),
+    );
+    await expect(control).toHaveAttribute("aria-checked", "true");
   } finally {
     await at.close();
   }

@@ -320,7 +320,26 @@ extension PhoneJourney {
         app.typeKey("\n", modifierFlags: [])
         XCTAssertEqual(waitForPhonePredicate(NSPredicate { _, _ in first.value as? String == "1" }, object: nil, timeout: 20), .completed, app.debugDescription)
         try await settingsKeeps("runbooks.sequences", "true")
+        try await settingsProjectRunbooks()
         try await settingsBackToList()
+    }
+
+    /// INF-14675's approved plan, part 1, done-when 7: From your projects lists the runbooks the website's own files
+    /// bring, one only offered, off, and one whose change waits for Apply.
+    private func settingsProjectRunbooks() async throws {
+        let release = "release@phone-website", review = "review@phone-website"
+        let apply = app.buttons["runbook-apply-\(release)"], offered = app.switches["runbook-\(review)"]
+        for _ in 0..<12 where !offered.exists || offered.frame.maxY > app.frame.maxY - 40 { app.swipeUp(velocity: .slow) }
+        XCTAssertTrue(offered.waitForPresence(timeout: 10), app.debugDescription)
+        XCTAssertEqual(offered.value as? String, "0")
+        XCTAssertEqual(app.switches["runbook-\(release)"].value as? String, "1")
+        settingsShows(settingsPart("runbook-from-\(release)"), "From Website at")
+        waitForSteadyTarget(apply)
+        picture("settings-runbooks-projects")
+        try await settingsKeeps("runbookChanges.release", "waiting")
+        tapOnPhone(apply, repeatDiscarded: false)
+        XCTAssertEqual(waitForPhonePredicate(NSPredicate { _, _ in !apply.exists }, object: nil, timeout: 20), .completed, app.debugDescription)
+        try await settingsKeeps("runbookChanges.release", "none")
     }
 
     private func settingsBackToList() async throws {

@@ -104,8 +104,8 @@ import {
   phoneAppearanceCommand,
   phoneSettingsState,
   readPhoneAllowanceAgain,
-  seedPhoneAutomations,
   seedPhoneSettings,
+  seedRunningPhoneSettings,
 } from "./phoneSettings";
 import { phoneSshControls } from "./phoneSsh";
 import { phoneTakeOverControls } from "./phoneTakeOver";
@@ -263,7 +263,7 @@ export async function startPhoneHome(
   const scene = phoneSceneFixture(core, userData, () => connection.settled());
   const driftCard = phoneSceneDrift(core);
   const google = phoneGoogleControls(core, googleStandIn);
-  const settingsRules = options.settings ? await seedPhoneAutomations(core) : {};
+  const settingsRules = options.settings ? await seedRunningPhoneSettings(core) : {};
   const panels = phonePanelControls(core, frameLib);
   const launch = phoneLaunchWorld(core, userData, frameLib, () => connection.settled());
   const cardReads = phoneCardReadControls(core, async () => {

@@ -30,3 +30,12 @@ it("counts every moving repository's file rules apart from an emptied project's 
   // is counted once, with harbour's 2, as the file rules that arrive off.
   expect(impact).toMatchObject({ automations: 2, fileRules: 3 });
 });
+
+// INF-14675's approved plan, part 1: a move takes a repository's runbooks along, arriving off, so the
+// card counts every moving repository's, and says nothing where there are none.
+it("counts every moving repository's runbooks, and none where no repository brings one", () => {
+  const reach = { tasksJoining: () => [], automationsAbout: () => 0 };
+  const counts: Record<string, number> = { "repo-harbour": 2, "repo-lighthouse": 1 };
+  expect(moveImpact(move, { ...reach, runbooksOf: (id) => counts[id] ?? 0 }).runbooks).toBe(3);
+  expect(moveImpact(move, { ...reach, runbooksOf: () => 0 })).not.toHaveProperty("runbooks");
+});

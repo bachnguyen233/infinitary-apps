@@ -115,8 +115,8 @@ export class ProjectRunbooks {
   private saved: SavedRunbook[];
   private readonly reads = new Map<string, RepoRead>();
   private readonly waiting = new Map<string, Waiting>();
-  /** Each add card up, by runbook id, with the commit and tree it shows. */
-  private readonly asking = new Map<string, { commit: string; tree: string }>();
+  /** Each add card up, by runbook id, with the commit and tree it shows and the project it names. */
+  private readonly asking = new Map<string, { commit: string; tree: string; project: string }>();
   private readonly listeners = new Set<() => void>();
   private cards: ProjectRunbookCards | undefined;
   /** The built-in runbooks by id and name, which `replaces` may name. */
@@ -331,10 +331,16 @@ export class ProjectRunbooks {
 
   /**
    * A repository that moved to another project: the runbooks added in the
-   * old one arrive in the new one off, to be added there again.
+   * old one arrive in the new one off, to be added there again, and an add
+   * card that names the old one goes.
    */
   follow(repoId: string, name: string): void {
     const project = this.options.projectOf(repoId);
+    for (const [id, asked] of [...this.asking]) {
+      if (projectRunbookOf(id)?.repoId !== repoId || asked.project === project?.id) continue;
+      this.asking.delete(id);
+      this.cards?.withdraw(projectRunbookCardId(id), "obsolete");
+    }
     const moved = this.saved.filter(
       (one) => one.repoId === repoId && (!project || one.project !== project.id),
     );
@@ -347,10 +353,19 @@ export class ProjectRunbooks {
     this.changed();
   }
 
-  /** Whether a change to one of a repository's added runbooks waits for Apply, so each read looks again. */
+  /**
+   * Whether an added runbook of a repository serves another version than the
+   * last read found, so each look reads again: its change waits for Apply,
+   * or landed while its add card was up, which no later commit may tell.
+   */
   waits(repoId: string): boolean {
-    for (const id of this.waiting.keys()) if (projectRunbookOf(id)?.repoId === repoId) return true;
-    return false;
+    const offers = this.reads.get(repoId)?.offers;
+    if (!offers) return false;
+    return this.saved.some((one) => {
+      if (one.repoId !== repoId) return false;
+      const offer = offers.get(one.folder);
+      return !offer || ("manifest" in offer && offer.tree !== one.tree);
+    });
   }
 
   /** A repository the app no longer has: its runbooks stop at once, their copies and switches gone. */
@@ -426,7 +441,7 @@ export class ProjectRunbooks {
     const replacement = manifest.replaces
       ? this.builtins.find((one) => one.id === manifest.replaces)?.name
       : undefined;
-    this.asking.set(id, { commit: read.head, tree: offer.tree });
+    this.asking.set(id, { commit: read.head, tree: offer.tree, project: project.id });
     const arg = `${PROJECT_RUNBOOK_CONSENT}${id}#${read.head}`;
     this.cards.raise({
       id: projectRunbookCardId(id),
@@ -490,7 +505,14 @@ export class ProjectRunbooks {
     const project = named && this.options.projectOf(named.repoId);
     this.asking.delete(id);
     this.cards?.withdraw(projectRunbookCardId(id), "superseded");
-    if (!named || !repo || !project || !asked || asked.commit !== commit) {
+    if (
+      !named ||
+      !repo ||
+      !project ||
+      !asked ||
+      asked.commit !== commit ||
+      asked.project !== project.id
+    ) {
       this.changed();
       return;
     }

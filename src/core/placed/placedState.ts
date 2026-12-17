@@ -1,3 +1,4 @@
+import type { ServedRunbook } from "@shared/runbooks";
 import type { PlacedRosterTask, PlacedSpec } from "@shared/work";
 import { type AppPaths, crewmatePlacedDir, crewmateSessionsDir } from "../paths";
 import { errorText } from "../personal/errorText";
@@ -110,6 +111,8 @@ export type Placed = {
    * here (INF-2332).
    */
   reopenOwed: boolean;
+  /** Every runbook the home serves this session, which a reopen names again by what the computer reads then. */
+  runbooks?: ServedRunbook[] | undefined;
 };
 
 /** A prompt waits for its session's accepted reopen, not for the adoption attempt to end. */

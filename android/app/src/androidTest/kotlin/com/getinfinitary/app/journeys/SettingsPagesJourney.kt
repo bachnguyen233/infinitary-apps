@@ -391,6 +391,25 @@ class SettingsPagesJourney : TalkJourney() {
             requireSoon("The first runbook never turned on", 20_000) { device.findObject(first)?.isChecked == true }
             keeps("runbooks.sequences", "true")
         }
+        projectRunbooks()
+    }
+
+    /**
+     * INF-14675's approved plan, part 1, done-when 7: From your projects lists the runbooks the website's own files
+     * bring, one only offered, off, and one whose change waits for Apply.
+     */
+    private fun projectRunbooks() {
+        val release = "release@phone-website"
+        val apply = By.res("runbook-apply-$release")
+        requireThat(!settingsReveal(By.res("runbook-review@phone-website"), "the offered runbook").isChecked, "The offered runbook is off")
+        requireThat(settingsReveal(By.res("runbook-$release"), "the added runbook").isChecked, "The added runbook is on")
+        requireWordsIn(By.res("runbook-from-$release"), "From Website at", whole = false)
+        appearances("settings-runbooks-projects", apply, "the waiting change")
+        keeps("runbookChanges.release", "waiting")
+        pressWhenOn(apply)
+        requireSoon("The waiting change never applied", 20_000) { device.findObject(apply) == null }
+        keeps("runbookChanges.release", "none")
+        settingsToTop()
     }
 
     /**

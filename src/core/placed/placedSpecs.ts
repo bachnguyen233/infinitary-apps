@@ -32,6 +32,19 @@ export function servesProjectRunbook(spec: Pick<SessionSpec, "runbooks">): boole
   return spec.runbooks?.some((runbook) => runbook.source === "project") === true;
 }
 
+/**
+ * The runbooks an open names to a computer, by what it lists now: an older
+ * one cannot read a project source, and takes no turn of that session until
+ * it is updated (`placedOpens`). Each open and reopen asks again, so an
+ * updated computer hears every one and holds it to its own policy.
+ */
+export function runbooksThere(
+  runbooks: NonNullable<SessionSpec["runbooks"]>,
+  takesProjects: boolean,
+): NonNullable<SessionSpec["runbooks"]> {
+  return takesProjects ? runbooks : runbooks.filter((runbook) => runbook.source !== "project");
+}
+
 /** A computer that opens a session at the Max reasoning level (`reasoning-max.md`). */
 const REASONING_ABOVE_XHIGH = contractChange("reasoning-max");
 /** A computer that serves the routed `web_search` and takes `providerSearch` (`web-search-list.md`). */
@@ -241,12 +254,7 @@ export function askedSpec(backend: SessionBackend, spec: HeldSpec, there: OpenTh
     ...(spec.homeSource ? { homeSource: spec.homeSource } : {}),
     ...(spec.runbookSkills ? { runbookSkills: spec.runbookSkills } : {}),
     ...(spec.runbooks
-      ? {
-          // An older computer reads no project source; it takes no turn of this session anyway (`placedOpens`).
-          runbooks: takes.listsChange(deviceId, PROJECT_RUNBOOKS)
-            ? spec.runbooks
-            : spec.runbooks.filter((runbook) => runbook.source !== "project"),
-        }
+      ? { runbooks: runbooksThere(spec.runbooks, takes.listsChange(deviceId, PROJECT_RUNBOOKS)) }
       : {}),
     ...(spec.personalResources !== undefined
       ? {
