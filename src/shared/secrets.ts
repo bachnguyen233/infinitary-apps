@@ -108,8 +108,7 @@ export const secretMetadataSchema = z.strictObject({
 /**
  * Why a protected run failed, from a closed list Infinitary works out itself
  * (docs/secrets.md, "Why a run failed"): the system refused to start it
- * (`not-started`, with its error code), a signal ended it (`copied` when its
- * program or interpreter ran from a private copy), or its error output held a
+ * (`not-started`, with its error code), a signal ended it, or its error output held a
  * string only Infinitary knows - its own task command's no-channel lines, a
  * missing file beside the run's private copy, a file argument's read-only
  * copy with exit 126, or the private copy itself. Never output text.
@@ -122,7 +121,6 @@ export const secretUseFailureSchema = z.union([
   z.strictObject({
     reason: z.literal("signal"),
     signal: z.string().regex(/^SIG[A-Z0-9]{2,12}$/),
-    copied: z.literal(true).optional(),
   }),
   z.strictObject({
     reason: z.enum(["task-command", "missing-beside", "read-only-copy", "names-copy"]),

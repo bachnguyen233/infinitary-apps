@@ -676,9 +676,9 @@ A run that failed carries why, as one value of a closed list on its receipt (`fa
 Infinitary works it out itself, inside the recipient, before the run's folder is removed (`failureOf` in `src/core/secrets/useFailure.ts`), in this order:
 
 1. `not-started`, with the system's code (`ENOENT`, `EACCES`, `ENOEXEC` or `other`): the system refused the start, so nothing ran, and the use ends `unavailable` rather than `unknown`.
-2. `signal`, with the signal's name: the use stays `unknown`, since a killed run may have done part of its work; `copied` says its program or interpreter ran from a private copy, which a native program that stops as it starts may need the libraries beside.
+2. `signal`, with the signal's name: the use stays `unknown`, since a killed run may have done part of its work.
 3. `task-command`: the error output or standard output holds the lines Infinitary's own task command launcher prints when its shell has no channel to a task (`NO_CHANNEL_LEADS`, each followed by `code: NO_CHANNEL`), so the run called one.
-4. `missing-beside`: the error output names a path inside the run's private `inputs/program` or `inputs/interpreter` folder that is not there before removal, so the program or script needed a file beside it that its copy left out.
+4. `missing-beside`: the error output names a path inside the run's private `inputs/program` or `inputs/interpreter` folder, or beside a file argument's copy (the script of `/bin/sh script.sh`), that is not there before removal, so the program or script needed a file beside it that its copy left out.
 5. `read-only-copy`: exit 126, and the error output names a file argument's read-only copy, which the run tried to run as a program.
 6. `names-copy`: the error output names the private copy of the program or interpreter and nothing above matched; its words hedge, since a shell names its script's path in every error.
 

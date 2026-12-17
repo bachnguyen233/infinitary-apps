@@ -134,6 +134,10 @@ function workComputer(
     withoutRunFiles?: boolean;
     /** Lists no `secret-first-run-in-place`, as a computer on an older build. */
     withoutFirstInPlace?: boolean;
+    /** Lists no `secret-use-failure`, as a computer on an older build. */
+    withoutFailure?: boolean;
+    /** False where the home lists no `secret-use-failure`, so it refuses a typed reason. */
+    homeReadsFailure?: boolean;
     /** Each take answer as it crosses the work route, before that computer parses it. */
     taken?: unknown[];
     /** False where the home lists no `secret-run-files`, so it refuses a count. */
@@ -153,7 +157,8 @@ function workComputer(
     (name) =>
       (!older || name !== "secret-task-yes-elsewhere") &&
       (!options.withoutRunFiles || name !== "secret-run-files") &&
-      (!options.withoutFirstInPlace || name !== "secret-first-run-in-place"),
+      (!options.withoutFirstInPlace || name !== "secret-first-run-in-place") &&
+      (!options.withoutFailure || name !== "secret-use-failure"),
   );
   const uses = usesForComputer(
     {
@@ -185,6 +190,7 @@ function workComputer(
     environment: () => ({ PATH: "/usr/bin:/bin" }),
     ...(options.homeReadsRunFiles === false ? {} : { takesFilesRemoved: () => true }),
     takesCheckedAgain: () => true,
+    takesFailure: () => options.homeReadsFailure !== false,
   });
 }
 
@@ -560,6 +566,47 @@ describe("Allow for this task on a computer that runs work", () => {
           expect(covered).toMatchObject({ decision: "allow" });
           expect("privateCopy" in covered).toBe(!computerReads);
           expect(await there.inject({ ...run, id: "in-place" })).not.toHaveProperty("privateCopy");
+        },
+      );
+
+  // Intent: INF-7917's approved plan, part 2: a failed run there carries its
+  // typed reason to the home's receipt and Use history, and neither side
+  // sends the other a field its build refuses (`secret-use-failure.md`),
+  // over every pair of builds. Only this time runs check.sh from a private
+  // copy, without the helper beside it (#505).
+  for (const computerReads of [true, false])
+    for (const homeReads of [true, false])
+      it(
+        `${computerReads && homeReads ? "carries a failed run's reason" : "sends no reason"} with ${computerReads ? "a current" : "an older"} computer and ${homeReads ? "a current" : "an older"} home`,
+        BUDGET,
+        async () => {
+          const h = home();
+          await h.settings.put(secret("deploy-key", "Deploy key"));
+          const asked: unknown[] = [];
+          const answers: unknown[] = [];
+          const there = workComputer(h, BUILD_MAC, TASK, {
+            withoutFailure: !computerReads,
+            homeReadsFailure: homeReads,
+            asked,
+            answers,
+          });
+          const f = await folder();
+          const first = await there.inject(f.use("check", ["/bin/sh", "check.sh"]));
+          expect(first.state).toBe("waiting");
+          await h.click(SECRETS_WORDS.once);
+          await h.settled(first.request);
+          const carried = computerReads && homeReads;
+          const receipt = await there.status(first.request);
+          expect(receipt).toMatchObject({ request: first.request, state: "completed" });
+          expect(receipt.exitCode).not.toBe(0);
+          expect(receipt.failure).toEqual(carried ? { reason: "missing-beside" } : undefined);
+          expect(JSON.stringify(asked).includes("failure")).toBe(homeReads);
+          expect(JSON.stringify(answers).includes("failure")).toBe(carried);
+          const history = (await h.settings.view()).history;
+          expect(history.find((item) => item.request === first.request)?.failure).toEqual(
+            homeReads ? { reason: "missing-beside" } : undefined,
+          );
+          expect(await f.ran()).toEqual([]);
         },
       );
 

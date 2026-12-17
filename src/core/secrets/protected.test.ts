@@ -784,19 +784,21 @@ describe("a failed run's reason", () => {
     expect(status).toMatchObject({ exitCode: 1, failure: { reason: "names-copy" } });
   });
 
-  it("names a helper the script sources beside it as missing (#505)", async () => {
+  it("names a helper a script run by /bin/sh sources beside it as missing (#505)", async () => {
     const { status } = await failedRun(
       {
-        "release.sh": `#!/bin/bash\n${prints}\nsource "$(dirname "$0")/lib.sh"\n`,
+        "release.sh": `${prints}\n. "$(dirname "$0")/lib.sh"\n`,
         "lib.sh": "helper() { :; }\n",
       },
-      ["scripts/release.sh"],
+      ["/bin/sh", "scripts/release.sh"],
     );
-    expect(status).toMatchObject({ exitCode: 1, failure: { reason: "missing-beside" } });
+    // The shell's own exit code for a failed `.` differs between shells.
+    expect(status).toMatchObject({ state: "completed", failure: { reason: "missing-beside" } });
+    expect(status.exitCode).not.toBe(0);
   });
 
   it("names a task command the run called, which has no channel inside it", async () => {
-    const launcher = resolve("resources/axi-bin/infinitary-axi");
+    const launcher = resolve("resources/axi-bin/infinitary-task-axi");
     const { status } = await failedRun(
       { "report.sh": `#!/bin/sh\n${prints}\n"${launcher}" report --text done\n` },
       ["scripts/report.sh"],
@@ -811,7 +813,7 @@ describe("a failed run's reason", () => {
     );
     expect(status).toMatchObject({
       state: "unknown",
-      failure: { reason: "signal", signal: "SIGABRT", copied: true },
+      failure: { reason: "signal", signal: "SIGABRT" },
     });
     expect(history).toMatchObject([{ state: "unknown", failure: { reason: "signal" } }]);
   });

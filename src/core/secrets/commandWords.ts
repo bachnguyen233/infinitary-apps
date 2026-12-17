@@ -187,9 +187,6 @@ export const SECRETS_FAILURE_WORDS = {
   signal: (signal: string) =>
     `A signal, ${signal}, stopped the program, so it may have done part of its work.`,
   // i18n-exempt: served to the asking agent, which reads English
-  signalCopied:
-    "Its program ran from a private copy, without the libraries beside it: a native program that stops as it starts, as Homebrew's Node does with SIGABRT, may be missing them.",
-  // i18n-exempt: served to the asking agent, which reads English
   "task-command":
     "Its error output holds the lines one of Infinitary's own task commands prints when it has no channel to its task: the run called one, and it never reaches its task from a protected run. Run that command from your own shell instead, before or after the protected run.",
   // i18n-exempt: served to the asking agent, which reads English
@@ -225,9 +222,7 @@ export function failureWords(receipt: Pick<UseReceipt, "exitCode" | "failure">):
         .join(" ");
     }
     case "signal":
-      return failure.copied
-        ? `${SECRETS_FAILURE_WORDS.signal(failure.signal)} ${SECRETS_FAILURE_WORDS.signalCopied}`
-        : SECRETS_FAILURE_WORDS.signal(failure.signal);
+      return SECRETS_FAILURE_WORDS.signal(failure.signal);
     default:
       return SECRETS_FAILURE_WORDS[failure.reason];
   }

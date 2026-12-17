@@ -490,11 +490,7 @@ export async function prepareRecipient(
       .map((file) => runs.get(String(file.index))?.path)
       .filter((path): path is string => path !== undefined)
       .flatMap(both);
-    return {
-      slotFolders,
-      inputs: copiedInputs,
-      copiedProgram: facts.interpreter ? facts.interpreter.copied : facts.executable.copied,
-    };
+    return { slotFolders, inputs: copiedInputs };
   };
 
   const check = async (): Promise<boolean> => {

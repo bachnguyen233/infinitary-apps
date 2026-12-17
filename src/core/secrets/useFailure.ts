@@ -1,6 +1,6 @@
 import { lstat } from "node:fs/promises";
 import type { FileHandle } from "node:fs/promises";
-import { isAbsolute, relative, resolve, sep } from "node:path";
+import { dirname, isAbsolute, relative, resolve, sep } from "node:path";
 import type { SecretUseFailure } from "@shared/secrets";
 
 /**
@@ -46,8 +46,6 @@ export type RunCopies = {
   slotFolders: string[];
   /** Each file argument's read-only copy. */
   inputs: string[];
-  /** The program or its interpreter ran from a private copy (a bound fact, never output). */
-  copiedProgram: boolean;
 };
 
 /** Characters that end a path a program names in an error line after the run's known folder. */
@@ -91,7 +89,8 @@ function noChannel(tail: string): boolean {
 /**
  * The reason a run that ended failed, in this order of precedence: a
  * signal; the launcher's no-channel lines; a missing file the error output
- * names beside the private copy; exit 126 naming a file argument's read-only
+ * names beside a private copy, of the program, interpreter or a file argument
+ * such as `/bin/sh script.sh`'s script; exit 126 naming a file argument's read-only
  * copy; the private copy itself. `tails` are the ends of the run's error
  * output and its standard output, read only here and never kept; standard
  * output counts only for the no-channel lines, which the launcher prints
@@ -107,17 +106,16 @@ export async function failureOf(
 ): Promise<SecretUseFailure | undefined> {
   if ("signal" in ended) {
     if (!/^SIG[A-Z0-9]{2,12}$/.test(ended.signal)) return undefined;
-    return {
-      reason: "signal",
-      signal: ended.signal,
-      ...(copies.copiedProgram ? { copied: true as const } : {}),
-    };
+    return { reason: "signal", signal: ended.signal };
   }
   if (ended.exitCode === 0) return undefined;
   if (noChannel(tails.errors) || noChannel(tails.output)) return { reason: "task-command" };
   const tail = tails.errors;
+  const beside = namedInside(tail, [...copies.slotFolders, ...copies.inputs.map(dirname)]);
+  for (const path of beside) if (!(await exists(path))) return { reason: "missing-beside" };
+  // Only the program's or interpreter's copy: a shell names its script, a
+  // file argument, in every error, which would say this of every failure.
   const named = namedInside(tail, copies.slotFolders);
-  for (const path of named) if (!(await exists(path))) return { reason: "missing-beside" };
   if (ended.exitCode === 126 && copies.inputs.some((input) => tail.includes(input)))
     return { reason: "read-only-copy" };
   if (named.length > 0) return { reason: "names-copy" };
