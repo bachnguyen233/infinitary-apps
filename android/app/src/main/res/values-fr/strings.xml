@@ -7359,6 +7359,12 @@
     <string name="settingsSecretsEndAllowance">Mettre fin à l’accès</string>
     <string name="settingsSecretsExportFailed">L’historique n’a pas pu être exporté.</string>
     <string name="settingsSecretsExportHistory">Exporter l’historique</string>
+    <string name="settingsSecretsFailedMissingBeside">Un fichier dont il a besoin à côté de lui manquait dans sa copie</string>
+    <string name="settingsSecretsFailedNamesCopy">Échec dans sa copie ; il lui faut peut-être des fichiers à côté</string>
+    <string name="settingsSecretsFailedNotStarted">Non démarré</string>
+    <string name="settingsSecretsFailedReadOnlyCopy">A tenté d’exécuter une copie en lecture seule d’un fichier</string>
+    <string name="settingsSecretsFailedSignal">Arrêté par %1$s</string>
+    <string name="settingsSecretsFailedTaskCommand">A appelé une commande de tâche d’Infinitary, qui ne peut pas s’exécuter ici</string>
     <string name="settingsSecretsFinishForm">Terminez d’abord le formulaire de secret ouvert.</string>
     <string name="settingsSecretsFinishFormOrChange">Terminez d’abord le formulaire de secret ouvert ou la modification en cours.</string>
     <string name="settingsSecretsForgetRemovesThere">Infinitary le retire de %1$s, et aucune tâche ne peut plus l’utiliser ensuite.</string>

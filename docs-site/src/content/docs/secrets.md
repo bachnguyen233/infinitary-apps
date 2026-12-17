@@ -186,6 +186,7 @@ See [Integrations](/integrations/).
 ## Use history and backups
 
 **Use history** lists each use: which secrets, the reason, the program, how it was allowed and how it ended, never a value.
+When a crewmate's run fails for a reason Infinitary can tell, such as a file it needs that its copy left out, the row says that reason too, never the run's output.
 Uses the app makes on its own with a key or sign-in you gave it, such as **Web search** or a decision model, list their newest ten one by one and count older ones on one line a day, with how they ended.
 It stays until you delete it, with **Export history** and **Delete history**.
 

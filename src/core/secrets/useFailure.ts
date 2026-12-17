@@ -1,0 +1,138 @@
+import { lstat } from "node:fs/promises";
+import type { FileHandle } from "node:fs/promises";
+import { isAbsolute, relative, resolve, sep } from "node:path";
+import type { SecretUseFailure } from "@shared/secrets";
+
+/**
+ * How much of a failed run's error output Infinitary reads to work out its
+ * reason (docs/secrets.md, "Why a run failed"): the last 64 KB, where a
+ * program's final error is.
+ */
+export const FAILURE_TAIL_BYTES = 64 * 1024;
+
+/**
+ * The first lines Infinitary's own task command launcher prints when the
+ * shell it runs in has no channel to its task (`resources/axi-bin/infinitary-axi`
+ * and its `.cmd` twin), each followed by the line `code: NO_CHANNEL`. A
+ * protected run never has that channel, so a script inside it that calls one
+ * prints them.
+ */
+export const NO_CHANNEL_LEADS = [
+  "error: this shell has no channel to an Infinitary task, so ",
+  "error: this shell has no Git Bash configured, so ",
+] as const;
+export const NO_CHANNEL_CODE = "code: NO_CHANNEL";
+
+/** The system error codes a failed start keeps; any other is `other`. */
+export type StartCode = Extract<SecretUseFailure, { reason: "not-started" }>["code"];
+const START_CODES: ReadonlySet<string> = new Set<StartCode>(["ENOENT", "EACCES", "ENOEXEC"]);
+
+/** A failed start's code from a closed set, never the system's message. */
+export function startCode(error: unknown): StartCode {
+  const code =
+    typeof error === "object" && error !== null && "code" in error ? String(error.code) : "";
+  return START_CODES.has(code) ? (code as StartCode) : "other";
+}
+
+/**
+ * What a run's own private folder holds, by the paths the run was started
+ * with: the folders its program and interpreter were copied into, and each
+ * file argument's read-only copy. All are Infinitary's own random paths.
+ */
+export type RunCopies = {
+  /** `inputs/program` and `inputs/interpreter` under the run's folder, for those that ran from a copy. */
+  slotFolders: string[];
+  /** Each file argument's read-only copy. */
+  inputs: string[];
+  /** The program or its interpreter ran from a private copy (a bound fact, never output). */
+  copiedProgram: boolean;
+};
+
+/** Characters that end a path a program names in an error line after the run's known folder. */
+const PATH_END = /[\s'"`:,()[\]{}<>]/;
+
+/**
+ * The paths under one of `folders` that `tail` names: each known folder
+ * found in the text, then the name after it up to a character no error line
+ * leaves inside a path. Only names inside that folder count.
+ */
+function namedInside(tail: string, folders: string[]): string[] {
+  const found: string[] = [];
+  for (const folder of folders) {
+    const lead = folder.endsWith(sep) ? folder : `${folder}${sep}`;
+    let at = tail.indexOf(lead);
+    while (at !== -1) {
+      const rest = tail.slice(at + lead.length);
+      const end = rest.search(PATH_END);
+      const name = end === -1 ? rest : rest.slice(0, end);
+      if (name.length > 0) {
+        const path = resolve(folder, name);
+        const inside = relative(folder, path);
+        if (inside && !inside.startsWith("..") && !isAbsolute(inside)) found.push(path);
+      }
+      at = tail.indexOf(lead, at + lead.length);
+    }
+  }
+  return found;
+}
+
+/** Whether the launcher's no-channel lead line is followed at once by its code line. */
+function noChannel(tail: string): boolean {
+  const lines = tail.split(/\r?\n/);
+  return lines.some(
+    (line, index) =>
+      NO_CHANNEL_LEADS.some((lead) => line.startsWith(lead)) &&
+      lines[index + 1]?.trimEnd() === NO_CHANNEL_CODE,
+  );
+}
+
+/**
+ * The reason a run that ended failed, in the plan's order of precedence
+ * (INF-7917's plan, part 2): a signal; the launcher's no-channel lines; a
+ * missing file the error names beside the private copy; exit 126 naming a
+ * file argument's read-only copy; the private copy itself. `tail` is the end
+ * of the run's error output, read only here and never kept; `exists` says
+ * whether a path is in the run's folder now, before its removal. A run that
+ * exited 0, or whose output names none of these, has no reason.
+ */
+export async function failureOf(
+  ended: { exitCode: number } | { signal: string },
+  tail: string,
+  copies: RunCopies,
+  exists: (path: string) => Promise<boolean>,
+): Promise<SecretUseFailure | undefined> {
+  if ("signal" in ended) {
+    if (!/^SIG[A-Z0-9]{2,12}$/.test(ended.signal)) return undefined;
+    return {
+      reason: "signal",
+      signal: ended.signal,
+      ...(copies.copiedProgram ? { copied: true as const } : {}),
+    };
+  }
+  if (ended.exitCode === 0) return undefined;
+  if (noChannel(tail)) return { reason: "task-command" };
+  const named = namedInside(tail, copies.slotFolders);
+  for (const path of named) if (!(await exists(path))) return { reason: "missing-beside" };
+  if (ended.exitCode === 126 && copies.inputs.some((input) => tail.includes(input)))
+    return { reason: "read-only-copy" };
+  if (named.length > 0) return { reason: "names-copy" };
+  return undefined;
+}
+
+/** The last `FAILURE_TAIL_BYTES` of the error output the run wrote through `handle`. */
+export async function errorTail(handle: FileHandle): Promise<string> {
+  const { size } = await handle.stat();
+  const length = Math.min(size, FAILURE_TAIL_BYTES);
+  if (length === 0) return "";
+  const buffer = Buffer.alloc(length);
+  const { bytesRead } = await handle.read(buffer, 0, length, size - length);
+  return buffer.subarray(0, bytesRead).toString("utf8");
+}
+
+/** Whether a path is there, as itself: a link counts, and is never followed. */
+export async function presentHere(path: string): Promise<boolean> {
+  return lstat(path).then(
+    () => true,
+    () => false,
+  );
+}

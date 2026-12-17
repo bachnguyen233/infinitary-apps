@@ -1185,3 +1185,11 @@ A folder repair's `in_place` facts and the merged task's `data.folderRefresh` no
 Both live in JSON the records already hold, so no migration adds it, and a repair filed before it has none and its brief says nothing of the fetch.
 An older build's shape schema strips `fetch` on read and reads the repair as before; a later refusal it records writes the facts without it.
 The format revision stays at 1.
+
+## A failed Secrets run's reason
+
+A Secrets journal line that ends a use (`completed` or `ended`, `<userData>/secrets/history.jsonl`) may carry an optional `failure`, why the run failed from a closed list (`docs/secrets.md`, "Why a run failed"), and the history item read from it carries the same field.
+It is a new key in lines the journal already writes, so no migration adds it, and a line saved before it reads as a use with no reason.
+An older build reads past the key, since it reads journal lines by the fields it knows, and shows the use as before.
+A recovery archive or recovered history holding such an item is refused by an older build's strict history schema, as one holding `forProgram` is ("MCP server keys in Secrets"); the files stay as they are, and a build that knows the field reads them again.
+On a computer that runs work, a task's kept receipts (`secret-receipts.json`) may carry `failure` too; an older build's strict receipt schema skips such a receipt, so its `status` reads it from the home, or not at all once the home no longer knows it.

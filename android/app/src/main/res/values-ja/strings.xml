@@ -6889,6 +6889,12 @@
     <string name="settingsSecretsEndAllowance">アクセスを終了</string>
     <string name="settingsSecretsExportFailed">履歴を書き出せませんでした。</string>
     <string name="settingsSecretsExportHistory">履歴を書き出す</string>
+    <string name="settingsSecretsFailedMissingBeside">隣に必要なファイルがコピーにありませんでした</string>
+    <string name="settingsSecretsFailedNamesCopy">コピー内で失敗しました。隣のファイルが必要な可能性があります</string>
+    <string name="settingsSecretsFailedNotStarted">開始されませんでした</string>
+    <string name="settingsSecretsFailedReadOnlyCopy">ファイルの読み取り専用コピーを実行しようとしました</string>
+    <string name="settingsSecretsFailedSignal">%1$s で停止</string>
+    <string name="settingsSecretsFailedTaskCommand">Infinitary のタスクコマンドを呼び出しましたが、ここでは実行できません</string>
     <string name="settingsSecretsFinishForm">開いているシークレットのフォームを先に完了してください。</string>
     <string name="settingsSecretsFinishFormOrChange">開いているシークレットのフォームか、現在の変更を先に完了してください。</string>
     <string name="settingsSecretsForgetRemovesThere">Infinitary は %1$s からこれを削除し、以後どのタスクも使えなくなります。</string>

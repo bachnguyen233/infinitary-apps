@@ -8064,6 +8064,12 @@
     <string name="settingsSecretsEndAllowance">إنهاء الوصول</string>
     <string name="settingsSecretsExportFailed">تعذّر تصدير السجل.</string>
     <string name="settingsSecretsExportHistory">تصدير السجل</string>
+    <string name="settingsSecretsFailedMissingBeside">كان ملف يحتاجه بجانبه مفقودًا من نسخته</string>
+    <string name="settingsSecretsFailedNamesCopy">فشل في نسخته؛ قد يحتاج إلى ملفات بجانبه</string>
+    <string name="settingsSecretsFailedNotStarted">لم يبدأ</string>
+    <string name="settingsSecretsFailedReadOnlyCopy">حاول تشغيل نسخة للقراءة فقط من ملف</string>
+    <string name="settingsSecretsFailedSignal">أوقفته الإشارة %1$s</string>
+    <string name="settingsSecretsFailedTaskCommand">استدعى أمر مهمة من Infinitary لا يمكن تشغيله هنا</string>
     <string name="settingsSecretsFinishForm">أكمل نموذج السر المفتوح أولًا.</string>
     <string name="settingsSecretsFinishFormOrChange">أكمل نموذج السر المفتوح أو التغيير الجاري أولًا.</string>
     <string name="settingsSecretsForgetRemovesThere">يزيله Infinitary من %1$s، ولا يمكن لأي مهمة استخدامه بعد ذلك.</string>

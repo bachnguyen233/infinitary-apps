@@ -23,7 +23,7 @@ source:
   "#keys-for-your-integrations":
     "c72fde7454e5ffb9"
   "#use-history-and-backups":
-    "027ef3c0cb929478"
+    "df0aac666d890d79"
   "#when-your-computer-cannot-confirm-you":
     "12f606c592455d0d"
   "#when-secrets-cannot-open":
@@ -219,6 +219,7 @@ Voir [Intégrations](/fr/integrations/).
 ## Historique d’utilisation et sauvegardes {#use-history-and-backups}
 
 **Historique d’utilisation** liste chaque utilisation : quels secrets, la raison, le programme, comment elle a été autorisée et comment elle s’est terminée, jamais une valeur.
+Quand l’exécution d’un membre d’équipage échoue pour une raison qu’Infinitary sait reconnaître, comme un fichier dont elle a besoin et que sa copie a laissé de côté, la ligne indique aussi cette raison, jamais la sortie de l’exécution.
 Les utilisations que l’app fait d’elle-même avec une clé ou une connexion que vous lui avez donnée, comme **Recherche web** ou un modèle de décision, affichent les dix plus récentes une par une et comptent les plus anciennes sur une ligne par jour, avec leur issue.
 Il reste jusqu’à ce que vous le supprimiez, avec **Exporter l’historique** et **Supprimer l’historique**.
 

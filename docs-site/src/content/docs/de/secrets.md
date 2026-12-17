@@ -23,7 +23,7 @@ source:
   "#keys-for-your-integrations":
     "c72fde7454e5ffb9"
   "#use-history-and-backups":
-    "027ef3c0cb929478"
+    "df0aac666d890d79"
   "#when-your-computer-cannot-confirm-you":
     "12f606c592455d0d"
   "#when-secrets-cannot-open":
@@ -219,6 +219,7 @@ Siehe [Integrationen](/de/integrations/).
 ## Nutzungsverlauf und Sicherungen {#use-history-and-backups}
 
 Der **Nutzungsverlauf** listet jede Nutzung auf: welche Geheimnisse, den Grund, das Programm, wie sie erlaubt wurde und wie sie endete, nie einen Wert.
+Scheitert ein Lauf eines Crewmitglieds aus einem Grund, den Infinitary erkennen kann, etwa an einer Datei, die es braucht und die seine Kopie nicht enthält, nennt die Zeile auch diesen Grund, nie die Ausgabe des Laufs.
 Nutzungen, die die App selbst mit einem Schlüssel oder einer Anmeldung macht, die du ihr gegeben hast, etwa **Websuche** oder ein Entscheidungsmodell, zeigen ihre neuesten zehn einzeln und zählen ältere in einer Zeile pro Tag, mit ihrem Ausgang.
 Er bleibt, bis du ihn löschst, mit **Verlauf exportieren** und **Verlauf löschen**.
 

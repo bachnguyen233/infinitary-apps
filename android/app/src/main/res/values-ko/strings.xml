@@ -6889,6 +6889,12 @@
     <string name="settingsSecretsEndAllowance">접근 끝내기</string>
     <string name="settingsSecretsExportFailed">기록을 내보낼 수 없었어요.</string>
     <string name="settingsSecretsExportHistory">기록 내보내기</string>
+    <string name="settingsSecretsFailedMissingBeside">옆에 필요한 파일이 사본에 없었음</string>
+    <string name="settingsSecretsFailedNamesCopy">사본에서 실패함. 옆의 파일이 필요할 수 있음</string>
+    <string name="settingsSecretsFailedNotStarted">시작되지 않음</string>
+    <string name="settingsSecretsFailedReadOnlyCopy">파일의 읽기 전용 사본을 실행하려고 함</string>
+    <string name="settingsSecretsFailedSignal">%1$s(으)로 중지됨</string>
+    <string name="settingsSecretsFailedTaskCommand">여기서 실행할 수 없는 Infinitary 작업 명령을 호출함</string>
     <string name="settingsSecretsFinishForm">열려 있는 비밀 정보 양식을 먼저 마치세요.</string>
     <string name="settingsSecretsFinishFormOrChange">열려 있는 비밀 정보 양식이나 진행 중인 변경을 먼저 마치세요.</string>
     <string name="settingsSecretsForgetRemovesThere">Infinitary가 %1$s에서 이를 제거하며, 이후 어떤 작업도 사용할 수 없습니다.</string>

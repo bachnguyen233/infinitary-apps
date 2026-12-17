@@ -23,7 +23,7 @@ One protected owner must independently validate the exact recipient and operatio
 Protect custody and the authority-producing state, not just an encrypted file.
 The approved recipient receives a value and is trusted with it; this is not arbitrary-program containment or protection against every same-user malicious program, a compromised OS or an administrator.
 Direct and encoded output must not flow to the requesting agent merely because a masking pass found no familiar string.
-The default result is state and exit status; any typed projection or artifact needs its own reviewed rule.
+The default result is state, exit status and a reason from a closed list ("Why a run failed"), the one reviewed projection of output; any other typed projection or artifact needs its own reviewed rule.
 Secret permission remains separate from consent for an external action.
 
 `ProtectedSecrets` refuses whenever custody, protected rules, the recipient's checked inputs or the durable journal is unavailable; there is no plaintext, environment or unprotected fallback.
@@ -669,6 +669,25 @@ A program the recipient started that outlives it may save more after the count, 
 Settings and Use history do not show the number.
 On a computer that runs work, the count is made there and crosses with `ended`, and the home's check answer says `inPlace: true` for a run the task's allowance covers, each only to a side that lists `secret-run-files`.
 
+
+### Why a run failed
+
+A run that failed carries why, as one value of a closed list on its receipt (`failure`), in `status`, in the journal's line for its end, in the crewmate's message when the use ends and on its Use history row (INF-7917's plan, part 2, the captain's choice "A reason from the fixed list only; the output stays private").
+Infinitary works it out itself, inside the recipient, before the run's folder is removed (`failureOf` in `src/core/secrets/useFailure.ts`), in this order:
+
+1. `not-started`, with the system's code (`ENOENT`, `EACCES`, `ENOEXEC` or `other`): the system refused the start, so nothing ran, and the use ends `unavailable` rather than `unknown`.
+2. `signal`, with the signal's name: the use stays `unknown`, since a killed run may have done part of its work; `copied` says its program or interpreter ran from a private copy, which a native program that stops as it starts may need the libraries beside.
+3. `task-command`: the error output holds the lines Infinitary's own task command launcher prints when its shell has no channel to a task (`NO_CHANNEL_LEADS`, each followed by `code: NO_CHANNEL`), so the run called one.
+4. `missing-beside`: the error output names a path inside the run's private `inputs/program` or `inputs/interpreter` folder that is not there before removal, so the program or script needed a file beside it that its copy left out.
+5. `read-only-copy`: exit 126, and the error output names a file argument's read-only copy, which the run tried to run as a program.
+6. `names-copy`: the error output names the private copy of the program or interpreter and nothing above matched; its words hedge, since a shell names its script's path in every error.
+
+The recipient reads at most the last 64 KB of the run's error output (`FAILURE_TAIL_BYTES`), through the handle the run wrote and never by path, once the program ends, and looks only for strings Infinitary itself made: the run's own random folder and the launcher's fixed lines.
+It keeps nothing it read, and only the reason's name and code leave: no output text, path from the output or count.
+A run that exited 0, or whose output holds none of these, carries no reason; the crewmate's words for exit 126 and 127 without one say what those codes usually mean, for the crewmate to judge.
+Some failures, such as a service refusing a token, are the program's own, and no reason names them.
+On a computer that runs work, that computer works out the reason the same way before removing its folder and sends it with `ended` (`notStarted` for a refused start), each only to a home that lists `secret-use-failure`; an older home hears a refused start as a failed one, which ends the use `unknown` as before, and the home sends `failure` on a receipt only to a computer that lists the change.
+
 On Windows the same rules hold, with four differences.
 A program (`.exe` or `.com`) runs where it is, because it needs the libraries beside it: it is bound by digest and hashed again right before it starts, and the card says so ("runs where it is and is checked again right before it starts") wherever it is read, by its path's drive letter, rather than claiming nothing the person runs can change it.
 Windows starts only a program directly, so anything else needs a `#!` line, and a batch file, which only a shell runs, is refused.
@@ -715,7 +734,7 @@ Any other run has only the computer-bound key, the digest of the computer and th
 Once the use starts, the home's last authorization check hands its values to `SecretHandoffs`, and the computer takes them once with `inf:work:secret-take`: the take checks the saved decisions again at that moment, answers the values once, and answers `taken` to any other call after that.
 The work route asks a call cut off by a dropped connection again under the same call id, so that one call receives the same values again until the use ends or its lifetime passes.
 That computer checks its bound files again, starts the program with the values in its environment from its private copies, or where it is for a native or Windows program and for the first run Allow for this task allowed ("Allow for this task"), fills the value buffers with zeros, and reports the exit code or signal with `ended`.
-A change before the start ends the use `invalidated`, values never taken within the request's lifetime end it `unavailable`, and a start that failed or was lost after the take ends it `unknown`.
+A change before the start ends the use `invalidated`, values never taken within the request's lifetime end it `unavailable`, a start the system refused ends it `unavailable` with its reason ("Why a run failed") where the home lists `secret-use-failure`, and a start that failed otherwise or was lost after the take ends it `unknown`.
 A program keeps running when its task closes, and a report of how it ended counts only until the home hears that its conversation there is gone, so a program that outlives its task almost always records `unknown`; once the home hears that computer closed the task's conversation for good, or that computer restarted, a use whose values were taken and that has not reported ends `unknown`, one started but not taken ends `unavailable`, one still waiting is cancelled, and a take still waiting from before answers `unavailable`.
 The values cross only the authenticated work route, as base64 strings that JavaScript cannot fill with zeros, and the ledger of work requests keeps neither channel.
 The home must be in reach to start a new use: a take that cannot reach the home starts nothing, and the home ends the use when no take arrives.
@@ -921,6 +940,7 @@ Linux windows do not approve: the Secret Service hands a key to any program runn
 History is the journal read as metadata: what was asked, which secrets, the bound program, the requester's reason shown as theirs, how it was approved and how it ended.
 It lists each use once, in the order the uses were asked, and Use history shows the newest first: a use a restore recovered sits among this home's own by when it was asked, labeled recovered, and one this home's journal, whole or on a counted line, or an earlier restore already holds under the request it was asked under is not listed again ("Recovery boundary").
 A run a task's allowance covered (`forTask`) says so in place of an approval.
+A run that failed for a reason on the closed list says that reason in words beside its state (`failure`, "Why a run failed").
 A copy (`copied`) is the person's own and carries no program or reason.
 It never holds a value, an environment or a full request body.
 A use an app service makes on an app sign-in ("App sign-ins") is counted rather than listed once it is older than the newest ten of its kind: history keeps the newest `WHOLE_SIGN_IN_USES` (10) settled uses of each service, secrets and reason whole, and counts the older ones on one line per day in the home computer's time zone (`counted`, `historyCounts.ts`), saying how many ended each way and when the first and the newest were asked.

@@ -7124,6 +7124,12 @@
     <string name="settingsSecretsEndAllowance">End access</string>
     <string name="settingsSecretsExportFailed">History could not be exported.</string>
     <string name="settingsSecretsExportHistory">Export history</string>
+    <string name="settingsSecretsFailedMissingBeside">A file it needs beside it was missing from its copy</string>
+    <string name="settingsSecretsFailedNamesCopy">Failed in its copy; it may need files beside it</string>
+    <string name="settingsSecretsFailedNotStarted">Did not start</string>
+    <string name="settingsSecretsFailedReadOnlyCopy">Tried to run a read-only copy of a file</string>
+    <string name="settingsSecretsFailedSignal">Stopped by %1$s</string>
+    <string name="settingsSecretsFailedTaskCommand">Called an Infinitary task command, which cannot run here</string>
     <string name="settingsSecretsFinishForm">Finish the open secret form first.</string>
     <string name="settingsSecretsFinishFormOrChange">Finish the open secret form or current change first.</string>
     <string name="settingsSecretsForgetRemovesThere">Infinitary removes it from %1$s, and no task can use it after this.</string>

@@ -6181,6 +6181,12 @@
 "settingsSecretsEndAllowance" = "Zakończ dostęp";
 "settingsSecretsExportFailed" = "Nie udało się wyeksportować historii.";
 "settingsSecretsExportHistory" = "Eksportuj historię";
+"settingsSecretsFailedMissingBeside" = "W jego kopii brakowało pliku, którego potrzebuje obok siebie";
+"settingsSecretsFailedNamesCopy" = "Nie powiódł się w swojej kopii; może potrzebować plików obok";
+"settingsSecretsFailedNotStarted" = "Nie uruchomiono";
+"settingsSecretsFailedReadOnlyCopy" = "Próbował uruchomić kopię pliku tylko do odczytu";
+"settingsSecretsFailedSignal" = "Zatrzymany przez %1$@";
+"settingsSecretsFailedTaskCommand" = "Wywołał polecenie zadania Infinitary, które nie może tu działać";
 "settingsSecretsFinishForm" = "Najpierw dokończ otwarty formularz sekretu.";
 "settingsSecretsFinishFormOrChange" = "Najpierw dokończ otwarty formularz sekretu lub bieżącą zmianę.";
 "settingsSecretsForgetRemovesThere" = "Infinitary usunie go z komputera %1$@ i odtąd żadne zadanie nie będzie mogło go użyć.";

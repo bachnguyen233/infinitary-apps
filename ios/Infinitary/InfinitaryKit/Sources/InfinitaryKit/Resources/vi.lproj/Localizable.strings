@@ -6181,6 +6181,12 @@
 "settingsSecretsEndAllowance" = "Kết thúc quyền truy cập";
 "settingsSecretsExportFailed" = "Không thể xuất lịch sử.";
 "settingsSecretsExportHistory" = "Xuất lịch sử";
+"settingsSecretsFailedMissingBeside" = "Bản sao thiếu một tệp cần có bên cạnh";
+"settingsSecretsFailedNamesCopy" = "Thất bại trong bản sao; có thể cần các tệp bên cạnh";
+"settingsSecretsFailedNotStarted" = "Không khởi chạy";
+"settingsSecretsFailedReadOnlyCopy" = "Đã thử chạy bản sao chỉ đọc của một tệp";
+"settingsSecretsFailedSignal" = "Bị dừng bởi %1$@";
+"settingsSecretsFailedTaskCommand" = "Đã gọi một lệnh tác vụ của Infinitary, lệnh này không chạy được ở đây";
 "settingsSecretsFinishForm" = "Hoàn tất biểu mẫu bí mật đang mở trước.";
 "settingsSecretsFinishFormOrChange" = "Hoàn tất biểu mẫu bí mật đang mở hoặc thay đổi hiện tại trước.";
 "settingsSecretsForgetRemovesThere" = "Infinitary sẽ gỡ bỏ mục này khỏi %1$@, và sau đó không tác vụ nào có thể dùng nữa.";

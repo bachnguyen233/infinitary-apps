@@ -6181,6 +6181,12 @@
 "settingsSecretsEndAllowance" = "Mettre fin à l’accès";
 "settingsSecretsExportFailed" = "L’historique n’a pas pu être exporté.";
 "settingsSecretsExportHistory" = "Exporter l’historique";
+"settingsSecretsFailedMissingBeside" = "Un fichier dont il a besoin à côté de lui manquait dans sa copie";
+"settingsSecretsFailedNamesCopy" = "Échec dans sa copie ; il lui faut peut-être des fichiers à côté";
+"settingsSecretsFailedNotStarted" = "Non démarré";
+"settingsSecretsFailedReadOnlyCopy" = "A tenté d’exécuter une copie en lecture seule d’un fichier";
+"settingsSecretsFailedSignal" = "Arrêté par %1$@";
+"settingsSecretsFailedTaskCommand" = "A appelé une commande de tâche d’Infinitary, qui ne peut pas s’exécuter ici";
 "settingsSecretsFinishForm" = "Terminez d’abord le formulaire de secret ouvert.";
 "settingsSecretsFinishFormOrChange" = "Terminez d’abord le formulaire de secret ouvert ou la modification en cours.";
 "settingsSecretsForgetRemovesThere" = "Infinitary le retire de %1$@, et aucune tâche ne peut plus l’utiliser ensuite.";

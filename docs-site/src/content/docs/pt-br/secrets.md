@@ -23,7 +23,7 @@ source:
   "#keys-for-your-integrations":
     "c72fde7454e5ffb9"
   "#use-history-and-backups":
-    "027ef3c0cb929478"
+    "df0aac666d890d79"
   "#when-your-computer-cannot-confirm-you":
     "12f606c592455d0d"
   "#when-secrets-cannot-open":
@@ -219,6 +219,7 @@ Veja [Integrações](/pt-br/integrations/).
 ## Histórico de uso e backups {#use-history-and-backups}
 
 **Histórico de uso** lista cada uso: quais segredos, o motivo, o programa, como foi permitido e como terminou, nunca um valor.
+Quando a execução de um tripulante falha por um motivo que o Infinitary consegue identificar, como um arquivo de que ela precisa e que a cópia deixou de fora, a linha também diz esse motivo, nunca a saída da execução.
 Os usos que o app faz por conta própria com uma chave ou um login que você deu a ele, como **Pesquisa na web** ou um modelo de decisão, mostram os dez mais recentes um a um e contam os mais antigos em uma linha por dia, com como terminaram.
 Ele fica até você excluí-lo, com **Exportar histórico** e **Excluir histórico**.
 

@@ -6889,6 +6889,12 @@
     <string name="settingsSecretsEndAllowance">結束存取</string>
     <string name="settingsSecretsExportFailed">無法匯出歷史紀錄。</string>
     <string name="settingsSecretsExportHistory">匯出歷史紀錄</string>
+    <string name="settingsSecretsFailedMissingBeside">副本中缺少它旁邊需要的檔案</string>
+    <string name="settingsSecretsFailedNamesCopy">在副本中失敗；可能需要旁邊的檔案</string>
+    <string name="settingsSecretsFailedNotStarted">未啟動</string>
+    <string name="settingsSecretsFailedReadOnlyCopy">嘗試執行檔案的唯讀副本</string>
+    <string name="settingsSecretsFailedSignal">被 %1$s 停止</string>
+    <string name="settingsSecretsFailedTaskCommand">呼叫了 Infinitary 任務命令，該命令無法在此執行</string>
     <string name="settingsSecretsFinishForm">請先完成開啟中的機密表單。</string>
     <string name="settingsSecretsFinishFormOrChange">請先完成開啟中的機密表單或目前的變更。</string>
     <string name="settingsSecretsForgetRemovesThere">Infinitary 會將它從 %1$s 移除，此後任何任務都無法使用它。</string>

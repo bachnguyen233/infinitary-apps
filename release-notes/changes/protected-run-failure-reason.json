@@ -1,0 +1,19 @@
+{
+  "entries": [
+    {
+      "id": "protected-run-failure-reason",
+      "kind": "improvement",
+      "area": "crewmates",
+      "title": "A failed protected run says why",
+      "body": "When a crewmate's run with a secret fails for a reason Infinitary can tell, the crewmate hears that reason and Use history shows it. Reasons include a file the run needed beside it that its private copy left out, a file it tried to run from a read-only copy, a call to one of Infinitary's own task commands, a signal that stopped it, or a start the system refused. A run that never started is no longer reported as an unknown outcome. The run's output stays private: only the reason leaves.",
+      "picture": {
+        "dark": "protected-run-failure-reason-dark.webp",
+        "light": "protected-run-failure-reason-light.webp",
+        "alt": "Use history in Settings shows a completed run with the reason that a file it needs beside it was missing from its copy"
+      },
+      "docsSite": ["secrets"],
+      "provenance": { "origin": "change" }
+    }
+  ],
+  "exclusions": []
+}

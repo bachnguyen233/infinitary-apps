@@ -84,6 +84,7 @@ export class SecretUsesElsewhere {
             ...exitOf(found),
             ...(found.filesRemoved !== undefined ? { filesRemoved: found.filesRemoved } : {}),
             ...(found.reason ? { reason: found.reason } : {}),
+            ...(found.failure ? { failure: { ...found.failure } } : {}),
           }
         : null;
     switch (input.op) {
@@ -279,4 +280,14 @@ export function withoutRunFiles(answer: PlacedSecretUseAnswer): PlacedSecretUseA
     return { ...answer, receipt };
   }
   return answer;
+}
+
+/**
+ * The same answer for a computer whose build lists no `secret-use-failure`:
+ * its strict schema has no typed reason for a failed run.
+ */
+export function withoutFailure(answer: PlacedSecretUseAnswer): PlacedSecretUseAnswer {
+  if (!("receipt" in answer) || !answer.receipt?.failure) return answer;
+  const { failure: _failure, ...receipt } = answer.receipt;
+  return { ...answer, receipt };
 }

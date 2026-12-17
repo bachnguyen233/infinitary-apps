@@ -3,13 +3,13 @@ import { SECRET_REQUEST_LIFETIME_MS } from "./requests";
 
 /**
  * How a program on a computer that runs work ended, as that computer tells
- * it (`placedSecretUseInputSchema`'s `ended`): its exit code or signal, a
- * bound file that changed before the start, values it never received, a
- * start that failed, or values it lost before starting.
+ * it (`placedSecretUseInputSchema`'s `ended`): its exit code or signal with
+ * any typed reason, a start the system refused, a bound file that changed
+ * before the start, values it never received, a start that failed, or
+ * values it lost before starting.
  */
 export type ElsewhereEnd =
-  | { exitCode: number; filesRemoved?: number }
-  | { signal: string; filesRemoved?: number }
+  | Exclude<LaunchResult, "changed" | "undeliverable">
   | { outcome: "changed" | "undeliverable" | "failed" | "lost" };
 
 /** What a take answers: the values once, or why there are none to give. */

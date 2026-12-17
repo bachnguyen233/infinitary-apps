@@ -1,7 +1,7 @@
 import { randomUUID } from "node:crypto";
 import { open, readdir, readFile, rename, rm, stat } from "node:fs/promises";
 import { basename, dirname, join } from "node:path";
-import { secretHistorySchema } from "@shared/secrets";
+import { secretHistorySchema, secretUseFailureSchema } from "@shared/secrets";
 import { z } from "zod";
 import type { RuleEffect } from "./authority";
 import { canonical, type RootKeys, syncDirectory, writePrivateFile } from "./custody";
@@ -14,7 +14,7 @@ import {
   countedEntries,
   countedHistory,
 } from "./historyCounts";
-import type { EndedUseReceipt, UseReceipt, UseState } from "./requests";
+import type { EndedUseReceipt, UseFailure, UseReceipt, UseState } from "./requests";
 
 /** How a use was approved: fresh authentication here, a signed decision elsewhere, or a saved rule. */
 /** `sign-in`: the app spent its own sign-in, made in the app, which is the consent. */
@@ -75,8 +75,17 @@ export type JournalEntry =
   | { kind: "approved"; request: string; method: ApprovalMethod; device?: string }
   /** Written and synced before the recipient starts; the effect may follow. */
   | { kind: "consumed"; request: string }
-  /** `filesRemoved`: how many files the run left in its private folder (docs/secrets.md, "Files a run saves"). */
-  | { kind: "completed"; request: string; exitCode?: number; filesRemoved?: number }
+  /**
+   * `filesRemoved`: how many files the run left in its private folder (docs/secrets.md,
+   * "Files a run saves"); `failure`: why it failed, from the closed list ("Why a run failed").
+   */
+  | {
+      kind: "completed";
+      request: string;
+      exitCode?: number;
+      filesRemoved?: number;
+      failure?: UseFailure;
+    }
   /** `reconciled` marks a state the owner settled at its next open, not one it watched happen. */
   | {
       kind: "ended";
@@ -84,6 +93,7 @@ export type JournalEntry =
       state: EndState;
       reconciled?: true;
       filesRemoved?: number;
+      failure?: UseFailure;
     }
   /** An app sign-in's uses on one day, counted on one line by a fold (docs/secrets.md, "History"). */
   | CountedEntry;
@@ -99,6 +109,8 @@ export type HistoryItem = {
   requestedAt: number;
   state: UseState;
   exitCode?: number;
+  /** Why the run failed, from the closed list (docs/secrets.md, "Why a run failed"). */
+  failure?: UseFailure;
   approval?: Exclude<ApprovalMethod, "sign-in">;
   /** An app sign-in covered it (docs/secrets.md, "App sign-ins"); no one approved it. */
   signIn?: true;
@@ -467,9 +479,11 @@ export class UseJournal {
       else if (entry.kind === "completed") {
         item.state = "completed";
         if (entry.exitCode !== undefined) item.exitCode = entry.exitCode;
+        failed(item, entry.failure);
       } else {
         item.state = entry.state;
         if (entry.reconciled) item.reconciled = true;
+        failed(item, entry.failure);
       }
     }
     return { whole: [...items.values()], counted };
@@ -493,6 +507,7 @@ export class UseJournal {
         state: item.state,
         ...(item.exitCode !== undefined ? { exitCode: item.exitCode } : {}),
         ...(removed.has(item.request) ? { filesRemoved: removed.get(item.request) } : {}),
+        ...(item.failure ? { failure: { ...item.failure } } : {}),
       },
     }));
   }
@@ -645,4 +660,14 @@ export class UseJournal {
       this.cut.push({ intent: item.intent, receipt: { request: item.request, state } });
     }
   }
+}
+
+/**
+ * Sets an item's reason from an end line. A line a later build wrote may hold
+ * a reason this build does not know; the item then has none, so the history
+ * view's closed shape still holds.
+ */
+function failed(item: HistoryItem, failure: unknown): void {
+  const known = secretUseFailureSchema.safeParse(failure);
+  if (known.success) item.failure = known.data;
 }

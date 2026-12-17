@@ -6181,6 +6181,12 @@
 "settingsSecretsEndAllowance" = "Zugriff beenden";
 "settingsSecretsExportFailed" = "Der Verlauf konnte nicht exportiert werden.";
 "settingsSecretsExportHistory" = "Verlauf exportieren";
+"settingsSecretsFailedMissingBeside" = "Eine Datei, die es daneben braucht, fehlte in seiner Kopie";
+"settingsSecretsFailedNamesCopy" = "In seiner Kopie fehlgeschlagen; es braucht vielleicht Dateien daneben";
+"settingsSecretsFailedNotStarted" = "Nicht gestartet";
+"settingsSecretsFailedReadOnlyCopy" = "Wollte eine schreibgeschützte Kopie einer Datei ausführen";
+"settingsSecretsFailedSignal" = "Durch %1$@ beendet";
+"settingsSecretsFailedTaskCommand" = "Hat einen Infinitary-Aufgabenbefehl aufgerufen, der hier nicht laufen kann";
 "settingsSecretsFinishForm" = "Schließ zuerst das offene Formular für das Geheimnis ab.";
 "settingsSecretsFinishFormOrChange" = "Schließ zuerst das offene Formular für das Geheimnis oder die laufende Änderung ab.";
 "settingsSecretsForgetRemovesThere" = "Infinitary entfernt es von %1$@, und danach kann keine Aufgabe es mehr nutzen.";

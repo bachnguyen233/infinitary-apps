@@ -23,7 +23,7 @@ source:
   "#keys-for-your-integrations":
     "c72fde7454e5ffb9"
   "#use-history-and-backups":
-    "027ef3c0cb929478"
+    "df0aac666d890d79"
   "#when-your-computer-cannot-confirm-you":
     "12f606c592455d0d"
   "#when-secrets-cannot-open":
@@ -219,6 +219,7 @@ Infinitary 使用它們時不會問你，因為登入或加入帶有金鑰的伺
 ## 使用紀錄和備份 {#use-history-and-backups}
 
 **使用紀錄** 會列出每一次使用：哪些機密、理由、程式、如何被允許以及結果如何，絕不會列出值。
+當船員的執行因 Infinitary 能判斷的原因失敗時，例如它需要的檔案沒有隨副本帶上，該列也會寫明這個原因，絕不會列出執行的輸出。
 應用程式用你給它的金鑰或登入自行進行的使用，例如 **網頁搜尋** 或決策模型，會逐條列出最近十次，更早的按天計為一行，並註明結果如何。
 它會保留到你刪除為止，並附上 **匯出歷史紀錄** 和 **刪除歷史紀錄**。
 

@@ -7594,6 +7594,12 @@
     <string name="settingsSecretsEndAllowance">Zakończ dostęp</string>
     <string name="settingsSecretsExportFailed">Nie udało się wyeksportować historii.</string>
     <string name="settingsSecretsExportHistory">Eksportuj historię</string>
+    <string name="settingsSecretsFailedMissingBeside">W jego kopii brakowało pliku, którego potrzebuje obok siebie</string>
+    <string name="settingsSecretsFailedNamesCopy">Nie powiódł się w swojej kopii; może potrzebować plików obok</string>
+    <string name="settingsSecretsFailedNotStarted">Nie uruchomiono</string>
+    <string name="settingsSecretsFailedReadOnlyCopy">Próbował uruchomić kopię pliku tylko do odczytu</string>
+    <string name="settingsSecretsFailedSignal">Zatrzymany przez %1$s</string>
+    <string name="settingsSecretsFailedTaskCommand">Wywołał polecenie zadania Infinitary, które nie może tu działać</string>
     <string name="settingsSecretsFinishForm">Najpierw dokończ otwarty formularz sekretu.</string>
     <string name="settingsSecretsFinishFormOrChange">Najpierw dokończ otwarty formularz sekretu lub bieżącą zmianę.</string>
     <string name="settingsSecretsForgetRemovesThere">Infinitary usunie go z komputera %1$s i odtąd żadne zadanie nie będzie mogło go użyć.</string>

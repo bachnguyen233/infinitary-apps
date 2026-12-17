@@ -164,6 +164,8 @@ const SECRET_BRING_USES_ELSEWHERE = contractChange("secret-bring-uses-elsewhere"
 const SECRET_RUN_FILES = contractChange("secret-run-files");
 /** A home that meets the earlier keys of a program run in place (`secret-first-run-in-place.md`). */
 const SECRET_FIRST_RUN_IN_PLACE = contractChange("secret-first-run-in-place");
+/** A home that reads a failed Secrets run's typed reason (`secret-use-failure.md`). */
+const SECRET_USE_FAILURE = contractChange("secret-use-failure");
 
 type Held = OutboxTask & {
   session: ModelSession | null;
@@ -1432,6 +1434,7 @@ export class SessionHost {
           listsChange(this.options.homeChanges?.() ?? null, SECRET_RUN_FILES),
         takesCheckedAgain: () =>
           listsChange(this.options.homeChanges?.() ?? null, SECRET_FIRST_RUN_IN_PLACE),
+        takesFailure: () => listsChange(this.options.homeChanges?.() ?? null, SECRET_USE_FAILURE),
         kept: {
           read: () => this.options.tasks.secretReceipts(held.task),
           write: (receipts) => this.options.tasks.keepSecretReceipts(held.task, receipts),

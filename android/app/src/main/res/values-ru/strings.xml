@@ -7594,6 +7594,12 @@
     <string name="settingsSecretsEndAllowance">Закрыть доступ</string>
     <string name="settingsSecretsExportFailed">Не удалось экспортировать историю.</string>
     <string name="settingsSecretsExportHistory">Экспортировать историю</string>
+    <string name="settingsSecretsFailedMissingBeside">В копии не хватало файла, который нужен рядом с ней</string>
+    <string name="settingsSecretsFailedNamesCopy">Сбой в копии; возможно, нужны файлы рядом</string>
+    <string name="settingsSecretsFailedNotStarted">Не запущено</string>
+    <string name="settingsSecretsFailedReadOnlyCopy">Попытка запустить копию файла только для чтения</string>
+    <string name="settingsSecretsFailedSignal">Остановлено сигналом %1$s</string>
+    <string name="settingsSecretsFailedTaskCommand">Вызвана команда задачи Infinitary, которая здесь не работает</string>
     <string name="settingsSecretsFinishForm">Сначала завершите открытую форму секрета.</string>
     <string name="settingsSecretsFinishFormOrChange">Сначала завершите открытую форму секрета или текущее изменение.</string>
     <string name="settingsSecretsForgetRemovesThere">Infinitary удалит его с компьютера %1$s, и после этого ни одна задача не сможет его использовать.</string>

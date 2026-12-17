@@ -23,7 +23,7 @@ source:
   "#keys-for-your-integrations":
     "c72fde7454e5ffb9"
   "#use-history-and-backups":
-    "027ef3c0cb929478"
+    "df0aac666d890d79"
   "#when-your-computer-cannot-confirm-you":
     "12f606c592455d0d"
   "#when-secrets-cannot-open":
@@ -219,6 +219,7 @@ Infinitary 使用它们时不会询问，因为登录或添加带密钥的服务
 ## 使用历史记录和备份 {#use-history-and-backups}
 
 **使用历史记录**列出每一次使用：用了哪些机密、理由、程序、以何种方式被允许以及结果如何，绝不包含值。
+当船员的运行因 Infinitary 能判断的原因失败时，例如它需要的文件没有随副本带上，该行也会写明这个原因，绝不包含运行的输出。
 应用用你给它的密钥或登录自行进行的使用，例如**网页搜索**或决策模型，会逐条列出最近十次，更早的按天计为一行，并注明结果如何。
 它会一直保留，直到你删除它，并提供**导出历史记录**和**删除历史记录**。
 

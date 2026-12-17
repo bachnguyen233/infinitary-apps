@@ -1,5 +1,5 @@
 import { z } from "zod";
-import { secretStateSchema } from "./secrets";
+import { secretStateSchema, secretUseFailureSchema } from "./secrets";
 
 /**
  * The shapes a computer that runs work and its home exchange for a task's
@@ -68,6 +68,8 @@ export const placedSecretReceiptSchema = z.strictObject({
   filesRemoved: z.number().int().positive().optional(),
   /** Why an unavailable use asked nothing, to a computer listing `secret-use-confirmation`. */
   reason: z.literal("confirmation").optional(),
+  /** Why the run failed, from the closed list, to a computer listing `secret-use-failure`. */
+  failure: secretUseFailureSchema.optional(),
 });
 
 /**
@@ -96,15 +98,19 @@ export const placedSecretUseInputSchema = z.discriminatedUnion("op", [
     op: z.literal("ended"),
     request: z.string().min(1),
     result: z.union([
-      // `filesRemoved` only to a home listing `secret-run-files`.
+      // `filesRemoved` only to a home listing `secret-run-files`; `failure`
+      // and `notStarted` only to one listing `secret-use-failure`.
       z.strictObject({
         exitCode: z.number().int(),
         filesRemoved: z.number().int().positive().optional(),
+        failure: secretUseFailureSchema.optional(),
       }),
       z.strictObject({
         signal: z.string(),
         filesRemoved: z.number().int().positive().optional(),
+        failure: secretUseFailureSchema.optional(),
       }),
+      z.strictObject({ notStarted: z.enum(["ENOENT", "EACCES", "ENOEXEC", "other"]) }),
       z.strictObject({ outcome: z.enum(["changed", "undeliverable", "failed", "lost"]) }),
     ]),
   }),

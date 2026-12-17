@@ -6181,6 +6181,12 @@
 "settingsSecretsEndAllowance" = "Encerrar acesso";
 "settingsSecretsExportFailed" = "Não foi possível exportar o histórico.";
 "settingsSecretsExportHistory" = "Exportar histórico";
+"settingsSecretsFailedMissingBeside" = "Faltava na cópia um arquivo de que ele precisa ao lado";
+"settingsSecretsFailedNamesCopy" = "Falhou na cópia; talvez precise de arquivos ao lado";
+"settingsSecretsFailedNotStarted" = "Não iniciou";
+"settingsSecretsFailedReadOnlyCopy" = "Tentou executar uma cópia somente leitura de um arquivo";
+"settingsSecretsFailedSignal" = "Parado por %1$@";
+"settingsSecretsFailedTaskCommand" = "Chamou um comando de tarefa do Infinitary, que não pode rodar aqui";
 "settingsSecretsFinishForm" = "Termine primeiro o formulário de segredo aberto.";
 "settingsSecretsFinishFormOrChange" = "Termine primeiro o formulário de segredo aberto ou a alteração atual.";
 "settingsSecretsForgetRemovesThere" = "O Infinitary o remove de %1$@, e nenhuma tarefa poderá usá-lo depois disso.";

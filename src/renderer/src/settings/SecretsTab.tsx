@@ -15,6 +15,7 @@ import {
   SECRET_COPY_WORDS,
   SECRET_ROW_ITEM,
   SECRET_STATE_WORDS,
+  secretFailureWords,
   SECRETS_AREAS,
   SECRETS_CREW_OFF_WORDS,
   SECRETS_KEYRING_WORDS,
@@ -1454,6 +1455,11 @@ function History({ asking, refresh }: { asking: Asking; refresh: () => Promise<v
                     {item.copied && item.computer && item.state === "completed"
                       ? m.settingsSecretsCopyAuthorized()
                       : SECRET_STATE_WORDS[item.state]}{" "}
+                    {item.failure && (
+                      <span data-secret-history-failure={item.failure.reason}>
+                        · {secretFailureWords(item.failure)}{" "}
+                      </span>
+                    )}
                     · {dateOf(item.requestedAt)}
                   </>
                 )}

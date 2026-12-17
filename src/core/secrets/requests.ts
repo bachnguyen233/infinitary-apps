@@ -1,4 +1,5 @@
 import { createHash, randomUUID } from "node:crypto";
+import type { SecretUseFailure } from "@shared/secrets";
 import type { SecretAskAnswer, SecretAskInput, SecretAskStatus } from "./asks";
 import { type BrokeredUse, brokerInputDigest, validBrokeredUse } from "./brokers";
 import {
@@ -35,6 +36,8 @@ export type UseState =
  * (docs/secrets.md, "On a computer that cannot confirm you"). `filesRemoved`
  * counts the files the run left in its private folder, removed with it
  * (docs/secrets.md, "Files a run saves"); absent when it left none.
+ * `failure` says why a run failed, from a closed list worked out before its
+ * folder was removed (docs/secrets.md, "Why a run failed"); never output text.
  */
 export type UseReceipt = {
   request: string;
@@ -42,7 +45,11 @@ export type UseReceipt = {
   exitCode?: number;
   filesRemoved?: number;
   reason?: UseRefused["refused"];
+  failure?: UseFailure;
 };
+
+/** Why a protected run failed (`secretUseFailureSchema`): a value of a closed list, never output text. */
+export type UseFailure = SecretUseFailure;
 
 /**
  * An inject's answer: its receipt, and `privateCopy` while a run that starts
@@ -163,9 +170,13 @@ export type PreparedUse = {
   execute: (
     launched?: () => void,
   ) => Promise<
-    | { exitCode: number; filesRemoved?: number }
+    | { exitCode: number; filesRemoved?: number; failure?: UseFailure }
     | { completed: true }
-    | { state: "invalidated" | "unavailable" | "unknown"; filesRemoved?: number }
+    | {
+        state: "invalidated" | "unavailable" | "unknown";
+        filesRemoved?: number;
+        failure?: UseFailure;
+      }
   >;
   /** Dispose snapshots and private output, recording how the use ended; failure makes the outcome unknown. */
   dispose: (ended: UseState) => Promise<void>;
@@ -664,10 +675,12 @@ export class SecretRequests {
             /* Observers cannot alter the effect's outcome. */
           }
         });
-        const removed =
-          "filesRemoved" in result && result.filesRemoved !== undefined
+        const removed = {
+          ...("filesRemoved" in result && result.filesRemoved !== undefined
             ? { filesRemoved: result.filesRemoved }
-            : {};
+            : {}),
+          ...("failure" in result && result.failure ? { failure: result.failure } : {}),
+        };
         if ("state" in result) kept.receipt = { ...kept.receipt, state: result.state, ...removed };
         else if ("completed" in result)
           kept.receipt = { request: kept.receipt.request, state: "completed" };

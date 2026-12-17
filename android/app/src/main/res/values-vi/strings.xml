@@ -6889,6 +6889,12 @@
     <string name="settingsSecretsEndAllowance">Kết thúc quyền truy cập</string>
     <string name="settingsSecretsExportFailed">Không thể xuất lịch sử.</string>
     <string name="settingsSecretsExportHistory">Xuất lịch sử</string>
+    <string name="settingsSecretsFailedMissingBeside">Bản sao thiếu một tệp cần có bên cạnh</string>
+    <string name="settingsSecretsFailedNamesCopy">Thất bại trong bản sao; có thể cần các tệp bên cạnh</string>
+    <string name="settingsSecretsFailedNotStarted">Không khởi chạy</string>
+    <string name="settingsSecretsFailedReadOnlyCopy">Đã thử chạy bản sao chỉ đọc của một tệp</string>
+    <string name="settingsSecretsFailedSignal">Bị dừng bởi %1$s</string>
+    <string name="settingsSecretsFailedTaskCommand">Đã gọi một lệnh tác vụ của Infinitary, lệnh này không chạy được ở đây</string>
     <string name="settingsSecretsFinishForm">Hoàn tất biểu mẫu bí mật đang mở trước.</string>
     <string name="settingsSecretsFinishFormOrChange">Hoàn tất biểu mẫu bí mật đang mở hoặc thay đổi hiện tại trước.</string>
     <string name="settingsSecretsForgetRemovesThere">Infinitary sẽ gỡ bỏ mục này khỏi %1$s, và sau đó không tác vụ nào có thể dùng nữa.</string>

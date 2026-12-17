@@ -7124,6 +7124,12 @@
     <string name="settingsSecretsEndAllowance">Zugriff beenden</string>
     <string name="settingsSecretsExportFailed">Der Verlauf konnte nicht exportiert werden.</string>
     <string name="settingsSecretsExportHistory">Verlauf exportieren</string>
+    <string name="settingsSecretsFailedMissingBeside">Eine Datei, die es daneben braucht, fehlte in seiner Kopie</string>
+    <string name="settingsSecretsFailedNamesCopy">In seiner Kopie fehlgeschlagen; es braucht vielleicht Dateien daneben</string>
+    <string name="settingsSecretsFailedNotStarted">Nicht gestartet</string>
+    <string name="settingsSecretsFailedReadOnlyCopy">Wollte eine schreibgeschützte Kopie einer Datei ausführen</string>
+    <string name="settingsSecretsFailedSignal">Durch %1$s beendet</string>
+    <string name="settingsSecretsFailedTaskCommand">Hat einen Infinitary-Aufgabenbefehl aufgerufen, der hier nicht laufen kann</string>
     <string name="settingsSecretsFinishForm">Schließ zuerst das offene Formular für das Geheimnis ab.</string>
     <string name="settingsSecretsFinishFormOrChange">Schließ zuerst das offene Formular für das Geheimnis oder die laufende Änderung ab.</string>
     <string name="settingsSecretsForgetRemovesThere">Infinitary entfernt es von %1$s, und danach kann keine Aufgabe es mehr nutzen.</string>

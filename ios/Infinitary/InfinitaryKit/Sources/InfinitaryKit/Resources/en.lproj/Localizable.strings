@@ -6181,6 +6181,12 @@
 "settingsSecretsEndAllowance" = "End access";
 "settingsSecretsExportFailed" = "History could not be exported.";
 "settingsSecretsExportHistory" = "Export history";
+"settingsSecretsFailedMissingBeside" = "A file it needs beside it was missing from its copy";
+"settingsSecretsFailedNamesCopy" = "Failed in its copy; it may need files beside it";
+"settingsSecretsFailedNotStarted" = "Did not start";
+"settingsSecretsFailedReadOnlyCopy" = "Tried to run a read-only copy of a file";
+"settingsSecretsFailedSignal" = "Stopped by %1$@";
+"settingsSecretsFailedTaskCommand" = "Called an Infinitary task command, which cannot run here";
 "settingsSecretsFinishForm" = "Finish the open secret form first.";
 "settingsSecretsFinishFormOrChange" = "Finish the open secret form or current change first.";
 "settingsSecretsForgetRemovesThere" = "Infinitary removes it from %1$@, and no task can use it after this.";
