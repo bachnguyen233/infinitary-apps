@@ -668,6 +668,7 @@
         "!src/core/axi/captainCommands.test.ts",
         "!src/core/integrations/providers/inbox.test.ts",
         "!src/core/secrets/protected.test.ts",
+        "!src/core/secrets/protected.notStarted.test.ts",
         "!src/core/secrets/signedRemovals.test.ts",
         "!src/core/secrets/elsewhere.test.ts",
         "!src/core/secrets/bring.test.ts",

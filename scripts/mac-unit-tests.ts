@@ -77,7 +77,7 @@ export const MAC_UNIT_FILES = [
   // ImageIO's conversion of the App Store's pictures (scripts/app-store-opaque.swift).
   "tests/app-store-pictures.test.ts",
   // A protected run's start refused with ENOEXEC, which only macOS's posix_spawn returns.
-  "src/core/secrets/protected.test.ts",
+  "src/core/secrets/protected.notStarted.test.ts",
   // The live Mac catalog retains its existing offline/opt-in behavior.
   "src/core/pi/piCatalogProbe.test.ts",
 ] as const;
