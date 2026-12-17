@@ -174,7 +174,8 @@ export function readingQuestions(
           // i18n-exempt: the instructions served to the decision model
           instructions: [
             `Classify which risk radar reading the words of standing direction ${id} name as a condition for merging a change, if any. Its seven dimensions are ${RISK_DIMENSIONS.map((dimension) => RISK_WORDS[dimension].label).join(", ")}, each rated low, medium or high.`,
-            "Judge only the direction's words, never what any change is rated. A direction that names a level to merge on and also says it asks otherwise is a merge reading.",
+            "Judge only the direction's words, never what any change is rated. A reading names a risk rating or one of those dimensions in words; a direction about files, kinds of change or anything else names none, even when it says to ask.",
+            "A direction that permits merging at a named level is a merge reading, also when it says it asks otherwise; only a direction that sets no level to merge on and requires asking at a named level is an ask reading.",
             "Return exactly one listed option as plain text on one line. Do not explain your reasoning.",
           ].join("\n"),
         } satisfies DecisionQuestion,
