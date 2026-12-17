@@ -1,7 +1,6 @@
 import { join } from "node:path";
 import { expect, type Locator, type Page, test } from "@playwright/test";
 import { VoiceStandIn } from "../../src/core/call/voiceStandIn";
-import type { AccountRecord } from "../../src/core/pi/accountVault";
 import { CardStore } from "../../src/core/storage/cardStore";
 import { openDatabase } from "../../src/core/storage/db";
 import { SettingsStore } from "../../src/core/storage/settingsStore";
@@ -13,9 +12,10 @@ import {
   GROK_VOICE_NAME,
   LIVE_VOICE_APPROVAL_VERSION,
 } from "../../src/shared/liveVoice";
+import { seedGrokSubscription } from "../helpers/liveVoiceHome";
 import { seedOpenAiConnection } from "../helpers/openAiConnection";
 import { scratchDir } from "../helpers/scratchDirs";
-import { seedAccountAuth, seedAccountRegistry, seedAccountStore } from "./accountFixtures";
+import { seedAccountRegistry } from "./accountFixtures";
 import { DICTATION_KEY, holdPastTheHold, voiceSettled } from "./dictation";
 import { bubbleWords, conversation, mateBubble, yourBubble } from "./lastTurn";
 import { type LaunchedApp, launchApp } from "./launch";
@@ -96,27 +96,6 @@ async function pick({ page }: LaunchedApp, group: Locator, name: string, provide
   await expect(group.locator("[data-live-voice-row]")).toContainText(
     m.settingsLiveVoiceLine({ model: name, provider }),
   );
-}
-
-/** A Grok subscription sign-in, on, whose session token is a made-up one. */
-function seedGrokSubscription(userDataDir: string): AccountRecord {
-  seedAccountStore(userDataDir, "xai", "acct-grok");
-  seedAccountAuth(userDataDir, "xai", "acct-grok", {
-    xai: {
-      type: "oauth",
-      access: "grok-session-made-up-for-tests",
-      refresh: "r",
-      expires: Date.now() + 30 * 24 * 60 * 60 * 1000,
-    },
-  });
-  return {
-    id: "acct-grok",
-    providerId: "xai",
-    kind: "subscription_oauth",
-    label: "Personal",
-    enabled: true,
-    createdAt: Date.parse("2026-08-01T00:00:00Z"),
-  };
 }
 
 /**

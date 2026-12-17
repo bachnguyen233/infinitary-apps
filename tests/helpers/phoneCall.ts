@@ -1,4 +1,4 @@
-import { GrokVoiceStandIn } from "@core/call/grokVoiceStandIn";
+import { VoiceStandIn } from "@core/call/voiceStandIn";
 import { contractChange } from "@core/connection/contractChanges";
 import { LIVE_VOICE_CALLS } from "@core/connection/secretConsumersCompatibility";
 import type { Core } from "@core/index";
@@ -20,7 +20,7 @@ export const BEFORE_CALLS = [contractChange(CHOICE_ATTACHMENTS), LIVE_VOICE_CALL
  */
 export async function startPhoneCall(userData: string) {
   seedGrokVoicePicked(userData);
-  const voice = new GrokVoiceStandIn();
+  const voice = new VoiceStandIn();
   process.env.INFINITARY_LIVE_VOICE_GROK_URL = await voice.start();
   return {
     command: (core: Core, command: string, body: () => Promise<string>) =>
@@ -39,7 +39,7 @@ const loud = (pcm: Buffer) => {
   return false;
 };
 
-function phoneCallControls(core: Core, voice: GrokVoiceStandIn) {
+function phoneCallControls(core: Core, voice: VoiceStandIn) {
   const pick = (picked: boolean) => {
     core.services.settings.setLiveVoice({
       ...DEFAULT_LIVE_VOICE,
@@ -70,7 +70,7 @@ function phoneCallControls(core: Core, voice: GrokVoiceStandIn) {
       case "POST call-voice-unpicked":
         return pick(false);
       case "POST call-heard":
-        voice.heardSay(await body());
+        voice.hears(await body());
         return state();
       case "POST call-say":
         voice.say(await body());

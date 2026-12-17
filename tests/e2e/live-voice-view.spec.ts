@@ -1,12 +1,16 @@
-import { expect, type Page, test } from "@playwright/test";
-import { GrokVoiceStandIn } from "../../src/core/call/grokVoiceStandIn";
+import { expect, type Locator, type Page, test } from "@playwright/test";
+import { VoiceStandIn } from "../../src/core/call/voiceStandIn";
 import { CardStore } from "../../src/core/storage/cardStore";
 import { openDatabase } from "../../src/core/storage/db";
+import * as m from "../../src/shared/i18n/messages.generated";
 import type { CallLive } from "../../src/shared/liveVoice";
 import { seedGrokVoicePicked } from "../helpers/liveVoiceHome";
 import { scratchDir } from "../helpers/scratchDirs";
 import { type LaunchedApp, launchApp } from "./launch";
 import { startMockProvider } from "./mockProvider";
+import { promptInput } from "./prompt";
+import { shownCard } from "./stack";
+import { focusOn, pressKey, pressWindowKey, runFromSearch } from "./windowKeys";
 
 /**
  * A call with the first mate from another computer (docs/live-voice.md, "From
@@ -14,12 +18,12 @@ import { startMockProvider } from "./mockProvider";
  * computers "start the same call with the home computer's first mate, using
  * the live voice model picked on the home computer", and "each view sends its
  * own card in front to the same call bridge". Two copies of the app joined
- * over the real paired connection: the voice opens from the first mate's
- * computer alone, hears this window and knows its card, its words reach this
- * window and not the first mate's own, a second call is refused while one is
- * on, and a connection that drops ends the call at both ends with this
- * window's microphone no longer allowed, until a new call starts once the
- * first mate's computer is back.
+ * over the real paired connection: Call in this window opens the voice from
+ * the first mate's computer alone, which hears this window and knows its card,
+ * its words reach this window and not the first mate's own, a second call is
+ * refused while one is on, and a connection that drops ends the call at both
+ * ends with this window's microphone no longer allowed, until a new call
+ * starts once the first mate's computer is back.
  *
  * The voice is the stand-in for xAI's realtime address, and the microphone
  * Chromium's fake device, under the app's own permission answer.
@@ -30,14 +34,14 @@ const CARDS = { harbour: "Name the harbour", tide: "The evening tide is in" } as
 function seedHome(dir: string): void {
   const db = openDatabase(dir);
   const cards = new CardStore(db);
-  for (const [id, title] of Object.entries(CARDS))
+  for (const [index, [id, title]] of Object.entries(CARDS).entries())
     cards.upsert({
       id,
       title,
       body: "<p>Two choices fit.</p>",
       actions: [{ id: "ok", label: "Use it", default: true }],
       author: "firstmate",
-      priority: 50,
+      priority: 50 - index,
       meta: "harbour",
       status: "ready",
       createdAt: Date.now(),
@@ -55,8 +59,25 @@ const listen = (page: Page) =>
     window.infinitary.voice.onCall((live) => heard.push(live));
   });
 const heard = (page: Page) => page.evaluate(() => (window as unknown as Heard).callHeard ?? []);
-const startCall = (page: Page, cardId: string) =>
-  page.evaluate((id) => window.infinitary.voice.callStart({ cardId: id }), cardId);
+const startCall = (page: Page) =>
+  page.evaluate(() => window.infinitary.voice.callStart({ cardId: "harbour" }));
+const callButton = (page: Page) => page.getByRole("button", { name: m.uiCallStart() });
+const callRow = (page: Page) => page.locator("[data-call-row]");
+async function press(control: Locator): Promise<void> {
+  await focusOn(control);
+  await pressKey(control, "Enter");
+}
+/** Joins `view` to `home`, as a link pasted in Devices does; joining starts the window over. */
+async function joinTo(view: Page, home: Page): Promise<void> {
+  const invite = await home.evaluate(() => window.infinitary.devices.invite({ kind: "mac" }));
+  await view.evaluate((link) => {
+    void window.infinitary.devices.join(link);
+  }, invite.link);
+  await expect(contactOf(view)).toHaveAttribute("data-remote-control", "in-reach");
+}
+const contactOf = (view: Page) => view.locator("[data-remote-control]");
+const freshness = (view: Page, said: string) =>
+  expect(contactOf(view)).toHaveAttribute("data-freshness", said, { timeout: 30_000 });
 /** Whether the app lets this window open its microphone now. */
 const microphoneOpens = (page: Page) =>
   page.evaluate(() =>
@@ -71,7 +92,7 @@ const microphoneOpens = (page: Page) =>
 
 test("another computer holds the same call with its own card, and loses it with the connection", async () => {
   test.setTimeout(180_000);
-  const voice = new GrokVoiceStandIn();
+  const voice = new VoiceStandIn();
   const url = await voice.start();
   const proDir = scratchDir("infinitary-call-home-");
   seedHome(proDir);
@@ -85,74 +106,69 @@ test("another computer holds the same call with its own card, and loses it with 
   let pro = await launchPro();
   let air: LaunchedApp | undefined;
   try {
-    const invite = await pro.page.evaluate(() => window.infinitary.devices.invite({ kind: "mac" }));
     // No voice address of its own: a call this window opened itself would reach a closed port.
     air = await launchApp({
       useAppMediaPermissions: true,
       env: { INFINITARY_DEVICE_NAME: "MacBook Air" },
     });
     const view = air.page;
-    // Joining starts the window over, so its answer may never return to this page.
-    await view.evaluate((link) => {
-      void window.infinitary.devices.join(link);
-    }, invite.link);
-    const contact = view.locator("[data-remote-control]");
-    await expect(contact).toHaveAttribute("data-remote-control", "in-reach");
+    await joinTo(view, pro.page);
     await listen(pro.page);
     await listen(view);
 
-    const callId = await test.step("the call opens from here, on this window's card", async () => {
-      const started = await startCall(view, "harbour");
-      if (!started.started) throw new Error(`No call started: ${started.reason}`);
+    await test.step("Call opens the call from here, on this window's card", async () => {
+      await expect(shownCard(view, CARDS.harbour)).toBeVisible();
+      await press(callButton(view));
+      await expect(callRow(view)).toHaveAttribute("data-call-row", "live");
       expect(voice.urls).toHaveLength(1);
       await expect.poll(() => voice.instructions()).toContain(CARDS.harbour);
       expect(await microphoneOpens(view)).toBe(true);
-      return started.callId;
     });
 
     await test.step("speech, words and the card in front pass between this window and the voice", async () => {
-      await view.evaluate(([id, pcm]) => window.infinitary.voice.callAudio(id, pcm), [
-        callId,
-        btoa("\0".repeat(3200)),
-      ] as const);
       await expect
         .poll(() => voice.received.some((sent) => sent.type === "input_audio_buffer.append"))
         .toBe(true);
       voice.say("Two names fit.");
       await expect
         .poll(() => heard(view))
-        .toContainEqual({ kind: "words", callId, who: "first-mate", text: "Two names fit." });
-      await view.evaluate((id) => window.infinitary.voice.callCard(id, "tide"), callId);
+        .toContainEqual(
+          expect.objectContaining({ kind: "words", who: "first-mate", text: "Two names fit." }),
+        );
+      await runFromSearch(air!.app, view, "cards.next");
+      await expect(shownCard(view, CARDS.tide)).toBeVisible();
       await expect.poll(() => voice.instructions()).toContain(CARDS.tide);
       expect(voice.instructions()).not.toContain(CARDS.harbour);
       expect(await heard(pro.page)).toEqual([]);
+      await view.screenshot({ path: test.info().outputPath("call-from-another-computer.png") });
     });
 
     await test.step("a second call from the first mate's own window is refused and ends nothing", async () => {
-      expect(await startCall(pro.page, "harbour")).toEqual({ started: false, reason: "busy" });
+      await press(callButton(pro.page));
+      await expect(pro.page.locator('[data-call-notice="busy"]')).toContainText(m.shellCallBusy());
       expect(voice.closes).toBe(0);
+      await expect(callRow(view)).toHaveAttribute("data-call-row", "live");
     });
 
-    const freshness = (said: string) =>
-      expect(contact).toHaveAttribute("data-freshness", said, { timeout: 30_000 });
     await test.step("a dropped connection ends the call here and at the voice, and shuts the microphone", async () => {
       await pro.close();
-      await expect
-        .poll(() => heard(view))
-        .toContainEqual({ kind: "state", callId, state: "ended", ended: "listener-gone" });
+      await expect(view.locator('[data-call-notice="dropped"]')).toContainText(
+        m.shellCallDropped(),
+      );
+      await expect(callRow(view)).toHaveCount(0);
       expect(await microphoneOpens(view)).toBe(false);
       await expect.poll(() => voice.closes).toBe(1);
-      await freshness("out-of-reach");
+      await freshness(view, "out-of-reach");
     });
 
-    await test.step("the first mate's computer is back, and the next call starts from here", async () => {
+    await test.step("the first mate's computer is back, and the next call starts and ends from here", async () => {
       pro = await launchPro();
-      await freshness("live");
-      const again = await startCall(view, "tide");
-      if (!again.started) throw new Error(`No call started: ${again.reason}`);
+      await freshness(view, "live");
+      await press(callButton(view));
+      await expect(callRow(view)).toHaveAttribute("data-call-row", "live");
       expect(voice.urls).toHaveLength(2);
-      expect(await microphoneOpens(view)).toBe(true);
-      await view.evaluate((id) => window.infinitary.voice.callEnd(id), again.callId);
+      await press(callRow(view).locator("[data-call-end]"));
+      await expect(callRow(view)).toHaveCount(0);
       await expect.poll(() => voice.closes).toBe(2);
       expect(await microphoneOpens(view)).toBe(false);
     });
@@ -162,5 +178,59 @@ test("another computer holds the same call with its own card, and loses it with 
     await pro.close();
     await provider.close();
     await voice.stop();
+  }
+});
+
+/**
+ * The captain, on calls: "let's gate this to alpha builds for now". The call
+ * runs on the first mate's computer, so that computer's build decides, never
+ * this window's own: this one offers calls until it joins a stable release,
+ * and again once that computer is back on an alpha. The emulated installed
+ * builds report the version the launcher stamps, the fact the gate reads; no
+ * model is picked, so a call the gate let through reaches no provider.
+ */
+test("a first mate's computer on a stable release gives another computer no call", async () => {
+  test.setTimeout(180_000);
+  const proDir = scratchDir("infinitary-call-stable-home-");
+  const provider = await startMockProvider();
+  const launchPro = (version: string) =>
+    launchApp({
+      userDataDir: proDir,
+      reuseMockProvider: provider,
+      packaged: true,
+      version,
+      env: { INFINITARY_DEVICE_NAME: "MacBook Pro" },
+    });
+  let pro = await launchPro("0.1.30");
+  let air: LaunchedApp | undefined;
+  try {
+    air = await launchApp({ env: { INFINITARY_DEVICE_NAME: "MacBook Air" } });
+    const { app, page: view } = air;
+    await expect(callButton(view)).toBeVisible();
+    await joinTo(view, pro.page);
+
+    await test.step("on a stable release: no Call, and its key and a direct start open nothing", async () => {
+      await freshness(view, "live");
+      await expect(promptInput(view)).toBeVisible();
+      await expect(callButton(view)).toHaveCount(0);
+      await pressWindowKey(app, "C", ["meta", "alt"]);
+      expect(await startCall(view)).toEqual({ started: false, reason: "failed" });
+      await expect(callRow(view)).toHaveCount(0);
+      await expect(view.locator("[data-call-notice]")).toHaveCount(0);
+      await view.screenshot({ path: test.info().outputPath("view-of-a-stable-release.png") });
+    });
+
+    await test.step("back on an alpha: Call is offered here again", async () => {
+      await pro.close();
+      await freshness(view, "out-of-reach");
+      pro = await launchPro("0.1.31-alpha.4");
+      await freshness(view, "live");
+      await expect(callButton(view)).toBeVisible();
+      expect(await startCall(view)).toEqual({ started: false, reason: "no-model" });
+    });
+  } finally {
+    await air?.close();
+    await pro.close();
+    await provider.close();
   }
 });
