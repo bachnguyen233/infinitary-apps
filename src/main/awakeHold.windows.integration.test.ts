@@ -1,5 +1,7 @@
 import { execFileSync } from "node:child_process";
+import { createRequire } from "node:module";
 import { basename, join, resolve } from "node:path";
+import { pathToFileURL } from "node:url";
 import { _electron, type ElectronApplication } from "@playwright/test";
 import electronPath from "electron";
 import { build } from "vite";
@@ -36,12 +38,18 @@ describe.runIf(process.platform === "win32")("the hold as Windows lists it", () 
       configFile: false,
       logLevel: "error",
       resolve: { alias: { "@core": resolve("src/core"), "@shared": resolve("src/shared") } },
-      ssr: { noExternal: true, external: ["electron"] },
+      // koffi, bundled, looks for its native package beside the bundle.
+      ssr: { noExternal: true, external: ["electron", "koffi"] },
       build: {
         ssr: resolve("tests/fixtures/awake-hold/main.ts"),
         outDir: out,
         minify: false,
-        rollupOptions: { output: { entryFileNames: "main.mjs" } },
+        rollupOptions: {
+          output: {
+            entryFileNames: "main.mjs",
+            paths: { koffi: pathToFileURL(createRequire(import.meta.url).resolve("koffi")).href },
+          },
+        },
       },
     });
     app = await _electron.launch({
