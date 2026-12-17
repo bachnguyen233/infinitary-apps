@@ -21,7 +21,7 @@ source:
   "#a-server-that-needs-an-app-of-your-own":
     "91b5c7e04d4e1cba"
   "#what-each-action-may-do-without-asking-you":
-    "a127371a7f3b9565"
+    "eefda29cdb10f9f2"
   "#a-crewmate-that-reads-words-anyone-can-write":
     "0e9db82c221cf93e"
   "#what-an-integration-can-tell":
@@ -319,6 +319,8 @@ Un cambio de un tripulante en GitHub, GitLab o Bitbucket que te espera llega en 
   En GitHub, GitLab y Bitbucket el lugar es un proyecto: cubre cualquier adición o cambio en él, y eliminar cualquier cosa en él sigue preguntando.
 - **Solo esta vez** la ejecuta una vez.
 - **Ahora no** no ejecuta nada.
+
+Tu ajuste **Acciones de la tripulación** va primero. Con **Preguntar antes**, cada añadido, cambio o envío que pide un tripulante te espera, aunque antes hayas elegido **Permitir siempre**, y su tarjeta solo ofrece **Solo esta vez** y **Ahora no**; sus lecturas se ejecutan como antes. Con **Revisión automática**, el revisor comprueba primero cada añadido, cambio o envío, y el que detiene te espera en la tarjeta.
 
 Cuando un tripulante pregunta varias veces en una misma conexión, las peticiones comparten una tarjeta, con una fila para cada una y una casilla **Permitir** marcada.
 Desmarca una fila, y nunca se ejecuta.

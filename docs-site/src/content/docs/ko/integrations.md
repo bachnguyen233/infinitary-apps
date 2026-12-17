@@ -21,7 +21,7 @@ source:
   "#a-server-that-needs-an-app-of-your-own":
     "91b5c7e04d4e1cba"
   "#what-each-action-may-do-without-asking-you":
-    "a127371a7f3b9565"
+    "eefda29cdb10f9f2"
   "#a-crewmate-that-reads-words-anyone-can-write":
     "0e9db82c221cf93e"
   "#what-an-integration-can-tell":
@@ -319,6 +319,8 @@ GitHub, GitLab, Bitbucket에서 선장님을 기다리는 선원의 변경도, �
   GitHub, GitLab, Bitbucket에서는 그 곳이 프로젝트 하나예요. 그 안의 모든 추가나 변경이 포함되고, 그 안의 삭제는 계속 확인해요.
 - **이번만**은 한 번 실행해요.
 - **나중에**는 아무것도 실행하지 않아요.
+
+**선원들의 동작** 설정이 먼저 적용돼요. **먼저 묻기**에서는 선원이 요청하는 모든 추가, 변경, 전송이 전에 **항상 허용**을 골랐던 곳에서도 선장님을 기다리고, 그 카드에는 **이번만**과 **나중에**만 나와요. 읽기는 전처럼 실행돼요. **자동 검토**에서는 검토자가 각 추가, 변경, 전송을 먼저 확인하고, 멈춘 것은 카드에서 선장님을 기다려요.
 
 선원이 한 연결에서 여러 번 물으면 그 요청들은 카드 하나에 모이고, 각각 **허용** 상자가 체크된 줄이 돼요.
 줄의 체크를 해제하면 그것은 실행되지 않아요.

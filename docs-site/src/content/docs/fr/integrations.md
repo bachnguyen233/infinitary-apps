@@ -21,7 +21,7 @@ source:
   "#a-server-that-needs-an-app-of-your-own":
     "91b5c7e04d4e1cba"
   "#what-each-action-may-do-without-asking-you":
-    "a127371a7f3b9565"
+    "eefda29cdb10f9f2"
   "#a-crewmate-that-reads-words-anyone-can-write":
     "0e9db82c221cf93e"
   "#what-an-integration-can-tell":
@@ -319,6 +319,8 @@ Une modification d’un équipier sur GitHub, GitLab ou Bitbucket qui vous atten
   Sur GitHub, GitLab et Bitbucket, l’endroit est un projet : tout ajout ou toute modification dedans est couvert, et supprimer quoi que ce soit dedans demande toujours.
 - **Seulement cette fois** l’exécute une fois.
 - **Pas maintenant** n’exécute rien.
+
+Votre réglage **Actions de l’équipage** passe en premier. En **Demander d’abord**, chaque ajout, modification ou envoi qu’un équipier demande vous attend, même là où vous aviez choisi **Toujours autoriser**, et sa carte ne propose que **Seulement cette fois** et **Pas maintenant** ; ses lectures s’exécutent comme avant. En **Revue automatique**, le relecteur vérifie d’abord chaque ajout, modification ou envoi, et celui qu’il arrête vous attend sur la carte.
 
 Quand un équipier demande plusieurs fois sur une même connexion, les demandes partagent une seule carte, une ligne chacune avec une case **Autoriser** cochée.
 Décochez une ligne, et elle ne s’exécute jamais.

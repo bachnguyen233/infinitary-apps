@@ -287,6 +287,8 @@ A crewmate's change on GitHub, GitLab or Bitbucket that waits for you comes on t
 - **Only this time** runs it once.
 - **Not now** runs nothing.
 
+Your **Crew actions** setting comes first. Under **Ask first**, each add, change or send a crewmate asks for waits for you, even where you chose **Always allow** before, and its card offers only **Only this time** and **Not now**; its reads run as before. Under **Automatic review**, the reviewer checks each add, change or send first, and one it stops waits for you on the card.
+
 When a crewmate asks several times on one connection, the asks share one card, a row each with a ticked **Allow** box.
 Untick a row, and it never runs.
 Putting the card aside leaves its asks waiting.

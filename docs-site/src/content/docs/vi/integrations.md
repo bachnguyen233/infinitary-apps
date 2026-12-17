@@ -21,7 +21,7 @@ source:
   "#a-server-that-needs-an-app-of-your-own":
     "91b5c7e04d4e1cba"
   "#what-each-action-may-do-without-asking-you":
-    "a127371a7f3b9565"
+    "eefda29cdb10f9f2"
   "#a-crewmate-that-reads-words-anyone-can-write":
     "0e9db82c221cf93e"
   "#what-an-integration-can-tell":
@@ -319,6 +319,8 @@ Một thay đổi của thủy thủ trên GitHub, GitLab hoặc Bitbucket đang
   Trên GitHub, GitLab và Bitbucket, nơi đó là một dự án: mọi thao tác thêm hoặc thay đổi trong đó đều được bao gồm, còn xóa bất cứ thứ gì trong đó vẫn cần hỏi.
 - **Chỉ lần này** chạy nó một lần.
 - **Để sau** không chạy gì.
+
+Cài đặt **Thao tác của thủy thủ đoàn** của bạn được áp dụng trước. Ở **Hỏi trước**, mọi thao tác thêm, thay đổi hoặc gửi mà một thủy thủ yêu cầu đều chờ bạn, kể cả ở nơi trước đó bạn đã chọn **Luôn cho phép**, và thẻ của nó chỉ có **Chỉ lần này** và **Để sau**; các thao tác đọc vẫn chạy như trước. Ở **Rà soát tự động**, người rà soát kiểm tra trước từng thao tác thêm, thay đổi hoặc gửi, và thao tác nào bị chặn sẽ chờ bạn trên thẻ.
 
 Khi một thủy thủ hỏi nhiều lần trên cùng một kết nối, các yêu cầu dùng chung một thẻ, mỗi yêu cầu một hàng với ô **Cho phép** đã được đánh dấu.
 Bỏ đánh dấu một hàng, và hàng đó sẽ không bao giờ chạy.

@@ -21,7 +21,7 @@ source:
   "#a-server-that-needs-an-app-of-your-own":
     "91b5c7e04d4e1cba"
   "#what-each-action-may-do-without-asking-you":
-    "a127371a7f3b9565"
+    "eefda29cdb10f9f2"
   "#a-crewmate-that-reads-words-anyone-can-write":
     "0e9db82c221cf93e"
   "#what-an-integration-can-tell":
@@ -319,6 +319,8 @@ Infinitary 會把 App 的用戶端密碼保存在 [機密](/zh-hant/secrets/) �
   在 GitHub、GitLab 和 Bitbucket 上，這個地方是一個專案：其中的任何新增或變更都包含在內，刪除其中任何內容仍會詢問。
 - **只限這次** 會執行一次。
 - **暫時不要** 什麼都不執行。
+
+你的 **船員操作** 設定最先生效。在 **先問過你** 之下，船員請求的每一次新增、變更或傳送都會等你處理，即使你之前選過 **一律允許**，它的卡片也只提供 **只限這次** 和 **暫時不要**；讀取照常執行。在 **自動審查** 之下，審查者會先檢查每一次新增、變更或傳送，被攔下的會在卡片上等你處理。
 
 當一位船員在同一個連線上請求好幾次時，這些請求會共用一張卡片，每個請求一列，各有一個已勾選的 **允許** 方塊。
 取消勾選某一列，它就永遠不會執行。

@@ -15,7 +15,8 @@ One function decides every call from typed facts (`gateOrder`, `src/core/policy/
    A hook only stops or asks: a call it lets through still meets the steps after it, and its ask is lifted by the one yes any later step would also need.
 3. A read, an edit inside the working copy or one of the app's own tools runs.
    Each runtime types its own calls (`claudePass`, `piPass`, `acpPass`, `src/core/policy/actionKinds.ts`); an edit is inside only when every path it names resolves, links followed, inside the working copy and outside its `.git` folder.
-   A shell command is one of the app's tools only when it is a single bare command of the app's own (`infinitary-task-axi`, `infinitary-card-axi`, `infinitary-change-axi`, `infinitary-forge-axi`, `infinitary-knowledge-axi` or `infinitary-panel-axi`, `APP_TOOL_COMMANDS`) with no shell operator and no path.
+   A shell command is one of the app's tools only when it is a single bare command of the app's own (`infinitary-task-axi`, `infinitary-card-axi`, `infinitary-change-axi`, `infinitary-forge-axi`, `infinitary-knowledge-axi` or `infinitary-panel-axi`, `APP_TOOL_COMMANDS`, or the integrations command `infinitary-integrations-axi`) with no shell operator and no path (`runsAppCommand`).
+   The integrations command passes because the one consent check applies the mode to each outside write it asks ([integrations](integrations.md), "The crew's mode"), so one write meets the mode once and asks on one card.
    Steps 1 and 2 come before this pass, so an administrator's rule and a hook see reads and inside edits too.
 4. The mode decides:
    - Full access runs the call.

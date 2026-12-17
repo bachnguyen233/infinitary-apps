@@ -195,6 +195,7 @@ How much the crew does without a person's yes is one of three modes, least stric
 | `ask` | Ask first | Runs only on the captain's yes on a consent card naming that exact call, once |
 
 The action gate applies the mode to every crewmate call on every model (`docs/action-gate.md`); reads and edits inside the working copy run in every mode.
+The one consent check applies it to each outside write a crewmate asks through an integration or `github_write`: its reads run, and under Ask first each change or send asks once, on Only this time, whatever yes is kept (`docs/integrations.md`, "The crew's mode").
 
 Everyone gets the Crew actions setting in Settings > General, Full access by default, saved on the first mate's computer (`crew-approval-mode`).
 The crew runs in the person's pick when the policy allows it, and otherwise in the nearest allowed mode stricter than it, or, when none is stricter, the nearest less strict one (`crewApprovalMode`).

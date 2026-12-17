@@ -21,7 +21,7 @@ source:
   "#a-server-that-needs-an-app-of-your-own":
     "91b5c7e04d4e1cba"
   "#what-each-action-may-do-without-asking-you":
-    "a127371a7f3b9565"
+    "eefda29cdb10f9f2"
   "#a-crewmate-that-reads-words-anyone-can-write":
     "0e9db82c221cf93e"
   "#what-an-integration-can-tell":
@@ -319,6 +319,8 @@ Infinitary 把应用的密钥保存在[机密](/zh-hans/secrets/)中，“**重�
   在 GitHub、GitLab 和 Bitbucket 上，这个地方是一个项目：其中的任何添加或更改都包含在内，删除其中任何内容仍会询问。
 - “**仅此一次**”只运行一次。
 - “**暂不**”什么也不运行。
+
+你的“**船员操作**”设置最先生效。在“**先询问**”下，船员请求的每一次添加、更改或发送都会等你处理，即使你之前选过“**始终允许**”，它的卡片也只提供“**仅此一次**”和“**暂不**”；读取照常运行。在“**自动审查**”下，审查者会先检查每一次添加、更改或发送，被拦下的会在卡片上等你处理。
 
 当一名船员在同一个连接上多次请求时，这些请求会合并到一张卡片上，每个请求占一行，各带一个已勾选的“**允许**”框。
 取消勾选某一行，它就永远不会运行。
