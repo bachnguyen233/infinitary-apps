@@ -40,11 +40,12 @@ type Kept = { key: string; answer: AwakeAnswer };
 /**
  * The home's side of staying awake (docs/helper.md, "Staying awake while it
  * works"): it asks the awake question for a computer when work starts
- * there, keeps the answer until the directions change or, for an answer
- * that depends on the time, the next local quarter hour, and hands the rule
- * to that computer's hold, its own or one there by the awake order. Each
- * quarter hour while work runs it tells every working computer again, which
- * also reads a computer's power for its row.
+ * there, keeps the answer until the directions change, the person turns the
+ * awake use on or off or, for an answer that depends on the time, the next
+ * local quarter hour, and hands the rule to that computer's hold, its own or
+ * one there by the awake order. Each quarter hour while work runs it looks
+ * for those changes and tells every working computer again, which also reads
+ * a computer's power for its row.
  */
 export class AwakeChoices {
   private readonly working = new Set<string | null>();
