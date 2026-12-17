@@ -23,7 +23,8 @@ import { resolveBundledGit } from "./workspace/bundledGit";
  * - A host with no sign-in here gets nothing, and git fails at once rather
  *   than waiting on a prompt nobody sees.
  * - No child's environment, and nothing the shipped helper prints, holds
- *   the sign-in: only the task's own key.
+ *   the sign-in: only a key for the endpoint, the task's own or the
+ *   fetch-only one other children carry. A git with no key gets nothing.
  */
 
 const HELPER = join(__dirname, "../../resources/git-credential-infinitary");
