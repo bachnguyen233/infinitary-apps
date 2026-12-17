@@ -311,7 +311,10 @@ export class JobManager {
       // Detached, the shell leads a group numbered after it, which a program
       // it starts in the background stays in after the shell ends. On
       // Windows the shell leads a job instead, numbered after it the same way.
-      const started = windows ? windowsJobs.lead(child.pid) : undefined;
+      // Inside the crew job, under the crew's memory ceiling (../placed/windowsCrew.ts).
+      const started = windows
+        ? windowsJobs.lead(child.pid, undefined, { owner: input.ownerId, label: input.command })
+        : undefined;
       const shellEnded = !windows
         ? this.options.shellGroups?.add(child.pid, input.ownerId)
         : started

@@ -2357,6 +2357,8 @@
     <string name="feedContainerStopped">Detenida: nada de lo que contiene siguió adelante</string>
     <string name="feedCrewMemoryHeld">%1$s ralentizado: límite de memoria alcanzado</string>
     <string name="feedCrewMemoryHeldAny">Programas de esta tarea ralentizados: límite de memoria alcanzado</string>
+    <string name="feedCrewMemoryRefused">Se negó más memoria a %1$s: límite de memoria alcanzado</string>
+    <string name="feedCrewMemoryRefusedAny">Se negó más memoria a un programa: límite de memoria alcanzado</string>
     <string name="feedCrewMemoryStopped">El equipo detuvo %1$s: sin memoria</string>
     <string name="feedCrewMemoryStoppedAny">El equipo detuvo un programa: sin memoria</string>
     <string name="feedDeliveryBatched">solicitud de incorporación de cambios por lotes</string>

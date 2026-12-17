@@ -7,7 +7,7 @@ source:
   "#on-linux":
     "a4001792478fe924"
   "#on-windows":
-    "58efc96df0345ded"
+    "a0062e6fc6ecb262"
   "#on-iphone-and-ipad":
     "37bf114272f9b390"
   "#what-you-need":
@@ -54,6 +54,9 @@ Laissez le contrôle intelligent des applications activé et attendez la version
 
 Le programme d’installation installe Infinitary pour vous seul, l’ajoute au menu Démarrer et l’ouvre.
 Si votre PC n’a pas Git for Windows, Infinitary propose de l’installer à son premier lancement, car votre équipage en a besoin.
+
+Infinitary garde les commandes de votre équipage sous une limite de mémoire qui laisse de la place à l’app et à votre bureau.
+Quand une commande demande plus de mémoire au-delà de cette limite, Windows la lui refuse, et la commande peut échouer avec une erreur de mémoire insuffisante au lieu de remplir la mémoire de votre PC ; l’équipier à qui appartenait la commande en est informé et décide quoi faire.
 
 ## Sur iPhone et iPad {#on-iphone-and-ipad}
 

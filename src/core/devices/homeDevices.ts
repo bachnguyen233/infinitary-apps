@@ -47,7 +47,7 @@ import type { AppPaths } from "../paths";
 import { ComputerLoads, placedPriorities } from "../placed/computerLoads";
 import { ComputerResourceFeed } from "../placed/computerResourceFeed";
 import { ComputerResources } from "../placed/computerResources";
-import { startCrewWatch } from "../placed/crewMemory";
+import { startCrewWatch } from "../placed/crewWatch";
 import { diskPausesAt } from "../placed/diskPauses";
 import type { DiskComputerSample } from "../placed/diskWarning";
 import {

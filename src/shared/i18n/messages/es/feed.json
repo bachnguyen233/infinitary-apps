@@ -97,6 +97,8 @@
   "feedContainerStopped": "Detenida: nada de lo que contiene siguió adelante",
   "feedCrewMemoryHeld": "{program} ralentizado: límite de memoria alcanzado",
   "feedCrewMemoryHeldAny": "Programas de esta tarea ralentizados: límite de memoria alcanzado",
+  "feedCrewMemoryRefused": "Se negó más memoria a {program}: límite de memoria alcanzado",
+  "feedCrewMemoryRefusedAny": "Se negó más memoria a un programa: límite de memoria alcanzado",
   "feedCrewMemoryStopped": "El equipo detuvo {program}: sin memoria",
   "feedCrewMemoryStoppedAny": "El equipo detuvo un programa: sin memoria",
   "feedDeliveryBatched": "solicitud de incorporación de cambios por lotes",

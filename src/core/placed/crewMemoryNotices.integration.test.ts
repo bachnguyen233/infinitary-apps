@@ -152,3 +152,45 @@ it("tells nothing to a task that is not open or active", () => {
     h.db.close();
   }
 });
+
+// #480, INF-11789's plan, part 3: on a Windows PC the system refuses a task
+// program more memory at the ceiling instead of slowing it.
+it("tells a task's crewmate that Windows refused its program, in the refusal's own words", () => {
+  const h = home();
+  try {
+    const { steered, observe } = attach(h);
+    // What the reproduction PC's watch keeps when the hog crosses its 10,307,082,649-byte ceiling (windowsCrew.test.ts).
+    observe([
+      {
+        id: "mj9x2c-1",
+        taskId: "795ec4ec",
+        kind: "held",
+        refused: true,
+        program: "powershell.exe -File hog.ps1",
+        memoryBytes: 10_281_000_000,
+        ceilingBytes: 10_307_082_649,
+        agoMs: 0,
+      },
+    ]);
+    expect(steered.map(({ wake }) => wake.facts)).toEqual([
+      {
+        kind: "crew-memory",
+        label: "Lab VM",
+        event: "held",
+        refused: true,
+        program: "powershell.exe -File hog.ps1",
+        memoryBytes: 10_281_000_000,
+        ceilingBytes: 10_307_082_649,
+      },
+    ]);
+    const lines = h.tasks
+      .timeline("795ec4ec")
+      .filter((entry) => entry.kind === "note")
+      .map((entry) => entry.text);
+    expect(lines).toEqual([
+      "Refused more memory to powershell.exe -File hog.ps1: memory limit reached",
+    ]);
+  } finally {
+    h.db.close();
+  }
+});

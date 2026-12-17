@@ -24957,6 +24957,11 @@ ${events}` : prompt;
     id: string().min(1).max(64),
     taskId: string().min(1),
     kind: _enum(["held", "stopped"]),
+    /**
+     * A held event where Windows refused a program's allocation past the
+     * ceiling instead of slowing it. Absent elsewhere and from an older computer.
+     */
+    refused: literal(true).optional(),
     /** The command or program the app started for the task, capped; absent when none could be named. */
     program: string().max(200).optional(),
     /** The stopped program's last measured memory, or the held task's programs' memory together. */

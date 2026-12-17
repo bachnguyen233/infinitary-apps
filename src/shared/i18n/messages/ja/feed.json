@@ -91,6 +91,8 @@
   "feedContainerStopped": "停止：配下の作業はどれも進みませんでした",
   "feedCrewMemoryHeld": "{program} を減速：メモリの上限に達しました",
   "feedCrewMemoryHeldAny": "このタスクのプログラムを減速：メモリの上限に達しました",
+  "feedCrewMemoryRefused": "{program} のメモリ追加を拒否：メモリの上限に達しました",
+  "feedCrewMemoryRefusedAny": "プログラムのメモリ追加を拒否：メモリの上限に達しました",
   "feedCrewMemoryStopped": "コンピュータが {program} を停止：メモリ不足",
   "feedCrewMemoryStoppedAny": "コンピュータがプログラムを停止：メモリ不足",
   "feedDeliveryBatched": "一括プルリクエスト",

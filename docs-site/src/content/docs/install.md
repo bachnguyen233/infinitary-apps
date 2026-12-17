@@ -40,6 +40,9 @@ Please keep Smart App Control on and wait for the signed build.
 The installer installs Infinitary for you alone, adds it to the Start menu and opens it.
 If your PC has no Git for Windows, Infinitary offers to install it at its first launch, since your crew needs it.
 
+Infinitary keeps your crew's commands under a memory limit that leaves room for the app and your desktop.
+When a command asks for more memory past that limit, Windows refuses it, and the command may fail with an out-of-memory error instead of filling your PC's memory; the crewmate whose command it was hears about it and decides what to do.
+
 ## On iPhone and iPad
 
 Get Infinitary for iPhone and iPad on the [App Store](https://apps.apple.com/app/infinitary/id6838484382).

@@ -847,6 +847,7 @@ infinitary.slice                          CPUWeight=20
   A systemd before 253 (Ubuntu 22.04's 249, Debian 12's 252) refuses `OOMPolicy` on a scope, so there the scopes start without it; that systemd already leaves a scope's other programs running after the kernel stops one.
   A launch before that startup check finishes starts the same way.
   A journey's isolated resources skip the groups, so no journey touches a real systemd.
+  On Windows one crew job holds task programs under the same ceiling ([windows.md](windows.md), "Task programs under one memory ceiling").
 
 
 ## Holding a conversation

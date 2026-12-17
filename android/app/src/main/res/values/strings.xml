@@ -2276,6 +2276,8 @@
     <string name="feedContainerStopped">Stopped: nothing under it went ahead</string>
     <string name="feedCrewMemoryHeld">Slowed %1$s: memory limit reached</string>
     <string name="feedCrewMemoryHeldAny">Slowed this task\'s programs: memory limit reached</string>
+    <string name="feedCrewMemoryRefused">Refused more memory to %1$s: memory limit reached</string>
+    <string name="feedCrewMemoryRefusedAny">Refused a program more memory: memory limit reached</string>
     <string name="feedCrewMemoryStopped">Computer stopped %1$s: out of memory</string>
     <string name="feedCrewMemoryStoppedAny">Computer stopped a program: out of memory</string>
     <string name="feedDeliveryBatched">batched pull request</string>

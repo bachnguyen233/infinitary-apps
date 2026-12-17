@@ -77,7 +77,7 @@ import {
   ReachListener,
 } from "../homeMove/reach";
 import { hostEnv } from "../hostEnv";
-import { startCrewWatch } from "../placed/crewMemory";
+import { startCrewWatch } from "../placed/crewWatch";
 import { diskPausesAt } from "../placed/diskPauses";
 import { readAutoRestart, withAutomatic } from "../placed/fseventsdAutoRestart";
 import { fseventsdFixture, fseventsdSampler, readFseventsd } from "../placed/fseventsdReading";

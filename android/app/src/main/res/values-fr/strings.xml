@@ -2357,6 +2357,8 @@
     <string name="feedContainerStopped">Arrêtée : rien de ce qu’elle contient n’a abouti</string>
     <string name="feedCrewMemoryHeld">%1$s ralenti : limite de mémoire atteinte</string>
     <string name="feedCrewMemoryHeldAny">Programmes de cette tâche ralentis : limite de mémoire atteinte</string>
+    <string name="feedCrewMemoryRefused">Plus de mémoire refusée à %1$s : limite de mémoire atteinte</string>
+    <string name="feedCrewMemoryRefusedAny">Plus de mémoire refusée à un programme : limite de mémoire atteinte</string>
     <string name="feedCrewMemoryStopped">L’ordinateur a arrêté %1$s : mémoire épuisée</string>
     <string name="feedCrewMemoryStoppedAny">L’ordinateur a arrêté un programme : mémoire épuisée</string>
     <string name="feedDeliveryBatched">demande de tirage groupée</string>

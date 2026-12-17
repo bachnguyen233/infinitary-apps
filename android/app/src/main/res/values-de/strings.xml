@@ -2276,6 +2276,8 @@
     <string name="feedContainerStopped">Gestoppt: Nichts darunter wurde weitergeführt</string>
     <string name="feedCrewMemoryHeld">%1$s verlangsamt: Speichergrenze erreicht</string>
     <string name="feedCrewMemoryHeldAny">Programme dieser Aufgabe verlangsamt: Speichergrenze erreicht</string>
+    <string name="feedCrewMemoryRefused">Mehr Speicher für %1$s abgelehnt: Speichergrenze erreicht</string>
+    <string name="feedCrewMemoryRefusedAny">Mehr Speicher für ein Programm abgelehnt: Speichergrenze erreicht</string>
     <string name="feedCrewMemoryStopped">Computer hat %1$s beendet: kein Arbeitsspeicher mehr</string>
     <string name="feedCrewMemoryStoppedAny">Computer hat ein Programm beendet: kein Arbeitsspeicher mehr</string>
     <string name="feedDeliveryBatched">gebündelter Pull Request</string>

@@ -326,10 +326,17 @@ export const JOB_WORDS: KindWords<JobFacts> = {
 
 const gigabytes = (bytes: number) => `${(bytes / 1024 ** 3).toFixed(2)} GB`;
 
-/** What the kernel did with a crewmate's programs, the program, its memory and the ceiling. */
+/** What the system did with a crewmate's programs, the program, its memory and the ceiling. */
 function renderCrewMemory(facts: CrewMemoryFacts): string {
   // i18n-exempt: a wake served to the crewmate, never shown to a person
   const ceiling = `${gigabytes(facts.ceilingBytes)} memory ceiling that every task's programs share there`;
+  if (facts.refused) {
+    // i18n-exempt: a wake served to the crewmate, never shown to a person
+    const which =
+      facts.program === undefined ? "One of your programs" : `Your program \`${facts.program}\``;
+    // i18n-exempt: a wake served to the crewmate, never shown to a person
+    return `${which} asked for more memory on ${facts.label} than the system allows your task's programs: together they use ${gigabytes(facts.memoryBytes)}, at the ${ceiling}. The system refused the request instead of letting it starve the app, so a program may now fail or end with an out-of-memory error. Your other programs and the app keep running. If a program is running away, end it; if the work needs this much memory, run less at once or wait for other programs to end, and say what you did in your next report. The app stopped nothing.`;
+  }
   if (facts.event === "held") {
     // i18n-exempt: a wake served to the crewmate, never shown to a person
     const most = facts.program === undefined ? "" : ` The largest is \`${facts.program}\`.`;

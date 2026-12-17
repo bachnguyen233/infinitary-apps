@@ -35,6 +35,8 @@ const SPI = {
   pid: 0x50,
   parent: 0x58,
   workingSet: 0x90,
+  /** `PagefileUsage`: the program's private memory, which Windows counts against the commit limit. */
+  pagefileUsage: 0xb8,
 } as const;
 /** An image name longer than this is not a program name this reading trusts. */
 const IMAGE_NAME_BYTES = 1024;
@@ -64,6 +66,29 @@ const JOB_ACCESS = JOB_OBJECT_QUERY | 0x0001 | 0x0010 | JOB_OBJECT_TERMINATE;
 const CANCELLED_EXIT = 143;
 /** `JobObjectBasicProcessIdList`. */
 const JOB_PROCESS_IDS = 3;
+/** `JobObjectAssociateCompletionPortInformation`: a key and a port, 8 bytes each. */
+const JOB_COMPLETION_PORT = 7;
+const JOB_COMPLETION_PORT_BYTES = 16;
+/**
+ * `JobObjectExtendedLimitInformation` and its 64-bit layout: `LimitFlags` in
+ * the basic limits at 16, `JobMemoryLimit` at 120, 144 bytes in all, and
+ * the flag `JOB_OBJECT_LIMIT_JOB_MEMORY`.
+ */
+const JOB_EXTENDED_INFO = 9;
+const JOB_EXTENDED_INFO_BYTES = 144;
+const JOB_FLAGS_AT = 16;
+const JOB_MEMORY_AT = 120;
+const JOB_MEMORY_FLAG = 0x200;
+/** The job messages the crew reads: a program joined, ended, or was refused memory past the crew's limit. */
+const JOB_OBJECT_MSG_NEW_PROCESS = 6;
+const JOB_OBJECT_MSG_EXIT_PROCESS = 7;
+const JOB_OBJECT_MSG_ABNORMAL_EXIT_PROCESS = 8;
+/** `JOB_OBJECT_MSG_JOB_MEMORY_LIMIT`. */
+const JOB_OBJECT_MSG_MEMORY_REFUSED = 10;
+/** The crew job's key on the shared port; every other key is the leader of a task program's job. */
+const CREW_KEY = 0;
+/** The most messages one look reads, so a flood of short programs cannot hold the app. */
+const PORT_READS_MAX = 4096;
 /** `PROCESS_BASIC_INFORMATION`'s size and its `PebBaseAddress`. */
 const BASIC_INFORMATION_BYTES = 48;
 const PEB_BASE = 8;
@@ -147,6 +172,25 @@ export function imagesFromSystemInformation(buffer: Buffer, base: bigint): Windo
     offset += next;
   }
   return rows;
+}
+
+/**
+ * Each program's private memory in a `SystemProcessInformation` answer, by
+ * its number: what Windows counts against the commit limit for it, paged
+ * out or not. Null when a number is not a safe integer.
+ */
+export function commitsFromSystemInformation(buffer: Buffer): Map<number, number> | null {
+  const commits = new Map<number, number>();
+  for (let offset = 0; offset + SPI.pagefileUsage + 8 <= buffer.length; ) {
+    const pid = Number(buffer.readBigUInt64LE(offset + SPI.pid));
+    const bytes = Number(buffer.readBigUInt64LE(offset + SPI.pagefileUsage));
+    if (!Number.isSafeInteger(pid) || !Number.isSafeInteger(bytes)) return null;
+    if (pid > 0) commits.set(pid, bytes);
+    const next = buffer.readUInt32LE(offset + SPI.next);
+    if (next === 0) break;
+    offset += next;
+  }
+  return commits;
 }
 
 /** The image name at one row, or nothing when its pointer does not land in this buffer. */
@@ -296,6 +340,15 @@ type Native = {
   queryJob: (job: Handle, kind: number, info: Buffer, size: number, returned: number[]) => number;
   terminateJob: (job: Handle, exitCode: number) => number;
   terminateProcess: (process: Handle, exitCode: number) => number;
+  setJob: (job: Handle, kind: number, info: Buffer, size: number) => number;
+  createPort: (file: number, existing: Handle | null, key: number, threads: number) => Handle;
+  readPort: (
+    port: Handle,
+    message: number[],
+    key: (number | bigint)[],
+    pid: (number | bigint)[],
+    waitMs: number,
+  ) => number;
 };
 
 let native: Native | undefined;
@@ -355,6 +408,20 @@ function system(): Native {
     terminateProcess: kernel32.func(
       "int32_t __stdcall TerminateProcess(void *process, uint32_t exitCode)",
     ),
+    // i18n-exempt: a native function signature, never shown to a person.
+    setJob: kernel32.func(
+      "int32_t __stdcall SetInformationJobObject(void *job, int32_t kind, void *info, uint32_t size)",
+    ),
+    // The file is INVALID_HANDLE_VALUE (-1) for a port with no file, so it is typed as a number.
+    // i18n-exempt: a native function signature, never shown to a person.
+    createPort: kernel32.func(
+      "void * __stdcall CreateIoCompletionPort(intptr_t file, void *existing, uintptr_t key, uint32_t threads)",
+    ),
+    // A job's message puts its kind in the byte count and a program's number in the overlapped pointer.
+    // i18n-exempt: a native function signature, never shown to a person.
+    readPort: kernel32.func(
+      "int32_t __stdcall GetQueuedCompletionStatus(void *port, _Out_ uint32_t *message, _Out_ uint64_t *key, _Out_ uint64_t *pid, uint32_t waitMs)",
+    ),
   } as Native;
   return native;
 }
@@ -389,6 +456,12 @@ export function readWindowsTable(): ProcessReading[] | null {
 export function readWindowsImages(): WindowsImage[] | null {
   const buffer = systemInformationBuffer();
   return buffer ? imagesFromSystemInformation(buffer, koffi.address(buffer)) : null;
+}
+
+/** Each program's private memory, by its number, or null when the system would not give the table. */
+export function readWindowsCommits(): Map<number, number> | null {
+  const buffer = systemInformationBuffer();
+  return buffer ? commitsFromSystemInformation(buffer) : null;
 }
 
 /** Working set of the one `vmmemWSL`, or nothing when the table lists none or more than one. */
@@ -603,6 +676,25 @@ function joinStarted(job: Handle, leader: number): void {
   }
 }
 
+/** The task a task program's job runs for, and the words that name the program where the app has them. */
+export type CrewTask = { owner: string; label?: string };
+
+/** Points the job's messages at the port under `key`. */
+function associate(job: Handle, port: Handle, key: number): boolean {
+  const info = Buffer.alloc(JOB_COMPLETION_PORT_BYTES);
+  info.writeBigUInt64LE(BigInt(key), 0);
+  info.writeBigUInt64LE(BigInt(koffi.address(port)), 8);
+  return system().setJob(job, JOB_COMPLETION_PORT, info, info.length) !== 0;
+}
+
+/** Holds the job's programs together to `bytes` of private memory. */
+function limitJobMemory(job: Handle, bytes: number): boolean {
+  const info = Buffer.alloc(JOB_EXTENDED_INFO_BYTES);
+  info.writeUInt32LE(JOB_MEMORY_FLAG, JOB_FLAGS_AT);
+  info.writeBigUInt64LE(BigInt(Math.max(0, Math.floor(bytes))), JOB_MEMORY_AT);
+  return system().setJob(job, JOB_EXTENDED_INFO, info, info.length) !== 0;
+}
+
 function jobMembers(job: Handle): number[] | null {
   const { queryJob } = system();
   let room = 64;
@@ -628,9 +720,17 @@ function jobMembers(job: Handle): number[] | null {
  * so the app finds a heavy run's job again after it restarts (`adopt`).
  * Windows drops a job's name once no program holds a handle to it, even
  * while programs are still in it, so each program in a heavy run's job is
- * handed one (`handOut`). A job sets no limit: nothing in it is slowed,
- * capped or ended for being in it, until the app ends its programs (`end`,
- * `stop`).
+ * handed one (`handOut`). A program's own job sets no limit: nothing in it
+ * is slowed, capped or ended for being in it, until the app ends its
+ * programs (`end`, `stop`).
+ *
+ * A program led for a task also joins the crew job first (`openCrew`), so its
+ * own job nests inside it: the crew job holds every task program together
+ * under one memory limit, and Windows refuses a task program's allocation
+ * past it, long before the system's commit limit, where it would refuse the
+ * app's own (#480). Each task program's job and the crew job tell one
+ * completion port which programs join and end, and which one was refused
+ * memory (`crewRefusals`).
  */
 export class WindowsJobs {
   /**
@@ -642,15 +742,94 @@ export class WindowsJobs {
     number,
     { handle: Handle; started: string; given?: Set<number> }
   >();
+  private crew: { job: Handle; port: Handle } | undefined;
+  /** Each task program's job leader, with the task it runs for. */
+  private readonly tasks = new Map<number, CrewTask>();
+  /** Each program in a task program's job, by the leader of that job, from the port's messages. */
+  private readonly leaders = new Map<number, number>();
+
+  /**
+   * Makes the crew job, once, holding every task program led from now on to
+   * `ceilingBytes` of private memory together, or sets a made one's limit
+   * again. False where Windows would not make or limit it: task programs then
+   * lead their own jobs alone, as before.
+   */
+  openCrew(ceilingBytes: number): boolean {
+    try {
+      const native = system();
+      if (!this.crew) {
+        const job = native.createJob(null, null as unknown as string);
+        if (!job) return false;
+        const port = native.createPort(-1, null, 0, 1);
+        if (!port || !associate(job, port, CREW_KEY) || !limitJobMemory(job, ceilingBytes)) {
+          if (port) native.closeHandle(port);
+          native.closeHandle(job);
+          return false;
+        }
+        this.crew = { job, port };
+        return true;
+      }
+      return limitJobMemory(this.crew.job, ceilingBytes);
+    } catch {
+      return false;
+    }
+  }
+
+  /**
+   * The tasks whose programs Windows refused memory past the crew's limit
+   * since the last call, one entry for each refusal it reported, with the
+   * refused program's number. Reads every message waiting and none more.
+   */
+  crewRefusals(): { pid: number; task: CrewTask }[] {
+    const crew = this.crew;
+    if (!crew) return [];
+    const refused: { pid: number; task: CrewTask }[] = [];
+    try {
+      const { readPort } = system();
+      for (let read = 0; read < PORT_READS_MAX; read++) {
+        const message = [0];
+        const key: (number | bigint)[] = [0];
+        const program: (number | bigint)[] = [0];
+        if (readPort(crew.port, message, key, program, 0) === 0) break;
+        const pid = Number(program[0]);
+        const leader = Number(key[0]);
+        const kind = message[0];
+        if (kind === JOB_OBJECT_MSG_NEW_PROCESS && leader !== CREW_KEY) {
+          // A program in a heavy run's job inside a shell's is in both; its first job is the shell's.
+          if (!this.leaders.has(pid)) this.leaders.set(pid, leader);
+        } else if (
+          kind === JOB_OBJECT_MSG_EXIT_PROCESS ||
+          kind === JOB_OBJECT_MSG_ABNORMAL_EXIT_PROCESS
+        ) {
+          // The crew's own message for an ending program comes after any refusal it had.
+          if (leader === CREW_KEY) this.leaders.delete(pid);
+        } else if (kind === JOB_OBJECT_MSG_MEMORY_REFUSED) {
+          const task = this.tasks.get(leader) ?? this.tasks.get(this.leaders.get(pid) ?? -1);
+          if (task) refused.push({ pid, task });
+        }
+      }
+    } catch {
+      // A port that cannot be read reports nothing more this time.
+    }
+    for (const leader of [...this.tasks.keys()])
+      if (!this.jobs.has(leader)) this.tasks.delete(leader);
+    return refused;
+  }
+
+  /** The task programs' own jobs, by leader, with the task each runs for, for measuring a task's memory. */
+  crewTasks(): Map<number, CrewTask> {
+    return new Map(this.tasks);
+  }
 
   /**
    * Make the program lead a job of its own, when it still has the birth the
    * app read (`started`; absent, whatever birth it has): every program it
    * starts from now on is in its group. The answer is the leader's birth,
    * or undefined when the app cannot reach it, it has ended, or a job the app
-   * keeps under its number still holds a program.
+   * keeps under its number still holds a program. A program led for a
+   * `task` joins the crew job first, where there is one.
    */
-  lead(pid: number, started?: string): string | undefined {
+  lead(pid: number, started?: string, task?: CrewTask): string | undefined {
     const held = this.jobs.get(pid);
     if (held && held.started === started) return started;
     try {
@@ -668,10 +847,21 @@ export class WindowsJobs {
           if (held && jobMembers(held.handle)?.length !== 0) return undefined;
           const job = createJob(null, jobName(pid, birth));
           if (!job) return undefined;
+          // Told to the port before the program joins, so every program the
+          // job ever holds is named, however briefly it runs. Then the
+          // program joins the crew job before its own, which makes its own
+          // job a child of the crew job: a program can only nest a new job
+          // inside one it is already in.
+          const crew = task ? this.crew : undefined;
+          if (crew && associate(job, crew.port, pid)) {
+            this.tasks.set(pid, task as CrewTask);
+            assign(crew.job, process);
+          }
           // The job sets no rule, not even leaving on request: Git Bash's
           // programs leave every job that allows it, which would let a
           // program a shell left running escape its group.
           if (!assign(job, process)) {
+            this.tasks.delete(pid);
             closeHandle(job);
             return undefined;
           }

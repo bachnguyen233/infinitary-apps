@@ -65,13 +65,20 @@ const crewBytesSchema = z.number().int().nonnegative().max(Number.MAX_SAFE_INTEG
 /**
  * The kernel held a task's programs at the crew's memory ceiling, or stopped
  * one of them, on a Linux computer whose systemd groups task programs
- * (`docs/helper.md`, "Task programs in groups of their own"; `load-crew-memory.md`).
+ * (`docs/helper.md`, "Task programs in groups of their own"; `load-crew-memory.md`),
+ * or Windows refused one more memory there (`docs/windows.md`, "Task programs
+ * under one memory ceiling"; `load-crew-refused.md`).
  */
 export const crewMemoryEventSchema = z.object({
   /** Unique to this event on the computer that saw it, across its restarts. */
   id: z.string().min(1).max(64),
   taskId: z.string().min(1),
   kind: z.enum(["held", "stopped"]),
+  /**
+   * A held event where Windows refused a program's allocation past the
+   * ceiling instead of slowing it. Absent elsewhere and from an older computer.
+   */
+  refused: z.literal(true).optional(),
   /** The command or program the app started for the task, capped; absent when none could be named. */
   program: z.string().max(200).optional(),
   /** The stopped program's last measured memory, or the held task's programs' memory together. */

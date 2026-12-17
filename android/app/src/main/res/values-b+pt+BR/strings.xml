@@ -2357,6 +2357,8 @@
     <string name="feedContainerStopped">Parada: nada dentro dela foi adiante</string>
     <string name="feedCrewMemoryHeld">%1$s desacelerado: limite de memória atingido</string>
     <string name="feedCrewMemoryHeldAny">Programas desta tarefa desacelerados: limite de memória atingido</string>
+    <string name="feedCrewMemoryRefused">Mais memória negada a %1$s: limite de memória atingido</string>
+    <string name="feedCrewMemoryRefusedAny">Mais memória negada a um programa: limite de memória atingido</string>
     <string name="feedCrewMemoryStopped">O computador parou %1$s: memória esgotada</string>
     <string name="feedCrewMemoryStoppedAny">O computador parou um programa: memória esgotada</string>
     <string name="feedDeliveryBatched">solicitação de pull em lote</string>

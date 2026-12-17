@@ -7,7 +7,7 @@ source:
   "#on-linux":
     "a4001792478fe924"
   "#on-windows":
-    "58efc96df0345ded"
+    "a0062e6fc6ecb262"
   "#on-iphone-and-ipad":
     "37bf114272f9b390"
   "#what-you-need":
@@ -54,6 +54,9 @@ Mantenha o Controle Inteligente de Aplicativos ativado e espere a versão assina
 
 O instalador instala o Infinitary só para você, adiciona-o ao menu Iniciar e o abre.
 Se o seu PC não tiver o Git for Windows, o Infinitary oferece instalá-lo na primeira abertura, porque sua tripulação precisa dele.
+
+O Infinitary mantém os comandos da sua tripulação sob um limite de memória que deixa espaço para o app e para a sua área de trabalho.
+Quando um comando pede mais memória além desse limite, o Windows recusa, e o comando pode falhar com um erro de falta de memória em vez de encher a memória do seu PC; o tripulante dono do comando fica sabendo e decide o que fazer.
 
 ## No iPhone e no iPad {#on-iphone-and-ipad}
 

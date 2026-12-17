@@ -1211,7 +1211,7 @@
     {
       "from": "placed",
       "to": "the system",
-      "why": "reads file change service footprint, asks macOS to authorize a sampled restart, and installs and reads the opt-in root job that restarts it, and on Linux reads what the kernel and systemd-oomd did in each task's memory group"
+      "why": "reads file change service footprint, asks macOS to authorize a sampled restart, and installs and reads the opt-in root job that restarts it, on Linux reads what the kernel and systemd-oomd did in each task's memory group, and on Windows holds crew shells in one job under a memory limit and reads its refusals"
     },
     {
       "from": "placed",

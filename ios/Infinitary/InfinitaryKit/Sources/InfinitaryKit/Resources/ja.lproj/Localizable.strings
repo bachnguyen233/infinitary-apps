@@ -1949,6 +1949,8 @@
 "feedContainerStopped" = "停止：配下の作業はどれも進みませんでした";
 "feedCrewMemoryHeld" = "%1$@ を減速：メモリの上限に達しました";
 "feedCrewMemoryHeldAny" = "このタスクのプログラムを減速：メモリの上限に達しました";
+"feedCrewMemoryRefused" = "%1$@ のメモリ追加を拒否：メモリの上限に達しました";
+"feedCrewMemoryRefusedAny" = "プログラムのメモリ追加を拒否：メモリの上限に達しました";
 "feedCrewMemoryStopped" = "コンピュータが %1$@ を停止：メモリ不足";
 "feedCrewMemoryStoppedAny" = "コンピュータがプログラムを停止：メモリ不足";
 "feedDeliveryBatched" = "一括プルリクエスト";

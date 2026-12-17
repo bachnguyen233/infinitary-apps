@@ -74709,6 +74709,73 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     }
     return `Slowed this task's programs: memory limit reached`;
   }
+  function feedCrewMemoryRefused(input2) {
+    const program2 = input2.program;
+    switch (currentLanguage()) {
+      case "ar":
+        return `رُفض طلب ${program2} لمزيد من الذاكرة: بلغ حد الذاكرة`;
+      case "de":
+        return `Mehr Speicher für ${program2} abgelehnt: Speichergrenze erreicht`;
+      case "es":
+        return `Se negó más memoria a ${program2}: límite de memoria alcanzado`;
+      case "fr":
+        return `Plus de mémoire refusée à ${program2} : limite de mémoire atteinte`;
+      case "ja":
+        return `${program2} のメモリ追加を拒否：メモリの上限に達しました`;
+      case "ko":
+        return `${program2}의 메모리 추가 요청 거부: 메모리 한도 도달`;
+      case "pl":
+        return `Odmówiono ${program2} więcej pamięci: osiągnięto limit pamięci`;
+      case "pt-BR":
+        return `Mais memória negada a ${program2}: limite de memória atingido`;
+      case "ru":
+        return `${program2} отказано в памяти: достигнут предел памяти`;
+      case "vi":
+        return `Đã từ chối thêm bộ nhớ cho ${program2}: chạm giới hạn bộ nhớ`;
+      case "zh-Hans":
+        return `已拒绝为 ${program2} 分配更多内存：达到内存上限`;
+      case "zh-Hant":
+        return `已拒絕為 ${program2} 配置更多記憶體：達到記憶體上限`;
+      case "en-XA":
+        return `[Ŕéƒûšéð ɱöŕé ɱéɱöŕý ţö ${program2}: ɱéɱöŕý ļîɱîţ ŕéáçĥéð ~~~~~~~~~~~~~~~]`;
+      case "ar-XB":
+        return `‮Refused more memory to ‬${program2}‮: memory limit reached‬`;
+    }
+    return `Refused more memory to ${program2}: memory limit reached`;
+  }
+  function feedCrewMemoryRefusedAny() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `رُفض طلب أحد البرامج لمزيد من الذاكرة: بلغ حد الذاكرة`;
+      case "de":
+        return `Mehr Speicher für ein Programm abgelehnt: Speichergrenze erreicht`;
+      case "es":
+        return `Se negó más memoria a un programa: límite de memoria alcanzado`;
+      case "fr":
+        return `Plus de mémoire refusée à un programme : limite de mémoire atteinte`;
+      case "ja":
+        return `プログラムのメモリ追加を拒否：メモリの上限に達しました`;
+      case "ko":
+        return `프로그램의 메모리 추가 요청 거부: 메모리 한도 도달`;
+      case "pl":
+        return `Odmówiono programowi więcej pamięci: osiągnięto limit pamięci`;
+      case "pt-BR":
+        return `Mais memória negada a um programa: limite de memória atingido`;
+      case "ru":
+        return `Программе отказано в памяти: достигнут предел памяти`;
+      case "vi":
+        return `Đã từ chối thêm bộ nhớ cho một chương trình: chạm giới hạn bộ nhớ`;
+      case "zh-Hans":
+        return `已拒绝为一个程序分配更多内存：达到内存上限`;
+      case "zh-Hant":
+        return `已拒絕為一個程式配置更多記憶體：達到記憶體上限`;
+      case "en-XA":
+        return `[Ŕéƒûšéð á þŕöĝŕáɱ ɱöŕé ɱéɱöŕý: ɱéɱöŕý ļîɱîţ ŕéáçĥéð ~~~~~~~~~~~~~~~~~]`;
+      case "ar-XB":
+        return `‮Refused a program more memory: memory limit reached‬`;
+    }
+    return `Refused a program more memory: memory limit reached`;
+  }
   function feedCrewMemoryStopped(input2) {
     const program2 = input2.program;
     switch (currentLanguage()) {
@@ -240142,6 +240209,8 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     feedContainerStopped,
     feedCrewMemoryHeld,
     feedCrewMemoryHeldAny,
+    feedCrewMemoryRefused,
+    feedCrewMemoryRefusedAny,
     feedCrewMemoryStopped,
     feedCrewMemoryStoppedAny,
     feedDeliveryBatched,
@@ -246585,6 +246654,8 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     "feedContainerStopped": [],
     "feedCrewMemoryHeld": ["program"],
     "feedCrewMemoryHeldAny": [],
+    "feedCrewMemoryRefused": ["program"],
+    "feedCrewMemoryRefusedAny": [],
     "feedCrewMemoryStopped": ["program"],
     "feedCrewMemoryStoppedAny": [],
     "feedDeliveryBatched": [],
@@ -267805,6 +267876,11 @@ ${startersHtml()}`;
     id: string().min(1).max(64),
     taskId: string().min(1),
     kind: _enum(["held", "stopped"]),
+    /**
+     * A held event where Windows refused a program's allocation past the
+     * ceiling instead of slowing it. Absent elsewhere and from an older computer.
+     */
+    refused: literal(true).optional(),
     /** The command or program the app started for the task, capped; absent when none could be named. */
     program: string().max(200).optional(),
     /** The stopped program's last measured memory, or the held task's programs' memory together. */

@@ -100,6 +100,8 @@
   "feedContainerStopped": "Остановлена: ничего из того, что в неё входит, не выполнено",
   "feedCrewMemoryHeld": "{program} замедлена: достигнут предел памяти",
   "feedCrewMemoryHeldAny": "Программы этой задачи замедлены: достигнут предел памяти",
+  "feedCrewMemoryRefused": "{program} отказано в памяти: достигнут предел памяти",
+  "feedCrewMemoryRefusedAny": "Программе отказано в памяти: достигнут предел памяти",
   "feedCrewMemoryStopped": "Компьютер остановил {program}: закончилась память",
   "feedCrewMemoryStoppedAny": "Компьютер остановил программу: закончилась память",
   "feedDeliveryBatched": "пакетный пул-реквест",

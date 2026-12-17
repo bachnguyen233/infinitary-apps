@@ -94,6 +94,8 @@
   "feedContainerStopped": "Stopped: nothing under it went ahead",
   "feedCrewMemoryHeld": "Slowed {program}: memory limit reached",
   "feedCrewMemoryHeldAny": "Slowed this task's programs: memory limit reached",
+  "feedCrewMemoryRefused": "Refused more memory to {program}: memory limit reached",
+  "feedCrewMemoryRefusedAny": "Refused a program more memory: memory limit reached",
   "feedCrewMemoryStopped": "Computer stopped {program}: out of memory",
   "feedCrewMemoryStoppedAny": "Computer stopped a program: out of memory",
   "feedDeliveryBatched": "batched pull request",

@@ -660,6 +660,11 @@ jobs:
       # only Node programs and ends each one.
       - name: Find a heavy run's job after the app that made it exits
         run: pnpm exec vitest run src/core/placed/windowsJobRestart.integration.test.ts
+      # Task programs under one memory ceiling (docs/windows.md): real Node
+      # programs in real nested jobs, refused past a 256 MiB crew limit while
+      # the test's own process is not. It holds at most about 600 MiB.
+      - name: Hold task programs under the crew job's memory limit
+        run: pnpm exec vitest run src/core/placed/windowsCrew.integration.test.ts
 
   check:
     name: ${{ format('{0} · {1} (fresh Windows 11{2})', (inputs.trigger || 'Manual request'), (matrix.journey == 'card-overlay-windows' && 'Show the card overlay over a game' || 'Install and run the Windows app'), (needs.build.outputs.round_count != '1' && format('; round {0} of {1}', matrix.round, needs.build.outputs.round_count) || '')) }}

@@ -2035,6 +2035,8 @@ object PhoneMessages {
     fun `feedContainerStopped`(): String = PhoneWords.format("feedContainerStopped", listOf())
     fun `feedCrewMemoryHeld`(`program`: String): String = PhoneWords.format("feedCrewMemoryHeld", listOf(`program`))
     fun `feedCrewMemoryHeldAny`(): String = PhoneWords.format("feedCrewMemoryHeldAny", listOf())
+    fun `feedCrewMemoryRefused`(`program`: String): String = PhoneWords.format("feedCrewMemoryRefused", listOf(`program`))
+    fun `feedCrewMemoryRefusedAny`(): String = PhoneWords.format("feedCrewMemoryRefusedAny", listOf())
     fun `feedCrewMemoryStopped`(`program`: String): String = PhoneWords.format("feedCrewMemoryStopped", listOf(`program`))
     fun `feedCrewMemoryStoppedAny`(): String = PhoneWords.format("feedCrewMemoryStoppedAny", listOf())
     fun `feedDeliveryBatched`(): String = PhoneWords.format("feedDeliveryBatched", listOf())

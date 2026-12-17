@@ -91,6 +91,8 @@
   "feedContainerStopped": "已停止：其下没有任何任务继续",
   "feedCrewMemoryHeld": "已减慢 {program}：达到内存上限",
   "feedCrewMemoryHeldAny": "已减慢此任务的程序：达到内存上限",
+  "feedCrewMemoryRefused": "已拒绝为 {program} 分配更多内存：达到内存上限",
+  "feedCrewMemoryRefusedAny": "已拒绝为一个程序分配更多内存：达到内存上限",
   "feedCrewMemoryStopped": "计算机已停止 {program}：内存不足",
   "feedCrewMemoryStoppedAny": "计算机已停止一个程序：内存不足",
   "feedDeliveryBatched": "批量拉取请求",

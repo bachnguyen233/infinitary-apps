@@ -244,6 +244,10 @@ export function crewMemoryActivity(
 /** A crew memory event's Activity line, naming the program where the computer could. */
 function crewMemoryLine(facts: CrewMemoryFacts) {
   const { program } = facts;
+  if (facts.refused)
+    return program === undefined
+      ? said("feedCrewMemoryRefusedAny")
+      : said("feedCrewMemoryRefused", { program });
   if (facts.event === "held")
     return program === undefined
       ? said("feedCrewMemoryHeldAny")

@@ -1949,6 +1949,8 @@
 "feedContainerStopped" = "Zatrzymane: nic pod nim nie ruszyło dalej";
 "feedCrewMemoryHeld" = "Spowolniono %1$@: osiągnięto limit pamięci";
 "feedCrewMemoryHeldAny" = "Spowolniono programy tego zadania: osiągnięto limit pamięci";
+"feedCrewMemoryRefused" = "Odmówiono %1$@ więcej pamięci: osiągnięto limit pamięci";
+"feedCrewMemoryRefusedAny" = "Odmówiono programowi więcej pamięci: osiągnięto limit pamięci";
 "feedCrewMemoryStopped" = "Komputer zatrzymał %1$@: brak pamięci";
 "feedCrewMemoryStoppedAny" = "Komputer zatrzymał program: brak pamięci";
 "feedDeliveryBatched" = "zbiorczy pull request";

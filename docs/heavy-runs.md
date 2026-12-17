@@ -3,7 +3,7 @@
 The accepted load design (INF-1621 piece 2) puts heavy programs in one admission line on the computer that runs them.
 It does not put crewmates in a load queue or change task placement.
 The caller runs work directly only when it knows before launch that the whole run needs little CPU and memory.
-For heavy or possibly heavy work, the caller judges and declares the entire run's processor and memory needs before launch, independent of process count; the app neither estimates a request nor enforces a running process's use, except that on Linux with a user systemd every task program runs under the crew's memory ceiling ([helper.md](helper.md), "Task programs in groups of their own").
+For heavy or possibly heavy work, the caller judges and declares the entire run's processor and memory needs before launch, independent of process count; the app neither estimates a request nor enforces a running process's use, except that on Linux with a user systemd every task program runs under the crew's memory ceiling ([helper.md](helper.md), "Task programs in groups of their own"), and on Windows every crew shell command does ([windows.md](windows.md), "Task programs under one memory ceiling").
 `LoadLine` (`src/core/placed/loadLine.ts`) is the one writer of declarations, admission and saved group ownership on each computer.
 The home owns its local line and each work computer owns its own line.
 
@@ -103,7 +103,7 @@ Missing or stale readings admit nothing.
 The shared `resourceCapacity` owner retains the existing placement margins: 80 percent of observed idle processor capacity, and available memory minus the greater of 512 MiB or 10 percent of installed memory.
 With no admitted run, the first waiting request starts when its memory declaration is at most installed memory less that same memory margin, regardless of processor load or today's available memory (INF-1685 and INF-2165, direction A).
 It still needs a fresh reading with a memory figure and normal pressure.
-Where task programs run in groups of their own on Linux, the most is the lower of that and the crew's memory ceiling, which every task's programs share, and the room for a run beside others is never more than the ceiling less what the running runs hold, each the larger of its declaration and its use (`crewCeiling`, `src/core/crewGroups.ts`); a recorded override still passes it.
+Where task programs run under the crew's memory ceiling, in groups of their own on Linux or in the crew job on Windows, the most is the lower of that and the crew's memory ceiling, which every task's programs share, and the room for a run beside others is never more than the ceiling less what the running runs hold, each the larger of its declaration and its use (`crewCeiling`, `src/core/crewGroups.ts`); a recorded override still passes it.
 A claim that declares more memory than that, read from a fresh reading, can never start, so the line refuses it at once with words naming the most it may declare in MiB, unless a recorded override passes its task (INF-6381).
 A waiting run that can never fit, such as one saved before this rule or claimed without a fresh reading, leaves the line at the next fresh reading, and its next claim is refused.
 Further requests need 80 percent of whole-computer observed idle processors, minus the full processor declarations of admitted starts not yet covered by a qualifying aggregate interval.
@@ -181,7 +181,7 @@ A wake saved before `movable` offers its own run's destinations the same way.
 With no such computer the first mate shows no card unless a run holding the line looks stuck.
 The notice stops no work and changes no automatic placement.
 
-The app itself never kills, pauses, slows or moves a running program on a memory pressure change; on Linux the kernel slows task programs held at the crew's memory ceiling, and the crewmate hears it ([helper.md](helper.md), "Task programs in groups of their own").
+The app itself never kills, pauses, slows or moves a running program on a memory pressure change; on Linux the kernel slows task programs held at the crew's memory ceiling, on Windows the system refuses them memory past it, and the crewmate hears either ([helper.md](helper.md), "Task programs in groups of their own"; [windows.md](windows.md), "Task programs under one memory ceiling").
 The disk floor below is independent of memory pressure.
 With Computer cleanup enabled, on a memory warning or a finished-task line blockage, the first mate offers a read-only cleanup look on the reporting computer before spending the captain’s plan’s allowance, and starts it only on yes.
 The runbook owns that procedure, not the pressure wake: disabling it withdraws the offer guidance and the skill for new looks, without cancelling running conversations or suppressing the pressure facts.
@@ -312,8 +312,9 @@ Processes that escape the group, including work a system service starts, cannot 
 The caller includes that work's needs in its declaration and keeps the wrapped run alive until it finishes.
 This project's local virtual Macs borrow a virtual place through `borrow-virtual-mac` instead (`docs/testing.md`, "A virtual Mac as a runner").
 Their phone and journey gates reuse `BORROWED_PLACE` and do not ask this load line; the virtual Mac appears here only as measured load.
-Programs that never declare a run stay visible through measured resource use; on a Mac or Windows the app does not contain them.
+Programs that never declare a run stay visible through measured resource use; on a Mac the app does not contain them.
 On Linux with a user systemd that delegates memory, every program the app starts for a task, declared or not, runs in its task's group under the crew's memory ceiling, at a lower processor weight than the app ([helper.md](helper.md), "Task programs in groups of their own").
+On Windows every crew shell command, declared or not, runs in the crew job under the same ceiling, and a run's job nests inside its shell's ([windows.md](windows.md), "Task programs under one memory ceiling").
 On Linux, when memory and swap run out, the kernel's out-of-memory killer stops a task's program before the app, since every program the app starts for a task starts with a higher score, and the app's user services keep running after it ([helper.md](helper.md), "Which programs the system stops first").
 
 ## Cancelling a run

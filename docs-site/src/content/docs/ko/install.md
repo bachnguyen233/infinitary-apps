@@ -7,7 +7,7 @@ source:
   "#on-linux":
     "a4001792478fe924"
   "#on-windows":
-    "58efc96df0345ded"
+    "a0062e6fc6ecb262"
   "#on-iphone-and-ipad":
     "37bf114272f9b390"
   "#what-you-need":
@@ -54,6 +54,9 @@ Intel 또는 AMD 64비트 프로세서를 쓰는 Windows 11 PC용 **설치 프�
 
 설치 프로그램은 Infinitary를 선장님 한 사람만 쓰도록 설치하고, 시작 메뉴에 추가한 뒤 열어요.
 PC에 Git for Windows가 없으면 선원들에게 필요하기 때문에 Infinitary가 처음 실행될 때 설치를 제안해요.
+
+Infinitary는 선원들의 명령을 앱과 데스크톱이 쓸 공간을 남겨 두는 메모리 한도 안에 둡니다.
+명령이 그 한도를 넘어 메모리를 더 요청하면 Windows가 거부하고, 명령은 PC의 메모리를 가득 채우는 대신 메모리 부족 오류로 실패할 수 있습니다. 그 명령의 선원이 이 사실을 듣고 어떻게 할지 정합니다.
 
 ## iPhone과 iPad에서 {#on-iphone-and-ipad}
 

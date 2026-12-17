@@ -91,6 +91,8 @@
   "feedContainerStopped": "已停止：底下沒有任何項目繼續進行",
   "feedCrewMemoryHeld": "已減慢 {program}：達到記憶體上限",
   "feedCrewMemoryHeldAny": "已減慢此任務的程式：達到記憶體上限",
+  "feedCrewMemoryRefused": "已拒絕為 {program} 配置更多記憶體：達到記憶體上限",
+  "feedCrewMemoryRefusedAny": "已拒絕為一個程式配置更多記憶體：達到記憶體上限",
   "feedCrewMemoryStopped": "電腦已停止 {program}：記憶體不足",
   "feedCrewMemoryStoppedAny": "電腦已停止一個程式：記憶體不足",
   "feedDeliveryBatched": "批次 pull request",

@@ -2195,6 +2195,8 @@
     <string name="feedContainerStopped">已停止：底下沒有任何項目繼續進行</string>
     <string name="feedCrewMemoryHeld">已減慢 %1$s：達到記憶體上限</string>
     <string name="feedCrewMemoryHeldAny">已減慢此任務的程式：達到記憶體上限</string>
+    <string name="feedCrewMemoryRefused">已拒絕為 %1$s 配置更多記憶體：達到記憶體上限</string>
+    <string name="feedCrewMemoryRefusedAny">已拒絕為一個程式配置更多記憶體：達到記憶體上限</string>
     <string name="feedCrewMemoryStopped">電腦已停止 %1$s：記憶體不足</string>
     <string name="feedCrewMemoryStoppedAny">電腦已停止一個程式：記憶體不足</string>
     <string name="feedDeliveryBatched">批次 pull request</string>

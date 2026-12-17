@@ -1022,6 +1022,24 @@ const CASES: WordsCases<CrewmateOtherWakeKind> = {
       words:
         "The system stopped one of your programs on This computer when memory ran out: it last used 0.39 GB, under the 1.32 GB memory ceiling that every task's programs share there. Your other programs and the app keep running, and whatever started it sees it killed by a signal (status 137 in a shell). Decide whether to run it again with less running beside it or with a smaller job, and say what you did in your next report. The app stopped nothing itself.",
     },
+    // #480 (INF-11789's plan, part 3): the reproduction PC's 12,287 MiB give a
+    // 10,307,082,649-byte ceiling; Windows refused the hog at 10.2 GB.
+    {
+      name: "Windows refuses a program more memory at the ceiling",
+      wake: {
+        facts: {
+          kind: "crew-memory",
+          label: "Windows PC",
+          event: "held",
+          refused: true,
+          program: "powershell.exe -NoProfile -File hog.ps1",
+          memoryBytes: 10_281_000_000,
+          ceilingBytes: 10_307_082_649,
+        },
+      },
+      words:
+        "Your program `powershell.exe -NoProfile -File hog.ps1` asked for more memory on Windows PC than the system allows your task's programs: together they use 9.57 GB, at the 9.60 GB memory ceiling that every task's programs share there. The system refused the request instead of letting it starve the app, so a program may now fail or end with an out-of-memory error. Your other programs and the app keep running. If a program is running away, end it; if the work needs this much memory, run less at once or wait for other programs to end, and say what you did in your next report. The app stopped nothing.",
+    },
   ],
   "turn-resumed": [
     {

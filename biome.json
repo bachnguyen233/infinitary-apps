@@ -450,6 +450,7 @@
         "!src/core/placed/loadPeak.integration.test.ts",
         "!src/core/placed/loadOwnPlace.integration.test.ts",
         "!src/core/placed/windowsJobRestart.integration.test.ts",
+        "!src/core/placed/windowsCrew.integration.test.ts",
         "!src/core/placed/windowsProcesses.integration.test.ts",
         "!src/core/runbooks/cleanupProcessReads.integration.test.ts",
         "!src/core/orchestrator/automaticSignInWait.integration.test.ts",

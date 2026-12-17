@@ -6,9 +6,11 @@ const ONCE_PREFIX = "crew-memory:";
 
 export type CrewMemoryFacts = {
   kind: "crew-memory";
-  /** The computer whose kernel held or stopped the program, as the captain names it. */
+  /** The computer whose system held, refused or stopped the program, as the captain names it. */
   label: string;
   event: CrewMemoryEvent["kind"];
+  /** A held event where Windows refused a program more memory at the ceiling. */
+  refused?: true;
   program?: string;
   memoryBytes: number;
   ceilingBytes: number;
@@ -17,7 +19,8 @@ export type CrewMemoryFacts = {
 /**
  * Tells a task's crewmate, once per event, that the kernel held its programs
  * at the crew's memory ceiling or stopped one of them (#480, INF-11789's plan,
- * part 2), and writes one Activity line on the task. The crewmate decides what
+ * part 2), or that Windows refused one more memory there (part 3), and writes
+ * one Activity line on the task. The crewmate decides what
  * to do; nothing here stops, pauses or slows a program. The first mate's own
  * shell's programs belong to no task, so nobody is told.
  */
@@ -47,6 +50,7 @@ export class CrewMemoryNotices {
           kind: "crew-memory",
           label,
           event: event.kind,
+          ...(event.refused ? { refused: true as const } : {}),
           ...(event.program === undefined ? {} : { program: event.program }),
           memoryBytes: event.memoryBytes,
           ceilingBytes: event.ceilingBytes,

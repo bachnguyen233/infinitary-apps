@@ -94,6 +94,8 @@
   "feedContainerStopped": "Gestoppt: Nichts darunter wurde weitergeführt",
   "feedCrewMemoryHeld": "{program} verlangsamt: Speichergrenze erreicht",
   "feedCrewMemoryHeldAny": "Programme dieser Aufgabe verlangsamt: Speichergrenze erreicht",
+  "feedCrewMemoryRefused": "Mehr Speicher für {program} abgelehnt: Speichergrenze erreicht",
+  "feedCrewMemoryRefusedAny": "Mehr Speicher für ein Programm abgelehnt: Speichergrenze erreicht",
   "feedCrewMemoryStopped": "Computer hat {program} beendet: kein Arbeitsspeicher mehr",
   "feedCrewMemoryStoppedAny": "Computer hat ein Programm beendet: kein Arbeitsspeicher mehr",
   "feedDeliveryBatched": "gebündelter Pull Request",

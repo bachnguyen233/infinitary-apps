@@ -7,7 +7,7 @@ source:
   "#on-linux":
     "a4001792478fe924"
   "#on-windows":
-    "58efc96df0345ded"
+    "a0062e6fc6ecb262"
   "#on-iphone-and-ipad":
     "37bf114272f9b390"
   "#what-you-need":
@@ -54,6 +54,9 @@ Vui lòng giữ Smart App Control ở trạng thái bật và chờ bản dựng
 
 Trình cài đặt cài Infinitary chỉ cho riêng bạn, thêm nó vào menu Start và mở nó.
 Nếu PC của bạn chưa có Git for Windows, Infinitary sẽ đề nghị cài đặt nó ở lần khởi chạy đầu tiên, vì thủy thủ đoàn của bạn cần đến nó.
+
+Infinitary giữ các lệnh của thủy thủ đoàn dưới một giới hạn bộ nhớ chừa chỗ cho ứng dụng và màn hình làm việc.
+Khi một lệnh xin thêm bộ nhớ vượt giới hạn đó, Windows từ chối, và lệnh có thể lỗi vì hết bộ nhớ thay vì lấp đầy bộ nhớ của PC; thủy thủ sở hữu lệnh đó được báo và tự quyết định cần làm gì.
 
 ## Trên iPhone và iPad {#on-iphone-and-ipad}
 

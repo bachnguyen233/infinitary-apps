@@ -1,0 +1,21 @@
+{
+  "entries": [
+    {
+      "id": "windows-crew-memory-limit",
+      "kind": "fix",
+      "area": "crewmates",
+      "title": "On Windows, a crewmate's runaway command no longer breaks Infinitary's window",
+      "body": "On a Windows PC, when a crewmate's command used up all memory, Infinitary's window went blank and stayed blank after the command ended. Now your crew's commands share a memory limit that leaves room for Infinitary and your desktop: Windows refuses a command more memory past it, and the window keeps working. The crewmate hears that its command was refused and decides what to do, and the task's Activity says so.",
+      "picture": {
+        "dark": "windows-crew-memory-limit-dark.webp",
+        "light": "windows-crew-memory-limit-light.webp",
+        "alt": "A task's Activity with the line Refused more memory to node scripts/build-index.js --all: memory limit reached"
+      },
+      "docsSite": ["install"],
+      "provenance": {
+        "origin": "change"
+      }
+    }
+  ],
+  "exclusions": []
+}

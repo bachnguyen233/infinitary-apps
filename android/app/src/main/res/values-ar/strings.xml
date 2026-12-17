@@ -2600,6 +2600,8 @@
     <string name="feedContainerStopped">توقفت: لم يمضِ شيء مما تحتها</string>
     <string name="feedCrewMemoryHeld">تم إبطاء %1$s: بلغ حد الذاكرة</string>
     <string name="feedCrewMemoryHeldAny">تم إبطاء برامج هذه المهمة: بلغ حد الذاكرة</string>
+    <string name="feedCrewMemoryRefused">رُفض طلب %1$s لمزيد من الذاكرة: بلغ حد الذاكرة</string>
+    <string name="feedCrewMemoryRefusedAny">رُفض طلب أحد البرامج لمزيد من الذاكرة: بلغ حد الذاكرة</string>
     <string name="feedCrewMemoryStopped">أوقف الكمبيوتر %1$s: نفدت الذاكرة</string>
     <string name="feedCrewMemoryStoppedAny">أوقف الكمبيوتر برنامجًا: نفدت الذاكرة</string>
     <string name="feedDeliveryBatched">طلب سحب مجمّع</string>

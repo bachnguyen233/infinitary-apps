@@ -2438,6 +2438,8 @@
     <string name="feedContainerStopped">Zatrzymane: nic pod nim nie ruszyło dalej</string>
     <string name="feedCrewMemoryHeld">Spowolniono %1$s: osiągnięto limit pamięci</string>
     <string name="feedCrewMemoryHeldAny">Spowolniono programy tego zadania: osiągnięto limit pamięci</string>
+    <string name="feedCrewMemoryRefused">Odmówiono %1$s więcej pamięci: osiągnięto limit pamięci</string>
+    <string name="feedCrewMemoryRefusedAny">Odmówiono programowi więcej pamięci: osiągnięto limit pamięci</string>
     <string name="feedCrewMemoryStopped">Komputer zatrzymał %1$s: brak pamięci</string>
     <string name="feedCrewMemoryStoppedAny">Komputer zatrzymał program: brak pamięci</string>
     <string name="feedDeliveryBatched">zbiorczy pull request</string>

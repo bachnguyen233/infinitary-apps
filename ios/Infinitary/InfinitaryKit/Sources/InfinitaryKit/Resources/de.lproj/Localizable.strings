@@ -1949,6 +1949,8 @@
 "feedContainerStopped" = "Gestoppt: Nichts darunter wurde weitergeführt";
 "feedCrewMemoryHeld" = "%1$@ verlangsamt: Speichergrenze erreicht";
 "feedCrewMemoryHeldAny" = "Programme dieser Aufgabe verlangsamt: Speichergrenze erreicht";
+"feedCrewMemoryRefused" = "Mehr Speicher für %1$@ abgelehnt: Speichergrenze erreicht";
+"feedCrewMemoryRefusedAny" = "Mehr Speicher für ein Programm abgelehnt: Speichergrenze erreicht";
 "feedCrewMemoryStopped" = "Computer hat %1$@ beendet: kein Arbeitsspeicher mehr";
 "feedCrewMemoryStoppedAny" = "Computer hat ein Programm beendet: kein Arbeitsspeicher mehr";
 "feedDeliveryBatched" = "gebündelter Pull Request";

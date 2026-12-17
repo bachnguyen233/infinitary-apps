@@ -7,7 +7,7 @@ source:
   "#on-linux":
     "a4001792478fe924"
   "#on-windows":
-    "58efc96df0345ded"
+    "a0062e6fc6ecb262"
   "#on-iphone-and-ipad":
     "37bf114272f9b390"
   "#what-you-need":
@@ -54,6 +54,9 @@ Lass die intelligente App-Steuerung bitte aktiviert und warte auf den signierten
 
 Der Installer installiert Infinitary nur für dich, fügt es dem Startmenü hinzu und öffnet es.
 Hat dein PC kein Git for Windows, bietet Infinitary beim ersten Start an, es zu installieren, denn deine Crew braucht es.
+
+Infinitary hält die Befehle deiner Crew unter einem Speicherlimit, das Platz für die App und deinen Desktop lässt.
+Fordert ein Befehl über dieses Limit hinaus mehr Speicher an, lehnt Windows das ab, und der Befehl kann mit einem Speicherfehler scheitern, statt den Speicher deines PCs zu füllen; das Crewmitglied, dem der Befehl gehörte, erfährt davon und entscheidet, was zu tun ist.
 
 ## Auf iPhone und iPad {#on-iphone-and-ipad}
 

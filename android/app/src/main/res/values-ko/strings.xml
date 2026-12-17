@@ -2195,6 +2195,8 @@
     <string name="feedContainerStopped">중지: 하위 작업이 하나도 진행되지 않았어요</string>
     <string name="feedCrewMemoryHeld">%1$s 속도 줄임: 메모리 한도 도달</string>
     <string name="feedCrewMemoryHeldAny">이 작업의 프로그램 속도 줄임: 메모리 한도 도달</string>
+    <string name="feedCrewMemoryRefused">%1$s의 메모리 추가 요청 거부: 메모리 한도 도달</string>
+    <string name="feedCrewMemoryRefusedAny">프로그램의 메모리 추가 요청 거부: 메모리 한도 도달</string>
     <string name="feedCrewMemoryStopped">컴퓨터가 %1$s 중지: 메모리 부족</string>
     <string name="feedCrewMemoryStoppedAny">컴퓨터가 프로그램 중지: 메모리 부족</string>
     <string name="feedDeliveryBatched">일괄 끌어오기 요청</string>

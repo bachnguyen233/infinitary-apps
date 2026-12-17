@@ -7,7 +7,7 @@ source:
   "#on-linux":
     "a4001792478fe924"
   "#on-windows":
-    "58efc96df0345ded"
+    "a0062e6fc6ecb262"
   "#on-iphone-and-ipad":
     "37bf114272f9b390"
   "#what-you-need":
@@ -54,6 +54,9 @@ Intel または AMD の 64 ビットプロセッサーを搭載した Windows 11
 
 インストーラーは Infinitary をあなただけのためにインストールし、スタートメニューに追加して開きます。
 PC に Git for Windows がない場合、乗組員に必要なため、Infinitary が初回起動時にインストールを提案します。
+
+Infinitary は、乗組員のコマンドを、アプリとデスクトップの分を残すメモリ上限の下に保ちます。
+その上限を超えてコマンドがメモリを求めると、Windows はそれを拒否します。コマンドは PC のメモリを使い切る代わりにメモリ不足のエラーで失敗することがあります。そのコマンドの担当の乗組員に知らせが届き、どうするかを決めます。
 
 ## iPhone と iPad の場合 {#on-iphone-and-ipad}
 

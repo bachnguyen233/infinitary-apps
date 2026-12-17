@@ -106,6 +106,8 @@
   "feedContainerStopped": "توقفت: لم يمضِ شيء مما تحتها",
   "feedCrewMemoryHeld": "تم إبطاء {program}: بلغ حد الذاكرة",
   "feedCrewMemoryHeldAny": "تم إبطاء برامج هذه المهمة: بلغ حد الذاكرة",
+  "feedCrewMemoryRefused": "رُفض طلب {program} لمزيد من الذاكرة: بلغ حد الذاكرة",
+  "feedCrewMemoryRefusedAny": "رُفض طلب أحد البرامج لمزيد من الذاكرة: بلغ حد الذاكرة",
   "feedCrewMemoryStopped": "أوقف الكمبيوتر {program}: نفدت الذاكرة",
   "feedCrewMemoryStoppedAny": "أوقف الكمبيوتر برنامجًا: نفدت الذاكرة",
   "feedDeliveryBatched": "طلب سحب مجمّع",

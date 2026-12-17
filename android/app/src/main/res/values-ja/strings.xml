@@ -2195,6 +2195,8 @@
     <string name="feedContainerStopped">停止：配下の作業はどれも進みませんでした</string>
     <string name="feedCrewMemoryHeld">%1$s を減速：メモリの上限に達しました</string>
     <string name="feedCrewMemoryHeldAny">このタスクのプログラムを減速：メモリの上限に達しました</string>
+    <string name="feedCrewMemoryRefused">%1$s のメモリ追加を拒否：メモリの上限に達しました</string>
+    <string name="feedCrewMemoryRefusedAny">プログラムのメモリ追加を拒否：メモリの上限に達しました</string>
     <string name="feedCrewMemoryStopped">コンピュータが %1$s を停止：メモリ不足</string>
     <string name="feedCrewMemoryStoppedAny">コンピュータがプログラムを停止：メモリ不足</string>
     <string name="feedDeliveryBatched">一括プルリクエスト</string>

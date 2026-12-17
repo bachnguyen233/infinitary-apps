@@ -7,7 +7,7 @@ source:
   "#on-linux":
     "a4001792478fe924"
   "#on-windows":
-    "58efc96df0345ded"
+    "a0062e6fc6ecb262"
   "#on-iphone-and-ipad":
     "37bf114272f9b390"
   "#what-you-need":
@@ -54,6 +54,9 @@ Windows 版 Infinitary 是實驗版。
 
 安裝程式只為你一個人安裝 Infinitary，把它加到開始功能表並打開它。
 如果你的電腦沒有 Git for Windows，Infinitary 會在第一次啟動時提議安裝它，因為你的船員需要它。
+
+Infinitary 讓船員的命令受一個記憶體上限約束，為應用程式和桌面留出空間。
+命令在這個上限之外再要求記憶體時，Windows 會拒絕，命令可能因記憶體不足的錯誤而失敗，而不是佔滿你電腦的記憶體；該命令所屬的船員會收到通知，並決定怎麼做。
 
 ## 在 iPhone 和 iPad 上 {#on-iphone-and-ipad}
 

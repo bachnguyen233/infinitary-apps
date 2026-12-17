@@ -100,6 +100,8 @@
   "feedContainerStopped": "Zatrzymane: nic pod nim nie ruszyło dalej",
   "feedCrewMemoryHeld": "Spowolniono {program}: osiągnięto limit pamięci",
   "feedCrewMemoryHeldAny": "Spowolniono programy tego zadania: osiągnięto limit pamięci",
+  "feedCrewMemoryRefused": "Odmówiono {program} więcej pamięci: osiągnięto limit pamięci",
+  "feedCrewMemoryRefusedAny": "Odmówiono programowi więcej pamięci: osiągnięto limit pamięci",
   "feedCrewMemoryStopped": "Komputer zatrzymał {program}: brak pamięci",
   "feedCrewMemoryStoppedAny": "Komputer zatrzymał program: brak pamięci",
   "feedDeliveryBatched": "zbiorczy pull request",

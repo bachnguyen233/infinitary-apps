@@ -2438,6 +2438,8 @@
     <string name="feedContainerStopped">Остановлена: ничего из того, что в неё входит, не выполнено</string>
     <string name="feedCrewMemoryHeld">%1$s замедлена: достигнут предел памяти</string>
     <string name="feedCrewMemoryHeldAny">Программы этой задачи замедлены: достигнут предел памяти</string>
+    <string name="feedCrewMemoryRefused">%1$s отказано в памяти: достигнут предел памяти</string>
+    <string name="feedCrewMemoryRefusedAny">Программе отказано в памяти: достигнут предел памяти</string>
     <string name="feedCrewMemoryStopped">Компьютер остановил %1$s: закончилась память</string>
     <string name="feedCrewMemoryStoppedAny">Компьютер остановил программу: закончилась память</string>
     <string name="feedDeliveryBatched">пакетный пул-реквест</string>

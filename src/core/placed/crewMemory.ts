@@ -1,17 +1,15 @@
 import { execFile } from "node:child_process";
 import { readdirSync, readFileSync } from "node:fs";
 import { join } from "node:path";
-import type { CrewMemoryEvent, LoadSnapshot } from "@shared/load";
+import type { CrewMemoryEvent } from "@shared/load";
 import {
   type CrewProgram,
-  crewCeilingBytes,
   crewGroups,
   crewPrograms,
   forgetCrewProgram,
   ownerWord,
   refreshCrewCeiling,
   scopeFolder,
-  startCrewGroups,
 } from "../crewGroups";
 import { hostEnv } from "../hostEnv";
 
@@ -51,7 +49,7 @@ const RESERVE_REFRESH_MS = 60_000;
 /** systemd's message id for "systemd-oomd killed some process(es) in this unit". */
 export const OOMD_KILL_MESSAGE = "d989611b15e44c9dbf31e3c81256e4ed";
 /** The most events one reading carries, newest kept (`crewMemoryEventSchema`). */
-const CREW_EVENTS_MAX = 200;
+export const CREW_EVENTS_MAX = 200;
 
 export type CrewFiles = {
   read: (path: string) => string | undefined;
@@ -340,20 +338,4 @@ function largest<T>(items: readonly T[], size: (item: T) => number): T | undefin
 function ownerOfSlice(name: string, owners: ReadonlyMap<string, string>): string | undefined {
   if (!name.startsWith("infinitary-crew-") || !name.endsWith(".slice")) return undefined;
   return owners.get(name.slice("infinitary-crew-".length, -".slice".length));
-}
-
-/**
- * Starts the crew's groups and their watch for one computer's line. A launch
- * whose resources are stand-ins (a journey) touches no real systemd: its
- * programs start as part 1 alone starts them.
- */
-export function startCrewWatch(options: { isolated?: boolean }): {
-  crew: () => LoadSnapshot["crew"];
-  ceiling: () => number | undefined;
-} {
-  if (options.isolated) return { crew: () => undefined, ceiling: () => undefined };
-  void startCrewGroups();
-  const watch = new CrewMemory();
-  watch.start();
-  return { crew: () => watch.reading(), ceiling: crewCeilingBytes };
 }

@@ -91,6 +91,8 @@
   "feedContainerStopped": "Đã dừng: không có mục nào bên dưới tiếp tục",
   "feedCrewMemoryHeld": "Đã làm chậm {program}: chạm giới hạn bộ nhớ",
   "feedCrewMemoryHeldAny": "Đã làm chậm các chương trình của tác vụ này: chạm giới hạn bộ nhớ",
+  "feedCrewMemoryRefused": "Đã từ chối thêm bộ nhớ cho {program}: chạm giới hạn bộ nhớ",
+  "feedCrewMemoryRefusedAny": "Đã từ chối thêm bộ nhớ cho một chương trình: chạm giới hạn bộ nhớ",
   "feedCrewMemoryStopped": "Máy tính đã dừng {program}: hết bộ nhớ",
   "feedCrewMemoryStoppedAny": "Máy tính đã dừng một chương trình: hết bộ nhớ",
   "feedDeliveryBatched": "pull request theo lô",

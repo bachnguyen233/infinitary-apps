@@ -7,7 +7,7 @@ source:
   "#on-linux":
     "a4001792478fe924"
   "#on-windows":
-    "58efc96df0345ded"
+    "a0062e6fc6ecb262"
   "#on-iphone-and-ipad":
     "37bf114272f9b390"
   "#what-you-need":
@@ -54,6 +54,9 @@ Windows 版 Infinitary 是实验版。
 
 安装程序只为你一人安装 Infinitary，把它加到开始菜单并打开它。
 如果你的电脑没有 Git for Windows，Infinitary 会在首次启动时提议安装它，因为你的船员需要它。
+
+Infinitary 让船员们的命令受一个内存上限约束，为应用和桌面留出空间。
+命令在这个上限之外再申请内存时，Windows 会拒绝，命令可能因内存不足的错误而失败，而不是占满你电脑的内存；该命令所属的船员会收到通知，并决定怎么做。
 
 ## 在 iPhone 和 iPad 上 {#on-iphone-and-ipad}
 

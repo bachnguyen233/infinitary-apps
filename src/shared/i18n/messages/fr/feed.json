@@ -97,6 +97,8 @@
   "feedContainerStopped": "Arrêtée : rien de ce qu’elle contient n’a abouti",
   "feedCrewMemoryHeld": "{program} ralenti : limite de mémoire atteinte",
   "feedCrewMemoryHeldAny": "Programmes de cette tâche ralentis : limite de mémoire atteinte",
+  "feedCrewMemoryRefused": "Plus de mémoire refusée à {program} : limite de mémoire atteinte",
+  "feedCrewMemoryRefusedAny": "Plus de mémoire refusée à un programme : limite de mémoire atteinte",
   "feedCrewMemoryStopped": "L’ordinateur a arrêté {program} : mémoire épuisée",
   "feedCrewMemoryStoppedAny": "L’ordinateur a arrêté un programme : mémoire épuisée",
   "feedDeliveryBatched": "demande de tirage groupée",

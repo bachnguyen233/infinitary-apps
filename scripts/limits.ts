@@ -1412,6 +1412,11 @@ export const LIMITS: Record<string, Record<string, LimitEntry>> = {
       "the oldest events leave the reading; each was already told to its crewmate once",
     ),
   },
+  "src/core/placed/windowsProcesses.ts": {
+    PORT_READS_MAX: physical(
+      "messages past it wait on the crew job's port for the next look, five seconds later",
+    ),
+  },
 };
 
 /** Each limit that rests on a number the app made up, by file, with its way out ("none yet" when it has none). */

@@ -15919,6 +15919,10 @@
                                   "stopped"
                                 ]
                               },
+                              "refused": {
+                                "type": "boolean",
+                                "const": true
+                              },
                               "program": {
                                 "type": "string",
                                 "maxLength": 200
@@ -178565,6 +178569,10 @@
                                   "stopped"
                                 ]
                               },
+                              "refused": {
+                                "type": "boolean",
+                                "const": true
+                              },
                               "program": {
                                 "type": "string",
                                 "maxLength": 200
@@ -200317,6 +200325,10 @@
                           "held",
                           "stopped"
                         ]
+                      },
+                      "refused": {
+                        "type": "boolean",
+                        "const": true
                       },
                       "program": {
                         "type": "string",

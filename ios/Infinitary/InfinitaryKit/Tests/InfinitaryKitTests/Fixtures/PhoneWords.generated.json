@@ -2059,6 +2059,8 @@
   {"said":{"m":"feedContainerStopped"},"words":"Stopped: nothing under it went ahead"},
   {"said":{"m":"feedCrewMemoryHeld","a":{"program":"‹program›"}},"words":"Slowed ‹program›: memory limit reached"},
   {"said":{"m":"feedCrewMemoryHeldAny"},"words":"Slowed this task's programs: memory limit reached"},
+  {"said":{"m":"feedCrewMemoryRefused","a":{"program":"‹program›"}},"words":"Refused more memory to ‹program›: memory limit reached"},
+  {"said":{"m":"feedCrewMemoryRefusedAny"},"words":"Refused a program more memory: memory limit reached"},
   {"said":{"m":"feedCrewMemoryStopped","a":{"program":"‹program›"}},"words":"Computer stopped ‹program›: out of memory"},
   {"said":{"m":"feedCrewMemoryStoppedAny"},"words":"Computer stopped a program: out of memory"},
   {"said":{"m":"feedDeliveryBatched"},"words":"batched pull request"},
