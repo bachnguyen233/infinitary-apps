@@ -875,7 +875,7 @@ jobs:
       # install opened on that offer is closed first; the same checked
       # installer then puts the app back, silently and without opening it.
       - name: Put Git for Windows in place for the card overlay check
-        if: ${{ matrix.journey == 'card-overlay-windows' }}
+        if: ${{ matrix.journey == 'card-overlay-windows' || matrix.journey == 'commit-limit-repro' }}
         run: |
           Get-Process -Name Infinitary -ErrorAction SilentlyContinue | Stop-Process -Force
           $archive = Join-Path $env:RUNNER_TEMP 'PortableGit.7z.exe'
@@ -885,7 +885,7 @@ jobs:
           & (Join-Path $dir 'cmd\git.exe') --version
           if ($LASTEXITCODE -ne 0) { throw "the Git put in place does not run" }
       - name: Install the app again for the card overlay check
-        if: ${{ matrix.journey == 'card-overlay-windows' }}
+        if: ${{ matrix.journey == 'card-overlay-windows' || matrix.journey == 'commit-limit-repro' }}
         working-directory: ${{ runner.temp }}/windows-installer
         env:
           SUMS: ${{ needs.build.outputs.sums }}
@@ -901,6 +901,11 @@ jobs:
         env:
           INFINITARY_INSTALLED_EVIDENCE: ${{ runner.temp }}/windows-overlay-evidence
         run: pnpm exec playwright test --config playwright.windows.config.ts tests/windows/card-overlay-windows.spec.ts
+      - name: Fill the commit limit from a task program
+        if: ${{ matrix.journey == 'commit-limit-repro' }}
+        env:
+          INFINITARY_INSTALLED_EVIDENCE: ${{ runner.temp }}/windows-evidence
+        run: pnpm exec playwright test --config playwright.windows.config.ts tests/windows/commit-limit-repro.spec.ts
       # Kept even when the job's timeout cancels it, so a hang leaves its
       # pictures and trace.
       - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
