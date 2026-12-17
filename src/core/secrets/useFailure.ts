@@ -66,7 +66,12 @@ function namedInside(tail: string, folders: string[], copies: string[]): string[
     const lead = folder.endsWith(sep) ? folder : `${folder}${sep}`;
     let at = tail.indexOf(lead);
     while (at !== -1) {
-      const copy = copies.find((path) => tail.startsWith(path, at));
+      // A copy counts only where its name ends: deploy.conf is not the copy deploy.
+      const copy = copies.find(
+        (path) =>
+          tail.startsWith(path, at) &&
+          (at + path.length === tail.length || PATH_END.test(tail.charAt(at + path.length))),
+      );
       if (copy) {
         found.push(copy);
         at = tail.indexOf(lead, at + copy.length);

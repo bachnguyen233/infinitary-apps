@@ -830,14 +830,19 @@ describe("a failed run's reason", () => {
     ]);
   });
 
-  it("ends unavailable with ENOEXEC when the program is no program this system runs", async () => {
-    // A file with no #! line: Node's spawn throws this refusal rather than emitting it.
-    const { status } = await failedRun({ "no-line": "echo never\n" }, ["scripts/no-line"]);
-    expect(status).toMatchObject({
-      state: "unavailable",
-      failure: { reason: "not-started", code: "ENOEXEC" },
-    });
-  });
+  // Only a Mac refuses it: Node starts a program with posix_spawn there, and
+  // on Linux with execvp, which runs a file with no #! line under /bin/sh.
+  it.runIf(process.platform === "darwin")(
+    "ends unavailable with ENOEXEC when the program is no program this system runs",
+    async () => {
+      // A file with no #! line: Node's spawn throws this refusal rather than emitting it.
+      const { status } = await failedRun({ "no-line": "echo never\n" }, ["scripts/no-line"]);
+      expect(status).toMatchObject({
+        state: "unavailable",
+        failure: { reason: "not-started", code: "ENOEXEC" },
+      });
+    },
+  );
 
   it("reads a copy whose name holds a space whole, as there (#1516's script names)", async () => {
     const { status } = await failedRun(
@@ -845,6 +850,17 @@ describe("a failed run's reason", () => {
       ["scripts/run tests.sh"],
     );
     expect(status).toMatchObject({ exitCode: 127, failure: { reason: "names-copy" } });
+  });
+
+  it("names a missing file beside the copy whose name begins with the copy's name", async () => {
+    const { status } = await failedRun(
+      {
+        deploy: `#!/bin/sh\n${prints}\n. "$(dirname "$0")/deploy.conf"\n`,
+        "deploy.conf": "TARGET=staging\n",
+      },
+      ["scripts/deploy"],
+    );
+    expect(status).toMatchObject({ state: "completed", failure: { reason: "missing-beside" } });
   });
 
   it("gives no reason when nothing Infinitary made is named", async () => {
