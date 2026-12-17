@@ -25,7 +25,7 @@ import { CONTRACT_CHANGES } from "../connection/contractChanges";
 import { answersDir, savedAnswerText } from "../session/answerFiles";
 import { compactionNow, SESSION_COMPACTION } from "../session/compaction";
 import type { ConversationFacts } from "../session/conversationRules";
-import type { SessionSpec } from "../session/session";
+import type { SessionEvent, SessionSpec } from "../session/session";
 import { PlacedTasks } from "./placedTasks";
 import { PLACED_REQUEST_WAIT_MS } from "./toolWait";
 
@@ -401,6 +401,42 @@ describe("a conversation held on a computer that runs work", () => {
     await at.order("inf:session:prompt", [{ orderId: "awake:2", task: TASK, text: "Again." }]);
     await at.ended(2);
     expect(heard).toEqual([false, true, false, true, false]);
+  });
+
+  // INF-14680: a Claude crewmate's own continuation is work running here too,
+  // so the computer stays awake through it (review finding helper-continuation-no-hold).
+  it("says work runs here through a crewmate's own continuation until it ends", async () => {
+    const at = await placed();
+    const factory = (
+      at.host() as unknown as {
+        options: {
+          factories: {
+            pi: {
+              open: (
+                spec: never,
+              ) => Promise<{ subscribe(listener: (event: SessionEvent) => void): () => void }>;
+            };
+          };
+        };
+      }
+    ).options.factories.pi;
+    const open = factory.open.bind(factory);
+    const listeners: ((event: SessionEvent) => void)[] = [];
+    vi.spyOn(factory, "open").mockImplementation(async (spec) => {
+      const session = await open(spec);
+      const subscribe = session.subscribe.bind(session);
+      session.subscribe = (listener) => {
+        listeners.push(listener);
+        return subscribe(listener);
+      };
+      return session;
+    });
+    await at.open();
+    const heard: boolean[] = [];
+    at.host().onWorking((working) => heard.push(working));
+    for (const listener of listeners) listener({ type: "continuation_started" });
+    for (const listener of listeners) listener({ type: "continuation_ended" });
+    expect(heard).toEqual([false, true, false]);
   });
 
   it("answers an order it already applied as it did, without doing it again", async () => {

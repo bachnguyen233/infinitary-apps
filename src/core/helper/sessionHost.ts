@@ -1625,8 +1625,15 @@ export class SessionHost {
 
   private record(held: Held, event: SessionEvent | PlacedEvent): void {
     this.outbox.record(held, event);
-    // Every turn's start and end is recorded, so this is where staying awake hears them.
-    if (event.type === "turn_started" || event.type === "turn_ended") this.tellWorking();
+    // Every turn's start and end is recorded, a crewmate's own continuation
+    // included, so this is where staying awake hears them.
+    if (
+      event.type === "turn_started" ||
+      event.type === "turn_ended" ||
+      event.type === "continuation_started" ||
+      event.type === "continuation_ended"
+    )
+      this.tellWorking();
   }
 
   /**
@@ -1642,7 +1649,9 @@ export class SessionHost {
   }
 
   private tellWorking(): void {
-    const working = [...this.held.values()].some((each) => each.state.running !== undefined);
+    const working = [...this.held.values()].some(
+      (each) => each.state.running !== undefined || each.state.continuing === true,
+    );
     if (working === this.workingNow) return;
     this.workingNow = working;
     for (const listener of this.workingListeners) listener(working);

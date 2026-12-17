@@ -6185,6 +6185,7 @@
     <string name="settingsDevicesAwakeCannot">Infinitary не может не дать ему уснуть</string>
     <string name="settingsDevicesAwakeKeeps">Не засыпает, пока работает</string>
     <string name="settingsDevicesAwakeKeepsDirection">Не засыпает, пока работает: «%1$s»</string>
+    <string name="settingsDevicesAwakeSleeps">Засыпает как обычно</string>
     <string name="settingsDevicesAwakeSleepsDirection">Засыпает как обычно: «%1$s»</string>
     <string name="settingsDevicesBringingWork">Перенос его неслитой работы на этот компьютер…</string>
     <string name="settingsDevicesBringingWorkOf">Перенос неслитой работы над %1$s на этот компьютер…</string>

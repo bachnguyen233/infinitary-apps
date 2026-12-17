@@ -5785,6 +5785,7 @@
     <string name="settingsDevicesAwakeCannot">Infinitary cannot keep it awake</string>
     <string name="settingsDevicesAwakeKeeps">Stays awake while it works</string>
     <string name="settingsDevicesAwakeKeepsDirection">Stays awake while it works: “%1$s”</string>
+    <string name="settingsDevicesAwakeSleeps">Sleeps as usual</string>
     <string name="settingsDevicesAwakeSleepsDirection">Sleeps as usual: “%1$s”</string>
     <string name="settingsDevicesBringingWork">Bringing its unmerged work to this computer…</string>
     <string name="settingsDevicesBringingWorkOf">Bringing %1$s\'s unmerged work to this computer…</string>

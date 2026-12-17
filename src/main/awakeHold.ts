@@ -13,7 +13,10 @@ type Electron = Pick<typeof import("electron"), "powerSaveBlocker" | "powerMonit
  * On a Mac and a Windows PC it is Electron's `prevent-app-suspension`
  * blocker: macOS lists it under `pmset -g assertions` as the process's
  * NoIdleSleepAssertion (counted under PreventUserIdleSystemSleep) and Windows
- * under `powercfg /requests` as SYSTEM, and neither keeps the display on nor stops a closed lid's sleep.
+ * under `powercfg /requests` as EXECUTION. Neither keeps the display on nor
+ * stops a closed lid's sleep. Windows documents an execution request as
+ * holding off idle sleep only where the PC sleeps by S3, so a Modern Standby
+ * laptop may still sleep.
  *
  * On Linux, Chromium's blocker asks the desktop session over D-Bus, which a
  * computer running work with no one signed in to its screen does not have,

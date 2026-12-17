@@ -4198,6 +4198,7 @@
   {"said":{"m":"settingsDevicesAwakeCannot"},"words":"Infinitary cannot keep it awake"},
   {"said":{"m":"settingsDevicesAwakeKeeps"},"words":"Stays awake while it works"},
   {"said":{"m":"settingsDevicesAwakeKeepsDirection","a":{"direction":"‹direction›"}},"words":"Stays awake while it works: “‹direction›”"},
+  {"said":{"m":"settingsDevicesAwakeSleeps"},"words":"Sleeps as usual"},
   {"said":{"m":"settingsDevicesAwakeSleepsDirection","a":{"direction":"‹direction›"}},"words":"Sleeps as usual: “‹direction›”"},
   {"said":{"m":"settingsDevicesBringingWork"},"words":"Bringing its unmerged work to this computer…"},
   {"said":{"m":"settingsDevicesBringingWorkOf","a":{"projects":"‹projects›"}},"words":"Bringing ‹projects›'s unmerged work to this computer…"},

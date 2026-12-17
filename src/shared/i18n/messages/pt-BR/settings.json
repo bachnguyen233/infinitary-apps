@@ -569,6 +569,7 @@
   "settingsDevicesAwakeCannot": "O Infinitary não consegue mantê-lo acordado",
   "settingsDevicesAwakeKeeps": "Fica acordado enquanto trabalha",
   "settingsDevicesAwakeKeepsDirection": "Fica acordado enquanto trabalha: “{direction}”",
+  "settingsDevicesAwakeSleeps": "Dorme como sempre",
   "settingsDevicesAwakeSleepsDirection": "Dorme como sempre: “{direction}”",
   "settingsDevicesBringingWork": "Trazendo o trabalho não mesclado dele para este computador…",
   "settingsDevicesBringingWorkOf": "Trazendo o trabalho não mesclado de {projects} para este computador…",

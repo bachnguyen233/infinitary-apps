@@ -4982,6 +4982,7 @@
 "settingsDevicesAwakeCannot" = "لا يستطيع Infinitary إبقاءه مستيقظًا";
 "settingsDevicesAwakeKeeps" = "يبقى مستيقظًا أثناء عمله";
 "settingsDevicesAwakeKeepsDirection" = "يبقى مستيقظًا أثناء عمله: «%1$@»";
+"settingsDevicesAwakeSleeps" = "ينام كالمعتاد";
 "settingsDevicesAwakeSleepsDirection" = "ينام كالمعتاد: «%1$@»";
 "settingsDevicesBringingWork" = "جارٍ نقل عمله غير المدموج إلى هذا الحاسوب…";
 "settingsDevicesBringingWorkOf" = "جارٍ نقل عمل %1$@ غير المدموج إلى هذا الحاسوب…";

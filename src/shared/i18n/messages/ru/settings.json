@@ -575,6 +575,7 @@
   "settingsDevicesAwakeCannot": "Infinitary не может не дать ему уснуть",
   "settingsDevicesAwakeKeeps": "Не засыпает, пока работает",
   "settingsDevicesAwakeKeepsDirection": "Не засыпает, пока работает: «{direction}»",
+  "settingsDevicesAwakeSleeps": "Засыпает как обычно",
   "settingsDevicesAwakeSleepsDirection": "Засыпает как обычно: «{direction}»",
   "settingsDevicesBringingWork": "Перенос его неслитой работы на этот компьютер…",
   "settingsDevicesBringingWorkOf": "Перенос неслитой работы над {projects} на этот компьютер…",

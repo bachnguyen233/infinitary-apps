@@ -4982,6 +4982,7 @@
 "settingsDevicesAwakeCannot" = "Infinitary nie może zapobiec uśpieniu";
 "settingsDevicesAwakeKeeps" = "Nie usypia, gdy pracuje";
 "settingsDevicesAwakeKeepsDirection" = "Nie usypia, gdy pracuje: „%1$@”";
+"settingsDevicesAwakeSleeps" = "Usypia jak zwykle";
 "settingsDevicesAwakeSleepsDirection" = "Usypia jak zwykle: „%1$@”";
 "settingsDevicesBringingWork" = "Przenoszenie jego niescalonej pracy na ten komputer…";
 "settingsDevicesBringingWorkOf" = "Przenoszenie na ten komputer niescalonej pracy z: %1$@…";

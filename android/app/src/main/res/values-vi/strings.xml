@@ -5585,6 +5585,7 @@
     <string name="settingsDevicesAwakeCannot">Infinitary không thể giữ máy thức</string>
     <string name="settingsDevicesAwakeKeeps">Luôn thức khi đang làm việc</string>
     <string name="settingsDevicesAwakeKeepsDirection">Luôn thức khi đang làm việc: “%1$s”</string>
+    <string name="settingsDevicesAwakeSleeps">Ngủ như thường lệ</string>
     <string name="settingsDevicesAwakeSleepsDirection">Ngủ như thường lệ: “%1$s”</string>
     <string name="settingsDevicesBringingWork">Đang đưa công việc chưa gộp của máy này về máy tính này…</string>
     <string name="settingsDevicesBringingWorkOf">Đang đưa công việc chưa gộp của %1$s về máy tính này…</string>

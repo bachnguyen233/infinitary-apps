@@ -5585,6 +5585,7 @@
     <string name="settingsDevicesAwakeCannot">Infinitary はスリープを止められません</string>
     <string name="settingsDevicesAwakeKeeps">作業中はスリープしません</string>
     <string name="settingsDevicesAwakeKeepsDirection">作業中はスリープしません：「%1$s」</string>
+    <string name="settingsDevicesAwakeSleeps">通常どおりスリープ</string>
     <string name="settingsDevicesAwakeSleepsDirection">通常どおりスリープ：「%1$s」</string>
     <string name="settingsDevicesBringingWork">マージされていない作業をこのコンピューターに移しています…</string>
     <string name="settingsDevicesBringingWorkOf">%1$s のマージされていない作業をこのコンピューターに移しています…</string>

@@ -415,17 +415,18 @@ So the work mode on Linux draws on a display of its own, as Orca's windowless mo
 
 ## Staying awake while it works
 
-While a crewmate's turn runs on a computer, Infinitary keeps that computer from going to sleep when it is idle, so work left running overnight is not stopped by idle sleep.
+While a crewmate's turn runs on a computer, one a crewmate carried on by itself included, Infinitary keeps that computer from going to sleep when it is idle, so work left running overnight is not stopped by idle sleep.
 The display may still sleep, and closing a laptop's lid still sleeps it.
 
 - **The hold.**
   `AwakeHold` (`src/core/placed/stayAwake.ts`) is on exactly while work runs on that computer and its rule allows, and is let go when the last turn there ends and when Infinitary or its work mode quits.
-  On a Mac and a Windows PC it is Electron's `prevent-app-suspension` blocker, which macOS lists under `pmset -g assertions` as the app's NoIdleSleepAssertion, counted under PreventUserIdleSystemSleep, and Windows under `powercfg /requests` as SYSTEM; the system lets it go if the process ends, a crash included.
+  On a Mac and a Windows PC it is Electron's `prevent-app-suspension` blocker, which macOS lists under `pmset -g assertions` as the app's NoIdleSleepAssertion, counted under PreventUserIdleSystemSleep, and Windows under `powercfg /requests` as EXECUTION; the system lets it go if the process ends, a crash included.
+  Windows documents an execution request as holding off idle sleep only on a PC that sleeps by S3, so a Modern Standby laptop may still go to sleep when idle.
   On Linux it is `systemd-inhibit --what=idle:sleep` around a `cat` that reads Infinitary's pipe, so the hold ends with the process; a computer without `systemd-inhibit`, or where it ended on its own, cannot hold, and its row says so (`src/main/awakeHold.ts`).
   A system that refuses the hold leaves it off until the next start, end, rule or power change.
 - **Where work runs.**
   The home follows its own task records: a task whose turn is starting or running on this computer holds here (`TaskService.workingDevices`).
-  A computer that runs work holds on its own turns, which its `SessionHost` hears start and end (`onWorking`), so it keeps holding while the home is out of reach.
+  A computer that runs work holds on its own turns, its crewmates' own continuations included, which its `SessionHost` hears start and end (`onWorking`), so it keeps holding while the home is out of reach.
 - **The rule.**
   By default a computer stays awake while it works only while it is plugged in, and sleeps as usual on battery.
   Standing directions can say otherwise: the home asks the awake question (`docs/decision-models.md`, "The uses") for a computer when work starts there, reading the local time, whether that computer is plugged in or on battery, and every current standing direction, and the answer covers both power sources, so a power change follows the kept answer without asking again.
@@ -433,7 +434,7 @@ The display may still sleep, and closing a laptop's lid still sleeps it.
   No direction, an unsure answer, a failure or the use turned off keeps the default.
   The home holds its own rule and sends each computer that runs work its rule with `inf:computer:awake` (`src/shared/contract-changes/computer-awake.md`), which answers that computer's power source and whether it can hold; a computer that never heard a rule, such as one older than the order, follows the default.
 - **The row.**
-  Settings -> Devices shows one line on each computer's row: "Stays awake while it works", "Sleeps as usual: on battery", the direction that decided, quoted, or "Infinitary cannot keep it awake" (`docs/devices.md`, "Staying awake while it works").
+  Settings -> Devices shows one line on each computer's row: "Stays awake while it works", "Sleeps as usual: on battery", "Sleeps as usual" where a direction lets it sleep plugged in and the answer names none, the direction that decided, quoted, or "Infinitary cannot keep it awake" (`docs/devices.md`, "Staying awake while it works").
   A helper's line is read when work starts there and each quarter hour while work runs, so its power source may be up to a quarter hour old.
 - **In a test.**
   `INFINITARY_STAND_IN_POWER` (`plugged` or `battery`) stands in for the power source outside the packaged app.

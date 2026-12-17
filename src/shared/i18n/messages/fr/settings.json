@@ -569,6 +569,7 @@
   "settingsDevicesAwakeCannot": "Infinitary ne peut pas le garder éveillé",
   "settingsDevicesAwakeKeeps": "Reste éveillé pendant qu’il travaille",
   "settingsDevicesAwakeKeepsDirection": "Reste éveillé pendant qu’il travaille : « {direction} »",
+  "settingsDevicesAwakeSleeps": "Se met en veille comme d’habitude",
   "settingsDevicesAwakeSleepsDirection": "Se met en veille comme d’habitude : « {direction} »",
   "settingsDevicesBringingWork": "Rapatriement de son travail non fusionné sur cet ordinateur…",
   "settingsDevicesBringingWorkOf": "Rapatriement du travail non fusionné de {projects} sur cet ordinateur…",

@@ -5985,6 +5985,7 @@
     <string name="settingsDevicesAwakeCannot">Infinitary no puede mantenerla despierta</string>
     <string name="settingsDevicesAwakeKeeps">Se mantiene despierta mientras trabaja</string>
     <string name="settingsDevicesAwakeKeepsDirection">Se mantiene despierta mientras trabaja: «%1$s»</string>
+    <string name="settingsDevicesAwakeSleeps">Duerme como siempre</string>
     <string name="settingsDevicesAwakeSleepsDirection">Duerme como siempre: «%1$s»</string>
     <string name="settingsDevicesBringingWork">Trayendo su trabajo sin fusionar a esta computadora…</string>
     <string name="settingsDevicesBringingWorkOf">Trayendo a esta computadora el trabajo sin fusionar de %1$s…</string>

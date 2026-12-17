@@ -69,7 +69,7 @@ function powerQuestion(name: string, power: AwakePower): DecisionQuestion {
       SETTING,
       `Answer what the standing directions say about keeping ${name} awake while it runs work and is ${on}, at the time local_time gives.`,
       WHICH_COUNT,
-      "A direction that names a time applies only at that time; read local_time to tell whether it applies now.",
+      "A direction that names a time applies only at that time; read local_time to tell whether it applies now. The minute its time starts counts as inside it; the minute its time ends does not.",
     ].join("\n"),
     criteria: {
       [SAYS.keep]: `The directions say to keep ${name} awake while it works ${on} now.`,

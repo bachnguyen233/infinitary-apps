@@ -6185,6 +6185,7 @@
     <string name="settingsDevicesAwakeCannot">Infinitary nie może zapobiec uśpieniu</string>
     <string name="settingsDevicesAwakeKeeps">Nie usypia, gdy pracuje</string>
     <string name="settingsDevicesAwakeKeepsDirection">Nie usypia, gdy pracuje: „%1$s”</string>
+    <string name="settingsDevicesAwakeSleeps">Usypia jak zwykle</string>
     <string name="settingsDevicesAwakeSleepsDirection">Usypia jak zwykle: „%1$s”</string>
     <string name="settingsDevicesBringingWork">Przenoszenie jego niescalonej pracy na ten komputer…</string>
     <string name="settingsDevicesBringingWorkOf">Przenoszenie na ten komputer niescalonej pracy z: %1$s…</string>

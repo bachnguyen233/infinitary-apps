@@ -116,7 +116,7 @@ An older Infinitary reads a link with `can` as damaged, since its link reader re
 ### Staying awake while it works
 
 Each computer's row in Settings -> Devices has one line on whether it stays awake while it works, with no switch: standing directions change it (`docs/helper.md`, "Staying awake while it works").
-It reads "Stays awake while it works" by default while plugged in, "Sleeps as usual: on battery" on battery, the standing direction that decided, quoted and cut to 80 characters with the whole in the line's tooltip, or "Infinitary cannot keep it awake" on a Linux computer without `systemd-inhibit`.
+It reads "Stays awake while it works" by default while plugged in, "Sleeps as usual: on battery" on battery, "Sleeps as usual" where a direction lets it sleep plugged in and the answer names none, the standing direction that decided, quoted and cut to 80 characters with the whole in the line's tooltip, or "Infinitary cannot keep it awake" on a Linux computer without `systemd-inhibit`.
 The device view carries it as `awake` (`awakeLineSchema`, `src/shared/awake.ts`), and this computer's row reads it from `inf:devices:own-name`; an older view never receives it, and a computer that runs work shows none until it answers the awake order.
 The phone apps show no list of computers, so they show no line.
 

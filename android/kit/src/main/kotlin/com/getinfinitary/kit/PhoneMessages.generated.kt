@@ -5187,6 +5187,7 @@ object PhoneMessages {
     fun `settingsDevicesAwakeCannot`(): String = PhoneWords.format("settingsDevicesAwakeCannot", listOf())
     fun `settingsDevicesAwakeKeeps`(): String = PhoneWords.format("settingsDevicesAwakeKeeps", listOf())
     fun `settingsDevicesAwakeKeepsDirection`(`direction`: String): String = PhoneWords.format("settingsDevicesAwakeKeepsDirection", listOf(`direction`))
+    fun `settingsDevicesAwakeSleeps`(): String = PhoneWords.format("settingsDevicesAwakeSleeps", listOf())
     fun `settingsDevicesAwakeSleepsDirection`(`direction`: String): String = PhoneWords.format("settingsDevicesAwakeSleepsDirection", listOf(`direction`))
     fun `settingsDevicesBringingWork`(): String = PhoneWords.format("settingsDevicesBringingWork", listOf())
     fun `settingsDevicesBringingWorkOf`(`projects`: String): String = PhoneWords.format("settingsDevicesBringingWorkOf", listOf(`projects`))

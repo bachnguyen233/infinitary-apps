@@ -1,7 +1,7 @@
 import { chmodSync, mkdtempSync, readFileSync, rmSync, writeFileSync } from "node:fs";
 import { tmpdir } from "node:os";
 import { join } from "node:path";
-import { afterEach, describe, expect, it } from "vitest";
+import { afterEach, describe, expect, it, vi } from "vitest";
 import { electronAwakePort } from "./awakeHold";
 
 /**
@@ -15,14 +15,18 @@ afterEach(() => {
   for (const folder of folders.splice(0)) rmSync(folder, { recursive: true, force: true });
 });
 
-function inhibitOnPath(script: string): { env: NodeJS.ProcessEnv; said: string } {
+function inhibitOnPath(script: string): { env: NodeJS.ProcessEnv; said: string; pid: string } {
   const folder = mkdtempSync(join(tmpdir(), "awake-"));
   folders.push(folder);
   const said = join(folder, "args");
+  const pid = join(folder, "pid");
   const path = join(folder, "systemd-inhibit");
-  writeFileSync(path, `#!/bin/sh\nprintf '%s\\n' "$@" > '${said}'\n${script}\n`);
+  writeFileSync(
+    path,
+    `#!/bin/sh\nprintf '%s\\n' "$@" > '${said}'\necho $$ > '${pid}'\n${script}\n`,
+  );
   chmodSync(path, 0o755);
-  return { env: { PATH: `${folder}:/usr/bin:/bin` }, said };
+  return { env: { PATH: `${folder}:/usr/bin:/bin` }, said, pid };
 }
 
 const electron = {
@@ -30,15 +34,19 @@ const electron = {
   powerMonitor: { isOnBatteryPower: () => false, on: () => {} } as never,
 };
 
-const ended = (port: { can(): boolean }) =>
-  new Promise<void>((resolve) => {
-    const wait = () => (port.can() ? setTimeout(wait, 10) : resolve());
-    wait();
-  });
+/** Node answers ESRCH only once it has collected the child, as it tells of its exit. */
+const runs = (pid: number) => {
+  try {
+    process.kill(pid, 0);
+    return true;
+  } catch {
+    return false;
+  }
+};
 
 describe("the Linux hold", () => {
   it("holds idle sleep through systemd-inhibit until stopped", async () => {
-    const { env, said } = inhibitOnPath('exec "$5"');
+    const { env, said, pid } = inhibitOnPath('exec "$5"');
     const port = electronAwakePort({
       electron,
       platform: "linux",
@@ -48,7 +56,12 @@ describe("the Linux hold", () => {
     });
     expect(port.can()).toBe(true);
     expect(port.start()).toBe(true);
-    await new Promise((resolve) => setTimeout(resolve, 200));
+    const child = await vi.waitFor(() => {
+      const id = Number(readFileSync(pid, "utf8"));
+      expect(id).toBeGreaterThan(0);
+      return id;
+    });
+    expect(runs(child)).toBe(true);
     expect(readFileSync(said, "utf8").split("\n")).toEqual([
       "--what=idle:sleep",
       "--who=Infinitary",
@@ -58,7 +71,7 @@ describe("the Linux hold", () => {
       "",
     ]);
     port.stop();
-    await new Promise((resolve) => setTimeout(resolve, 200));
+    await vi.waitFor(() => expect(runs(child)).toBe(false));
     // A stop is not a failure: the next work holds again.
     expect(port.can()).toBe(true);
   });
@@ -79,7 +92,7 @@ describe("the Linux hold", () => {
       told += 1;
     });
     expect(port.start()).toBe(true);
-    await ended(port);
+    await vi.waitFor(() => expect(port.can()).toBe(false));
     expect(told).toBe(1);
     expect(port.start()).toBe(false);
     expect(lines.join("\n")).toContain("Access denied");

@@ -557,6 +557,7 @@
   "settingsDevicesAwakeCannot": "Infinitary không thể giữ máy thức",
   "settingsDevicesAwakeKeeps": "Luôn thức khi đang làm việc",
   "settingsDevicesAwakeKeepsDirection": "Luôn thức khi đang làm việc: “{direction}”",
+  "settingsDevicesAwakeSleeps": "Ngủ như thường lệ",
   "settingsDevicesAwakeSleepsDirection": "Ngủ như thường lệ: “{direction}”",
   "settingsDevicesBringingWork": "Đang đưa công việc chưa gộp của máy này về máy tính này…",
   "settingsDevicesBringingWorkOf": "Đang đưa công việc chưa gộp của {projects} về máy tính này…",

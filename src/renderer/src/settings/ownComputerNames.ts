@@ -65,5 +65,8 @@ export function awakeWords(line: AwakeLine): string {
       ? m.settingsDevicesAwakeKeepsDirection({ direction })
       : m.settingsDevicesAwakeSleepsDirection({ direction });
   }
-  return line.keeps ? m.settingsDevicesAwakeKeeps() : m.settingsDevicesAwakeBattery();
+  if (line.keeps) return m.settingsDevicesAwakeKeeps();
+  return line.power === "battery"
+    ? m.settingsDevicesAwakeBattery()
+    : m.settingsDevicesAwakeSleeps();
 }

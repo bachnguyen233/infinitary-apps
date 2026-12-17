@@ -4982,6 +4982,7 @@
 "settingsDevicesAwakeCannot" = "Infinitary không thể giữ máy thức";
 "settingsDevicesAwakeKeeps" = "Luôn thức khi đang làm việc";
 "settingsDevicesAwakeKeepsDirection" = "Luôn thức khi đang làm việc: “%1$@”";
+"settingsDevicesAwakeSleeps" = "Ngủ như thường lệ";
 "settingsDevicesAwakeSleepsDirection" = "Ngủ như thường lệ: “%1$@”";
 "settingsDevicesBringingWork" = "Đang đưa công việc chưa gộp của máy này về máy tính này…";
 "settingsDevicesBringingWorkOf" = "Đang đưa công việc chưa gộp của %1$@ về máy tính này…";

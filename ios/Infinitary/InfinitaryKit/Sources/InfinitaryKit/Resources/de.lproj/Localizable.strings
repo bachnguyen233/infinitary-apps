@@ -4982,6 +4982,7 @@
 "settingsDevicesAwakeCannot" = "Infinitary kann ihn nicht wach halten";
 "settingsDevicesAwakeKeeps" = "Bleibt wach, während er arbeitet";
 "settingsDevicesAwakeKeepsDirection" = "Bleibt wach, während er arbeitet: „%1$@“";
+"settingsDevicesAwakeSleeps" = "Schläft wie üblich";
 "settingsDevicesAwakeSleepsDirection" = "Schläft wie üblich: „%1$@“";
 "settingsDevicesBringingWork" = "Seine nicht zusammengeführte Arbeit kommt auf diesen Computer …";
 "settingsDevicesBringingWorkOf" = "Die nicht zusammengeführte Arbeit von %1$@ kommt auf diesen Computer …";

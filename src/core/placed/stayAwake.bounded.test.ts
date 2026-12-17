@@ -9,10 +9,14 @@ import { AwakeHold, type AwakePort } from "./stayAwake";
  * the rule keeps it awake on the power it reads now: keep says yes, sleep
  * says no, and usual says yes only plugged in (the captain's chosen default).
  *
- * Every sequence of up to 5 events, from 13 kinds, runs on the real
+ * Every sequence of up to 5 events, from the list below, runs on the real
  * `AwakeHold` with a stand-in system, after every step comparing the number of
  * holds the system has granted with the answer worked out here from the
  * events alone.
+ *
+ * Its scope is the hold controller alone: work is one on/off input here.
+ * `awakeChoices.test.ts` holds what turns that input on and off at the home,
+ * and `sessionHost.test.ts` a helper's turns and continuations.
  */
 const SAYS: readonly AwakeSay[] = ["keep", "sleep", "usual"];
 

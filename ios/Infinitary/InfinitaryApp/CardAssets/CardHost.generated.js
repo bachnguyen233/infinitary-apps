@@ -145444,6 +145444,39 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     }
     return `Stays awake while it works: “${direction}”`;
   }
+  function settingsDevicesAwakeSleeps() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `ينام كالمعتاد`;
+      case "de":
+        return `Schläft wie üblich`;
+      case "es":
+        return `Duerme como siempre`;
+      case "fr":
+        return `Se met en veille comme d’habitude`;
+      case "ja":
+        return `通常どおりスリープ`;
+      case "ko":
+        return `평소대로 잠자기`;
+      case "pl":
+        return `Usypia jak zwykle`;
+      case "pt-BR":
+        return `Dorme como sempre`;
+      case "ru":
+        return `Засыпает как обычно`;
+      case "vi":
+        return `Ngủ như thường lệ`;
+      case "zh-Hans":
+        return `照常睡眠`;
+      case "zh-Hant":
+        return `照常睡眠`;
+      case "en-XA":
+        return `[Šļééþš áš ûšûáļ ~~~~~]`;
+      case "ar-XB":
+        return `‮Sleeps as usual‬`;
+    }
+    return `Sleeps as usual`;
+  }
   function settingsDevicesAwakeSleepsDirection(input2) {
     const direction = input2.direction;
     switch (currentLanguage()) {
@@ -246643,6 +246676,7 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     settingsDevicesAwakeCannot,
     settingsDevicesAwakeKeeps,
     settingsDevicesAwakeKeepsDirection,
+    settingsDevicesAwakeSleeps,
     settingsDevicesAwakeSleepsDirection,
     settingsDevicesBringingWork,
     settingsDevicesBringingWorkOf,
@@ -253209,6 +253243,7 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     "settingsDevicesAwakeCannot": [],
     "settingsDevicesAwakeKeeps": [],
     "settingsDevicesAwakeKeepsDirection": ["direction"],
+    "settingsDevicesAwakeSleeps": [],
     "settingsDevicesAwakeSleepsDirection": ["direction"],
     "settingsDevicesBringingWork": [],
     "settingsDevicesBringingWorkOf": ["projects"],

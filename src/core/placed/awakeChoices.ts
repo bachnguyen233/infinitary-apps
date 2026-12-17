@@ -86,8 +86,14 @@ export class AwakeChoices {
     this.options.here?.dispose();
   }
 
+  /**
+   * What a kept answer was asked under: the directions' words, whether the
+   * person has the awake use on (off, nothing is asked and the default
+   * applies), and the quarter hour for an answer that depends on the time.
+   */
   private keyOf(answerTimed: boolean, directions: readonly string[]): string {
     const hash = createHash("sha256");
+    hash.update(this.options.models.allowsUse("awake") ? "on\0" : "off\0");
     for (const text of directions) hash.update(`${text}\0`);
     const quarter = answerTimed ? `:${Math.floor(this.options.now() / AWAKE_QUARTER_MS)}` : "";
     return `${hash.digest("hex").slice(0, 16)}${quarter}`;

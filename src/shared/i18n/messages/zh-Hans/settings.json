@@ -557,6 +557,7 @@
   "settingsDevicesAwakeCannot": "Infinitary 无法让它保持唤醒",
   "settingsDevicesAwakeKeeps": "工作时保持唤醒",
   "settingsDevicesAwakeKeepsDirection": "工作时保持唤醒：“{direction}”",
+  "settingsDevicesAwakeSleeps": "照常睡眠",
   "settingsDevicesAwakeSleepsDirection": "照常睡眠：“{direction}”",
   "settingsDevicesBringingWork": "正在把它未合并的工作转到这台电脑…",
   "settingsDevicesBringingWorkOf": "正在把 {projects} 未合并的工作转到这台电脑…",

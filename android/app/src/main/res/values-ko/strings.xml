@@ -5585,6 +5585,7 @@
     <string name="settingsDevicesAwakeCannot">Infinitary가 깨어 있게 할 수 없어요</string>
     <string name="settingsDevicesAwakeKeeps">작업 중에는 깨어 있어요</string>
     <string name="settingsDevicesAwakeKeepsDirection">작업 중에는 깨어 있어요: “%1$s”</string>
+    <string name="settingsDevicesAwakeSleeps">평소대로 잠자기</string>
     <string name="settingsDevicesAwakeSleepsDirection">평소대로 잠자기: “%1$s”</string>
     <string name="settingsDevicesBringingWork">병합되지 않은 작업을 이 컴퓨터로 가져오는 중…</string>
     <string name="settingsDevicesBringingWorkOf">%1$s의 병합되지 않은 작업을 이 컴퓨터로 가져오는 중…</string>

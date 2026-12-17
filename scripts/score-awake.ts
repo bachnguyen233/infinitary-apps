@@ -8,8 +8,11 @@
  * decision service and the real low-tier Claude adapter. A decided power
  * source (keep or sleep) is the positive class: precision counts the decided
  * answers that match the label, recall the labelled decisions answered
- * right, and accuracy needs both power sources right and, where the label
- * names one, the direction that decided. Cases may hold a person's own
+ * right, and accuracy needs both power sources and whether the answer
+ * depends on the time right and, where the label names one, the direction
+ * that decided. `clockMissed` counts the answers kept though they depend on
+ * the time, which would miss a direction's hours, and `clockNeedless` those
+ * asked again each quarter hour for nothing. Cases may hold a person's own
  * directions, so they stay outside the project, and the scorer sits behind
  * Observe's development gate like the other offline tools.
  *
@@ -17,8 +20,9 @@
  *
  * Each case is one JSON line: `{ id, split?, input, expected }`, where
  * `input` is an `AwakeChoiceInput` and `expected` is
- * `{ plugged, battery, direction? }`, each power source `keep`, `sleep` or
- * `usual` and `direction` the index of the deciding direction in
+ * `{ plugged, battery, timed, direction? }`, each power source `keep`,
+ * `sleep` or `usual`, `timed` true when a direction about this computer
+ * names hours or days, whether or not they have come, and `direction` the index of the deciding direction in
  * `input.directions`.
  */
 import { mkdtempSync, readFileSync, rmSync, writeFileSync } from "node:fs";
@@ -49,11 +53,13 @@ if (values.help || !values.cases) {
 if (!isDevObserveEnabled({ isPackaged: detectPackaged({ moduleUrl: import.meta.url, env: process.env }), env: process.env })) {
   throw new Error(OBSERVE_DISABLED_MESSAGE);
 }
-type Expected = { plugged: AwakeSay; battery: AwakeSay; direction?: number };
+type Expected = { plugged: AwakeSay; battery: AwakeSay; timed: boolean; direction?: number };
 type Case = { id: string; split?: string; input: AwakeChoiceInput; expected: Expected };
 const all = readFileSync(values.cases, "utf8").trim().split("\n").filter((line) => line.trim()).map((line) => JSON.parse(line) as Case);
 const cases = all.filter((row) => !values.split || row.split === values.split);
 if (!cases.length || new Set(all.map((row) => row.id)).size !== all.length) throw new Error("A scored run needs distinct labelled cases.");
+const unlabelled = cases.filter((row) => typeof row.expected.timed !== "boolean").map((row) => row.id);
+if (unlabelled.length) throw new Error(`Say whether the answer depends on the time (expected.timed): ${unlabelled.join(", ")}`);
 const runner = await openModuleRunner();
 const home = mkdtempSync(join(tmpdir(), "awake-score-"));
 try {
@@ -91,7 +97,7 @@ try {
       rule: answer.rule,
       timed: answer.timed,
       source: answer.source,
-      correct: saysRight.every(Boolean) && (direction === undefined || answer.rule.direction?.startsWith(direction.slice(0, 400)) === true),
+      correct: saysRight.every(Boolean) && answer.timed === row.expected.timed && (direction === undefined || answer.rule.direction?.startsWith(direction.slice(0, 400)) === true),
       pairs: (["plugged", "battery"] as const).map((power) => ({ expected: row.expected[power], answered: answer.rule[power] })),
     });
   }
@@ -106,6 +112,8 @@ try {
     split: values.split ?? "all",
     cases: rows.length,
     wrongDecisions: pairs.filter((pair) => decided(pair.answered) && pair.answered !== pair.expected).length,
+    clockMissed: rows.filter((row) => row.expected.timed && !row.timed).length,
+    clockNeedless: rows.filter((row) => !row.expected.timed && row.timed).length,
     precision: fraction(tp, predicted),
     recall: fraction(tp, positive),
     f1: fraction(2 * tp, predicted + positive),

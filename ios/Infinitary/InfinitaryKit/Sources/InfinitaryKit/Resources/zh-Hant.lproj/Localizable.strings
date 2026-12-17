@@ -4982,6 +4982,7 @@
 "settingsDevicesAwakeCannot" = "Infinitary 無法讓它保持喚醒";
 "settingsDevicesAwakeKeeps" = "工作時保持喚醒";
 "settingsDevicesAwakeKeepsDirection" = "工作時保持喚醒：「%1$@」";
+"settingsDevicesAwakeSleeps" = "照常睡眠";
 "settingsDevicesAwakeSleepsDirection" = "照常睡眠：「%1$@」";
 "settingsDevicesBringingWork" = "正在把它尚未合併的工作移到這台電腦…";
 "settingsDevicesBringingWorkOf" = "正在把 %1$@ 尚未合併的工作移到這台電腦…";

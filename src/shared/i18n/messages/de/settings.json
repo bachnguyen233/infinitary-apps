@@ -563,6 +563,7 @@
   "settingsDevicesAwakeCannot": "Infinitary kann ihn nicht wach halten",
   "settingsDevicesAwakeKeeps": "Bleibt wach, während er arbeitet",
   "settingsDevicesAwakeKeepsDirection": "Bleibt wach, während er arbeitet: „{direction}“",
+  "settingsDevicesAwakeSleeps": "Schläft wie üblich",
   "settingsDevicesAwakeSleepsDirection": "Schläft wie üblich: „{direction}“",
   "settingsDevicesBringingWork": "Seine nicht zusammengeführte Arbeit kommt auf diesen Computer …",
   "settingsDevicesBringingWorkOf": "Die nicht zusammengeführte Arbeit von {projects} kommt auf diesen Computer …",

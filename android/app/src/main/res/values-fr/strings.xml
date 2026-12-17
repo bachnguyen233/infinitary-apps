@@ -5985,6 +5985,7 @@
     <string name="settingsDevicesAwakeCannot">Infinitary ne peut pas le garder éveillé</string>
     <string name="settingsDevicesAwakeKeeps">Reste éveillé pendant qu’il travaille</string>
     <string name="settingsDevicesAwakeKeepsDirection">Reste éveillé pendant qu’il travaille : « %1$s »</string>
+    <string name="settingsDevicesAwakeSleeps">Se met en veille comme d’habitude</string>
     <string name="settingsDevicesAwakeSleepsDirection">Se met en veille comme d’habitude : « %1$s »</string>
     <string name="settingsDevicesBringingWork">Rapatriement de son travail non fusionné sur cet ordinateur…</string>
     <string name="settingsDevicesBringingWorkOf">Rapatriement du travail non fusionné de %1$s sur cet ordinateur…</string>

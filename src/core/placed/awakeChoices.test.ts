@@ -113,7 +113,7 @@ class Port implements AwakePort {
   onPower = () => () => {};
 }
 
-function harness(answers: Record<string, string>) {
+function harness(answers: Record<string, string>, use = { on: true }) {
   const clock = { now: Date.parse("2026-12-17T06:05:00Z") };
   const timers: { at: number; run: () => void }[] = [];
   const asked: { name: string; facts: Record<string, string> }[] = [];
@@ -129,7 +129,7 @@ function harness(answers: Record<string, string>) {
           Object.keys(questions).map((id) => [id, answered(answers[id] ?? "unsure")]),
         );
       },
-      allowsUse: () => true,
+      allowsUse: () => use.on,
     },
     directions: () => [NIGHTS],
     here,
@@ -196,6 +196,28 @@ describe("asking for each working computer", () => {
     run.choices.setWorking(null, true);
     await run.settle();
     expect(run.asked).toHaveLength(1);
+  });
+
+  // Review finding awake-use-off-kept: docs/decision-models.md says that with
+  // the use off nothing is asked and a computer stays awake plugged in only.
+  it("drops a kept answer when the person turns the use off, and asks again once it is back on", async () => {
+    const use = { on: true };
+    const run = harness({ plugged: "sleep", battery: "usual", clock: "no", which: "da" }, use);
+    run.choices.setWorking(null, true);
+    await run.settle();
+    expect(run.port.holds).toBe(0);
+    run.choices.setWorking(null, false);
+    use.on = false;
+    run.choices.setWorking(null, true);
+    await run.settle();
+    expect(run.port.holds).toBe(1);
+    expect(run.choices.line(null)).toEqual({ keeps: true, power: "plugged", can: true });
+    run.choices.setWorking(null, false);
+    use.on = true;
+    run.choices.setWorking(null, true);
+    await run.settle();
+    expect(run.asked).toHaveLength(2);
+    expect(run.port.holds).toBe(0);
   });
 
   it("tells a computer that runs work its rule and shows the power it read back", async () => {

@@ -5985,6 +5985,7 @@
     <string name="settingsDevicesAwakeCannot">O Infinitary não consegue mantê-lo acordado</string>
     <string name="settingsDevicesAwakeKeeps">Fica acordado enquanto trabalha</string>
     <string name="settingsDevicesAwakeKeepsDirection">Fica acordado enquanto trabalha: “%1$s”</string>
+    <string name="settingsDevicesAwakeSleeps">Dorme como sempre</string>
     <string name="settingsDevicesAwakeSleepsDirection">Dorme como sempre: “%1$s”</string>
     <string name="settingsDevicesBringingWork">Trazendo o trabalho não mesclado dele para este computador…</string>
     <string name="settingsDevicesBringingWorkOf">Trazendo o trabalho não mesclado de %1$s para este computador…</string>

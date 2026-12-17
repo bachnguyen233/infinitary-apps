@@ -557,6 +557,7 @@
   "settingsDevicesAwakeCannot": "Infinitary はスリープを止められません",
   "settingsDevicesAwakeKeeps": "作業中はスリープしません",
   "settingsDevicesAwakeKeepsDirection": "作業中はスリープしません：「{direction}」",
+  "settingsDevicesAwakeSleeps": "通常どおりスリープ",
   "settingsDevicesAwakeSleepsDirection": "通常どおりスリープ：「{direction}」",
   "settingsDevicesBringingWork": "マージされていない作業をこのコンピューターに移しています…",
   "settingsDevicesBringingWorkOf": "{projects} のマージされていない作業をこのコンピューターに移しています…",

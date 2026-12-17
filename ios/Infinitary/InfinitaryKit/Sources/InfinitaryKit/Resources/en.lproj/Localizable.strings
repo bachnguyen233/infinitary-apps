@@ -4982,6 +4982,7 @@
 "settingsDevicesAwakeCannot" = "Infinitary cannot keep it awake";
 "settingsDevicesAwakeKeeps" = "Stays awake while it works";
 "settingsDevicesAwakeKeepsDirection" = "Stays awake while it works: “%1$@”";
+"settingsDevicesAwakeSleeps" = "Sleeps as usual";
 "settingsDevicesAwakeSleepsDirection" = "Sleeps as usual: “%1$@”";
 "settingsDevicesBringingWork" = "Bringing its unmerged work to this computer…";
 "settingsDevicesBringingWorkOf" = "Bringing %1$@'s unmerged work to this computer…";

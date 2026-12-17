@@ -4982,6 +4982,7 @@
 "settingsDevicesAwakeCannot" = "Infinitary はスリープを止められません";
 "settingsDevicesAwakeKeeps" = "作業中はスリープしません";
 "settingsDevicesAwakeKeepsDirection" = "作業中はスリープしません：「%1$@」";
+"settingsDevicesAwakeSleeps" = "通常どおりスリープ";
 "settingsDevicesAwakeSleepsDirection" = "通常どおりスリープ：「%1$@」";
 "settingsDevicesBringingWork" = "マージされていない作業をこのコンピューターに移しています…";
 "settingsDevicesBringingWorkOf" = "%1$@ のマージされていない作業をこのコンピューターに移しています…";

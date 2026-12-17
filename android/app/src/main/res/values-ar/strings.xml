@@ -6585,6 +6585,7 @@
     <string name="settingsDevicesAwakeCannot">لا يستطيع Infinitary إبقاءه مستيقظًا</string>
     <string name="settingsDevicesAwakeKeeps">يبقى مستيقظًا أثناء عمله</string>
     <string name="settingsDevicesAwakeKeepsDirection">يبقى مستيقظًا أثناء عمله: «%1$s»</string>
+    <string name="settingsDevicesAwakeSleeps">ينام كالمعتاد</string>
     <string name="settingsDevicesAwakeSleepsDirection">ينام كالمعتاد: «%1$s»</string>
     <string name="settingsDevicesBringingWork">جارٍ نقل عمله غير المدموج إلى هذا الحاسوب…</string>
     <string name="settingsDevicesBringingWorkOf">جارٍ نقل عمل %1$s غير المدموج إلى هذا الحاسوب…</string>

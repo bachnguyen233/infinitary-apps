@@ -4982,6 +4982,7 @@
 "settingsDevicesAwakeCannot" = "Infinitary no puede mantenerla despierta";
 "settingsDevicesAwakeKeeps" = "Se mantiene despierta mientras trabaja";
 "settingsDevicesAwakeKeepsDirection" = "Se mantiene despierta mientras trabaja: «%1$@»";
+"settingsDevicesAwakeSleeps" = "Duerme como siempre";
 "settingsDevicesAwakeSleepsDirection" = "Duerme como siempre: «%1$@»";
 "settingsDevicesBringingWork" = "Trayendo su trabajo sin fusionar a esta computadora…";
 "settingsDevicesBringingWorkOf" = "Trayendo a esta computadora el trabajo sin fusionar de %1$@…";

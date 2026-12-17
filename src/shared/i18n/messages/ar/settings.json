@@ -587,6 +587,7 @@
   "settingsDevicesAwakeCannot": "لا يستطيع Infinitary إبقاءه مستيقظًا",
   "settingsDevicesAwakeKeeps": "يبقى مستيقظًا أثناء عمله",
   "settingsDevicesAwakeKeepsDirection": "يبقى مستيقظًا أثناء عمله: «{direction}»",
+  "settingsDevicesAwakeSleeps": "ينام كالمعتاد",
   "settingsDevicesAwakeSleepsDirection": "ينام كالمعتاد: «{direction}»",
   "settingsDevicesBringingWork": "جارٍ نقل عمله غير المدموج إلى هذا الحاسوب…",
   "settingsDevicesBringingWorkOf": "جارٍ نقل عمل {projects} غير المدموج إلى هذا الحاسوب…",

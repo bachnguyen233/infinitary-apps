@@ -5785,6 +5785,7 @@
     <string name="settingsDevicesAwakeCannot">Infinitary kann ihn nicht wach halten</string>
     <string name="settingsDevicesAwakeKeeps">Bleibt wach, während er arbeitet</string>
     <string name="settingsDevicesAwakeKeepsDirection">Bleibt wach, während er arbeitet: „%1$s“</string>
+    <string name="settingsDevicesAwakeSleeps">Schläft wie üblich</string>
     <string name="settingsDevicesAwakeSleepsDirection">Schläft wie üblich: „%1$s“</string>
     <string name="settingsDevicesBringingWork">Seine nicht zusammengeführte Arbeit kommt auf diesen Computer …</string>
     <string name="settingsDevicesBringingWorkOf">Die nicht zusammengeführte Arbeit von %1$s kommt auf diesen Computer …</string>

@@ -4982,6 +4982,7 @@
 "settingsDevicesAwakeCannot" = "Infinitary가 깨어 있게 할 수 없어요";
 "settingsDevicesAwakeKeeps" = "작업 중에는 깨어 있어요";
 "settingsDevicesAwakeKeepsDirection" = "작업 중에는 깨어 있어요: “%1$@”";
+"settingsDevicesAwakeSleeps" = "평소대로 잠자기";
 "settingsDevicesAwakeSleepsDirection" = "평소대로 잠자기: “%1$@”";
 "settingsDevicesBringingWork" = "병합되지 않은 작업을 이 컴퓨터로 가져오는 중…";
 "settingsDevicesBringingWorkOf" = "%1$@의 병합되지 않은 작업을 이 컴퓨터로 가져오는 중…";
