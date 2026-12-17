@@ -111,13 +111,10 @@ it("serves the declared risk radar to the merge question, says not assessed with
   const declared = offerOn("export-declared");
   const receipt = await owner.offer(declared, undefined, card, READING);
   expect(JSON.parse(String(states.at(-1)?.facts.risk_radar))).toEqual({
-    blast: "low",
-    behavior: "medium",
-    undo: "high",
-    evidence: "low",
-    sensitivity: "medium",
-    novelty: "low",
-    deps: "low",
+    low: ["blast", "evidence", "novelty", "deps"],
+    medium: ["behavior", "sensitivity"],
+    high: ["undo"],
+    "not assessed": [],
   });
   expect(receipt).toMatchObject({
     choice: "ask:d:d-meter-undo",
@@ -126,13 +123,10 @@ it("serves the declared risk radar to the merge question, says not assessed with
 
   await owner.offer(offerOn("export-undeclared"), undefined, card);
   expect(JSON.parse(String(states.at(-1)?.facts.risk_radar))).toEqual({
-    blast: "not assessed",
-    behavior: "not assessed",
-    undo: "not assessed",
-    evidence: "not assessed",
-    sensitivity: "not assessed",
-    novelty: "not assessed",
-    deps: "not assessed",
+    low: [],
+    medium: [],
+    high: [],
+    "not assessed": ["blast", "behavior", "undo", "evidence", "sensitivity", "novelty", "deps"],
   });
 
   // A direction recorded after the answer: the question is asked again at
@@ -149,5 +143,5 @@ it("serves the declared risk radar to the merge question, says not assessed with
     row: receipt.row,
   });
   expect(states.length).toBe(asked + 1);
-  expect(JSON.parse(String(states.at(-1)?.facts.risk_radar))).toMatchObject({ undo: "high" });
+  expect(JSON.parse(String(states.at(-1)?.facts.risk_radar))).toMatchObject({ high: ["undo"] });
 });
