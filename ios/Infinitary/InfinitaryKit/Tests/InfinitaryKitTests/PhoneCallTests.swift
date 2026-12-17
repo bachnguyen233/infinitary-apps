@@ -87,6 +87,73 @@ import Testing
         }
     }
 
+    /// What a first mate's computer says of calls when the phone reaches it.
+    enum Build: CaseIterable { case alpha, stable, beforeCalls }
+
+    /// A first mate's computer on one build. The sample's home answers every read but the one about calls.
+    final class Computer: PhoneSocket, @unchecked Sendable {
+        private let build: Build, home = PhoneSampleHome(), socket: PhoneSampleSocket
+        private let lock = NSLock()
+        private var greetings = 0, questions = 0
+        var greeted: Bool { lock.withLock { greetings > 0 } }
+        var askedOfCalls: Bool { lock.withLock { questions > 0 } }
+        init(_ build: Build) { self.build = build; socket = home.connect() }
+
+        func send(_ message: URLSessionWebSocketTask.Message) async throws {
+            guard case .string(let text) = message,
+                  let frame = try JSONSerialization.jsonObject(with: Data(text.utf8)) as? [String: Any] else { return }
+            if frame["t"] as? String == "hello" {
+                lock.withLock { greetings += 1 }
+                try say(["t": "welcome", "epoch": UUID().uuidString, "seq": 0, "catchUp": "reload", "access": "full",
+                         "protocolVersion": PhoneContract.version,
+                         "changes": build == .beforeCalls ? [] : [PhoneContract.callsOffered]])
+            } else if frame["channel"] as? String == PhoneRequest.callShown.rawValue {
+                lock.withLock { questions += 1 }
+                try say(["t": "result", "id": frame["id"] ?? 0, "ok": true, "value": ["shown": build == .alpha]])
+            } else { try await socket.send(message) }
+        }
+        private func say(_ frame: [String: Any]) throws {
+            socket.deliver(String(decoding: try JSONSerialization.data(withJSONObject: frame), as: UTF8.self))
+        }
+        func receive() async throws -> URLSessionWebSocketTask.Message { try await socket.receive() }
+        func sendPing(pongReceiveHandler: @escaping @Sendable (Error?) -> Void) { socket.sendPing(pongReceiveHandler: pongReceiveHandler) }
+        func cancel(with closeCode: URLSessionWebSocketTask.CloseCode, reason: Data?) { socket.cancel(with: closeCode, reason: reason) }
+        var closeCode: URLSessionWebSocketTask.CloseCode { .invalid }
+    }
+
+    // Formal verification, bounded: the captain's "let's gate this to alpha builds for now", over every order of up to
+    // three computers a phone reaches in turn: an alpha, a stable release and one from before calls.
+    @Test func aCallIsOfferedOnlyWhileTheComputerInReachOffersCalls() async throws {
+        var orders: [[Build]] = [], longest: [[Build]] = [[]]
+        for _ in 0..<3 {
+            longest = longest.flatMap { order in Build.allCases.map { order + [$0] } }
+            orders += longest
+        }
+        #expect(orders.count == 3 + 9 + 27)
+        for order in orders {
+            let computers = order.map(Computer.init)
+            var dials = computers[...]
+            let session = ReadOnlySession(mac: JoinedMac(addresses: [], pin: String(repeating: "a", count: 43), deviceID: "phone-1", name: "Studio"),
+                                          phone: nil, sampleHome: nil, dialer: { dials.popFirst() ?? Computer(.beforeCalls) })
+            #expect(!session.homeOffersCalls, "Offered before any computer said so")
+            session.start()
+            defer { session.stop() }
+            for (index, build) in order.enumerated() {
+                let at = "\(order[...index])", computer = computers[index]
+                let deadline = ContinuousClock.now + .seconds(20)
+                while !computer.greeted || session.contact != "in-reach" || (build != .beforeCalls && !computer.askedOfCalls) {
+                    try #require(ContinuousClock.now < deadline, "Not reached and asked at \(at)")
+                    try await Task.sleep(for: .milliseconds(1))
+                }
+                // Answers come in order, so once this one is read the answer about calls has been too.
+                _ = try await session.ask(.thread, [.string("sample-photo")])
+                #expect(session.homeOffersCalls == (build == .alpha), "Calls offered at \(at)")
+                #expect(computer.askedOfCalls == (build != .beforeCalls), "Asked at \(at)")
+                computer.cancel(with: .goingAway, reason: nil)
+            }
+        }
+    }
+
     static func silent(_ pcm: Data) -> Bool { pcm.allSatisfy { $0 == 0 } }
 
     // Formal verification, bounded: from every point of a call (idle, each step of connecting, live, muted, and pressed
