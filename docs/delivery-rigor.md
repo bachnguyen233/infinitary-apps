@@ -173,10 +173,17 @@ A person's standing direction may name a reading of the risk radar a crewmate de
 The radar has no overall level, so a direction names dimensions; a dimension not assessed never counts as low.
 What such a direction can ask, and who carries it out:
 
-- **Care.** A careful review while care is below Careful, or a lower care for a low reading: the crewmate commits, opens no pull request, shows no merge card and reports with `needs_firstmate`; the first mate sets the care with `update_task` `rigor` and `direction`, and on a rise to Careful starts the review with `review_of`. The care edit follows "Changing policy on open work" like any other.
-- **The person first.** The crewmate declares `asks_first` on its merge effect, citing the direction, and the card waits for the captain's click with Review carefully on it ("Raising care from a merge card").
-- **Merge without asking, or ask first.** The app's own merge decision reads the declared reading at the merge offer, beside the card's words and the other facts it reads ("Changing policy on open work"), so a direction naming a reading can let a matching change merge on a project that asks first, or make it ask on one that merges by itself. There is no second path, and the merge still waits for every hold, check and review.
-- **Findings and comments answered.** The crewmate shows its merge card only once an independent review passed at the offered version and every comment on its pull request is answered. Reading comments needs the Pull request comments runbook, which starts off and is one switch for every project; when it is off, the crewmate reports the direction with `needs_firstmate` and the first mate asks the captain to switch it on.
+- **Care.**
+  A careful review while care is below Careful, or a lower care for a low reading: the crewmate commits, opens no pull request, shows no merge card and reports with `needs_firstmate`; the first mate sets the care with `update_task` `rigor` and `direction`, and on a rise to Careful starts the review with `review_of`.
+  The care edit follows "Changing policy on open work" like any other.
+- **The person first.**
+  The crewmate declares `asks_first` on its merge effect, citing the direction, and the card waits for the captain's click with Review carefully on it ("Raising care from a merge card").
+- **Merge without asking, or ask first.**
+  The app's own merge decision reads the declared reading at the merge offer, beside the card's words and the other facts it reads ("Changing policy on open work"), so a direction naming a reading can let a matching change merge on a project that asks first, or make it ask on one that merges by itself.
+  There is no second path, and the merge still waits for every hold, check and review.
+- **Findings and comments answered.**
+  The crewmate shows its merge card only once an independent review passed at the offered version and every comment on its pull request is answered.
+  Reading comments needs the Pull request comments runbook, which starts off and is one switch for every project; when it is off, the crewmate reports the direction with `needs_firstmate` and the first mate asks the captain to switch it on.
 
 The crew guidance is the Rigor levels runbook's `radar.md` section, served at every care, and its first-mate guide; the merge card's `risk` parameter points at it.
 The crewmate rates its own change, so a low self-rating can leave a direction unapplied; the reading stays on every story and merge card for the captain to read.

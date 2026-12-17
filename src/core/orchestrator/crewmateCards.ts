@@ -23,8 +23,8 @@ import { mergeActionsOf } from "@shared/mergeHeld";
 import { isForkReview, type MergeReview } from "@shared/mergeReview";
 import { hostedPresentation } from "@shared/presentationDestination";
 import { opensPullRequest, type RepoDelivery } from "@shared/repos";
-import type { RiskAssessment } from "@shared/risk";
 import type { Rigor } from "@shared/rigor";
+import type { RiskAssessment } from "@shared/risk";
 import {
   failedChecksMergeWords,
   MERGE_NOT_NOW_WORDS,
