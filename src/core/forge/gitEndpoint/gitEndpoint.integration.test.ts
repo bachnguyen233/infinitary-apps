@@ -807,6 +807,54 @@ describe("redirects from the host", () => {
   });
 });
 
+// The approved plan's set-proxy case: a proxy the person set for git or in
+// the environment must not carry the crew's route to the loopback endpoint.
+describe("a proxy set in git's settings and the environment", () => {
+  it.each(EACH_GIT([{ name: "ls-remote and push" }]))(
+    "$name with $git still reach the endpoint, and the proxy hears nothing",
+    async ({ using }) => {
+      const run = prepare(`proxy ${using.name}`, "endpoint", using);
+      const proxied: string[] = [];
+      const proxy = createServer((req, res) => {
+        proxied.push(`${req.method} ${req.url}`);
+        res.writeHead(502).end();
+      });
+      proxy.keepAliveTimeout = 0;
+      const proxyAddress = await listen(proxy);
+      try {
+        writeFileSync(
+          join(run.home, ".gitconfig"),
+          `${readFileSync(join(run.home, ".gitconfig"), "utf8")}[http]\n\tproxy = ${proxyAddress}\n`,
+        );
+        const env = {
+          ...run.env,
+          GIT_CONFIG_PARAMETERS: gitRouteParameters().join(" "),
+          http_proxy: proxyAddress,
+          HTTP_PROXY: proxyAddress,
+          https_proxy: proxyAddress,
+          HTTPS_PROXY: proxyAddress,
+          ALL_PROXY: proxyAddress,
+          all_proxy: proxyAddress,
+        };
+        const listed = await git(["ls-remote", run.remote], run.dir, env);
+        expect(listed.code, listed.stderr).toBe(0);
+        const main = gitSync(["rev-parse", "main"], join(run.dir, "host", "o", "r.git"), run.env);
+        expect(listed.stdout).toContain(`${main}\trefs/heads/main`);
+        const clone = await git(["clone", "-q", run.remote, "c"], run.dir, env);
+        expect(clone.code, clone.stderr).toBe(0);
+        const copy = join(run.dir, "c");
+        writeFileSync(join(copy, "a.txt"), "through a proxy setting\n");
+        gitSync(["commit", "-qam", "through a proxy setting"], copy, run.env);
+        const own = await git(["push", "origin", `HEAD:refs/heads/${OWNED}`], copy, env);
+        expect(own.code, own.stderr).toBe(0);
+        expect(proxied).toEqual([]);
+      } finally {
+        await new Promise<void>((resolve) => proxy.close(() => resolve()));
+      }
+    },
+  );
+});
+
 describe("a SHA-256 repository through the endpoint", () => {
   it("clones it and pushes the task's own branch, and refuses its default branch", async () => {
     const run = prepare("sha256", "endpoint");
