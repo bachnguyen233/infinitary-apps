@@ -327,7 +327,12 @@ fun MessageBox(
             val caption = onCall.caption
             if (caption != null) {
                 // The round recorded before what is being said stands above it, as any older one does.
-                if (!cardUp && !onTop) rounds.firstOrNull()?.let { Round(it, "last-turn-older", Modifier.alpha(0.5f), busy = false, sending = false, open = openConversation) }
+                if (!cardUp && !onTop) rounds.firstOrNull()?.let { before ->
+                    Round(
+                        before, "last-turn-older", Modifier.alpha(0.5f), busy = false, sending = false, open = openConversation,
+                        report = if (PhoneOutputReport.reportable(before.reply)) { { reportingReply = true } } else null,
+                    )
+                }
                 PhoneCallCaptionLines(caption, working = onCall.working || busy)
             } else LastRounds(
                 rounds, sending, busy, cardUp || onTop, openConversation, revertible, revert = { ask -> session.launch { takeBack(ask) } }, edit = ::edit,
