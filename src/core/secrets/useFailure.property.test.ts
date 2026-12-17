@@ -28,6 +28,7 @@ function random(seed: number) {
 const RUN = "/private/var/folders/xy/T/infinitary-secret-run-5d1c";
 const SLOTS = [join(RUN, "inputs", "program"), join(RUN, "inputs", "interpreter")];
 const INPUT = join(RUN, "inputs", "1", "wrapper.sh");
+const COPIES = SLOTS.map((slot) => join(slot, "run.sh"));
 const MARKER = "private-output-7f3a";
 
 /** Lines of the shapes a failed run prints, some naming Infinitary's own strings. */
@@ -86,7 +87,7 @@ describe("a failed run's reason", () => {
       const failure = await failureOf(
         ended,
         tails,
-        { slotFolders: SLOTS, inputs: [INPUT] },
+        { slotFolders: SLOTS, inputs: [INPUT], copies: [...COPIES, INPUT] },
         async (path) => present.has(path),
       );
       if (failure === undefined) continue;

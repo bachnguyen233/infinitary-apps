@@ -669,13 +669,20 @@ A program the recipient started that outlives it may save more after the count, 
 Settings and Use history do not show the number.
 On a computer that runs work, the count is made there and crosses with `ended`, and the home's check answer says `inPlace: true` for a run the task's allowance covers, each only to a side that lists `secret-run-files`.
 
+On Windows the same rules hold, with four differences.
+A program (`.exe` or `.com`) runs where it is, because it needs the libraries beside it: it is bound by digest and hashed again right before it starts, and the card says so ("runs where it is and is checked again right before it starts") wherever it is read, by its path's drive letter, rather than claiming nothing the person runs can change it.
+Windows starts only a program directly, so anything else needs a `#!` line, and a batch file, which only a shell runs, is refused.
+A name is found as that name with `.exe` or `.com`, looked up in Git Bash's own order: the Git for Windows the app uses (its `mingw64\bin`, then its `usr\bin`) before Windows' search path, so a typed `bash` or `#!/usr/bin/env bash` is Git's bash, never WSL's `bash.exe` in System32.
+The program starts with that same order as its `PATH`, so a script finds `cat`, `grep` or `sed` as it would in Git Bash.
+A `#!` line's POSIX interpreter names Git Bash's own program in that Git (`/bin/sh` and `/usr/bin/bash` are its `usr\bin\sh.exe` and `usr\bin\bash.exe`), so a script written for Git Bash runs as it would there.
+The base variables add what a Windows program needs to start and find its folders (`WINDOWS_RECIPIENT_VARIABLES`: `SystemRoot`, `PATHEXT`, `USERPROFILE`, `APPDATA`, `TEMP` and the rest), read from the host in any case, and a mapping onto one of them in any case is refused, since Windows reads a variable's name in any case.
 
 ### Why a run failed
 
 A run that failed carries why, as one value of a closed list on its receipt (`failure`), in `status`, in the journal's line for its end, in the crewmate's message when the use ends and on its Use history row (INF-7917's plan, part 2, the captain's choice "A reason from the fixed list only; the output stays private").
 Infinitary works it out itself, inside the recipient, before the run's folder is removed (`failureOf` in `src/core/secrets/useFailure.ts`), in this order:
 
-1. `not-started`, with the system's code (`ENOENT`, `EACCES`, `ENOEXEC` or `other`): the system refused the start, so nothing ran, and the use ends `unavailable` rather than `unknown`.
+1. `not-started`, with the system's code (`ENOENT`, `EACCES`, `ENOEXEC` or `other`): the system refused the start, whether Node reports it as an error or throws it as it does `ENOEXEC`, so nothing ran, and the use ends `unavailable` rather than `unknown`.
 2. `signal`, with the signal's name: the use stays `unknown`, since a killed run may have done part of its work.
 3. `task-command`: the error output or standard output holds the lines Infinitary's own task command launcher prints when its shell has no channel to a task (`NO_CHANNEL_LEADS`, each followed by `code: NO_CHANNEL`), so the run called one.
 4. `missing-beside`: the error output names a path inside the run's private `inputs/program` or `inputs/interpreter` folder, or beside a file argument's copy (the script of `/bin/sh script.sh`), that is not there before removal, so the program or script needed a file beside it that its copy left out.
@@ -684,18 +691,11 @@ Infinitary works it out itself, inside the recipient, before the run's folder is
 
 The recipient reads at most the last 64 KB of the run's error output and of its standard output (`FAILURE_TAIL_BYTES`), each through the handle the run wrote and never by path; standard output counts only for the launcher's lines, which it prints there.
 It reads them once the program ends, and looks only for strings Infinitary itself made: the run's own random folder and the launcher's fixed lines.
+A name in the run's folder is read up to a space or a quote, except one of the run's own copies, which is read whole, since its name may hold a space.
 It keeps nothing it read, and only the reason's name and code leave: no output text, path from the output or count.
 A run that exited 0, or whose output holds none of these, carries no reason; the crewmate's words for exit 126 and 127 without one say what those codes usually mean, for the crewmate to judge.
 Some failures, such as a service refusing a token, are the program's own, and no reason names them.
 On a computer that runs work, that computer works out the reason the same way before removing its folder and sends it with `ended` (`notStarted` for a refused start), each only to a home that lists `secret-use-failure`; an older home hears a refused start as a failed one, which ends the use `unknown` as before, and the home sends `failure` on a receipt only to a computer that lists the change.
-
-On Windows the same rules hold, with four differences.
-A program (`.exe` or `.com`) runs where it is, because it needs the libraries beside it: it is bound by digest and hashed again right before it starts, and the card says so ("runs where it is and is checked again right before it starts") wherever it is read, by its path's drive letter, rather than claiming nothing the person runs can change it.
-Windows starts only a program directly, so anything else needs a `#!` line, and a batch file, which only a shell runs, is refused.
-A name is found as that name with `.exe` or `.com`, looked up in Git Bash's own order: the Git for Windows the app uses (its `mingw64\bin`, then its `usr\bin`) before Windows' search path, so a typed `bash` or `#!/usr/bin/env bash` is Git's bash, never WSL's `bash.exe` in System32.
-The program starts with that same order as its `PATH`, so a script finds `cat`, `grep` or `sed` as it would in Git Bash.
-A `#!` line's POSIX interpreter names Git Bash's own program in that Git (`/bin/sh` and `/usr/bin/bash` are its `usr\bin\sh.exe` and `usr\bin\bash.exe`), so a script written for Git Bash runs as it would there.
-The base variables add what a Windows program needs to start and find its folders (`WINDOWS_RECIPIENT_VARIABLES`: `SystemRoot`, `PATHEXT`, `USERPROFILE`, `APPDATA`, `TEMP` and the rest), read from the host in any case, and a mapping onto one of them in any case is refused, since Windows reads a variable's name in any case.
 
 ## On a computer that cannot confirm you
 

@@ -11,9 +11,10 @@ import type { SecretUseFailure } from "@shared/secrets";
 export const FAILURE_TAIL_BYTES = 64 * 1024;
 
 /**
- * The first lines Infinitary's own task command launcher prints when the
- * shell it runs in has no channel to its task (`resources/axi-bin/infinitary-axi`
- * and its `.cmd` twin), each followed by the line `code: NO_CHANNEL`. A
+ * The first lines Infinitary's own task command launchers print when the
+ * shell they run in has no channel to its task (each `infinitary-<tool>-axi`
+ * in `resources/axi-bin`, and on Windows its `.cmd` file, which prints the
+ * Git Bash line), each followed by the line `code: NO_CHANNEL`. A
  * protected run never has that channel, so a script inside it that calls one
  * prints them.
  */
@@ -46,6 +47,8 @@ export type RunCopies = {
   slotFolders: string[];
   /** Each file argument's read-only copy. */
   inputs: string[];
+  /** Every copy the run started with, program and interpreter too: names that may hold spaces. */
+  copies: string[];
 };
 
 /** Characters that end a path a program names in an error line after the run's known folder. */
@@ -53,15 +56,22 @@ const PATH_END = /[\s'"`:,()[\]{}<>]/;
 
 /**
  * The paths under one of `folders` that `tail` names: each known folder
- * found in the text, then the name after it up to a character no error line
- * leaves inside a path. Only names inside that folder count.
+ * found in the text, then one of the run's own `copies` whole, since their
+ * names may hold a space, or else the name after it up to a character no
+ * error line leaves inside a path. Only names inside that folder count.
  */
-function namedInside(tail: string, folders: string[]): string[] {
+function namedInside(tail: string, folders: string[], copies: string[]): string[] {
   const found: string[] = [];
   for (const folder of folders) {
     const lead = folder.endsWith(sep) ? folder : `${folder}${sep}`;
     let at = tail.indexOf(lead);
     while (at !== -1) {
+      const copy = copies.find((path) => tail.startsWith(path, at));
+      if (copy) {
+        found.push(copy);
+        at = tail.indexOf(lead, at + copy.length);
+        continue;
+      }
       const rest = tail.slice(at + lead.length);
       const end = rest.search(PATH_END);
       const name = end === -1 ? rest : rest.slice(0, end);
@@ -111,11 +121,15 @@ export async function failureOf(
   if (ended.exitCode === 0) return undefined;
   if (noChannel(tails.errors) || noChannel(tails.output)) return { reason: "task-command" };
   const tail = tails.errors;
-  const beside = namedInside(tail, [...copies.slotFolders, ...copies.inputs.map(dirname)]);
+  const beside = namedInside(
+    tail,
+    [...copies.slotFolders, ...copies.inputs.map(dirname)],
+    copies.copies,
+  );
   for (const path of beside) if (!(await exists(path))) return { reason: "missing-beside" };
   // Only the program's or interpreter's copy: a shell names its script, a
   // file argument, in every error, which would say this of every failure.
-  const named = namedInside(tail, copies.slotFolders);
+  const named = namedInside(tail, copies.slotFolders, copies.copies);
   if (ended.exitCode === 126 && copies.inputs.some((input) => tail.includes(input)))
     return { reason: "read-only-copy" };
   if (named.length > 0) return { reason: "names-copy" };

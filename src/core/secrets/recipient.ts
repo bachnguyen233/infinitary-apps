@@ -490,7 +490,11 @@ export async function prepareRecipient(
       .map((file) => runs.get(String(file.index))?.path)
       .filter((path): path is string => path !== undefined)
       .flatMap(both);
-    return { slotFolders, inputs: copiedInputs };
+    const copiedSlots = (["program", "interpreter"] as const)
+      .map((slot) => runs.get(slot)?.path)
+      .filter((path): path is string => path?.startsWith(join(runDir, "inputs")) === true)
+      .flatMap(both);
+    return { slotFolders, inputs: copiedInputs, copies: [...copiedSlots, ...copiedInputs] };
   };
 
   const check = async (): Promise<boolean> => {
@@ -558,14 +562,22 @@ export async function prepareRecipient(
             { exitCode: number } | { signal: string } | { notStarted: unknown }
           >((settle, fail) => {
             let started = false;
-            const child = spawn(command.path, command.args, {
-              argv0: command.argv0,
-              cwd,
-              env,
-              stdio: ["ignore", stdout.fd, stderr.fd],
-              // The installed app has no console: a console program opens none.
-              windowsHide: true,
-            });
+            let child: ReturnType<typeof spawn>;
+            try {
+              child = spawn(command.path, command.args, {
+                argv0: command.argv0,
+                cwd,
+                env,
+                stdio: ["ignore", stdout.fd, stderr.fd],
+                // The installed app has no console: a console program opens none.
+                windowsHide: true,
+              });
+            } catch (error) {
+              // Node throws a refused start, such as ENOEXEC, for every code
+              // outside the few it reports as an error event: nothing ran.
+              settle({ notStarted: error });
+              return;
+            }
             // Before its start event the system refused the start: nothing ran.
             child.once("error", (error) => (started ? fail(error) : settle({ notStarted: error })));
             child.once("spawn", () => {
@@ -578,12 +590,14 @@ export async function prepareRecipient(
           });
           if ("notStarted" in ended) return { notStarted: startCode(ended.notStarted) };
           // Read before the folder goes: the output's ends and the files beside the copies.
-          const failure = await failureOf(
-            ended,
-            { errors: await errorTail(stderr), output: await errorTail(stdout) },
-            await runCopies(),
-            presentHere,
-          ).catch(() => undefined);
+          // A read that fails leaves the run with no reason, never without its end.
+          const failure = await (async () =>
+            failureOf(
+              ended,
+              { errors: await errorTail(stderr), output: await errorTail(stdout) },
+              await runCopies(),
+              presentHere,
+            ))().catch(() => undefined);
           const filesRemoved = await filesLeft(runDir, runs.values()).catch(() => 0);
           return {
             ...ended,
