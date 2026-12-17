@@ -41,7 +41,7 @@ object PhoneContract {
     const val homeUpdate = "home-update"
     const val homeUpdateFolded = 17
     const val connectionPort = 47623
-    const val liveVoiceCalls = "live-voice-calls"
+    const val callsOffered = "calls-offered"
     const val callLive = "inf:call:live"
     const val callAudioInRate = 16000
     const val callAudioOutRate = 24000
@@ -190,6 +190,7 @@ enum class PhoneRequest(val raw: String) {
     `devicesPhoneTailscale`("inf:devices:phone-tailscale"),
     `takeBack`("inf:conversation:take-back"),
     `liveVoice`("inf:settings:live-voice"),
+    `callShown`("inf:call:shown"),
     `callStart`("inf:call:start"),
     `callAudio`("inf:call:audio"),
     `callCard`("inf:call:card"),

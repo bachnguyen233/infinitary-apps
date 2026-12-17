@@ -35,7 +35,7 @@ public enum PhoneContract {
     public static let messagesWhileReading = "messages-while-reading"
     public static let homeUpdate = "home-update"
     public static let homeUpdateFolded = 17
-    public static let liveVoiceCalls = "live-voice-calls"
+    public static let callsOffered = "calls-offered"
     public static let callLive = "inf:call:live"
     public static let callAudioInRate = 16000
     public static let callAudioOutRate = 24000
@@ -172,6 +172,7 @@ public enum PhoneRequest: String, Sendable {
     case devicesPhoneTailscale = "inf:devices:phone-tailscale"
     case takeBack = "inf:conversation:take-back"
     case liveVoice = "inf:settings:live-voice"
+    case callShown = "inf:call:shown"
     case callStart = "inf:call:start"
     case callAudio = "inf:call:audio"
     case callCard = "inf:call:card"

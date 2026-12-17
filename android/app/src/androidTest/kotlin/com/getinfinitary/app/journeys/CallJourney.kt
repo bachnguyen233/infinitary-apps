@@ -85,6 +85,7 @@ class CallJourney : TalkJourney() {
         callFromKeys()
         callFromAnEmptyHome()
         callThroughThePhonesOwnSound()
+        noCallFromAStableRelease()
     }
 
     /** Android's own question: refused, the line says where to allow it and nothing reaches the voice; then allowed. */
@@ -221,6 +222,36 @@ class CallJourney : TalkJourney() {
         tap(By.res("call-end"))
         callIsOver()
         callReads("The voice is closed") { it.opened == 7 && it.closed == 7 }
+    }
+
+    /**
+     * The captain's "let's gate this to alpha builds for now": the same computer back on a stable release offers no call,
+     * from the button or the keys, and offers it again on an alpha. Send lit for words in the box shows the phone takes
+     * changes by then, so Call is not missing only because the phone is still dialing.
+     */
+    private fun noCallFromAStableRelease() {
+        val before = callState()
+        comeBackAs("0.9.0")
+        requireThat(waitForGone(START, 20_000), "A computer on a stable release offers no call")
+        type(By.res("message-input"), "Hi")
+        requireSoon("Send never lit on the stable release", 20_000) { device.findObject(By.res("send-button"))?.isEnabled == true }
+        type(By.res("message-input"), "")
+        requireSoon("Send stands in the empty box, not Call") { device.findObject(By.res("send-button"))?.isEnabled == false }
+        requireAbsent(START, "a Call button on a stable release")
+        device.pressKeyCode(KeyEvent.KEYCODE_C, CTRL_ALT)
+        requireThat(waitFor(By.res("call-row"), 3_000) == null, "The keys start no call on a stable release")
+        requireAbsent(By.res("call-problem"), "The keys try no call on a stable release")
+        requireThat(callState().opened == before.opened, "A stable release opens no voice")
+        picture("call-not-offered")
+        comeBackAs("0.9.0-alpha.1")
+        requireVisible(START, "the Call button, back on an alpha", 30_000)
+    }
+
+    private fun comeBackAs(version: String) {
+        home("offline")
+        home("call-build", body = version)
+        home("online")
+        requireThat(waitForGone(By.res("reach-line"), OUT_OF_REACH_MS), "The app never came back in reach")
     }
 
     private class CallState(val opened: Int, val closed: Int, val pieces: Int, val loud: Int, val instructions: String) {

@@ -54,6 +54,7 @@ public struct PhoneCallStarted: Decodable, Sendable {
 
 /// The live voice model as it stands on the home; the phone reads only whether a call can open on it.
 struct PhoneLiveVoice: Decodable, Sendable { let state: String }
+struct PhoneCallsShown: Decodable, Sendable { let shown: Bool }
 
 /// What a call asks of the home. `ReadOnlySession` answers it over the paired connection.
 @MainActor public protocol PhoneCallLink: AnyObject {

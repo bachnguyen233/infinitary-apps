@@ -105,9 +105,9 @@ private fun microphoneOn(context: Context) =
 /** Whether the message box offers a call now. */
 @Composable
 internal fun offersCall(session: PhoneSession): Boolean {
-    val holds by session.homeHoldsCalls.collectAsState()
+    val offered by session.homeOffersCalls.collectAsState()
     val off by session.changesOff.collectAsState()
-    return holds && off == null
+    return offered && off == null
 }
 
 @Composable

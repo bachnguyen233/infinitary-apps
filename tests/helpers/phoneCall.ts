@@ -1,3 +1,4 @@
+import { callsOffered } from "@core/call/gate";
 import { VoiceStandIn } from "@core/call/voiceStandIn";
 import { contractChange } from "@core/connection/contractChanges";
 import { LIVE_VOICE_CALLS } from "@core/connection/secretConsumersCompatibility";
@@ -11,7 +12,11 @@ import {
 import { seedGrokVoicePicked } from "./liveVoiceHome";
 
 /** The changes a computer from before calls leaves out of its welcome, with the choice attachments that came before them. */
-export const BEFORE_CALLS = [contractChange(CHOICE_ATTACHMENTS), LIVE_VOICE_CALLS];
+export const BEFORE_CALLS = [
+  contractChange(CHOICE_ATTACHMENTS),
+  LIVE_VOICE_CALLS,
+  contractChange("calls-offered"),
+];
 
 /**
  * The computer's side of the call part (scripts/phone-test-plan.ts; docs/live-voice.md, "From a phone"): the voice a
@@ -78,6 +83,13 @@ function phoneCallControls(core: Core, voice: VoiceStandIn) {
       case "POST call-ask":
         voice.askForWork(await body());
         return state();
+      // The computer comes back as a stable release or an alpha, judged by the core's own gate; a phone asks again once
+      // it reaches the computer, so the journey drops the connection around this.
+      case "POST call-build": {
+        const version = await body();
+        core.services.calls["options"].offered = callsOffered({ packaged: true, version });
+        return { offered: core.services.calls.offered };
+      }
       case "POST call-hang-up":
         voice.hangUp();
         return state();

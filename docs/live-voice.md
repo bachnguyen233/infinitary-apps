@@ -12,7 +12,9 @@ The window keeps a call in `useCallStore` (`src/renderer/src/call/callController
 Calls are in alpha and development builds only, until the captain makes them public.
 `callsOffered` (`src/core/call/gate.ts`) reads the running build's own version, never the update channel it follows, and a version that is not exactly `X.Y.Z-alpha.N` counts as stable.
 
-- The first mate's computer decides, since the call runs there: `Calls.start` refuses in a build that offers none, whoever asks, and `inf:call:shown` tells each window (`callsShown`, `src/renderer/src/app/store.ts`).
+- The first mate's computer decides, since the call runs there: `Calls.start` refuses in a build that offers none, whoever asks, and `inf:call:shown` tells each window (`callsShown`, `src/renderer/src/app/store.ts`) and each phone (`homeOffersCalls` in `ReadOnlySession.swift` and `PhoneSession.kt`).
+  A phone asks each time it reaches that computer, so one that updates to another build is asked again; a computer whose welcome lacks `calls-offered` is never asked and offers none.
+  The build of a phone app, or of a computer that only shows the first mate, decides nothing.
 - Where calls are not offered, the message box has no phone, command search and Keyboard settings list neither call command, its key is refused, the first mate's read of the keys leaves both out, and Settings shows no Live voice group.
   A Gemini key kept on an alpha stays removable: the group then shows with Remove the Gemini key alone.
 - Until calls are public, the hand-written docs site pages say nothing of calls or Live voice, and each release note about them opens its title with Alpha only.
@@ -203,13 +205,13 @@ Straight to the provider would save the hop, but it would hand each device a ses
 
 The microphone and the loudspeaker are the window's own, and the window's own program allows the microphone only while a call is on there.
 A call ends when its connection ends, and the first mate's word of that end has no connection left to come by, so the window's side ends it there too with the reason `listener-gone` and the microphone closes (`CallsOverLink`, `src/main/callsHere.ts`).
-A first mate whose welcome lacks `live-voice-calls` refuses the start as any call it does not know.
+The window offers a call only where that computer's build does ("Where calls are offered"), and a first mate from before calls refuses the start as any call it does not know.
 
 ## From a phone
 
 The iPhone, iPad and Android apps hold the same call over the same connection; what they send and hear is the same 16 kHz and 24 kHz speech.
 `PhoneCall` is the phone's side, one port in each kit (`PhoneCall.swift`, `PhoneCall.kt`), and `PhoneCallSound` in each app is its microphone and loudspeaker.
-A phone offers Call only to a home whose welcome lists `live-voice-calls` and that lets the phone act.
+A phone offers Call only while the first mate's computer offers calls ("Where calls are offered") and lets the phone act; otherwise the message box has no Call and its key does nothing.
 
 A press of Call goes in this order, so a person is asked for the microphone only when a call can open:
 
@@ -234,10 +236,11 @@ Neither app holds a call in the background or behind the lock screen; while a ca
 Showing another computer ends the call too.
 A call that ended without End, or could not start, leaves one line under the message box with what to do: Call again, Try again or Open Settings.
 
-**The look** is the Mac's in the message box: Call stands where Send does while the box is empty, the box takes the accent's edge and grows by a row with End, who speaks, the time and Mute, and the words of the call stand in the last round's place.
+**The look** is the window's own in the message box ("The look" above): Call stands where Send does while the box is empty, the box takes the accent's edge and grows by a row with End, who speaks, the time and Mute, and the words of the call stand in the last round's place.
 While the message box is out of sight a small chip stands for the row.
 A message said on a call wears a voice mark before its bubble.
 
+`PhoneCallTest` (Android) also tries every order of up to three computers a phone reaches, an alpha, a stable release and one from before calls, and checks that a call is offered only while the one in reach offers calls.
 `PhoneCallTests` (iOS, orders of up to three events from eight starting points) and `PhoneCallTest` (Android, up to four from seven) try every order of a call's nine events, and check that speech leaves only while the call is live and not muted, and that the microphone is shut after every end.
 
 ## The record and usage

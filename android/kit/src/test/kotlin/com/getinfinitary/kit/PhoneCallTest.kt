@@ -6,6 +6,9 @@ import kotlinx.coroutines.SupervisorJob
 import kotlinx.coroutines.cancel
 import kotlinx.coroutines.test.StandardTestDispatcher
 import kotlinx.coroutines.test.TestCoroutineScheduler
+import kotlinx.coroutines.test.advanceTimeBy
+import kotlinx.coroutines.test.runCurrent
+import kotlinx.coroutines.test.runTest
 import org.junit.Assert.assertArrayEquals
 import org.junit.Assert.assertEquals
 import org.junit.Assert.assertFalse
@@ -92,6 +95,44 @@ class PhoneCallTest {
     private fun silent(pcm: ByteArray) = pcm.all { it == 0.toByte() }
 
     private enum class Event { Press, Yes, No, Named, HangUp, Left, Drop, Mute, Speak }
+
+    /** What a first mate's computer says of calls when the phone reaches it. */
+    private enum class Build { Alpha, Stable, BeforeCalls }
+
+    // Formal verification, bounded: the captain's "let's gate this to alpha builds for now", over every order of up to
+    // three computers a phone reaches in turn: an alpha, a stable release and one from before calls.
+    @Test fun aCallIsOfferedOnlyWhileTheComputerInReachOffersCalls() = runTest {
+        var orders = listOf(emptyList<Build>())
+        repeat(3) { orders = orders + orders.flatMap { order -> Build.entries.map { order + it } } }
+        orders = orders.distinct().filter { it.isNotEmpty() }
+        assertEquals(3 + 9 + 27, orders.size)
+        for (order in orders) {
+            val computers = order.map { build -> StandInComputer(mapOf(PhoneRequest.`callShown`.raw to StandInComputer.json(mapOf("shown" to (build == Build.Alpha))))) }
+            val dials = ArrayDeque(computers)
+            val session = PhoneSession(
+                mac = JoinedMac(listOf("192.168.1.20:47623"), "a".repeat(43), "phone-1", "Studio"),
+                dialer = { dials.removeFirstOrNull() ?: throw PhoneSocketEnded(null) },
+                scope = backgroundScope, appVersion = "1.0.0",
+                now = { testScheduler.currentTime }, wall = { testScheduler.currentTime }, random = { 1.0 },
+                decoding = StandardTestDispatcher(testScheduler),
+            )
+            session.start(); runCurrent()
+            order.forEachIndexed { index, build ->
+                val at = "${order.take(index + 1)}"
+                val computer = computers[index]
+                while (computer.sent.isEmpty()) { advanceTimeBy(1_000); runCurrent() }
+                val lists = if (build == Build.BeforeCalls) emptyList() else listOf(PhoneContract.callsOffered)
+                computer.welcome(seq = 0, catchUp = "reload", changes = lists); runCurrent()
+                if (index == 0) assertFalse("Offered before the computer said so, at $at", session.homeOffersCalls.value)
+                repeat(3) { computer.answer(); runCurrent() }
+                assertTrue("Out of reach at $at", session.reach.value == PhoneReach.InReach)
+                assertEquals("Calls offered at $at", build == Build.Alpha, session.homeOffersCalls.value)
+                assertEquals("Asked at $at", build != Build.BeforeCalls, computer.invokes.any { it["channel"].text == PhoneRequest.`callShown`.raw })
+                computer.inbox.close(); runCurrent()
+            }
+            session.stop(); runCurrent()
+        }
+    }
 
     // Formal verification, bounded: from every point of a call (idle, each step of connecting, live, muted), every order
     // of up to four presses, answers, refusals, drops and microphone frames.

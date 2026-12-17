@@ -50,18 +50,30 @@ class CallScreensTest : PhoneScreenFixture() {
 
     /** A call is a change to the computer, so a phone it only lets read offers none. */
     @Test fun aComputerThatOnlyLetsThePhoneReadOffersNoCall() {
-        val session = inReach(StandInComputer(), changes = listOf(PhoneContract.liveVoiceCalls), access = "read")
-        assertTrue(session.homeHoldsCalls.value)
+        val computer = StandInComputer(OFFERS)
+        val session = inReach(computer, changes = listOf(PhoneContract.callsOffered), access = "read")
+        until { computer.answer(); session.homeOffersCalls.value }
+        compose.onNodeWithTag("call-start").assertDoesNotExist()
+    }
+
+    /** The captain's "let's gate this to alpha builds for now": a computer on a stable release says no, and shows none. */
+    @Test fun aComputerOnAStableReleaseOffersNoCall() {
+        val computer = StandInComputer(mapOf(PhoneRequest.`callShown`.raw to StandInComputer.json(mapOf("shown" to false))))
+        val session = inReach(computer, changes = listOf(PhoneContract.callsOffered))
+        until { computer.answer(); computer.invokes.any { it["channel"].text == PhoneRequest.`callShown`.raw } }
+        computer.answer(); compose.waitForIdle()
+        assertTrue(session.canChange)
         compose.onNodeWithTag("call-start").assertDoesNotExist()
     }
 
     private fun drawCall(look: String, dark: Boolean = false, wide: Boolean = false) {
         phoneCallSound = { _, _ -> Silence }
-        val computer = StandInComputer(mapOf(
+        val computer = StandInComputer(OFFERS + mapOf(
             PhoneRequest.`liveVoice`.raw to StandInComputer.json(mapOf("state" to "ready")),
             PhoneRequest.`callStart`.raw to StandInComputer.json(mapOf("started" to true, "callId" to CALL)),
         ))
-        val session = inReach(computer, dark = dark, changes = listOf(PhoneContract.liveVoiceCalls))
+        val session = inReach(computer, dark = dark, changes = listOf(PhoneContract.callsOffered))
+        until { computer.answer(); session.homeOffersCalls.value }
         whole("call-start")
         picture("call-start-$look")
 
@@ -119,5 +131,9 @@ class CallScreensTest : PhoneScreenFixture() {
         override val level = 0.0
     }
 
-    private companion object { const val CALL = "call-1" }
+    private companion object {
+        const val CALL = "call-1"
+        /** A computer on an alpha build, which offers calls. */
+        val OFFERS = mapOf(PhoneRequest.`callShown`.raw to StandInComputer.json(mapOf("shown" to true)))
+    }
 }
