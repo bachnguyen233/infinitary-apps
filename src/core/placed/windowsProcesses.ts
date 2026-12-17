@@ -50,13 +50,16 @@ const TCP_ROW_BYTES = 24;
 
 const PROCESS_TERMINATE = 0x0001;
 const PROCESS_VM_READ = 0x0010;
+const PROCESS_DUP_HANDLE = 0x0040;
 const PROCESS_SET_QUOTA = 0x0100;
 const PROCESS_SUSPEND_RESUME = 0x0800;
 const PROCESS_QUERY_LIMITED_INFORMATION = 0x1000;
 /** `JOB_OBJECT_TERMINATE`, so a task can cancel its own run's job. */
 const JOB_OBJECT_TERMINATE = 0x0008;
+/** `JOB_OBJECT_QUERY`: all a program in a heavy run's job gets with the handle that keeps its name. */
+const JOB_OBJECT_QUERY = 0x0004;
 /** `JOB_OBJECT_QUERY | JOB_OBJECT_ASSIGN_PROCESS | JOB_OBJECT_SET_ATTRIBUTES | JOB_OBJECT_TERMINATE`. */
-const JOB_ACCESS = 0x0004 | 0x0001 | 0x0010 | JOB_OBJECT_TERMINATE;
+const JOB_ACCESS = JOB_OBJECT_QUERY | 0x0001 | 0x0010 | JOB_OBJECT_TERMINATE;
 /** A cancelled run's programs exit as a shell program ended by SIGTERM reports: 128 + 15. */
 const CANCELLED_EXIT = 143;
 /** `JobObjectBasicProcessIdList`. */
@@ -276,6 +279,15 @@ type Native = {
     user: Buffer,
   ) => number;
   closeHandle: (handle: Handle) => number;
+  duplicate: (
+    sourceProcess: Handle,
+    source: Handle,
+    targetProcess: Handle,
+    target: Handle[],
+    access: number,
+    inherit: number,
+    options: number,
+  ) => number;
   currentProcess: () => Handle;
   resumeProcess: (process: Handle) => number;
   createJob: (attributes: null, name: string) => Handle;
@@ -317,6 +329,10 @@ function system(): Native {
       "int32_t __stdcall GetProcessTimes(void *process, _Out_ void *created, _Out_ void *exited, _Out_ void *kernel, _Out_ void *user)",
     ),
     closeHandle: kernel32.func("int32_t __stdcall CloseHandle(void *handle)"),
+    // i18n-exempt: a native function signature, never shown to a person.
+    duplicate: kernel32.func(
+      "int32_t __stdcall DuplicateHandle(void *sourceProcess, void *source, void *targetProcess, _Out_ void **target, uint32_t access, int32_t inherit, uint32_t options)",
+    ),
     // i18n-exempt: a native function signature, never shown to a person.
     currentProcess: kernel32.func("void * __stdcall GetCurrentProcess()"),
     // i18n-exempt: a native function signature, never shown to a person.
@@ -609,12 +625,23 @@ function jobMembers(job: Handle): number[] | null {
  * job starts is in the job too, after the program that started it ends; no
  * program in it may leave, since Git Bash's programs leave every job that
  * lets them. A job is named after its leader's number and birth (`jobName`),
- * so the app finds a heavy run's job again after it restarts (`adopt`). A
- * job sets no limit: nothing in it is slowed, capped or ended for being in
- * it, until the app ends its programs (`end`, `stop`).
+ * so the app finds a heavy run's job again after it restarts (`adopt`).
+ * Windows drops a job's name once no program holds a handle to it, even
+ * while programs are still in it, so each program in a heavy run's job is
+ * handed one (`handOut`). A job sets no limit: nothing in it is slowed,
+ * capped or ended for being in it, until the app ends its programs (`end`,
+ * `stop`).
  */
 export class WindowsJobs {
-  private readonly jobs = new Map<number, { handle: Handle; started: string }>();
+  /**
+   * Each kept job by its leader; `given`, on a heavy run's job alone, holds
+   * the numbers of the programs in it this app handed a handle to, each
+   * forgotten once the job no longer lists it.
+   */
+  private readonly jobs = new Map<
+    number,
+    { handle: Handle; started: string; given?: Set<number> }
+  >();
 
   /**
    * Make the program lead a job of its own, when it still has the birth the
@@ -661,16 +688,48 @@ export class WindowsJobs {
     }
   }
 
-  /** Find a job the app made before it restarted, while a program is still in it. */
+  /**
+   * Keep a heavy run's job findable after the app exits, finding it first
+   * when the app made it before it restarted, while a program is still in it.
+   */
   adopt(pid: number, started: string): boolean {
-    if (this.jobs.get(pid)?.started === started) return true;
+    let held = this.jobs.get(pid);
     try {
-      const job = system().openJob(JOB_ACCESS, 0, jobName(pid, started));
-      if (!job) return false;
-      this.jobs.set(pid, { handle: job, started });
+      if (held?.started !== started) {
+        const job = system().openJob(JOB_ACCESS, 0, jobName(pid, started));
+        if (!job) return false;
+        held = { handle: job, started };
+        this.jobs.set(pid, held);
+      }
+      held.given ??= new Set();
+      const pids = jobMembers(held.handle);
+      if (pids) this.handOut(held.handle, held.given, pids);
       return true;
     } catch {
       return false;
+    }
+  }
+
+  /**
+   * Hands each program in the job (`pids`) not yet `given` one a handle to
+   * the job. A handle lives as long as its program, so the job's name
+   * outlives the app while a holder runs. It is inheritable, so a program a
+   * holder starts while the app is not running takes one along, unless the
+   * program starting it passes on only the handles it names. It lets its
+   * holder only read the job, as a program in a job already may.
+   */
+  private handOut(job: Handle, given: Set<number>, pids: readonly number[]): void {
+    for (const pid of given) if (!pids.includes(pid)) given.delete(pid);
+    const { duplicate, currentProcess } = system();
+    for (const pid of pids) {
+      if (given.has(pid)) continue;
+      const handed = withProcess(
+        pid,
+        PROCESS_DUP_HANDLE,
+        (process) =>
+          duplicate(currentProcess(), job, process, [null], JOB_OBJECT_QUERY, 1, 0) !== 0,
+      );
+      if (handed) given.add(pid);
     }
   }
 
@@ -681,13 +740,16 @@ export class WindowsJobs {
   members(): Map<number, number[]> | null {
     const lists = new Map<number, number[]>();
     try {
-      for (const [leader, { handle }] of [...this.jobs]) {
+      for (const [leader, { handle, given }] of [...this.jobs]) {
         const pids = jobMembers(handle);
         if (!pids) return null;
         if (pids.length === 0) {
           system().closeHandle(handle);
           this.jobs.delete(leader);
-        } else lists.set(leader, pids);
+        } else {
+          lists.set(leader, pids);
+          if (given) this.handOut(handle, given, pids);
+        }
       }
     } catch {
       return null;

@@ -1,0 +1,14 @@
+{
+  "entries": [
+    {
+      "id": "windows-heavy-run-job-after-restart",
+      "kind": "fix",
+      "area": "crewmates",
+      "title": "A heavy run on Windows keeps its place when the app restarts",
+      "body": "On a Windows PC, a crewmate's heavy run that is still running when the app quits now keeps its place in the computer's line after the app starts again, so the runs waiting behind it still wait for its memory. Before, the app could read such a run as ended while its programs kept running, and start the next run beside it.",
+      "noPicture": "This changes how the line keeps a run across a restart, not any view.",
+      "provenance": { "origin": "change" }
+    }
+  ],
+  "exclusions": []
+}
