@@ -708,6 +708,51 @@ describe.runIf(hasLfs)("Git LFS through the endpoint", () => {
   });
 });
 
+describe.runIf(hasLfs)("Git LFS with the key every child carries", () => {
+  it("downloads, but uploads no object and makes no lock", async () => {
+    host.lfsObjects.clear();
+    const run = prepare("child lfs", "endpoint");
+    await git(["remote", "set-url", "origin", run.remote], run.client, run.env);
+    expect((await git(["lfs", "install"], run.client, run.env)).code).toBe(0);
+    await git(["lfs", "track", "*.psd"], run.client, run.env);
+    writeFileSync(join(run.client, "art.psd"), Buffer.alloc(40_000, 5));
+    await git(["add", ".gitattributes", "art.psd"], run.client, run.env);
+    await git(["commit", "-qm", "art"], run.client, run.env);
+    expect((await git(["push", "origin", OWNED], run.client, run.env)).code).toBe(0);
+    expect(host.lfsObjects.size).toBe(1);
+    host.seen.length = 0;
+
+    const env = { ...run.env, INFINITARY_GIT_KEY: gitRouteEnv().INFINITARY_GIT_KEY };
+    const clone = await git(["clone", "-q", "--branch", OWNED, run.remote, "c"], run.dir, env);
+    expect(clone.code, clone.stderr).toBe(0);
+    expect(readFileSync(join(run.dir, "c", "art.psd")).equals(Buffer.alloc(40_000, 5))).toBe(true);
+
+    writeFileSync(join(run.client, "more.psd"), Buffer.alloc(30_000, 6));
+    await git(["add", "more.psd"], run.client, env);
+    await git(["commit", "-qm", "more art"], run.client, env);
+    const upload = await git(["lfs", "push", "origin", OWNED], run.client, env);
+    expect(upload.code).not.toBe(0);
+    const lock = await git(["lfs", "lock", "art.psd"], run.client, env);
+    expect(lock.code).not.toBe(0);
+    // git-lfs shows the status, not the endpoint's words, so the words are read where git received them.
+    const refused = gitSide.seen.filter((e) => e.status === 403);
+    expect(refused.map((e) => `${e.method} ${e.url.replace(`/forge/${HOST}`, "")}`)).toEqual(
+      expect.arrayContaining([
+        "POST /o/r.git/info/lfs/objects/batch",
+        "POST /o/r.git/info/lfs/locks",
+      ]),
+    );
+    for (const exchange of refused)
+      expect(exchange.reply.toString("utf8")).toContain("This key fetches only");
+    expect(host.lfsObjects.size).toBe(1);
+    expect(
+      host.seen.filter(
+        (e) => e.method === "PUT" || (e.method === "POST" && e.url.includes("/locks")),
+      ),
+    ).toEqual([]);
+  });
+});
+
 describe.runIf(hasLfs)("Git LFS locks through the endpoint", () => {
   it("lists locks filtered by a path, whose query git-lfs percent-encodes", async () => {
     const run = prepare("lfs locks", "endpoint");

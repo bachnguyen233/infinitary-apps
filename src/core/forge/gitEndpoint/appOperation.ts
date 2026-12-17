@@ -1,23 +1,11 @@
 /**
- * The app's own git through the endpoint (`docs/forge.md`, "Crew git through
- * the app"): each command that can reach a code host gets a key for that
- * one operation, which opens nothing once the command ends. Crew processes
- * can write the hooks and settings of the repositories the app's git runs
- * in, so the app's git holds no sign-in either, and a push's key moves only
- * the refs that push names.
+ * The app's own pushes through the endpoint (`docs/forge.md`, "Crew git
+ * through the app"): each gets a key for that one operation, which opens
+ * nothing once the command ends and moves only the refs that push names.
+ * Crew processes can write the hooks and settings of the repositories the
+ * app's git runs in, so the app's git holds no sign-in either; every other
+ * command fetches with the key every child carries (`gitRouteEnv`).
  */
-
-/** The git commands that can reach a code host. */
-const REACHING = new Set([
-  "fetch",
-  "pull",
-  "push",
-  "clone",
-  "ls-remote",
-  "remote",
-  "submodule",
-  "fetch-pack",
-]);
 
 /** Options of `git push` that take the next argument as their value. */
 const PUSH_VALUE_OPTIONS = new Set(["-o", "--push-option", "--repo", "--receive-pack", "--exec"]);
@@ -30,15 +18,13 @@ export function gitCommandOf(args: readonly string[]): { command: string | undef
 }
 
 /**
- * What one operation of the app's git may push: nothing for a command that
- * only reads, the refs a push names, or undefined for a command that never
- * reaches a host and needs no key. A push that names no ref of its own (git's
- * default) may push what git chooses.
+ * What one push of the app's git may move: the refs it names, or what git
+ * chooses for a push that names no ref of its own (git's default);
+ * undefined for every command that is not a push.
  */
 export function operationRefs(args: readonly string[]): ReadonlySet<string> | "any" | undefined {
   const { command, at } = gitCommandOf(args);
-  if (!command || !REACHING.has(command)) return undefined;
-  if (command !== "push") return new Set();
+  if (command !== "push") return undefined;
   const positional: string[] = [];
   let deleting = false;
   for (let index = at + 1; index < args.length; index += 1) {

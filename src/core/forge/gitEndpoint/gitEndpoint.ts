@@ -99,6 +99,10 @@ const HEAD_TTL_MS = 30_000;
 const LINK_TTL_MS = 60 * 60_000;
 const LINK_PREFIX = ".infinitary-lfs/";
 
+// i18n-exempt: git's own replies and the health log, read by crewmates and in English
+const FETCH_ONLY_LFS =
+  "This key fetches only: it uploads no Git LFS objects and makes or removes no locks.";
+
 /** Headers that belong to one connection and never cross the endpoint. */
 const HOP = new Set([
   "connection",
@@ -474,11 +478,41 @@ export class GitEndpoint {
         }
         await this.forward(host, signIn, target, request, response, {});
         return;
-      case "lfs-batch":
-        await this.forward(host, signIn, target, request, response, { reply: "lfs", owner });
+      case "lfs-batch": {
+        // A key that only fetches asks only for downloads: an upload's links
+        // may lead off the host, where the endpoint never sees them used.
+        const body = owner.kind === "fetch" ? await this.downloadOnly(request) : undefined;
+        if (typeof body === "string") {
+          // i18n-exempt: git's own replies and the health log, read by crewmates and in English
+          this.refuse(response, 403, body);
+          return;
+        }
+        await this.forward(host, signIn, target, request, response, { reply: "lfs", owner, body });
+        return;
+      }
+      case "lfs-locks":
+        if (owner.kind === "fetch" && request.method !== "GET") {
+          request.resume();
+          // i18n-exempt: git's own replies and the health log, read by crewmates and in English
+          this.refuse(response, 403, FETCH_ONLY_LFS);
+          return;
+        }
+        await this.forward(host, signIn, target, request, response, {});
         return;
       default:
         await this.forward(host, signIn, target, request, response, {});
+    }
+  }
+
+  /** A Git LFS batch request's bytes when it asks only to download, or why it is refused. */
+  private async downloadOnly(request: IncomingMessage): Promise<Buffer | string> {
+    const whole = await readWhole(request, READ_WHOLE_MAX);
+    if (!whole) return FETCH_ONLY_LFS;
+    try {
+      const asked = JSON.parse(whole.toString("utf8")) as { operation?: unknown };
+      return asked.operation === "download" ? whole : FETCH_ONLY_LFS;
+    } catch {
+      return FETCH_ONLY_LFS;
     }
   }
 
@@ -596,7 +630,7 @@ export class GitEndpoint {
     target: string,
     request: IncomingMessage,
     response: ServerResponse,
-    how: { reply?: "advertisement" | "lfs"; owner?: KeyOwner },
+    how: { reply?: "advertisement" | "lfs"; owner?: KeyOwner; body?: Buffer },
   ): Promise<void> {
     const forms = signInForms(signIn.user, signIn.token);
     const { request: outgoing, reply } = this.send(
@@ -605,7 +639,8 @@ export class GitEndpoint {
       target,
       this.outgoingHeaders(request.headers, signIn),
     );
-    await pipeline(request, outgoing);
+    if (how.body) outgoing.end(how.body);
+    else await pipeline(request, outgoing);
     const answer = await reply;
     this.rejectedBy(host, answer);
     const headers = this.replyHeaders(host, answer, forms);

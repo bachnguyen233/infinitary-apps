@@ -306,16 +306,16 @@ export function withTaskGitKey(
 }
 
 /**
- * The key one operation of the app's own git carries, and its close, for a
- * command that can reach a code host (`gitEndpoint/appOperation.ts`);
- * nothing for one that cannot, or before the endpoint opens.
+ * The key one push of the app's own git carries, and its close
+ * (`gitEndpoint/appOperation.ts`); nothing for any other command, which
+ * fetches with the key `gitRouteEnv` gives every child, or before the
+ * endpoint opens.
  */
 export function gitOperationKey(
   refs: ReadonlySet<string> | "any" | undefined,
   operation: string,
 ): { env: NodeJS.ProcessEnv; done: () => void } | undefined {
-  // A command that pushes nothing fetches with the key `hostEnv` gives every child.
-  if (!gitRoute || refs === undefined || (refs !== "any" && refs.size === 0)) return undefined;
+  if (!gitRoute || refs === undefined) return undefined;
   const key = gitRoute.operationKey(refs, operation);
   return { env: { [GIT_KEY_ENV]: key.file }, done: key.done };
 }
