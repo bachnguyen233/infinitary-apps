@@ -22,8 +22,10 @@ import { focusOn, pressKey, pressWindowKey, runFromSearch } from "./windowKeys";
  * the first mate's computer alone, which hears this window and knows its card,
  * its words reach this window and not the first mate's own, a second call is
  * refused while one is on, and a connection that drops ends the call at both
- * ends with this window's microphone no longer allowed, until a new call
- * starts once the first mate's computer is back.
+ * ends with this window's microphone no longer allowed and its line saying
+ * "The call dropped" (the captain's pick when a link drops mid-call: end the
+ * call and say so), until a new call starts once the first mate's computer is
+ * back.
  *
  * The voice is the stand-in for xAI's realtime address, and the microphone
  * Chromium's fake device, under the app's own permission answer.
@@ -152,10 +154,16 @@ test("another computer holds the same call with its own card, and loses it with 
 
     await test.step("a dropped connection ends the call here and at the voice, and shuts the microphone", async () => {
       await pro.close();
-      await expect(view.locator('[data-call-notice="dropped"]')).toContainText(
-        m.shellCallDropped(),
-      );
+      await expect
+        .poll(() => heard(view))
+        .toContainEqual(
+          expect.objectContaining({ kind: "state", state: "ended", ended: "listener-gone" }),
+        );
+      const notice = view.locator('[data-call-notice="dropped"]');
+      await expect(notice).toContainText(m.shellCallDropped());
+      await expect(notice.getByRole("button", { name: m.shellCallAgain() })).toBeVisible();
       await expect(callRow(view)).toHaveCount(0);
+      await view.screenshot({ path: test.info().outputPath("call-dropped-joined.png") });
       expect(await microphoneOpens(view)).toBe(false);
       await expect.poll(() => voice.closes).toBe(1);
       await freshness(view, "out-of-reach");
