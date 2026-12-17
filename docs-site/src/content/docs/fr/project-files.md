@@ -9,7 +9,7 @@ source:
   "#automations":
     "1138c603a2a9f618"
   "#runbooks":
-    "06fae364041082cc"
+    "0f2b1cdccc526b5d"
   "#when-a-change-takes-effect":
     "e2524b567a2b0235"
   "#what-stays-in-settings":
@@ -128,6 +128,7 @@ Pour la supprimer, retirez ses deux fichiers de la branche par défaut.
 Chaque dossier dans `runbooks`, comme `runbooks/release/`, est une procédure pour le projet auquel appartient le dépôt.
 Elle s’écrit comme toute procédure que vous créez (voir [Créer les vôtres](/fr/runbooks/#make-your-own)) : un `runbook.json` dont l’`id` est le nom du dossier, et les fichiers qu’il nomme.
 Un dossier de procédure contient au plus 400 fichiers et 8 Mo.
+Un dépôt apporte au plus 20 procédures.
 
 Une procédure venue d’un dépôt ne guide que son propre projet : son `runbook.json` ne peut donc nommer ni `wakes`, ni `offers`, ni `startsOff`, ni `projects`, ni `naming`.
 Il peut nommer une procédure intégrée dans `replaces` : tant que la vôtre est activée, cette procédure intégrée ne guide personne dans ce projet, et guide toujours vos autres projets.

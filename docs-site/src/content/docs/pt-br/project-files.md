@@ -9,7 +9,7 @@ source:
   "#automations":
     "1138c603a2a9f618"
   "#runbooks":
-    "06fae364041082cc"
+    "0f2b1cdccc526b5d"
   "#when-a-change-takes-effect":
     "e2524b567a2b0235"
   "#what-stays-in-settings":
@@ -128,6 +128,7 @@ Para excluí-la, remova os dois arquivos do branch padrão.
 Cada pasta em `runbooks`, como `runbooks/release/`, é um manual do projeto em que o repositório está.
 Ele é escrito como qualquer manual que você cria (veja [Crie os seus](/pt-br/runbooks/#make-your-own)): um `runbook.json` cujo `id` é o nome da pasta, e os arquivos que ele nomeia.
 Uma pasta de manual guarda no máximo 400 arquivos e 8 MB.
+Um repositório traz no máximo 20 manuais.
 
 Um manual de um repositório orienta só o próprio projeto, então o seu `runbook.json` não pode nomear `wakes`, `offers`, `startsOff`, `projects` nem `naming`.
 Ele pode nomear um manual incluído em `replaces`: enquanto o seu estiver ativado, esse manual incluído não orienta ninguém neste projeto, e continua orientando os seus outros projetos.

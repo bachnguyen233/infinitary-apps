@@ -9,7 +9,7 @@ source:
   "#automations":
     "1138c603a2a9f618"
   "#runbooks":
-    "06fae364041082cc"
+    "0f2b1cdccc526b5d"
   "#when-a-change-takes-effect":
     "e2524b567a2b0235"
   "#what-stays-in-settings":
@@ -128,6 +128,7 @@ Infinitary 会在“**设置 → 自动化**”中列出每个自动化，并注
 `runbooks` 里的每个文件夹，例如 `runbooks/release/`，都是这个仓库所在项目的一本操作手册。
 它的写法和你自己制作的任何操作手册一样（请参阅[自己制作](/zh-hans/runbooks/#make-your-own)）：一个 `runbook.json`，其 `id` 是文件夹的名称，以及它列出的文件。
 一个操作手册文件夹最多容纳 400 个文件和 8 MB。
+一个仓库最多带入 20 份操作手册。
 
 来自仓库的操作手册只指导它自己的项目，所以它的 `runbook.json` 不能指定 `wakes`、`offers`、`startsOff`、`projects` 或 `naming`。
 它可以在 `replaces` 中指定一本内置操作手册：你的这本开启时，那本内置操作手册不会指导这个项目里的任何人，但仍会指导你的其他项目。

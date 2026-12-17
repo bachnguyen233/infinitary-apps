@@ -1110,7 +1110,7 @@ function projectRunbookLines(
         ? m.settingsRunbooksProjectRemoved({ commit })
         : m.settingsRunbooksProjectWaiting({ commit }),
     );
-    for (const file of waiting.files)
+    for (const file of waiting.files) {
       notes.push(
         file.change === "add"
           ? m.settingsRunbooksProjectFileAdded({ path: file.path })
@@ -1118,6 +1118,9 @@ function projectRunbookLines(
             ? m.settingsRunbooksProjectFileRemoved({ path: file.path })
             : m.settingsRunbooksProjectFileChanged({ path: file.path }),
       );
+      if (file.before !== undefined) notes.push(`${m.projectFilesBefore()}\n${file.before}`);
+      if (file.after !== undefined) notes.push(`${m.projectFilesAfter()}\n${file.after}`);
+    }
   }
   return {
     from: project.commit

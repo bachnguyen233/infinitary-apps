@@ -144,6 +144,27 @@ export type RunbookManifest = z.infer<typeof runbookManifestSchema>;
 export function projectRunbookCardId(id: string): string {
   return `card-plugin-project-${id.replace("@", "-")}`;
 }
+/**
+ * The list as the first mate reads it: a project runbook's waiting change
+ * names its files and leaves out their text, which the captain has not
+ * agreed to serve.
+ */
+export function runbooksForFirstmate(books: readonly RunbookView[]): RunbookView[] {
+  return books.map((book) =>
+    book.project?.waiting
+      ? {
+          ...book,
+          project: {
+            ...book.project,
+            waiting: {
+              ...book.project.waiting,
+              files: book.project.waiting.files.map(({ path, change }) => ({ path, change })),
+            },
+          },
+        }
+      : book,
+  );
+}
 /** The most changed files a waiting change of a project's runbook lists, and the most text each side shows. */
 export const PROJECT_RUNBOOK_CHANGED_FILES = 50;
 export const PROJECT_RUNBOOK_CHANGE_TEXT = 16 * 1024;

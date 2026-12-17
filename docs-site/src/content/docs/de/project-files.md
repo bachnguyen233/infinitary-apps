@@ -9,7 +9,7 @@ source:
   "#automations":
     "1138c603a2a9f618"
   "#runbooks":
-    "06fae364041082cc"
+    "0f2b1cdccc526b5d"
   "#when-a-change-takes-effect":
     "e2524b567a2b0235"
   "#what-stays-in-settings":
@@ -128,6 +128,7 @@ Um sie zu löschen, entferne beide Dateien aus dem Standard-Branch.
 Jeder Ordner in `runbooks`, etwa `runbooks/release/`, ist ein Leitfaden für das Projekt, zu dem das Repository gehört.
 Er wird geschrieben wie jeder Leitfaden, den du erstellst (siehe [Eigene erstellen](/de/runbooks/#make-your-own)): eine `runbook.json`, deren `id` der Name des Ordners ist, und die Dateien, die sie nennt.
 Ein Leitfaden-Ordner enthält höchstens 400 Dateien und 8 MB.
+Ein Repository bringt höchstens 20 Leitfäden mit.
 
 Ein Leitfaden aus einem Repository leitet nur sein eigenes Projekt an, deshalb darf seine `runbook.json` weder `wakes`, `offers`, `startsOff`, `projects` noch `naming` nennen.
 Sie darf in `replaces` einen mitgelieferten Leitfaden nennen: Solange deiner an ist, leitet dieser mitgelieferte in diesem Projekt niemanden an und leitet deine anderen Projekte weiterhin an.

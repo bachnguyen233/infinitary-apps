@@ -738,10 +738,24 @@ export class Runbooks {
     return entries.filter(({ manifest }) => states[manifest.id] ?? !manifest.startsOff);
   }
   /**
+   * Whether a project's runbook may stand in for built-in `id`: not when the
+   * policy locks that built-in, nor when a runbook it locks on serves in its
+   * place. Serving, the add card and Settings all ask this one question.
+   */
+  projectMayReplace(id: string, serving: CrewServing = {}): boolean {
+    const locks = this.servingLocks(serving);
+    const personal = serving.personal !== false && this.personalAllowed();
+    return (
+      !Object.hasOwn(locks, id) &&
+      !this.replacedByLock(this.entries, personal, locks, this.blocked(serving.computer)).has(id)
+    );
+  }
+  /**
    * The runbooks on for a task of repository `project`, in served order:
    * built-in, added and personal ones, then its project's own. A project
    * runbook that replaces a built-in turns that built-in, and any copy
-   * replacing it, off for its own project's tasks only.
+   * replacing it, off for its own project's tasks only, and never one the
+   * policy keeps in place (`projectMayReplace`).
    */
   private active(
     project?: string,
@@ -749,7 +763,11 @@ export class Runbooks {
     serving: CrewServing = {},
   ): (Entry | ProjectEntry)[] {
     const own = project === undefined ? [] : this.projectEntries(project, serving);
-    const replaced = new Set(own.flatMap(({ manifest }) => manifest.replaces ?? []));
+    const replaced = new Set(
+      own
+        .flatMap(({ manifest }) => manifest.replaces ?? [])
+        .filter((id) => this.projectMayReplace(id, serving)),
+    );
     return [
       ...this.enabled(kept, serving).filter(
         ({ manifest }) =>
@@ -773,7 +791,7 @@ export class Runbooks {
       const { manifest } = entry;
       if (entry.source === "project")
         // i18n-exempt: served to the first mate, a model, never shown
-        return `${runbookIndexEntry(manifest)}for project ${entry.project.name}${manifest.replaces ? `, in place of ${manifest.replaces} there` : ""}; ${manifest.firstmateWhen ?? manifest.description}`;
+        return `${runbookIndexEntry(manifest)}for project ${entry.project.name}${manifest.replaces && this.projectMayReplace(manifest.replaces) ? `, in place of ${manifest.replaces} there` : ""}; ${manifest.firstmateWhen ?? manifest.description}`;
       // A read of the replaced id answers the copy only while the replaced runbook is off; with both on it answers the built-in.
       const stands =
         manifest.replaces && !on.has(manifest.replaces) ? manifest.replaces : undefined;

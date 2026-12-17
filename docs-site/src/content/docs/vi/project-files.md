@@ -9,7 +9,7 @@ source:
   "#automations":
     "1138c603a2a9f618"
   "#runbooks":
-    "06fae364041082cc"
+    "0f2b1cdccc526b5d"
   "#when-a-change-takes-effect":
     "e2524b567a2b0235"
   "#what-stays-in-settings":
@@ -128,6 +128,7 @@ Bạn vẫn có thể tạm dừng và tiếp tục nó.
 Mỗi thư mục trong `runbooks`, chẳng hạn `runbooks/release/`, là một quy trình cho dự án chứa kho lưu trữ đó.
 Nó được viết như mọi quy trình bạn tự tạo (xem [Tự tạo quy trình](/vi/runbooks/#make-your-own)): một tệp `runbook.json` có `id` là tên của thư mục, cùng các tệp mà nó nêu tên.
 Một thư mục quy trình chứa tối đa 400 tệp và 8 MB.
+Một kho lưu trữ mang đến tối đa 20 quy trình.
 
 Một quy trình từ kho lưu trữ chỉ hướng dẫn dự án của chính nó, nên `runbook.json` của nó không được nêu `wakes`, `offers`, `startsOff`, `projects` hoặc `naming`.
 Nó có thể nêu một quy trình tích hợp sẵn trong `replaces`: khi quy trình của bạn đang bật, quy trình tích hợp sẵn đó không hướng dẫn ai trong dự án này, nhưng vẫn hướng dẫn các dự án khác của bạn.

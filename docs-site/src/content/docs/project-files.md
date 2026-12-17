@@ -107,6 +107,7 @@ To delete it, remove both files from the default branch.
 Each folder in `runbooks`, such as `runbooks/release/`, is a runbook for the project the repository is in.
 It is written like any runbook you make (see [Make your own](/runbooks/#make-your-own)): a `runbook.json` whose `id` is the folder's name, and the files it names.
 A runbook folder holds at most 400 files and 8 MB.
+A repository brings at most 20 runbooks.
 
 A runbook from a repository guides only its own project, so its `runbook.json` may not name `wakes`, `offers`, `startsOff`, `projects` or `naming`.
 It may name a built-in runbook in `replaces`: while yours is on, that built-in guides nobody in this project, and still guides your other projects.

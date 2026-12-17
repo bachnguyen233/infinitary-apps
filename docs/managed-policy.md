@@ -384,6 +384,7 @@ A task's runbooks serve under the strictest of its home's locks and those its co
 A runbook locked on serves whatever its switch says; one locked off serves nowhere.
 A locked runbook's switch is refused with `PolicyLocked` naming that runbook, from Settings, the first mate's `runbook` action and every other caller of `Runbooks.set`; installing a runbook from a plugin leaves a locked one's switch as it is.
 A runbook locked on turns off a built-in it replaces that no lock names; that built-in's row names the runbook kept on in its place, with no switch, and `Runbooks.set` refuses it with the same words.
+A project's own runbook that replaces a built-in changes neither of these two (`Runbooks.projectMayReplace`).
 `disablePersonalResources` wins over a lock that keeps a person's own runbook on: the runbook serves nowhere, and its row says the organization turned the person's own runbooks off.
 A built-in locked off can still be copied into the person's own runbooks, through the first mate's runbook copy action (`Runbooks.copy`), and the copy is the person's own runbook with the same guidance; only `disablePersonalResources` keeps such a copy from serving, so a policy that keeps a built-in off sets both keys.
 The Set by your organization row lists such a personal runbook as kept off while `disablePersonalResources` holds, as its own row reads.

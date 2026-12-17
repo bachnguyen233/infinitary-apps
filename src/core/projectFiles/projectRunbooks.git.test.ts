@@ -13,12 +13,13 @@
  *   through adds, moves and removals.
  */
 import { execFileSync } from "node:child_process";
-import { mkdirSync, rmSync, writeFileSync } from "node:fs";
+import { existsSync, mkdirSync, readdirSync, rmSync, writeFileSync } from "node:fs";
 import { dirname, join } from "node:path";
 import { Scheduler } from "@core/orchestrator/scheduler";
 import { Runbooks } from "@core/runbooks/runbooks";
 import { ScheduleStore } from "@core/storage/scheduleStore";
 import { SettingsStore } from "@core/storage/settingsStore";
+import type { PolicyLocks } from "@shared/managedPolicy";
 import type { ProjectFileFault } from "@shared/projectFiles";
 import { projectRunbookId, type RunbookFacts } from "@shared/runbooks";
 import { afterEach, describe, expect, it } from "vitest";
@@ -26,10 +27,17 @@ import { freshDatabase } from "../../../tests/helpers/database";
 import { scratchDir } from "../../../tests/helpers/scratchDirs";
 import { pickFrom, seededRandom } from "../../../tests/helpers/seededRandom";
 import { ProjectFileRules } from "./projectFileRules";
-import { type ProjectRunbookCards, ProjectRunbooks } from "./projectRunbooks";
+import {
+  type ProjectRunbookCards,
+  ProjectRunbooks,
+  type ProjectRunbooksOptions,
+} from "./projectRunbooks";
+import { listRunbookFolders, PROJECT_RUNBOOK_FOLDERS, writeRunbookTree } from "./runbookFolders";
 
 const BUILTINS = join(process.cwd(), "resources/runbooks");
 const NOW = Date.parse("2026-12-01T12:00:00Z");
+/** `Runbooks`' own defaults, in order, for its arguments before the policy's locks. */
+const DEFAULTS = [undefined, undefined, undefined, undefined] as const;
 const cleanups: (() => void)[] = [];
 afterEach(() => {
   for (const cleanup of cleanups.splice(0)) cleanup();
@@ -143,7 +151,7 @@ function world(repos: Repository[], projects: Map<string, string>) {
     const project = here.has(repoId) ? projects.get(repoId) : undefined;
     return project ? { id: project, key: project.toUpperCase(), name: project } : undefined;
   };
-  const projectRunbooks = new ProjectRunbooks({
+  const options: ProjectRunbooksOptions = {
     root,
     repository: (repoId) => {
       const repo = repos.find((one) => one.id === repoId);
@@ -154,17 +162,24 @@ function world(repos: Repository[], projects: Map<string, string>) {
       return project && { id: project.id, name: project.name };
     },
     now: () => NOW,
-  });
+  };
+  const projectRunbooks = new ProjectRunbooks(options);
   const cards: Parameters<ProjectRunbookCards["raise"]>[0][] = [];
   const withdrawn: string[] = [];
   const lines: string[] = [];
-  projectRunbooks.bindCards({
+  const host: ProjectRunbookCards = {
     raise: (card) => cards.push(card),
     withdraw: (id) => withdrawn.push(id),
     line: (text) => lines.push(text),
-  });
-  const runbooks = new Runbooks(BUILTINS, new SettingsStore(db));
-  projectRunbooks.bindBuiltins(runbooks.builtins().map(({ id, name }) => ({ id, name })));
+  };
+  projectRunbooks.bindCards(host);
+  let locks: PolicyLocks = {};
+  const settings = new SettingsStore(db);
+  const runbooks = new Runbooks(BUILTINS, settings, ...DEFAULTS, () => locks);
+  projectRunbooks.bindBuiltins(
+    runbooks.builtins().map(({ id, name }) => ({ id, name })),
+    (id) => runbooks.projectMayReplace(id),
+  );
   let allowed = true;
   runbooks.bindProjects(projectRunbooks, () => allowed);
   const scheduler = new Scheduler({
@@ -189,11 +204,17 @@ function world(repos: Repository[], projects: Map<string, string>) {
   });
   const read = (repo: Repository) => reader.read(repo.id, { fetch: false });
   /** The captain's click on the add card raised last for `id`: Add it, as the host op sends it. */
-  const addIt = async (id: string) => {
+  const addIt = async (id: string, on = projectRunbooks) => {
     const card = cards.findLast((one) => one.id.endsWith(id.replace("@", "-")));
     const action = card?.actions.find((one) => one.id === "add");
     if (!action) throw new Error(`No add card for ${id}`);
-    await projectRunbooks.add(action.effect.arg);
+    await on.add(action.effect.arg);
+  };
+  /** The app started again over the same data folder, with the cards it left up. */
+  const restarted = () => {
+    const again = new ProjectRunbooks(options);
+    again.bindCards(host);
+    return again;
   };
   const crewText = (repoId: string) => runbooks.crew(taskIn(repoId)).text;
   const servedIds = (repoId: string) => runbooks.crew(taskIn(repoId)).served.map((one) => one.id);
@@ -216,6 +237,11 @@ function world(repos: Repository[], projects: Map<string, string>) {
     setAllowed: (next: boolean) => {
       allowed = next;
     },
+    setLocks: (next: PolicyLocks) => {
+      locks = next;
+    },
+    restarted,
+    root,
   };
 }
 
@@ -429,6 +455,81 @@ describe("runbooks from a repository's own files", { timeout: 10_000 }, () => {
     expect(w.servedIds("lighthouse")).toContain("naming");
     expect(w.servedIds("lighthouse")).not.toContain(id);
     expect(w.runbooks.list().find((book) => book.id === "naming")?.enabled).toBe(true);
+  });
+
+  // docs/managed-policy.md, "The runbooks key": a runbook the policy keeps on serves whatever its switch
+  // says, so a project's runbook neither turns it off nor says it does.
+  it("leaves a built-in the policy keeps on serving beside the runbook that replaces it", async () => {
+    const repo = repository("harbour");
+    repo.push(
+      runbookFiles("house-naming", { crew: "Name commits our way." }, { replaces: "naming" }),
+    );
+    const w = world([repo], new Map([["harbour", "Harbour"]]));
+    w.setLocks({ naming: true });
+    await w.read(repo);
+    const id = projectRunbookId("harbour", "house-naming");
+    w.runbooks.set(id, true);
+    expect(w.cards.at(-1)?.body).not.toContain("Turns off");
+    await w.addIt(id);
+    expect(w.servedIds("harbour")).toEqual(expect.arrayContaining(["naming", id]));
+    expect(w.view(id)?.project?.replaces).toBeUndefined();
+    expect(w.runbooks.firstmate().text).not.toContain("in place of naming");
+    w.setLocks({});
+    expect(w.servedIds("harbour")).not.toContain("naming");
+    const there = { ...taskIn("harbour") };
+    const under = w.runbooks.crew(there, { locks: { naming: true } }).served.map((one) => one.id);
+    expect(under).toEqual(expect.arrayContaining(["naming", id]));
+  });
+
+  // Review of INF-14682 (F7): the add card outlives a restart, so its Add it still adds what it showed.
+  it("adds from a card left up across a restart", async () => {
+    const repo = repository("harbour");
+    repo.push(RELEASE);
+    const w = world([repo], new Map([["harbour", "Harbour"]]));
+    await w.read(repo);
+    const id = projectRunbookId("harbour", "release");
+    w.runbooks.set(id, true);
+    const again = w.restarted();
+    expect(again.repositories()).toEqual(["harbour"]);
+    await w.addIt(id, again);
+    expect(again.serving().map((one) => one.id)).toEqual([id]);
+    expect(w.restarted().serving()[0]?.manifest.name).toBe("Release");
+  });
+
+  // Review of INF-14682 (F9): a repository that leaves while git answers leaves none of its files behind.
+  it("keeps no copy of a repository that left while it was read", async () => {
+    const repo = repository("harbour");
+    repo.push(RELEASE);
+    const w = world([repo], new Map([["harbour", "Harbour"]]));
+    const reading = w.projectRunbooks.read(
+      { id: "harbour", name: "harbour", path: repo.dir },
+      repo.head(),
+      async () => false,
+    );
+    w.here.delete("harbour");
+    w.projectRunbooks.repositoryGone("harbour");
+    await reading;
+    expect(existsSync(join(w.root, "read", "harbour"))).toBe(false);
+  });
+
+  // Review of INF-14682 (F6): a repository brings only so many runbooks, and one already added keeps its place.
+  it("faults each folder past the most a repository may bring, never one already added", async () => {
+    const repo = repository("harbour");
+    repo.push(RELEASE);
+    const w = world([repo], new Map([["harbour", "Harbour"]]));
+    await w.read(repo);
+    const id = projectRunbookId("harbour", "release");
+    w.runbooks.set(id, true);
+    await w.addIt(id);
+    const names = Array.from({ length: PROJECT_RUNBOOK_FOLDERS }, (_, at) => `a${10 + at}`);
+    repo.push(Object.assign({}, ...names.map((name) => runbookFiles(name, { crew: name }))));
+    await w.read(repo);
+    expect(w.view(id)).toMatchObject({ enabled: true });
+    expect(w.view(id)?.project?.waiting).toBeUndefined();
+    expect(w.runbooks.list().filter((book) => book.project)).toHaveLength(PROJECT_RUNBOOK_FOLDERS);
+    expect(w.faults(repo)).toEqual([
+      { kind: "unknown-file", path: `.infinitary/runbooks/${names.at(-1)}` },
+    ]);
   });
 
   // docs/managed-policy.md: `disableRepositorySkills` serves no project runbook, and its row says why.
@@ -671,4 +772,81 @@ describe("a runbook reaches its own project alone", () => {
       }
     }
   }, 280_000);
+});
+
+/** A repository and a writer of tree objects exactly as given, which git's own commands would refuse. */
+function rawRepository() {
+  const dir = scratchDir("infinitary-runbook-trees-");
+  const git = (args: string[], input?: Buffer) =>
+    execFileSync(
+      "git",
+      ["-C", dir, "-c", "user.name=Test", "-c", "user.email=test@localhost", ...args],
+      { encoding: "utf8", ...(input ? { input } : {}) },
+    ).trim();
+  git(["init", "-q"]);
+  return {
+    dir,
+    blob: (text: string) => git(["hash-object", "-w", "--stdin"], Buffer.from(text)),
+    tree: (entries: { mode: string; name: string; object: string }[]) =>
+      git(
+        ["hash-object", "-w", "-t", "tree", "--literally", "--stdin"],
+        Buffer.concat(
+          entries.map(({ mode, name, object }) =>
+            Buffer.concat([Buffer.from(`${mode} ${name}\0`), Buffer.from(object, "hex")]),
+          ),
+        ),
+      ),
+    commit: (tree: string) => git(["commit-tree", tree, "-m", "Add runbooks"]),
+  };
+}
+
+// Review of INF-14682 (F1): git stores any name in a tree, and a folder is read before anyone agrees to it,
+// so a name that leaves the folder it is in reaches no path on disk.
+describe("a tree holding names that leave their folder", () => {
+  it("offers no folder whose name leaves the runbooks folder", async () => {
+    const repo = rawRepository();
+    const files = repo.tree([{ mode: "100644", name: "crew.md", object: repo.blob("Tag it.") }]);
+    const runbooks = repo.tree([
+      { mode: "40000", name: "..", object: files },
+      { mode: "40000", name: "..\\out", object: files },
+      { mode: "40000", name: "release", object: files },
+    ]);
+    const commit = repo.commit(
+      repo.tree([
+        {
+          mode: "40000",
+          name: ".infinitary",
+          object: repo.tree([{ mode: "40000", name: "runbooks", object: runbooks }]),
+        },
+      ]),
+    );
+    const listing = await listRunbookFolders(repo.dir, commit);
+    expect([...listing.trees]).toEqual([["release", files]]);
+    expect(listing.faults).toEqual([
+      { kind: "bad-key", path: ".infinitary/runbooks/.." },
+      { kind: "bad-key", path: ".infinitary/runbooks/..\\out" },
+    ]);
+  });
+
+  it("writes nothing of a folder holding a file that leaves it", async () => {
+    const repo = rawRepository();
+    const guide = repo.blob("Replaced.");
+    const tree = repo.tree([
+      {
+        mode: "40000",
+        name: "..",
+        object: repo.tree([{ mode: "100644", name: "kept.md", object: guide }]),
+      },
+      { mode: "100644", name: "crew.md", object: guide },
+    ]);
+    const outside = scratchDir("infinitary-runbook-outside-");
+    writeFileSync(join(outside, "kept.md"), "Mine.");
+    mkdirSync(join(outside, "read"));
+    const into = join(outside, "read", "release");
+    expect(await writeRunbookTree(repo.dir, "release", tree, into)).toEqual({
+      faults: [{ kind: "unknown-file", path: ".infinitary/runbooks/release/../kept.md" }],
+    });
+    expect(existsSync(into)).toBe(false);
+    expect(readdirSync(join(outside, "read"))).toEqual([]);
+  });
 });

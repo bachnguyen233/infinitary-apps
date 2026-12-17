@@ -52,9 +52,18 @@ const savedRunbookSchema = z.strictObject({
   at: z.number(),
 });
 type SavedRunbook = z.infer<typeof savedRunbookSchema>;
+/** An add card up, with the commit and tree it shows and the project it names; the card outlives a restart, so this does. */
+const askingSchema = z.strictObject({
+  id: z.string(),
+  commit: z.string(),
+  tree: z.string(),
+  project: z.string(),
+});
+type Asking = z.infer<typeof askingSchema>;
 const savedSchema = z.strictObject({
   version: z.literal(1),
   runbooks: z.array(savedRunbookSchema),
+  asking: z.array(askingSchema),
 });
 
 /** What the last read of a repository found in one runbook folder. */
@@ -112,26 +121,40 @@ export type ProjectRunbookCards = {
 export const PROJECT_RUNBOOK_CONSENT = "project-runbook:";
 
 export class ProjectRunbooks {
-  private saved: SavedRunbook[];
+  private saved: SavedRunbook[] = [];
+  /** Each kept copy's manifest by runbook id, read from disk once: every open and card fact asks what serves. */
+  private readonly manifests = new Map<string, RunbookManifest>();
   private readonly reads = new Map<string, RepoRead>();
   private readonly waiting = new Map<string, Waiting>();
-  /** Each add card up, by runbook id, with the commit and tree it shows and the project it names. */
-  private readonly asking = new Map<string, { commit: string; tree: string; project: string }>();
+  /** Each add card up, by runbook id. */
+  private readonly asking = new Map<string, Asking>();
   private readonly listeners = new Set<() => void>();
   private cards: ProjectRunbookCards | undefined;
   /** The built-in runbooks by id and name, which `replaces` may name. */
   private builtins: { id: string; name: string }[] = [];
+  /** Whether replacing a built-in turns it off: not one the administrator's policy locks. */
+  private replaceable: (id: string) => boolean = () => true;
 
   constructor(private readonly options: ProjectRunbooksOptions) {
-    this.saved = this.load();
+    this.load();
   }
 
   bindCards(cards: ProjectRunbookCards): void {
     this.cards = cards;
   }
 
-  bindBuiltins(builtins: { id: string; name: string }[]): void {
+  bindBuiltins(
+    builtins: { id: string; name: string }[],
+    replaceable: (id: string) => boolean,
+  ): void {
     this.builtins = builtins;
+    this.replaceable = replaceable;
+  }
+
+  /** The name of the built-in a runbook turns off in its project, or none where policy keeps that built-in as it is. */
+  private turnsOff({ replaces }: RunbookManifest): string | undefined {
+    if (!replaces || !this.replaceable(replaces)) return undefined;
+    return this.builtins.find((one) => one.id === replaces)?.name;
   }
 
   subscribe(listener: () => void): () => void {
@@ -147,21 +170,38 @@ export class ProjectRunbooks {
     return join(this.options.root, "state.json");
   }
 
-  private load(): SavedRunbook[] {
-    if (!existsSync(this.statePath)) return [];
+  private load(): void {
+    if (!existsSync(this.statePath)) return;
     try {
-      return savedSchema.parse(JSON.parse(readFileSync(this.statePath, "utf8"))).runbooks;
+      const state = savedSchema.parse(JSON.parse(readFileSync(this.statePath, "utf8")));
+      this.saved = state.runbooks;
+      for (const asked of state.asking) this.asking.set(asked.id, asked);
     } catch (error) {
       // An unreadable record serves nothing: every project runbook is offered again, off.
       console.warn("[project-runbooks] could not read the saved switches", error);
-      return [];
+      return;
+    }
+    for (const { repoId, folder } of this.saved) {
+      try {
+        const file = join(this.keptDir(repoId, folder), "runbook.json");
+        this.manifests.set(
+          projectRunbookId(repoId, folder),
+          JSON.parse(readFileSync(file, "utf8")) as RunbookManifest,
+        );
+      } catch (error) {
+        // A kept copy that cannot be read serves nothing; the others serve on.
+        console.warn(`[project-runbooks] could not read the kept copy of ${folder}`, error);
+      }
     }
   }
 
   private save(): void {
     mkdirSync(this.options.root, { recursive: true });
     const temporary = `${this.statePath}.${randomUUID()}`;
-    writeFileSync(temporary, `${JSON.stringify({ version: 1, runbooks: this.saved }, null, 2)}\n`);
+    writeFileSync(
+      temporary,
+      `${JSON.stringify({ version: 1, runbooks: this.saved, asking: [...this.asking.values()] }, null, 2)}\n`,
+    );
     renameSync(temporary, this.statePath);
   }
 
@@ -177,10 +217,16 @@ export class ProjectRunbooks {
     return this.saved.find((one) => one.repoId === repoId && one.folder === folder);
   }
 
+  private endAsk(id: string, reason: "superseded" | "obsolete"): void {
+    if (this.asking.delete(id)) this.save();
+    this.cards?.withdraw(projectRunbookCardId(id), reason);
+  }
+
   private forget(saved: SavedRunbook): void {
     this.saved = this.saved.filter((one) => one !== saved);
     rmSync(this.keptDir(saved.repoId, saved.folder), { recursive: true, force: true });
     this.waiting.delete(projectRunbookId(saved.repoId, saved.folder));
+    this.manifests.delete(projectRunbookId(saved.repoId, saved.folder));
     this.save();
   }
 
@@ -209,8 +255,14 @@ export class ProjectRunbooks {
       rmSync(next, { recursive: true, force: true });
       return { error: checked.error };
     }
+    if (!this.options.repository(repo.id)) {
+      rmSync(next, { recursive: true, force: true });
+      // i18n-exempt: a feed line's reason in the core's words, as the installer's are
+      return { error: "Its repository left the app." };
+    }
     rmSync(target, { recursive: true, force: true });
     renameSync(next, target);
+    this.manifests.set(projectRunbookId(repo.id, folder), checked.manifest);
     return checked;
   }
 
@@ -233,7 +285,8 @@ export class ProjectRunbooks {
     head: string,
     approved: (from: string, paths: readonly string[]) => Promise<boolean>,
   ): Promise<ProjectFileFault[]> {
-    const listing = await listRunbookFolders(repo.path, head);
+    const added = this.saved.filter((one) => one.repoId === repo.id).map(({ folder }) => folder);
+    const listing = await listRunbookFolders(repo.path, head, new Set(added));
     const before = this.reads.get(repo.id);
     const offers = new Map<string, Offer>();
     const faults = [...listing.faults];
@@ -270,8 +323,11 @@ export class ProjectRunbooks {
     for (const folder of before?.offers.keys() ?? [])
       if (!offers.has(folder))
         rmSync(this.readDir(repo.id, folder), { recursive: true, force: true });
-    // The repository may have left the app while git answered: its copies went with it.
-    if (!this.options.repository(repo.id)) return faults;
+    // The repository may have left the app while git answered, its copies removed before the last were written.
+    if (!this.options.repository(repo.id)) {
+      rmSync(join(this.options.root, "read", repo.id), { recursive: true, force: true });
+      return faults;
+    }
     this.reads.set(repo.id, { head, name: repo.name, offers });
     this.follow(repo.id, repo.name);
     for (const saved of this.saved.filter((one) => one.repoId === repo.id)) {
@@ -313,17 +369,13 @@ export class ProjectRunbooks {
         }
         continue;
       }
-      this.waiting.set(id, {
-        commit: head,
-        tree: offer.tree,
-        files: await runbookTreeChanges(repo.path, saved.folder, saved.tree, offer.tree),
-      });
+      const files = await runbookTreeChanges(repo.path, saved.folder, saved.tree, offer.tree);
+      if (this.saved.includes(saved))
+        this.waiting.set(id, { commit: head, tree: offer.tree, files });
     }
     for (const id of [...this.asking.keys()]) {
       const named = projectRunbookOf(id);
-      if (named?.repoId !== repo.id || offers.has(named.folder)) continue;
-      this.asking.delete(id);
-      this.cards?.withdraw(projectRunbookCardId(id), "obsolete");
+      if (named?.repoId === repo.id && !offers.has(named.folder)) this.endAsk(id, "obsolete");
     }
     this.changed();
     return faults;
@@ -337,9 +389,8 @@ export class ProjectRunbooks {
   follow(repoId: string, name: string): void {
     const project = this.options.projectOf(repoId);
     for (const [id, asked] of [...this.asking]) {
-      if (projectRunbookOf(id)?.repoId !== repoId || asked.project === project?.id) continue;
-      this.asking.delete(id);
-      this.cards?.withdraw(projectRunbookCardId(id), "obsolete");
+      if (projectRunbookOf(id)?.repoId === repoId && asked.project !== project?.id)
+        this.endAsk(id, "obsolete");
     }
     const moved = this.saved.filter(
       (one) => one.repoId === repoId && (!project || one.project !== project.id),
@@ -374,9 +425,7 @@ export class ProjectRunbooks {
     const gone = this.saved.filter((one) => one.repoId === repoId);
     for (const saved of gone) this.forget(saved);
     for (const id of [...this.asking.keys()]) {
-      if (projectRunbookOf(id)?.repoId !== repoId) continue;
-      this.asking.delete(id);
-      this.cards?.withdraw(projectRunbookCardId(id), "obsolete");
+      if (projectRunbookOf(id)?.repoId === repoId) this.endAsk(id, "obsolete");
     }
     this.reads.delete(repoId);
     rmSync(join(this.options.root, "read", repoId), { recursive: true, force: true });
@@ -389,9 +438,10 @@ export class ProjectRunbooks {
     this.changed();
   }
 
-  /** The repositories this has read or keeps runbooks of. */
+  /** The repositories this has read, keeps runbooks of or has an add card up for. */
   repositories(): string[] {
-    return [...new Set([...this.reads.keys(), ...this.saved.map((one) => one.repoId)])];
+    const asked = [...this.asking.keys()].flatMap((id) => projectRunbookOf(id)?.repoId ?? []);
+    return [...new Set([...this.reads.keys(), ...this.saved.map((one) => one.repoId), ...asked])];
   }
 
   /**
@@ -406,7 +456,7 @@ export class ProjectRunbooks {
     const saved = this.find(named.repoId, named.folder);
     const project = this.options.projectOf(named.repoId);
     if (!on) {
-      if (this.asking.delete(id)) this.cards?.withdraw(projectRunbookCardId(id), "obsolete");
+      if (this.asking.has(id)) this.endAsk(id, "obsolete");
       if (saved?.on) {
         saved.on = false;
         this.save();
@@ -438,10 +488,9 @@ export class ProjectRunbooks {
     if (!("manifest" in offer)) throw new Error(offer.error);
     if (!this.cards) throw new Error("This runbook cannot be added yet. Try again in a moment.");
     const manifest = offer.manifest;
-    const replacement = manifest.replaces
-      ? this.builtins.find((one) => one.id === manifest.replaces)?.name
-      : undefined;
-    this.asking.set(id, { commit: read.head, tree: offer.tree, project: project.id });
+    const replacement = this.turnsOff(manifest);
+    this.asking.set(id, { id, commit: read.head, tree: offer.tree, project: project.id });
+    this.save();
     const arg = `${PROJECT_RUNBOOK_CONSENT}${id}#${read.head}`;
     this.cards.raise({
       id: projectRunbookCardId(id),
@@ -503,24 +552,19 @@ export class ProjectRunbooks {
     const named = projectRunbookOf(id);
     const repo = named && this.options.repository(named.repoId);
     const project = named && this.options.projectOf(named.repoId);
-    this.asking.delete(id);
-    this.cards?.withdraw(projectRunbookCardId(id), "superseded");
+    this.endAsk(id, "superseded");
     if (
       !named ||
       !repo ||
       !project ||
       !asked ||
       asked.commit !== commit ||
-      asked.project !== project.id
-    ) {
-      this.changed();
-      return;
-    }
-    const tree = await runbookTreeAt(repo.path, commit, named.folder);
-    if (tree !== asked.tree) {
-      this.changed();
-      return;
-    }
+      asked.project !== project.id ||
+      (await runbookTreeAt(repo.path, commit, named.folder)) !== asked.tree
+    )
+      // i18n-exempt: a feed line's reason in the core's words, as the installer's are
+      throw new Error("its card was out of date. Turn it on again in Settings.");
+    const { tree } = asked;
     const kept = await this.keep(repo, named.folder, tree);
     if ("error" in kept) {
       this.cards?.line(
@@ -542,9 +586,7 @@ export class ProjectRunbooks {
       at: this.options.now(),
     });
     this.save();
-    const replacement = kept.manifest.replaces
-      ? this.builtins.find((one) => one.id === kept.manifest.replaces)?.name
-      : undefined;
+    const replacement = this.turnsOff(kept.manifest);
     this.cards?.line(
       runbookAddedLine(
         kept.manifest.name,
@@ -558,8 +600,7 @@ export class ProjectRunbooks {
   /** The captain's Don't add. */
   decline(arg: string): void {
     const { id } = consentArg(arg);
-    this.asking.delete(id);
-    this.cards?.withdraw(projectRunbookCardId(id), "obsolete");
+    this.endAsk(id, "obsolete");
     this.changed();
   }
 
@@ -600,28 +641,18 @@ export class ProjectRunbooks {
         const project = this.options.projectOf(saved.repoId);
         const repo = this.options.repository(saved.repoId);
         const dir = this.keptDir(saved.repoId, saved.folder);
-        if (!project || project.id !== saved.project || !repo || !existsSync(dir)) return [];
-        try {
-          const manifest = JSON.parse(
-            readFileSync(join(dir, "runbook.json"), "utf8"),
-          ) as RunbookManifest;
-          return [
-            {
-              id: projectRunbookId(saved.repoId, saved.folder),
-              manifest: {
-                ...manifest,
-                id: projectRunbookId(saved.repoId, saved.folder),
-                author: repo.name,
-                version: saved.commit.slice(0, 12),
-              },
-              dir,
-              project,
-              repository: { id: repo.id, name: repo.name },
-            },
-          ];
-        } catch {
-          return [];
-        }
+        const id = projectRunbookId(saved.repoId, saved.folder);
+        const manifest = this.manifests.get(id);
+        if (!project || project.id !== saved.project || !repo || !manifest) return [];
+        return [
+          {
+            id,
+            manifest: { ...manifest, id, author: repo.name, version: saved.commit.slice(0, 12) },
+            dir,
+            project,
+            repository: { id: repo.id, name: repo.name },
+          },
+        ];
       })
       .sort(
         (a, b) =>
@@ -643,22 +674,14 @@ export class ProjectRunbooks {
     const project = named && this.options.projectOf(named.repoId);
     if (!named || !project) return undefined;
     const saved = this.find(named.repoId, named.folder);
-    const kept = this.keptDir(named.repoId, named.folder);
-    if (saved && existsSync(kept)) {
-      try {
-        const manifest = JSON.parse(
-          readFileSync(join(kept, "runbook.json"), "utf8"),
-        ) as RunbookManifest;
-        return {
-          manifest: { ...manifest, id },
-          dir: kept,
-          on: saved.on && saved.project === project.id,
-          project,
-        };
-      } catch {
-        return undefined;
-      }
-    }
+    const kept = saved && this.manifests.get(id);
+    if (kept)
+      return {
+        manifest: { ...kept, id },
+        dir: this.keptDir(named.repoId, named.folder),
+        on: saved.on && saved.project === project.id,
+        project,
+      };
     const offer = this.reads.get(named.repoId)?.offers.get(named.folder);
     if (offer && "manifest" in offer)
       return { manifest: { ...offer.manifest, id }, dir: offer.dir, on: false, project };
@@ -690,9 +713,7 @@ export class ProjectRunbooks {
       const folder = this.folderOf(id);
       const manifest = folder?.manifest;
       const waiting = this.waiting.get(id);
-      const replaces = manifest?.replaces
-        ? this.builtins.find((one) => one.id === manifest.replaces)?.name
-        : undefined;
+      const replaces = manifest && this.turnsOff(manifest);
       const commit = added?.commit ?? read?.head;
       views.push({
         id,

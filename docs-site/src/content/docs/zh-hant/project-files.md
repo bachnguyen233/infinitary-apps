@@ -9,7 +9,7 @@ source:
   "#automations":
     "1138c603a2a9f618"
   "#runbooks":
-    "06fae364041082cc"
+    "0f2b1cdccc526b5d"
   "#when-a-change-takes-effect":
     "e2524b567a2b0235"
   "#what-stays-in-settings":
@@ -128,6 +128,7 @@ Infinitary 會在 **設定 → 自動化** 中列出每個自動化，並註明�
 `runbooks` 裡的每個資料夾，例如 `runbooks/release/`，都是這個存放庫所在專案的一份作業手冊。
 它的寫法和你自己製作的任何作業手冊一樣（請看 [自己製作](/zh-hant/runbooks/#make-your-own)）：一個 `runbook.json`，它的 `id` 是資料夾的名稱，以及它列出的檔案。
 一個作業手冊資料夾最多容納 400 個檔案和 8 MB。
+一個存放庫最多帶入 20 份作業手冊。
 
 來自存放庫的作業手冊只引導它自己的專案，所以它的 `runbook.json` 不能指定 `wakes`、`offers`、`startsOff`、`projects` 或 `naming`。
 它可以在 `replaces` 中指定一份內建作業手冊：你的這份開啟時，那份內建作業手冊不會引導這個專案裡的任何人，但仍會引導你的其他專案。

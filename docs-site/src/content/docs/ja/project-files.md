@@ -9,7 +9,7 @@ source:
   "#automations":
     "1138c603a2a9f618"
   "#runbooks":
-    "06fae364041082cc"
+    "0f2b1cdccc526b5d"
   "#when-a-change-takes-effect":
     "e2524b567a2b0235"
   "#what-stays-in-settings":
@@ -129,6 +129,7 @@ Infinitary は各自動化を、元のファイルとバージョンとともに
 自分で作るランブックと同じように書きます（[自分で作る](/ja/runbooks/#make-your-own)を参照）。
 中身は、フォルダー名を `id` にした `runbook.json` と、そこに挙げたファイルです。
 ランブックのフォルダー 1 つに入るのは、最大 400 ファイル、8 MB です。
+1 つのリポジトリから読み込めるランブックは最大 20 個です。
 
 リポジトリのランブックはそのプロジェクトだけの指針になるため、その `runbook.json` には `wakes`、`offers`、`startsOff`、`projects`、`naming` を書けません。
 `replaces` に組み込みのランブックを挙げることはできます。

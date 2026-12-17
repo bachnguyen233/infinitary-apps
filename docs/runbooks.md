@@ -55,10 +55,11 @@ Each one's id is its folder's name and its repository's id joined by `@`, so it 
 Settings → Runbooks lists them under From your projects, after Yours, grouped by project, each row naming its repository and commit.
 Its switch, or the first mate's `app_change runbook`, puts up the host's add card the first time (`runbookConsentBody`, with Reaches naming the project), and turns a runbook already added in that project back on or off at once.
 A change the captain did not merge shows each changed file Before and After, with Apply, which sends the commit shown (`inf:settings:runbooks:apply`).
-The iPhone, iPad and Android Runbooks pages list the same group per project, with the switch, the waiting change's files and Apply.
+The iPhone, iPad and Android Runbooks pages list the same group per project, with the switch, the waiting change's files Before and After and Apply.
 
 A project's runbook serves after every built-in, added and personal runbook, and only to tasks of its own project: crew sections and skills (`Runbooks.crew`), card sections and reader offers.
 A replacement it names, which only a built-in may be, is off for its own project's tasks while it is on, with any copy replacing that built-in; everywhere else the built-in serves as before.
+A built-in the policy locks, or one a runbook it locks on replaces, stays as the policy has it, and neither the add card nor the row says it is turned off (`Runbooks.projectMayReplace`).
 The guide index lists it last, naming its project, and `firstmate.guide` and `runbooks.crew` read it by id.
 It brings no panel, wake or choice, which a manifest may not declare.
 `disableRepositorySkills` serves none of them (docs/managed-policy.md).

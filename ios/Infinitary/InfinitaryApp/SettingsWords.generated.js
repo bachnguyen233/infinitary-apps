@@ -8550,6 +8550,39 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     }
     return `Apply`;
   }
+  function projectFilesBefore() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `قبل`;
+      case "de":
+        return `Vorher`;
+      case "es":
+        return `Antes`;
+      case "fr":
+        return `Avant`;
+      case "ja":
+        return `変更前`;
+      case "ko":
+        return `변경 전`;
+      case "pl":
+        return `Przed`;
+      case "pt-BR":
+        return `Antes`;
+      case "ru":
+        return `До`;
+      case "vi":
+        return `Trước`;
+      case "zh-Hans":
+        return `之前`;
+      case "zh-Hant":
+        return `之前`;
+      case "en-XA":
+        return `[Ɓéƒöŕé ~~]`;
+      case "ar-XB":
+        return `‮Before‬`;
+    }
+    return `Before`;
+  }
   function projectFilesPending(input) {
     const commit = input.commit;
     switch (currentLanguage()) {
@@ -30722,10 +30755,15 @@ ${events}` : prompt;
       notes.push(
         waiting.removed ? settingsRunbooksProjectRemoved({ commit }) : settingsRunbooksProjectWaiting({ commit })
       );
-      for (const file of waiting.files)
+      for (const file of waiting.files) {
         notes.push(
           file.change === "add" ? settingsRunbooksProjectFileAdded({ path: file.path }) : file.change === "remove" ? settingsRunbooksProjectFileRemoved({ path: file.path }) : settingsRunbooksProjectFileChanged({ path: file.path })
         );
+        if (file.before !== void 0) notes.push(`${projectFilesBefore()}
+${file.before}`);
+        if (file.after !== void 0) notes.push(`${projectFilesAfter()}
+${file.after}`);
+      }
     }
     return {
       from: project.commit ? settingsRunbooksProjectFrom({

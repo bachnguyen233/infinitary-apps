@@ -10,10 +10,11 @@ import {
   PROJECT_RUNBOOK_CHANGED_FILES,
   type ProjectRunbookView,
   type RunbookManifest,
+  runbookIdSchema,
   runbookManifestSchema,
 } from "@shared/runbooks";
 import { PLUGIN_BYTES_CAP, PLUGIN_FILE_CAP } from "../plugins/pluginSource";
-import { checkRunbookFiles, GUIDANCE_FILES } from "../runbooks/runbookFiles";
+import { checkRunbookFiles, GUIDANCE_FILES, runbookPath } from "../runbooks/runbookFiles";
 import { git, writeGitBlob } from "../workspace/git";
 
 /**
@@ -30,19 +31,31 @@ export type RunbookFolderListing = {
   faults: ProjectFileFault[];
 };
 
+/**
+ * How many runbook folders one repository may bring. Each is written to the
+ * data folder before anyone agrees to it, and git stores equal files once,
+ * so only a count bounds what a small repository can make a read write.
+ */
+export const PROJECT_RUNBOOK_FOLDERS = 20;
+
 /** A git file mode that is a plain file; a link (120000) or a submodule is not. */
 const PLAIN_FILE = /^100(644|755)$/;
 
+/**
+ * The runbook folders at a commit, at most `PROJECT_RUNBOOK_FOLDERS`: those
+ * in `first` (the ones already added), then by name; any past it is a fault.
+ */
 export async function listRunbookFolders(
   repoDir: string,
   commit: string,
+  first: ReadonlySet<string> = new Set(),
 ): Promise<RunbookFolderListing> {
   const listing = await git(
     repoDir,
     ["ls-tree", "-z", commit, "--", `${PROJECT_RUNBOOKS_FOLDER}/`],
     { trim: false },
   );
-  const trees = new Map<string, string>();
+  const found: { folder: string; tree: string }[] = [];
   const faults: ProjectFileFault[] = [];
   for (const entry of listing.split("\0")) {
     if (!entry) continue;
@@ -50,10 +63,18 @@ export async function listRunbookFolders(
     const [, type, object] = entry.slice(0, tab).trim().split(/\s+/);
     const path = entry.slice(tab + 1);
     const folder = path.slice(PROJECT_RUNBOOKS_FOLDER.length + 1);
-    if (type === "tree" && object) trees.set(folder, object);
-    else faults.push({ kind: "unknown-file", path });
+    if (type !== "tree" || !object) faults.push({ kind: "unknown-file", path });
+    // git holds any name, `..` included, and the folder's name becomes a path in the data folder.
+    else if (!runbookIdSchema.safeParse(folder).success) faults.push({ kind: "bad-key", path });
+    else found.push({ folder, tree: object });
   }
-  return { trees, faults };
+  const kept = [
+    ...found.filter(({ folder }) => first.has(folder)),
+    ...found.filter(({ folder }) => !first.has(folder)),
+  ];
+  for (const { folder } of kept.splice(PROJECT_RUNBOOK_FOLDERS))
+    faults.push({ kind: "unknown-file", path: folderPath(folder) });
+  return { trees: new Map(kept.map(({ folder, tree }) => [folder, tree])), faults };
 }
 
 /** The tree of one runbook folder at a commit, or undefined when the commit has none. */
@@ -77,8 +98,8 @@ export function folderPath(folder: string): string {
 
 /**
  * Writes one runbook folder's tree into `into` as plain files, or answers
- * the faults that keep it out: a link or submodule, or a tree past the
- * installer's bounds. `into` is made fresh.
+ * the faults that keep it out: a link or submodule, a name that leaves the
+ * folder, or a tree past the installer's bounds. `into` is made fresh.
  */
 export async function writeRunbookTree(
   repoDir: string,
@@ -87,7 +108,7 @@ export async function writeRunbookTree(
   into: string,
 ): Promise<{ written: true } | { faults: ProjectFileFault[] }> {
   const listing = await git(repoDir, ["ls-tree", "-r", "-z", "--long", tree], { trim: false });
-  const files: { path: string; object: string }[] = [];
+  const files: { to: string; object: string }[] = [];
   const faults: ProjectFileFault[] = [];
   let bytes = 0;
   for (const entry of listing.split("\0")) {
@@ -99,18 +120,24 @@ export async function writeRunbookTree(
       faults.push({ kind: "not-text", path: `${folderPath(folder)}/${path}` });
       continue;
     }
+    let to: string;
+    try {
+      to = runbookPath(into, path);
+    } catch {
+      faults.push({ kind: "unknown-file", path: `${folderPath(folder)}/${path}` });
+      continue;
+    }
     bytes += Number(size) || 0;
-    files.push({ path, object });
+    files.push({ to, object });
   }
   if (files.length > PLUGIN_FILE_CAP || bytes > PLUGIN_BYTES_CAP)
     faults.push({ kind: "too-large", path: folderPath(folder), limit: PLUGIN_BYTES_CAP });
   if (faults.length > 0) return { faults };
   await rm(into, { recursive: true, force: true });
   await mkdir(into, { recursive: true });
-  for (const file of files) {
-    const to = join(into, file.path);
+  for (const { to, object } of files) {
     await mkdir(dirname(to), { recursive: true });
-    await writeGitBlob(repoDir, file.object, to);
+    await writeGitBlob(repoDir, object, to);
   }
   return { written: true };
 }

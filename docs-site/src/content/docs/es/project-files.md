@@ -9,7 +9,7 @@ source:
   "#automations":
     "1138c603a2a9f618"
   "#runbooks":
-    "06fae364041082cc"
+    "0f2b1cdccc526b5d"
   "#when-a-change-takes-effect":
     "e2524b567a2b0235"
   "#what-stays-in-settings":
@@ -128,6 +128,7 @@ Para eliminarla, quita los dos archivos de la rama predeterminada.
 Cada carpeta en `runbooks`, como `runbooks/release/`, es un manual para el proyecto en el que está el repositorio.
 Se escribe como cualquier manual que haces tú (consulta [Crea los tuyos](/es/runbooks/#make-your-own)): un `runbook.json` cuyo `id` es el nombre de la carpeta, y los archivos que nombra.
 Una carpeta de manual contiene como mucho 400 archivos y 8 MB.
+Un repositorio aporta como mucho 20 manuales.
 
 Un manual de un repositorio guía solo a su propio proyecto, así que su `runbook.json` no puede nombrar `wakes`, `offers`, `startsOff`, `projects` ni `naming`.
 Puede nombrar un manual incluido en `replaces`: mientras el tuyo está activo, ese manual incluido no guía a nadie en este proyecto, y sigue guiando tus otros proyectos.

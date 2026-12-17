@@ -137,15 +137,19 @@ It may not declare `wakes`, `offers`, `startsOff`, `projects` or `naming`: each 
 `replaces` may name only a built-in runbook, which it turns off for its own project's tasks while it is on.
 A manifest naming `panels` still reads, its panels listed as not shown, since a project's runbook shows none yet.
 A folder holds at most 400 files and 8 MB, of plain files only; its 64 KB cap per file does not apply.
+A repository brings at most 20 runbooks (`PROJECT_RUNBOOK_FOLDERS`), those already added first and then by name, since each is written to the data folder before anyone adds it; every folder past that is a fault.
+A folder's name is lowercase words joined by hyphens, and a folder or file whose name leaves the folder it is in is a fault and is never written.
 The editor's schema is published at `https://docs.getinfinitary.com/schemas/project-runbook.schema.json`.
 
 A runbook arrives off and serves nothing.
 Turning it on in Settings → Runbooks, or the first mate's `app_change runbook`, puts up the host's add card, which names the repository and commit (From), what it reaches (Reaches) and any built-in it turns off for the project (Turns off).
 The captain's Add it copies the version the card showed into the data folder (`<userData>/project-runbooks/`, written only by `ProjectRunbooks`), and only that kept copy serves.
 A version that landed since the card went up is not the one it adds.
+The card outlives a restart of the app, so what it showed is saved beside the switches; a card out of date adds nothing and says so in the feed.
 
 A later version replaces the kept copy at once only when every commit that touched the runbook's folder since the kept one landed through a merge the captain clicked, the rules' own rule ("Which text runs").
 Any other change waits for Apply in Settings → Runbooks, which shows each changed file Before and After; the kept copy serves meanwhile, and Apply is refused when the change moved since.
+The phone's Runbooks page shows the same text beside its Apply, and the first mate's `app_state` names the changed files without it.
 A change that landed while the add card was up is judged the same way at the next look, since Add it adds the version the card showed.
 A removed folder of a runbook that is on waits for Apply the same way, and Apply turns it off; one that is off goes at once.
 A faulty version holds back only its own runbook, whose kept copy keeps serving, and the fault shows with the others.

@@ -70,7 +70,10 @@ export async function startHomeRunbooks({
     },
     now: Date.now,
   });
-  projectRunbooks.bindBuiltins(runbooks.builtins().map(({ id, name }) => ({ id, name })));
+  projectRunbooks.bindBuiltins(
+    runbooks.builtins().map(({ id, name }) => ({ id, name })),
+    (id) => runbooks.projectMayReplace(id),
+  );
   runbooks.bindProjects(projectRunbooks, () => !policy.current().effective.disableRepositorySkills);
   policy.subscribe(() => runbooks.policyChanged());
   startTimings.mark("settings-runbooks");

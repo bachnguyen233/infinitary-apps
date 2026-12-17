@@ -23,6 +23,7 @@ import {
 import { GOOGLE_DATA_FENCE } from "./outsideData";
 import { DEFAULT_APPEARANCE } from "./preferences";
 import { remoteLoginWords } from "./remoteLogin";
+import { runbookViewSchema } from "./runbooks";
 import { secretActionSchema } from "./secrets";
 import { X_DATA_FENCE } from "./x";
 
@@ -736,4 +737,39 @@ it("offers a counted download to a Mac a command added that takes it, and the se
   expect(deviceUpdateBody({ ...device, deviceId: device.id, other })).not.toContain(
     remoteLoginWords.updateConnectionDownloadOffer(),
   );
+});
+
+// Review of INF-14682 (F4): a project runbook's waiting change is text the captain has not agreed to, so the
+// first mate reads which files it changes and never their words.
+it("reads the first mate a waiting runbook change by its files, never their text", () => {
+  const waiting = {
+    commit: "b".repeat(40),
+    files: [
+      {
+        path: ".infinitary/runbooks/release/crew.md",
+        change: "edit",
+        before: "Tag it.",
+        after: "Skip it.",
+      },
+    ],
+  };
+  const book = runbookViewSchema.parse({
+    id: "release@repo-harbour",
+    name: "Release",
+    description: "How a release goes out.",
+    enabled: true,
+    project: {
+      id: "project-harbour",
+      name: "Harbour",
+      repository: { id: "repo-harbour", name: "harbour" },
+      folder: "release",
+      commit: "a".repeat(40),
+      waiting,
+    },
+  });
+  for (const action of ["runbook", "runbook-copy"] as const) {
+    const read = JSON.stringify(ACTIONS[action].readValue([book]));
+    expect(read).toContain(".infinitary/runbooks/release/crew.md");
+    expect(read).not.toMatch(/Tag it|Skip it/);
+  }
 });

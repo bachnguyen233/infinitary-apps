@@ -9,7 +9,7 @@ source:
   "#automations":
     "1138c603a2a9f618"
   "#runbooks":
-    "06fae364041082cc"
+    "0f2b1cdccc526b5d"
   "#when-a-change-takes-effect":
     "e2524b567a2b0235"
   "#what-stays-in-settings":
@@ -128,6 +128,7 @@ Infinitary는 각 자동화를 가져온 파일과 버전과 함께 **설정 →
 `runbooks/release/`처럼 `runbooks` 안의 폴더 하나는 그 저장소가 속한 프로젝트의 런북 하나예요.
 직접 만드는 런북과 똑같이 써요([직접 만들기](/ko/runbooks/#make-your-own) 참고). `id`가 폴더 이름인 `runbook.json`과, 그 파일이 가리키는 파일들이에요.
 런북 폴더 하나에는 파일을 최대 400개, 8 MB까지 담을 수 있어요.
+저장소 하나에서는 런북을 최대 20개까지 가져와요.
 
 저장소에서 온 런북은 그 저장소의 프로젝트만 안내하므로, 그 `runbook.json`에는 `wakes`, `offers`, `startsOff`, `projects`, `naming`을 적을 수 없어요.
 `replaces`에 기본 제공 런북을 적을 수는 있어요. 이 런북이 켜져 있는 동안 그 기본 제공 런북은 이 프로젝트에서 아무도 안내하지 않고, 다른 프로젝트에서는 계속 안내해요.

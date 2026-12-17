@@ -295,6 +295,9 @@ test("the phone's Settings pages say what the computer holds, in the computer's 
       notes: [
         `Its folder changed at ${commit.slice(0, 7)} in a change you did not merge. The version you added serves until you apply this change.`,
         ".infinitary/runbooks/release/crew.md changed",
+        // Apply on the phone serves this text, so the phone shows it, as the desktop does.
+        "Before\nTag each release from main.\n",
+        "After\nTag each release from main after its checks pass.\n",
       ],
       apply: { commit, label: "Apply" },
     });
