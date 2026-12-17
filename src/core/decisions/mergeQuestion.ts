@@ -107,6 +107,7 @@ export function mergeState(
 export function riskRadarFact(risk: RiskDeclaration | undefined): string {
   return JSON.stringify(
     Object.fromEntries(
+      // i18n-exempt: a fact served to the decision model
       RISK_DIMENSIONS.map((dimension) => [dimension, risk?.[dimension].level ?? "not assessed"]),
     ),
   );
