@@ -75,8 +75,8 @@ export type PersonalExtensionsOptions = {
    */
   integrations?: (panel: PanelCaller) => PanelIntegrationsReach;
   /**
-   * The panels loaded at a start, before any reaches an integration, so
-   * the ones saved before several accounts keep their connection
+   * The panels loaded at a start, handed over once loaded, so the ones saved
+   * before several accounts keep their connection
    * (docs/integrations.md, "Several accounts"; the service's `tieSavedPanels`).
    */
   savedPanels?: (panels: PanelCaller[]) => void;

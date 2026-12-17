@@ -398,13 +398,15 @@ describe("a panel grant on a service that gains a second connection", () => {
       });
       const refOf = (name: string) =>
         service.roster().find((entry) => entry.name === name)?.connection as string;
-      return { service, panel: service.forPanel(caller), refOf };
+      const panelOf = (key: string) => service.forPanel({ ...caller, key });
+      return { service, panel: service.forPanel(caller), panelOf, refOf };
     };
     return { root, caller, workspaces, start, ...start() };
   }
 
   it("keeps reaching the workspace it reached before the second arrived", () => {
     const home = slackHome(["Slack"]);
+    home.service.tieSavedPanels([]);
     expect(home.panel.show("Slack")).toMatchObject({ connection: home.refOf("Slack") });
     home.workspaces.push("Slack Harbour");
     expect(home.panel.show("Slack")).toMatchObject({ connection: home.refOf("Slack") });
@@ -416,13 +418,25 @@ describe("a panel grant on a service that gains a second connection", () => {
     const home = slackHome(["Slack", "Slack Harbour"]);
     expect(existsSync(join(home.root, "panel-pins.json"))).toBe(false);
     expect(home.panel.show("Slack")).toMatchObject({ connection: home.refOf("Slack") });
+    home.service.tieSavedPanels([home.caller]);
     expect(JSON.parse(readFileSync(join(home.root, "panel-pins.json"), "utf8"))).toEqual({
-      "workspace:rehearsals": { slack: home.refOf("Slack") },
+      saved: true,
+      pins: { "workspace:rehearsals": { slack: home.refOf("Slack") } },
+    });
+  });
+
+  it("keeps treating loaded panels as saved after a quit before the start ties them", () => {
+    const first = slackHome(["Slack", "Slack Harbour"]);
+    first.panel.show("Slack");
+    const again = first.start();
+    expect(again.panelOf("workspace:tour").show("Slack")).toMatchObject({
+      connection: again.refOf("Slack"),
     });
   });
 
   it("stays on its connection after the person renames it", () => {
     const home = slackHome(["Slack"]);
+    home.service.tieSavedPanels([]);
     const ref = home.refOf("Slack");
     home.panel.show("Slack");
     home.service.configure("mcp-slack", { name: "Studio Slack" });

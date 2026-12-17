@@ -16,21 +16,29 @@ import type { IntegrationRow } from "./connectionNames";
  * connection alone: a rename, or a second account of the same service,
  * moves no grant. So a new entry naming a service of several connections
  * by the service's name is refused like any other caller. The panels
- * already saved when this build first starts are tied once, before any
- * of them reaches anything, to the connection their names reached before
- * several accounts were possible, the connection whose own name or id it
- * is (`tieSaved`), so such a panel keeps working when a second account
- * arrives, or already has two. A tie to a connection since removed is
- * looked up again the same way as a new entry.
+ * already saved when this build first starts are tied once to the
+ * connection their names reached before several accounts were possible,
+ * the connection whose own name or id it is (`tieSaved`), so such a panel
+ * keeps working when a second account arrives, or already has two. A tie
+ * to a connection since removed is looked up again the same way as a new
+ * entry.
  *
  * One file, `userData/integrations/panel-pins.json`, 0600 in a 0700
- * folder, written whole: panel key, then the entry's name as the compared
- * form, to the connection's reference. An unreadable file reads as empty,
- * which leaves each entry to be looked up again like a new one.
+ * folder, written whole on every tie: `saved`, whether the saved panels
+ * are tied yet, and `pins`, panel key, then the entry's name as the
+ * compared form, to the connection's reference. `saved` is set only by
+ * `tieSaved`, so a quit before it leaves the next start treating its
+ * loaded panels as saved again, with the ties already made kept. An
+ * unreadable file reads as tied with no pins, which leaves each entry to
+ * be looked up again like a new one.
  */
 
 const FILE = "panel-pins.json";
-const fileSchema = z.record(z.string(), z.record(z.string(), z.string()));
+type Pins = Record<string, Record<string, string>>;
+const fileSchema = z.strictObject({
+  saved: z.boolean(),
+  pins: z.record(z.string(), z.record(z.string(), z.string())),
+});
 
 /** How a grant finds its connection; `pinning` sets the service-name refusal aside, for `tieSaved`. */
 export type GrantLookup = {
@@ -40,11 +48,11 @@ export type GrantLookup = {
 };
 
 export class PanelGrants {
-  private pins: Record<string, Record<string, string>> | undefined;
+  private pins: Pins | undefined;
   /**
-   * The file had never been written when first read, and the saved panels
-   * are not tied yet: every panel reaching now was loaded at this start,
-   * since panels start before `tieSaved` runs, so each is a saved one.
+   * The saved panels are not tied yet: every panel reaching now was loaded
+   * at this start, since panels start before `tieSaved` runs, so each is a
+   * saved one.
    */
   private fresh = false;
 
@@ -62,8 +70,7 @@ export class PanelGrants {
   ): IntegrationRow | undefined {
     const name = this.lookup.nameKey(use.integration);
     const pins = this.loaded();
-    const pinned = pins[panel.key]?.[name];
-    const held = pinned === undefined ? undefined : rows.find((row) => row.ref === pinned);
+    const held = this.held(pins, panel.key, name, rows);
     if (held) return held;
     const found = this.lookup.find(use.integration, rows, this.fresh);
     if (!("connection" in found)) return undefined;
@@ -80,16 +87,23 @@ export class PanelGrants {
     if (!this.fresh) return;
     for (const panel of panels)
       for (const use of panel.uses) {
+        // A tie made before this call stays: a rename since may have moved its name to another connection.
+        if (this.held(pins, panel.key, this.lookup.nameKey(use.integration), rows)) continue;
         const found = this.lookup.find(use.integration, rows, true);
         if ("connection" in found) this.tie(pins, panel, use, found);
       }
-    this.write(pins);
     this.fresh = false;
+    this.write(pins);
+  }
+
+  private held(pins: Pins, panel: string, name: string, rows: IntegrationRow[]) {
+    const pinned = pins[panel]?.[name];
+    return pinned === undefined ? undefined : rows.find((row) => row.ref === pinned);
   }
 
   /** False for an entry that names its connection's reference, which is a tie already. */
   private tie(
-    pins: Record<string, Record<string, string>>,
+    pins: Pins,
     panel: PanelCaller,
     use: PanelIntegrationUse,
     row: IntegrationRow,
@@ -146,27 +160,30 @@ export class PanelGrants {
   }
 
   /** This service is the file's one writer, so it reads it once. */
-  private loaded(): Record<string, Record<string, string>> {
+  private loaded(): Pins {
     if (this.pins) return this.pins;
-    this.fresh = !existsSync(join(this.store.root, FILE));
-    this.pins = this.read();
+    const saved = this.read();
+    this.fresh = !saved.saved;
+    this.pins = saved.pins;
     return this.pins;
   }
 
-  private read(): Record<string, Record<string, string>> {
+  private read(): z.infer<typeof fileSchema> {
+    const file = join(this.store.root, FILE);
+    if (!existsSync(file)) return { saved: false, pins: {} };
     try {
-      return fileSchema.parse(JSON.parse(readFileSync(join(this.store.root, FILE), "utf8")));
+      return fileSchema.parse(JSON.parse(readFileSync(file, "utf8")));
     } catch {
-      return {};
+      return { saved: true, pins: {} };
     }
   }
 
   /** Write whole, never readable by anyone else even mid-write. */
-  private write(pins: Record<string, Record<string, string>>): void {
+  private write(pins: Pins): void {
     mkdirSync(this.store.root, { recursive: true, mode: 0o700 });
     const file = join(this.store.root, FILE);
     const temp = `${file}.${process.pid}.tmp`;
-    writeFileSync(temp, `${JSON.stringify(pins)}\n`, { mode: 0o600 });
+    writeFileSync(temp, `${JSON.stringify({ saved: !this.fresh, pins })}\n`, { mode: 0o600 });
     renameSync(temp, file);
   }
 }
