@@ -56,7 +56,7 @@ function schedulerWith(workspaces: string[]) {
       true,
       "Rehearsal updates",
     );
-  return { integrations, listen };
+  return { integrations, listen, workspaces };
 }
 
 describe("an Automation rule on a service with several connections", () => {
@@ -78,5 +78,18 @@ describe("an Automation rule on a service with several connections", () => {
   it("listens by one connection's own name, and by the service's name while it has one", () => {
     expect(() => schedulerWith(["Slack", "Slack Harbour"]).listen("Slack Harbour")).not.toThrow();
     expect(() => schedulerWith(["Slack"]).listen("Slack")).not.toThrow();
+  });
+
+  // Plan part 1: Automation rules stay on their row once a second account arrives.
+  it("keeps a rule made with one workspace on it when a second arrives", () => {
+    const { integrations, listen, workspaces } = schedulerWith(["Slack"]);
+    const ref = integrations.roster()[0]?.connection;
+    const rule = listen("Slack");
+    workspaces.push("Slack Harbour");
+    expect(
+      rule.spec.kind === "event" && integrations.listenable(rule.spec.integration, SLACK_MENTIONED),
+    ).toMatchObject({
+      connection: ref,
+    });
   });
 });

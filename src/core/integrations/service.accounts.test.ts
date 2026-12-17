@@ -433,6 +433,18 @@ describe("a panel grant on a service that gains a second connection", () => {
     });
   });
 
+  // Plan part 1: approvals stay on their row once a second account arrives.
+  it("keeps an Always allow on the first workspace when a second arrives", () => {
+    const home = slackHome(["Slack"]);
+    home.service.setRule("mcp-slack", "send_message", true);
+    const ref = home.refOf("Slack");
+    home.workspaces.push("Slack Harbour");
+    const ruleOf = (connection: string) =>
+      home.service.roster().find((entry) => entry.connection === connection)?.actions[0]?.rule;
+    expect(ruleOf(ref)).toBe("allow");
+    expect(ruleOf(home.refOf("Slack Harbour"))).toBe("ask");
+  });
+
   it("refuses a panel added after the start that grants the service's own name while two exist", () => {
     const home = slackHome(["Slack", "Slack Harbour"]);
     home.service.tieSavedPanels([]);
