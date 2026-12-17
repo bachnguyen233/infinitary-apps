@@ -2140,7 +2140,7 @@
 "integrationsAheadExact" = "Ten sam rodzaj żądania pod adres %1$@";
 "integrationsAheadExample" = "Przykładowe żądanie";
 "integrationsAheadNeeds" = "Do tej pracy potrzeba";
-"integrationsAheadNote" = "Twoja zgoda obejmuje zaznaczone wiersze do zamknięcia tego zadania. O wszystko inne nadal pojawi się pytanie.";
+"integrationsAheadNote" = "Twoja zgoda obejmuje zaznaczone wiersze dla tego zadania i każdego zadania, które przejmie jego pracę. O wszystko inne nadal pojawi się pytanie.";
 "integrationsAheadTitle" = "Zezwolić temu zadaniu na korzystanie z %1$@?";
 "integrationsAskAddOrChange" = "Dodanie lub zmiana %1$@";
 "integrationsAskAlways" = "Zawsze zezwalaj";
@@ -5518,6 +5518,11 @@
 "settingsIntegrationsConnectionsTitle" = "Połączenia";
 "settingsIntegrationsCopying" = "Kopiowanie...";
 "settingsIntegrationsData" = "Dane";
+"settingsIntegrationsDirectionYesEverywhere" = "Dla każdego projektu";
+"settingsIntegrationsDirectionYesOpen" = "Pokaż";
+"settingsIntegrationsDirectionYesProject" = "Dla %1$@";
+"settingsIntegrationsDirectionYeses" = "Dozwolone przez twoje wytyczne";
+"settingsIntegrationsDirectionYesesNote" = "Zapis członka załogi przechodzi bez pytania, gdy wskazuje wytyczną, której słowa go obejmują.";
 "settingsIntegrationsHomeLineNone" = "Komputer pierwszego oficera.";
 "settingsIntegrationsIntro" = "To, do czego twój pierwszy oficer i twoja załoga mają dostęp poza twoimi projektami, oraz to, jak każdy komputer łączy się z miejscem, w którym znajdują się twoje projekty.";
 "settingsIntegrationsMcpAdd" = "Serwer MCP";
@@ -5546,7 +5551,7 @@
 "settingsIntegrationsStarting" = "Uruchamianie...";
 "settingsIntegrationsTaskYes" = "%1$@: %2$@";
 "settingsIntegrationsTaskYeses" = "Dozwolone dla otwartych zadań";
-"settingsIntegrationsTaskYesesNote" = "Każda zgoda trwa do zamknięcia swojego zadania.";
+"settingsIntegrationsTaskYesesNote" = "Każda trwa, dopóki jej zadanie jest otwarte, i przechodzi na zadanie, które przejmuje jego pracę.";
 "settingsIntegrationsThroughCli" = "przez GitHub CLI";
 "settingsIntegrationsTitle" = "Integracje";
 "settingsIntegrationsUnreachable" = "poza zasięgiem";

@@ -1251,6 +1251,18 @@
   "settingsIntegrationsConnectionsTitle": "Połączenia",
   "settingsIntegrationsCopying": "Kopiowanie...",
   "settingsIntegrationsData": "Dane",
+  "settingsIntegrationsDirectionYesCount": {
+    "plural": "count",
+    "one": "{count} wytyczna",
+    "few": "{count} wytyczne",
+    "many": "{count} wytycznych",
+    "other": "{count} wytycznej"
+  },
+  "settingsIntegrationsDirectionYesEverywhere": "Dla każdego projektu",
+  "settingsIntegrationsDirectionYesOpen": "Pokaż",
+  "settingsIntegrationsDirectionYesProject": "Dla {project}",
+  "settingsIntegrationsDirectionYeses": "Dozwolone przez twoje wytyczne",
+  "settingsIntegrationsDirectionYesesNote": "Zapis członka załogi przechodzi bez pytania, gdy wskazuje wytyczną, której słowa go obejmują.",
   "settingsIntegrationsHomeLine": {
     "plural": "count",
     "one": "Komputer pierwszego oficera. Twój pierwszy oficer i twoja załoga na każdym komputerze mają dostęp do {hosts} przez to logowanie.",
@@ -1286,7 +1298,7 @@
   "settingsIntegrationsStarting": "Uruchamianie...",
   "settingsIntegrationsTaskYes": "{action}: {place}",
   "settingsIntegrationsTaskYeses": "Dozwolone dla otwartych zadań",
-  "settingsIntegrationsTaskYesesNote": "Każda zgoda trwa do zamknięcia swojego zadania.",
+  "settingsIntegrationsTaskYesesNote": "Każda trwa, dopóki jej zadanie jest otwarte, i przechodzi na zadanie, które przejmuje jego pracę.",
   "settingsIntegrationsThroughCli": "przez GitHub CLI",
   "settingsIntegrationsTitle": "Integracje",
   "settingsIntegrationsUnreachable": "poza zasięgiem",

@@ -3,7 +3,7 @@
   "integrationsAheadExact": "Ten sam rodzaj żądania pod adres {path}",
   "integrationsAheadExample": "Przykładowe żądanie",
   "integrationsAheadNeeds": "Do tej pracy potrzeba",
-  "integrationsAheadNote": "Twoja zgoda obejmuje zaznaczone wiersze do zamknięcia tego zadania. O wszystko inne nadal pojawi się pytanie.",
+  "integrationsAheadNote": "Twoja zgoda obejmuje zaznaczone wiersze dla tego zadania i każdego zadania, które przejmie jego pracę. O wszystko inne nadal pojawi się pytanie.",
   "integrationsAheadTitle": "Zezwolić temu zadaniu na korzystanie z {place}?",
   "integrationsAskAddOrChange": "Dodanie lub zmiana {path}",
   "integrationsAskAlways": "Zawsze zezwalaj",

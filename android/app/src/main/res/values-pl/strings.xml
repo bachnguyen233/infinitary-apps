@@ -2653,7 +2653,7 @@
     <string name="integrationsAheadExact">Ten sam rodzaj żądania pod adres %1$s</string>
     <string name="integrationsAheadExample">Przykładowe żądanie</string>
     <string name="integrationsAheadNeeds">Do tej pracy potrzeba</string>
-    <string name="integrationsAheadNote">Twoja zgoda obejmuje zaznaczone wiersze do zamknięcia tego zadania. O wszystko inne nadal pojawi się pytanie.</string>
+    <string name="integrationsAheadNote">Twoja zgoda obejmuje zaznaczone wiersze dla tego zadania i każdego zadania, które przejmie jego pracę. O wszystko inne nadal pojawi się pytanie.</string>
     <string name="integrationsAheadTitle">Zezwolić temu zadaniu na korzystanie z %1$s?</string>
     <string name="integrationsAskAddOrChange">Dodanie lub zmiana %1$s</string>
     <string name="integrationsAskAlways">Zawsze zezwalaj</string>
@@ -6841,6 +6841,17 @@
     <string name="settingsIntegrationsConnectionsTitle">Połączenia</string>
     <string name="settingsIntegrationsCopying">Kopiowanie...</string>
     <string name="settingsIntegrationsData">Dane</string>
+    <plurals name="settingsIntegrationsDirectionYesCount">
+        <item quantity="one">%1$s wytyczna</item>
+        <item quantity="few">%1$s wytyczne</item>
+        <item quantity="many">%1$s wytycznych</item>
+        <item quantity="other">%1$s wytycznej</item>
+    </plurals>
+    <string name="settingsIntegrationsDirectionYesEverywhere">Dla każdego projektu</string>
+    <string name="settingsIntegrationsDirectionYesOpen">Pokaż</string>
+    <string name="settingsIntegrationsDirectionYesProject">Dla %1$s</string>
+    <string name="settingsIntegrationsDirectionYeses">Dozwolone przez twoje wytyczne</string>
+    <string name="settingsIntegrationsDirectionYesesNote">Zapis członka załogi przechodzi bez pytania, gdy wskazuje wytyczną, której słowa go obejmują.</string>
     <plurals name="settingsIntegrationsHomeLine">
         <item quantity="one">Komputer pierwszego oficera. Twój pierwszy oficer i twoja załoga na każdym komputerze mają dostęp do %2$s przez to logowanie.</item>
         <item quantity="few">Komputer pierwszego oficera. Twój pierwszy oficer i twoja załoga na każdym komputerze mają dostęp do %2$s przez te logowania.</item>
@@ -6875,7 +6886,7 @@
     <string name="settingsIntegrationsStarting">Uruchamianie...</string>
     <string name="settingsIntegrationsTaskYes">%1$s: %2$s</string>
     <string name="settingsIntegrationsTaskYeses">Dozwolone dla otwartych zadań</string>
-    <string name="settingsIntegrationsTaskYesesNote">Każda zgoda trwa do zamknięcia swojego zadania.</string>
+    <string name="settingsIntegrationsTaskYesesNote">Każda trwa, dopóki jej zadanie jest otwarte, i przechodzi na zadanie, które przejmuje jego pracę.</string>
     <string name="settingsIntegrationsThroughCli">przez GitHub CLI</string>
     <string name="settingsIntegrationsTitle">Integracje</string>
     <string name="settingsIntegrationsUnreachable">poza zasięgiem</string>
