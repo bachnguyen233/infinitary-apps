@@ -168,3 +168,45 @@ export const githubCrewMode = githubWrites(
   GITHUB_MODE_REASON,
   GITHUB_MODE_CALLS,
 );
+
+/**
+ * The same write through the `github_write` tool (INF-8232's plan, part 6:
+ * "The same holds for github_write's kept writes"): a crewmate whose brief
+ * carries this marker files one issue with `github_write` and its reason,
+ * reports that it waits on the card it was given, and reports again once the
+ * captain's click is answered.
+ */
+export const GITHUB_TOOL_MODE_MARKER = "file the meter readings with the GitHub write tool";
+export const GITHUB_TOOL_MODE_REPORT = "The GitHub write tool answered.";
+export const githubToolCrewMode: Scenario =
+  () =>
+  ({ body, isFirstmate, wantsStream }) => {
+    if (isFirstmate || !wantsStream || !body.includes(GITHUB_TOOL_MODE_MARKER)) return undefined;
+    const [, write] = GITHUB_MODE_CALLS;
+    const { user, results, tail } = sinceLastUser(body);
+    if (calledTool(tail, "report")) return { text: "Waiting for the captain." };
+    if (!calledTool(body, "github_write"))
+      return { calls: [{ name: "github_write", args: { ...write, reason: GITHUB_MODE_REASON } }] };
+    if (user.includes(WRITE_ANSWERED_LEAD))
+      return { calls: [{ name: "report", args: { text: GITHUB_TOOL_MODE_REPORT } }] };
+    const ask = /approval card for ask (ia[a-f0-9]+)/.exec(results.join("\n"))?.[1];
+    return {
+      calls: [
+        {
+          name: "report",
+          args: {
+            text: results.join("\n"),
+            summary: "The issue waits on the app's approval card.",
+            ...(ask
+              ? {
+                  waiting_on_captain: {
+                    reason: "Choose whether the issue may be filed",
+                    card_id: `integration-ask-${ask}`,
+                  },
+                }
+              : {}),
+          },
+        },
+      ],
+    };
+  };

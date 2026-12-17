@@ -15,7 +15,10 @@ import {
   GITHUB_MODE_CALLS,
   GITHUB_MODE_MARKER,
   GITHUB_MODE_REASON,
+  GITHUB_TOOL_MODE_MARKER,
+  GITHUB_TOOL_MODE_REPORT,
   githubCrewMode,
+  githubToolCrewMode,
 } from "./scenarios/githubPlaceAllow";
 import { showCard, shownCard } from "./stack";
 import { pressKey } from "./windowKeys";
@@ -29,6 +32,8 @@ import { pressKey } from "./windowKeys";
  * alone applies the mode: under Ask first the read runs and the change asks on its approval
  * card with Only this time alone; under Automatic review the reviewer
  * reads the change, not the read, and its block asks on the ordinary card.
+ * The same write sent through the `github_write` tool gets the same
+ * answer in both modes ("The same holds for github_write's kept writes").
  */
 
 let launched: LaunchedApp | undefined;
@@ -51,13 +56,17 @@ const titles = (page: Page) =>
   page.evaluate(async () => (await window.infinitary.cards.list()).map((card) => card.title));
 
 /** Launch with the GitHub sign-in, set the crew's mode, and Always allow both GitHub actions. */
-async function start(mode: ApprovalMode, env: Record<string, string> = {}) {
+async function start(
+  mode: ApprovalMode,
+  env: Record<string, string> = {},
+  marker: string = GITHUB_MODE_MARKER,
+) {
   const userDataDir = scratchDir("infinitary-crew-mode-");
   seedGitHubSignIn(userDataDir);
   github = await startGitHubStub({ host: "github.com" });
   launched = await launchApp({
     withMockProvider: true,
-    scenarios: [githubCrewMode],
+    scenarios: [githubCrewMode, githubToolCrewMode],
     userDataDir,
     env: { ...github.env, ...env },
   });
@@ -90,7 +99,7 @@ async function start(mode: ApprovalMode, env: Record<string, string> = {}) {
   );
   const input = promptInput(page);
   await input.click();
-  await input.fill(`${SPAWN_PROMPT_MARKER} ${GITHUB_MODE_MARKER}`);
+  await input.fill(`${SPAWN_PROMPT_MARKER} ${marker}`);
   await input.press("Enter");
   return launched;
 }
@@ -159,6 +168,62 @@ test("under Automatic review the reviewer reads a crewmate's GitHub change, not 
     input: { method: WRITE.method, path: WRITE.path },
   });
   // Its block asks on the ordinary card, which keeps the task's yes.
+  await expect(
+    card.getByRole("button", { name: INTEGRATION_APPROVAL_WORDS.task, exact: true }),
+  ).toHaveCount(1);
+  await expect(cardBody(page, CHANGE_TITLE).locator("[data-inf-ask-first]")).toHaveCount(0);
+});
+
+test("under Ask first a crewmate's github_write asks once on the same card though Always allow is set", async () => {
+  test.setTimeout(240_000);
+  const { page } = await start("ask", {}, GITHUB_TOOL_MODE_MARKER);
+  const card = await approval(page);
+
+  expect(github?.requests()).not.toContain(`POST ${WRITE.path}`);
+  const body = cardBody(page, CHANGE_TITLE);
+  await expect(body.locator("[data-inf-ask-facts]")).toContainText(GITHUB_MODE_REASON);
+  await expect(body.locator("[data-inf-ask-first]")).toHaveText(INTEGRATION_ASK_WORDS.askFirst);
+  await expect(card.getByRole("button", { name: INTEGRATION_APPROVAL_WORDS.task })).toHaveCount(0);
+  await expect(
+    card.getByRole("button", { name: INTEGRATION_ASK_WORDS.alwaysHere, exact: true }),
+  ).toHaveCount(0);
+
+  await pressKey(
+    card.getByRole("button", { name: INTEGRATION_APPROVAL_WORDS.once, exact: true }),
+    "Enter",
+  );
+  await expect
+    .poll(() => github?.requests().filter((one) => one === `POST ${WRITE.path}`).length, {
+      timeout: 30_000,
+    })
+    .toBe(1);
+  // The crewmate heard the click's answer and reported after it.
+  await expect
+    .poll(
+      () =>
+        page.evaluate(async (marker) => {
+          const row = (await window.infinitary.tasks.board()).tasks.find((task) =>
+            task.title.includes(marker),
+          );
+          return row ? ((await window.infinitary.tasks.detail(row.id))?.outcome ?? "") : "";
+        }, GITHUB_TOOL_MODE_MARKER),
+      { timeout: 45_000 },
+    )
+    .toContain(GITHUB_TOOL_MODE_REPORT);
+});
+
+test("under Automatic review the reviewer reads a crewmate's github_write once, and its block asks the captain", async () => {
+  test.setTimeout(240_000);
+  jev = await startJevStandIn((id) => (id === "review" ? "block-data" : undefined));
+  const { page } = await start("auto", { INFINITARY_JEV_URL: jev.url }, GITHUB_TOOL_MODE_MARKER);
+  const card = await approval(page);
+
+  expect(github?.requests()).not.toContain(`POST ${WRITE.path}`);
+  const reviewed = (jev?.asked ?? []).flatMap((one) =>
+    one.id === "review" ? [String(one.state.action_input ?? "")] : [],
+  );
+  expect(reviewed).toHaveLength(1);
+  expect(reviewed[0]).toContain(WRITE.path);
   await expect(
     card.getByRole("button", { name: INTEGRATION_APPROVAL_WORDS.task, exact: true }),
   ).toHaveCount(1);
