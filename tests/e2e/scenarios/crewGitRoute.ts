@@ -7,9 +7,9 @@ import { calledTool, providerMessages } from "../providerRequest";
  * for git (`docs/forge.md`, "Crew git through the app") into `out`: its
  * whole environment, its key file, where git sends a github.com address,
  * what git's credential fill gives for the endpoint and for github.com
- * itself, and then fetches, pushes a branch of its own and pushes `main`
- * to `repository` (`REPOSITORY` on github.com unless named). It reports
- * once the file is written.
+ * itself, and then pushes a branch of its own to `repository` (`REPOSITORY`
+ * on github.com unless named), fetches its `main` and pushes one commit on
+ * top of it to `main`. It reports once the file is written.
  */
 export const CREW_GIT_ROUTE_MARKER = "read how this shell reaches github";
 export const CREW_GIT_ROUTE_REPORT = "The shell's git readings are written";
@@ -27,7 +27,11 @@ function readings(out: string, repository: string): string {
     `echo "== host fill"; printf 'url=%s\\n\\n' "$url" | git credential fill`,
     'echo "== ls-remote"; git ls-remote "$url"',
     'echo "== push own"; git push "$url" HEAD:refs/heads/inf/journey-push',
-    'echo "== push main"; git push "$url" HEAD:refs/heads/main',
+    // Git itself rejects a push over a commit it has not fetched, before any
+    // request; a commit on top of the host's main reaches the endpoint's rule.
+    'echo "== fetch main"; git fetch "$url" main',
+    'next=$(git -c user.name=Crew -c user.email=crew@localhost commit-tree -p FETCH_HEAD -m "on top of main" "FETCH_HEAD^{tree}")',
+    'echo "== push main"; git push "$url" "$next":refs/heads/main',
     'echo "== end"',
     `} > ${quoted} 2>&1; echo readings written`,
   ].join("\n");
