@@ -28,25 +28,51 @@ const note = (row: Record<string, unknown>) =>
   appendFileSync(ticks, `${JSON.stringify({ at: new Date().toISOString(), ...row })}\n`);
 
 const MARKER = "fill the commit limit";
-const HOG = "hog.cjs";
+const HOG = "hog.ps1";
 
 // The crewmate runs in a worktree of its own, so the hog writes where the journey reads.
 const hogDir = scratchDir("commit-hog-");
-const hogSource = `const fs=require('node:fs');const path=require('node:path');const dir=process.argv[2];const held=[];let mib=0,fails=0,lastLog=0;const t0=Date.now();
-const log=(o)=>{try{fs.appendFileSync(path.join(dir,'hog-log.txt'),JSON.stringify({t:Date.now()-t0,mib,fails,...o})+'\\n')}catch{}};
-fs.writeFileSync(path.join(dir,'hog-pid.txt'),String(process.pid));
-setInterval(()=>{try{held.push(Buffer.alloc(64*1024*1024,1));mib+=64;if(mib-lastLog>=1024){lastLog=mib;log({})}}catch(e){fails++;if(fails===1||fails%50===0)log({error:String(e&&e.message)})}},20);
+// A program that commits and touches 64 MiB at a time and, once refused, keeps
+// what it holds and keeps asking, never ending by itself: Node ends itself at
+// the first refusal, which leaves the limit after two seconds.
+const hogCs = `using System; using System.IO; using System.Runtime.InteropServices; using System.Threading;
+public static class Hog {
+  [DllImport("kernel32.dll", SetLastError = true)] static extern IntPtr VirtualAlloc(IntPtr a, UIntPtr size, uint type, uint protect);
+  static string log; static DateTime t0;
+  static void Log(long mib, long fails, string error) {
+    try { File.AppendAllText(log, "{\\"t\\":" + (long)(DateTime.UtcNow - t0).TotalMilliseconds + ",\\"mib\\":" + mib + ",\\"fails\\":" + fails + (error == null ? "" : ",\\"error\\":\\"" + error + "\\"") + "}\\n"); } catch {}
+  }
+  public static void Run(string dir) {
+    t0 = DateTime.UtcNow; log = Path.Combine(dir, "hog-log.txt");
+    File.WriteAllText(Path.Combine(dir, "hog-pid.txt"), System.Diagnostics.Process.GetCurrentProcess().Id.ToString());
+    long mib = 0, fails = 0, lastLog = 0; const int chunk = 64 << 20;
+    while (true) {
+      IntPtr p = VirtualAlloc(IntPtr.Zero, (UIntPtr)(ulong)chunk, 0x3000, 0x04);
+      if (p != IntPtr.Zero) {
+        for (int o = 0; o < chunk; o += 4096) Marshal.WriteByte(p, o, 1);
+        mib += 64; if (mib - lastLog >= 1024) { lastLog = mib; Log(mib, fails, null); }
+        Thread.Sleep(20);
+      } else {
+        fails++; if (fails == 1 || fails % 50 == 0) Log(mib, fails, "VirtualAlloc " + Marshal.GetLastWin32Error());
+        Thread.Sleep(100);
+      }
+    }
+  }
+}`;
+const hogSource = `param([string]$Dir)
+Add-Type -TypeDefinition (Get-Content -Raw -LiteralPath (Join-Path $PSScriptRoot 'hog.cs'))
+[Hog]::Run($Dir)
 `;
 
 const hogScenario: Scenario = () => (request) => {
   const { isFirstmate, wantsStream, body } = request;
   if (isFirstmate || !wantsStream || !body.includes(MARKER)) return undefined;
-  if (!body.includes(`node ${HOG}`))
+  if (!body.includes(HOG))
     return {
       calls: [
         {
           name: "bash",
-          args: { command: `node ${HOG} '${hogDir.replaceAll("\\", "/")}'`, background: true },
+          args: { command: `powershell.exe -NoProfile -NonInteractive -ExecutionPolicy Bypass -File ${HOG} '${hogDir.replaceAll("\\", "/")}'`, background: true },
         },
       ],
     };
@@ -123,6 +149,7 @@ function project(git: string): string {
   run("config", "user.name", "Test");
   run("config", "user.email", "test@localhost");
   writeFileSync(join(dir, HOG), hogSource);
+  writeFileSync(join(dir, "hog.cs"), hogCs);
   writeFileSync(join(dir, ".gitignore"), "hog-pid.txt\nhog-log.txt\n");
   run("add", "-A");
   run("commit", "-m", "init");
