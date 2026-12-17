@@ -15,7 +15,6 @@ import {
   SECRET_COPY_WORDS,
   SECRET_ROW_ITEM,
   SECRET_STATE_WORDS,
-  secretFailureWords,
   SECRETS_AREAS,
   SECRETS_CREW_OFF_WORDS,
   SECRETS_KEYRING_WORDS,
@@ -26,6 +25,7 @@ import {
   type SecretEntryInput,
   type SecretsView,
   secretEntryInputSchema,
+  secretFailureWords,
   secretsCrewOff,
   secretsRecoveryCannotConfirm,
 } from "@shared/secrets";

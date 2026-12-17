@@ -1,5 +1,5 @@
-import { lstat } from "node:fs/promises";
 import type { FileHandle } from "node:fs/promises";
+import { lstat } from "node:fs/promises";
 import { dirname, isAbsolute, relative, resolve, sep } from "node:path";
 import type { SecretUseFailure } from "@shared/secrets";
 

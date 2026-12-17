@@ -794,7 +794,7 @@ describe("a failed run's reason", () => {
     );
     // The shell's own exit code for a failed `.` differs between shells.
     expect(status).toMatchObject({ state: "completed", failure: { reason: "missing-beside" } });
-    expect(status.exitCode).not.toBe(0);
+    expect(status?.exitCode).not.toBe(0);
   });
 
   it("names a task command the run called, which has no channel inside it", async () => {

@@ -1,14 +1,17 @@
 import { generateKeyPairSync } from "node:crypto";
-import { existsSync, readFileSync, realpathSync, writeFileSync } from "node:fs";
+import { existsSync, mkdirSync, readFileSync, realpathSync, writeFileSync } from "node:fs";
 import { join } from "node:path";
 import { claimLink } from "@core/devices/dial";
 import { expect, test } from "@playwright/test";
 import { SECRETS_USE_ENDED_LEAD, SECRETS_USE_RESTARTED } from "../../src/core/orchestrator/wakes";
 import { approvalCode } from "../../src/core/secrets/approvals";
+import { SECRETS_FAILURE_WORDS } from "../../src/core/secrets/commandWords";
 import {
   SECRET_APPROVAL_CARD_WORDS,
   SECRET_DEVICE_WORDS,
+  SECRET_STATE_WORDS,
   SECRETS_WORDS,
+  secretFailureWords,
 } from "../../src/shared/secrets";
 import { connectClient } from "../helpers/connectionClient";
 import { scratchDir } from "../helpers/scratchDirs";
@@ -17,6 +20,7 @@ import { cardBody } from "./frames";
 import { askFirstmate } from "./lastTurn";
 import type { LaunchedApp } from "./launch";
 import { startMockProvider } from "./mockProvider";
+import { heroShot, regionShot } from "./pictures";
 import { readSavedData } from "./savedData";
 import { savedText } from "./savedText";
 import {
@@ -239,6 +243,89 @@ printf '%s' "$SERVICE_TOKEN"
     expect(
       await app.evaluate(() => (globalThis as SecretsJourneyGlobal).secretsJourney.confirmations),
     ).toBe(1);
+  } finally {
+    await launched.close();
+  }
+});
+
+// Intent: INF-7917's approved plan, part 2, the captain's choice "A reason
+// from the fixed list only; the output stays private": a crewmate's run that
+// fails because its private copy left out a file beside it (#505's script
+// that loads a helper beside it, under Only this time) tells the crewmate why
+// when it ends and in status, and its Use history row says so, while nothing
+// the run printed reaches the model, the record or Settings. Data: a
+// disposable credential and shell recipient; model, native custody and
+// confirmation stand in, and no shared account is used.
+test("a crewmate hears why its approved run failed, and Use history shows the reason", async () => {
+  const cwd = realpathSync(scratchDir("secrets-failed-recipient-"));
+  const printed = "private-output-line-6c2e";
+  mkdirSync(join(cwd, "lib"));
+  writeFileSync(join(cwd, "lib", "helpers.sh"), "check_token() { :; }\n");
+  writeFileSync(
+    join(cwd, "check.sh"),
+    `#!/bin/sh
+printf '%s\\n' '${printed}'
+printf '%s\\n' '${printed}' >&2
+. "$(dirname "$0")/lib/helpers.sh"
+check_token
+`,
+  );
+  const launched = await launchSecrets({ scenarios: [protectedSecretUse(cwd, REFERENCE)] });
+  const { app, page, userDataDir } = launched;
+  try {
+    await app.evaluate(
+      async (_electron, input) => {
+        await (globalThis as SecretsJourneyGlobal).secretsJourney.core.services.secrets.put(input);
+      },
+      {
+        ref: REFERENCE,
+        label: LABEL,
+        value: TOKEN,
+        expectedVersion: 0,
+        expectedRevision: null,
+        environment: "Disposable",
+      },
+    );
+    await askFirstmate(page, PROTECTED_USE_PROMPT);
+    const title = programTitle([{ ref: REFERENCE, label: LABEL, environment: "Disposable" }], SH);
+    const approval = shownCard(page, title);
+    await expect(approval).toBeVisible();
+    await pressKey(
+      approval.getByRole("button", { name: SECRETS_WORDS.once, exact: true }),
+      "Enter",
+    );
+    await expect(shownCard(page, PROTECTED_USE_DONE)).toBeVisible();
+    // The end notice and the status the crewmate read both say why.
+    const traffic = (launched.mockProvider?.requestBodies() ?? []).join("\n");
+    const notice = new RegExp(
+      `${SECRETS_USE_ENDED_LEAD} [\\w-]+: completed\\. The recipient exited with status [1-9]\\d*\\. ${SECRETS_FAILURE_WORDS["missing-beside"].replace(/[.*+?^${}()|[\]\\]/g, "\\$&")}`,
+    );
+    expect(traffic).toMatch(notice);
+    // Once in the end notice, once more as the help beside the status receipt.
+    const told = traffic.split(SECRETS_FAILURE_WORDS["missing-beside"]).length - 1;
+    expect(told).toBeGreaterThanOrEqual(2);
+    expect(traffic).not.toContain(printed);
+    expect(traffic).not.toContain(TOKEN);
+    for (const { file, text } of savedText(userDataDir)) expect(text, file).not.toContain(printed);
+
+    await runFromSearch(app, page, "settings.secrets");
+    await secretsArea(page, "history");
+    const section = settingsSection(page, "secrets");
+    const history = section.getByRole("region", { name: SECRETS_WORDS.historyRegion });
+    const row = history.locator("[data-secret-history-item]").first();
+    const reason = row.locator('[data-secret-history-failure="missing-beside"]');
+    await expect(reason).toContainText(secretFailureWords({ reason: "missing-beside" }));
+    await expect(row).toContainText(SECRET_STATE_WORDS.completed);
+    await expect(history).not.toContainText(printed);
+    const evidence = process.env.INFINITARY_TASK_EVIDENCE_DIR;
+    if (evidence && test.info().repeatEachIndex === 0) {
+      await regionShot(row, join(evidence, "use-history-failed-run-after.png"));
+      await heroShot(app, page, {
+        region: row,
+        anchors: [section.locator('details[data-secrets-area="history"]')],
+        name: "protected-run-failure-reason",
+      });
+    }
   } finally {
     await launched.close();
   }

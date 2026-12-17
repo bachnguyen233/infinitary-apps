@@ -1,11 +1,5 @@
 import type { CopiedSlot } from "./recipient";
-import type {
-  InjectAnswer,
-  UseCheck,
-  UseCheckProblem,
-  UseFailure,
-  UseReceipt,
-} from "./requests";
+import type { InjectAnswer, UseCheck, UseCheckProblem, UseFailure, UseReceipt } from "./requests";
 
 /** The one command name, shared by its launcher, help and a granted task's instructions. */
 export const SECRETS_COMMAND = "infinitary-secrets-axi";
@@ -207,7 +201,9 @@ export const SECRETS_FAILURE_WORDS = {
 } as const;
 
 /** What a failed run's reason says, or what its exit code usually means; nothing otherwise. */
-export function failureWords(receipt: Pick<UseReceipt, "exitCode" | "failure">): string | undefined {
+export function failureWords(
+  receipt: Pick<UseReceipt, "exitCode" | "failure">,
+): string | undefined {
   const failure: UseFailure | undefined = receipt.failure;
   if (!failure) {
     if (receipt.exitCode === 126) return SECRETS_FAILURE_WORDS.exit126;

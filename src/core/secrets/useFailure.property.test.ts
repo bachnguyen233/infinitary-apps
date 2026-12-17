@@ -46,7 +46,9 @@ function line(next: (n: number) => number): string {
     case 4:
       return NO_CHANNEL_CODE;
     case 5:
-      return ["missing-beside", "names-copy", "task-command", "SIGKILL", "not-started"][next(5)] ?? "";
+      return (
+        ["missing-beside", "names-copy", "task-command", "SIGKILL", "not-started"][next(5)] ?? ""
+      );
     case 6:
       return `${MARKER}: token refused by /tmp/elsewhere/${MARKER}`;
     case 7:

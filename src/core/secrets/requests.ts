@@ -167,9 +167,7 @@ export type PreparedUse = {
    * `launched` is called once the last authorization check passed and the effect began,
    * after which a change to the saved decisions no longer stops it.
    */
-  execute: (
-    launched?: () => void,
-  ) => Promise<
+  execute: (launched?: () => void) => Promise<
     | { exitCode: number; filesRemoved?: number; failure?: UseFailure }
     | { completed: true }
     | {

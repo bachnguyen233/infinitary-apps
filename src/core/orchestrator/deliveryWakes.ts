@@ -1167,16 +1167,16 @@ export function mergeLineWake(
   };
 }
 
-/**
- * The reason a host wrote, as the clause that ends a sentence: a colon and the
- * reason ended as one sentence, or only the full stop when it gave none.
- */
 /** Why a protected run failed, in host words from its typed reason (docs/secrets.md, "Why a run failed"). */
 function failureNotice(receipt: Parameters<typeof failureWords>[0]): string {
   const words = failureWords(receipt);
   return words ? ` ${words}` : "";
 }
 
+/**
+ * The reason a host wrote, as the clause that ends a sentence: a colon and the
+ * reason ended as one sentence, or only the full stop when it gave none.
+ */
 function because(words: string | undefined): string {
   const trimmed = (words ?? "").trim();
   if (!trimmed) return ".";

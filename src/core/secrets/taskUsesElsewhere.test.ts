@@ -598,8 +598,8 @@ describe("Allow for this task on a computer that runs work", () => {
           const carried = computerReads && homeReads;
           const receipt = await there.status(first.request);
           expect(receipt).toMatchObject({ request: first.request, state: "completed" });
-          expect(receipt.exitCode).not.toBe(0);
-          expect(receipt.failure).toEqual(carried ? { reason: "missing-beside" } : undefined);
+          expect(receipt?.exitCode).not.toBe(0);
+          expect(receipt?.failure).toEqual(carried ? { reason: "missing-beside" } : undefined);
           expect(JSON.stringify(asked).includes("failure")).toBe(homeReads);
           expect(JSON.stringify(answers).includes("failure")).toBe(carried);
           const history = (await h.settings.view()).history;
