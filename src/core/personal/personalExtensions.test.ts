@@ -125,6 +125,33 @@ describe("PersonalExtensions", () => {
     }
   });
 
+  // INF-14551's review: the panels saved before several accounts keep their
+  // connection, so the start hands each loaded panel's grants to be tied once.
+  it("hands the panels loaded at its start, with their integration grants, to be tied as saved ones", async () => {
+    const h = await harness();
+    const uses = [
+      { integration: "Slack", actions: ["send_message"], why: "Posts the rehearsal time." },
+    ];
+    h.write("rehearsals/panel.tsx", PANEL);
+    h.write(
+      "rehearsals/manifest.json",
+      JSON.stringify({ title: "Rehearsals", integrations: uses }),
+    );
+    const saved: { key: string; uses: unknown }[][] = [];
+    const service = await PersonalExtensions.start({
+      ...h,
+      watch: false,
+      integrations: () =>
+        ({ list: () => [], show: () => ({ text: "" }), call: async () => ({ text: "" }) }) as never,
+      savedPanels: (panels) => saved.push(panels.map(({ key, uses }) => ({ key, uses }))),
+    });
+    try {
+      expect(saved).toEqual([[{ key: "yours:rehearsals", uses }]]);
+    } finally {
+      service.dispose();
+    }
+  });
+
   it("seeds the workspace, mounts a fixture, and follows its presence source", async () => {
     const h = await harness();
     h.write("prs/panel.tsx", PANEL);

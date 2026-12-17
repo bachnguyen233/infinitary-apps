@@ -990,6 +990,11 @@ Do not repeat this call; read ${name} to check what happened first.`
     };
   }
 
+  /** The panels saved when this build first starts, tied once (`PanelGrants.tieSaved`). */
+  tieSavedPanels(panels: PanelCaller[]): void {
+    this.grants.tieSaved(panels, this.rows());
+  }
+
   /**
    * One panel's reach (docs/integrations.md, "Panels"): the connections its
    * manifest names, with only the actions and events it names, the same
@@ -1746,7 +1751,7 @@ Do not repeat this call; read ${name} to check what happened first.`
    * refused, never looked up again as a name. Anything else is a name or an
    * id in any case, reaching a row only when exactly one answers to it.
    */
-  /** `pinning` sets the service-name refusal aside for a panel grant tying itself (`PanelGrants`). */
+  /** `pinning` sets the service-name refusal aside for a saved panel's grants (`PanelGrants.tieSaved`). */
   private find(name: string, rows: Row[] = this.rows(), pinning = false): Row | IntegrationAnswer {
     const wanted = name.trim();
     if (CONNECTION_REF.test(wanted)) {

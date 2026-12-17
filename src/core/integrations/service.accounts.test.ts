@@ -385,18 +385,22 @@ describe("a panel grant on a service that gains a second connection", () => {
       remove: () => {},
       call: async () => ({ text: "Sent." }),
     };
-    const service = new IntegrationsService({
-      bindings: [binding],
-      store: new IntegrationSettingsStore(root),
-    });
-    const panel = service.forPanel({
+    const caller = {
       key: "workspace:rehearsals",
       title: "Rehearsals",
       uses: [{ integration: "Slack", actions: ["send_message"], why: "Posts the rehearsal time." }],
-    });
-    const refOf = (name: string) =>
-      service.roster().find((entry) => entry.name === name)?.connection as string;
-    return { root, service, panel, workspaces, refOf };
+    };
+    // A start of the app on this home: a new service over the same folder.
+    const start = () => {
+      const service = new IntegrationsService({
+        bindings: [binding],
+        store: new IntegrationSettingsStore(root),
+      });
+      const refOf = (name: string) =>
+        service.roster().find((entry) => entry.name === name)?.connection as string;
+      return { service, panel: service.forPanel(caller), refOf };
+    };
+    return { root, caller, workspaces, start, ...start() };
   }
 
   it("keeps reaching the workspace it reached before the second arrived", () => {
@@ -424,6 +428,35 @@ describe("a panel grant on a service that gains a second connection", () => {
     home.service.configure("mcp-slack", { name: "Studio Slack" });
     home.workspaces.push("Slack");
     expect(home.panel.show("Slack")).toMatchObject({
+      connection: ref,
+      integration: "Studio Slack",
+    });
+  });
+
+  it("refuses a panel added after the start that grants the service's own name while two exist", () => {
+    const home = slackHome(["Slack", "Slack Harbour"]);
+    home.service.tieSavedPanels([]);
+    const answer = home.panel.show("Slack");
+    expect(answer).toMatchObject({ refused: "invalid" });
+    expect((answer as { text: string }).text).toContain(home.refOf("Slack"));
+    expect((answer as { text: string }).text).toContain(home.refOf("Slack Harbour"));
+    expect(home.panel.list()).toEqual([]);
+  });
+
+  it("ties a panel saved when the start finds two workspaces to the one whose own name it is", () => {
+    const home = slackHome(["Slack", "Slack Harbour"]);
+    home.service.tieSavedPanels([home.caller]);
+    expect(home.panel.show("Slack")).toMatchObject({ connection: home.refOf("Slack") });
+  });
+
+  it("keeps a renamed connection's panel on it after a restart brings a new one of the old name", () => {
+    const first = slackHome(["Slack"]);
+    first.service.tieSavedPanels([first.caller]);
+    const ref = first.refOf("Slack");
+    first.service.configure("mcp-slack", { name: "Studio Slack" });
+    first.workspaces.push("Slack");
+    const again = first.start();
+    expect(again.panel.show("Slack")).toMatchObject({
       connection: ref,
       integration: "Studio Slack",
     });

@@ -380,6 +380,7 @@ export class PersonalExtensions {
     }
     await this.options.keptFiles?.clearWhere((slice) => draftSliceOwner(slice) !== null);
     await this.refresh();
+    this.options.savedPanels?.([...this.loaded.values()].map((entry) => this.panelCaller(entry)));
     if (this.options.watch !== false) this.startWatching();
   }
 

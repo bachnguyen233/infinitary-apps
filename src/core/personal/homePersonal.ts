@@ -79,7 +79,7 @@ export async function startHomePersonal(options: {
   tasks: Pick<TaskService, "get" | "onChange">;
   preferences: Pick<ShellPreferencesService, "reconcile" | "subscribe">;
   sql: Pick<SqlService, "query">;
-  integrations: Pick<IntegrationsService, "forPanel">;
+  integrations: Pick<IntegrationsService, "forPanel" | "tieSavedPanels">;
   panelAsks: PanelAsks;
   /** The crew, built after the panels and read only once the captain asks again. */
   crew: () => Pick<CrewSupervisor, "cards" | "integrationAsks">;
@@ -198,6 +198,7 @@ export async function startHomePersonal(options: {
     // Every panel reaches outside your projects through the integrations,
     // the same way every other caller does (docs/integrations.md, "Panels").
     integrations: (panel) => options.integrations.forPanel(panel),
+    savedPanels: (panels) => options.integrations.tieSavedPanels(panels),
     panelAsks: {
       of: (panel) => panelAsks.of(panel),
       subscribe: (listener) => panelAsks.subscribe(listener),

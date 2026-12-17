@@ -1,4 +1,4 @@
-import { mkdirSync, readFileSync, renameSync, writeFileSync } from "node:fs";
+import { existsSync, mkdirSync, readFileSync, renameSync, writeFileSync } from "node:fs";
 import { join } from "node:path";
 import type { PanelIntegrationUse } from "@shared/personal/contracts";
 import { undeclaredIntegrationMessage } from "@shared/personal/manifest";
@@ -11,24 +11,28 @@ import type { IntegrationRow } from "./connectionNames";
  * "Several accounts"; the captain's pick on INF-14551's review, "Tie each
  * panel grant to its exact connection, saved ones included"). The first
  * time a manifest entry reaches a connection, by its name, id or
- * reference, the entry is tied to that connection's reference, and from
- * then on it reaches that connection alone: a rename, or a second account
- * of the same service, moves no grant. A grant saved before ties itself on
- * its first reach to the connection its name reached before several
- * accounts were possible, the connection whose own name or id it is, so a
- * panel keeps working when a second account arrives. A tie to a
- * connection since removed ties again the same way.
+ * reference, through the lookup every caller gets, the entry is tied to
+ * that connection's reference, and from then on it reaches that
+ * connection alone: a rename, or a second account of the same service,
+ * moves no grant. So a new entry naming a service of several connections
+ * by the service's name is refused like any other caller. The panels
+ * already saved when this build first starts are tied once, before any
+ * of them reaches anything, to the connection their names reached before
+ * several accounts were possible, the connection whose own name or id it
+ * is (`tieSaved`), so such a panel keeps working when a second account
+ * arrives, or already has two. A tie to a connection since removed is
+ * looked up again the same way as a new entry.
  *
  * One file, `userData/integrations/panel-pins.json`, 0600 in a 0700
  * folder, written whole: panel key, then the entry's name as the compared
  * form, to the connection's reference. An unreadable file reads as empty,
- * which only ties each entry again by its name.
+ * which leaves each entry to be looked up again like a new one.
  */
 
 const FILE = "panel-pins.json";
 const fileSchema = z.record(z.string(), z.record(z.string(), z.string()));
 
-/** How a grant finds its connection; `pinning` sets the service-name refusal aside. */
+/** How a grant finds its connection; `pinning` sets the service-name refusal aside, for `tieSaved`. */
 export type GrantLookup = {
   find(name: string, rows: IntegrationRow[], pinning: boolean): IntegrationRow | IntegrationAnswer;
   nameKey(name: string): string;
@@ -37,6 +41,12 @@ export type GrantLookup = {
 
 export class PanelGrants {
   private pins: Record<string, Record<string, string>> | undefined;
+  /**
+   * The file had never been written when first read, and the saved panels
+   * are not tied yet: every panel reaching now was loaded at this start,
+   * since panels start before `tieSaved` runs, so each is a saved one.
+   */
+  private fresh = false;
 
   constructor(
     /** The integrations folder's store, whose folder holds the file. */
@@ -51,19 +61,42 @@ export class PanelGrants {
     rows: IntegrationRow[],
   ): IntegrationRow | undefined {
     const name = this.lookup.nameKey(use.integration);
-    if (!this.pins) this.pins = this.read();
-    const pins = this.pins;
+    const pins = this.loaded();
     const pinned = pins[panel.key]?.[name];
     const held = pinned === undefined ? undefined : rows.find((row) => row.ref === pinned);
     if (held) return held;
-    const found = this.lookup.find(use.integration, rows, true);
+    const found = this.lookup.find(use.integration, rows, this.fresh);
     if (!("connection" in found)) return undefined;
-    // An entry that names a reference is tied already.
-    if (found.ref !== use.integration.trim()) {
-      pins[panel.key] = { ...pins[panel.key], [name]: found.ref };
-      this.write(pins);
-    }
+    if (this.tie(pins, panel, use, found)) this.write(pins);
     return found;
+  }
+
+  /**
+   * Ties every entry of the panels saved before this build, once: only
+   * while the file had never been written, which this write then marks.
+   */
+  tieSaved(panels: PanelCaller[], rows: IntegrationRow[]): void {
+    const pins = this.loaded();
+    if (!this.fresh) return;
+    for (const panel of panels)
+      for (const use of panel.uses) {
+        const found = this.lookup.find(use.integration, rows, true);
+        if ("connection" in found) this.tie(pins, panel, use, found);
+      }
+    this.write(pins);
+    this.fresh = false;
+  }
+
+  /** False for an entry that names its connection's reference, which is a tie already. */
+  private tie(
+    pins: Record<string, Record<string, string>>,
+    panel: PanelCaller,
+    use: PanelIntegrationUse,
+    row: IntegrationRow,
+  ): boolean {
+    if (row.ref === use.integration.trim()) return false;
+    pins[panel.key] = { ...pins[panel.key], [this.lookup.nameKey(use.integration)]: row.ref };
+    return true;
   }
 
   /** The entry of a panel's manifest that reaches this row. */
@@ -113,6 +146,13 @@ export class PanelGrants {
   }
 
   /** This service is the file's one writer, so it reads it once. */
+  private loaded(): Record<string, Record<string, string>> {
+    if (this.pins) return this.pins;
+    this.fresh = !existsSync(join(this.store.root, FILE));
+    this.pins = this.read();
+    return this.pins;
+  }
+
   private read(): Record<string, Record<string, string>> {
     try {
       return fileSchema.parse(JSON.parse(readFileSync(join(this.store.root, FILE), "utf8")));

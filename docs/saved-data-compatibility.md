@@ -898,7 +898,7 @@ An integration ask among a task's `writeAsks` may carry an optional `account`, w
 An older build ignores it and draws the card without the account line, and an ask kept before it has none.
 
 Each panel manifest entry's tie to its connection lives in its own file, `panel-pins.json`, in the integrations folder: panel key, then the entry's name in its compared form, to the connection's reference (`docs/integrations.md`, "Several accounts").
-A home without it ties each entry on its first reach to the connection its name reached before, so it needs no migration; an unreadable file reads as empty and ties again the same way, and an older build never reads it and finds the connection by name as before.
+A home without it ties every entry of the panels loaded at its first start to the connection each name reached before, then writes the file, so it needs no migration; an unreadable file reads as empty and its entries are looked up again like new ones, and an older build never reads it and finds the connection by name as before.
 
 ## Google's question about a call
 
