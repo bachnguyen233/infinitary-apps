@@ -30,9 +30,11 @@ const note = (row: Record<string, unknown>) =>
 const MARKER = "fill the commit limit";
 const HOG = "hog.cjs";
 
-const hogSource = `const fs=require('node:fs');const held=[];let mib=0,fails=0,lastLog=0;const t0=Date.now();
-const log=(o)=>{try{fs.appendFileSync('hog-log.txt',JSON.stringify({t:Date.now()-t0,mib,fails,...o})+'\\n')}catch{}};
-fs.writeFileSync('hog-pid.txt',String(process.pid));
+// The crewmate runs in a worktree of its own, so the hog writes where the journey reads.
+const hogDir = scratchDir("commit-hog-");
+const hogSource = `const fs=require('node:fs');const path=require('node:path');const dir=process.argv[2];const held=[];let mib=0,fails=0,lastLog=0;const t0=Date.now();
+const log=(o)=>{try{fs.appendFileSync(path.join(dir,'hog-log.txt'),JSON.stringify({t:Date.now()-t0,mib,fails,...o})+'\\n')}catch{}};
+fs.writeFileSync(path.join(dir,'hog-pid.txt'),String(process.pid));
 setInterval(()=>{try{held.push(Buffer.alloc(64*1024*1024,1));mib+=64;if(mib-lastLog>=1024){lastLog=mib;log({})}}catch(e){fails++;if(fails===1||fails%50===0)log({error:String(e&&e.message)})}},20);
 `;
 
@@ -40,7 +42,14 @@ const hogScenario: Scenario = () => (request) => {
   const { isFirstmate, wantsStream, body } = request;
   if (isFirstmate || !wantsStream || !body.includes(MARKER)) return undefined;
   if (!body.includes(`node ${HOG}`))
-    return { calls: [{ name: "bash", args: { command: `node ${HOG}`, background: true } }] };
+    return {
+      calls: [
+        {
+          name: "bash",
+          args: { command: `node ${HOG} '${hogDir.replaceAll("\\", "/")}'`, background: true },
+        },
+      ],
+    };
   return undefined;
 };
 
@@ -176,7 +185,7 @@ test("a task program that fills the commit limit: what happens to the installed 
       const boardMs = Date.now() - t2;
       let hog: string | null = null;
       try {
-        const lines = readFileSync(join(repo, "hog-log.txt"), "utf8").trim().split("\n");
+        const lines = readFileSync(join(hogDir, "hog-log.txt"), "utf8").trim().split("\n");
         hog = lines[lines.length - 1] ?? null;
       } catch {}
       const row = {
@@ -207,8 +216,8 @@ test("a task program that fills the commit limit: what happens to the installed 
     const key = await taskKey(page, title);
     await expect(startedLine(page, key)).toBeVisible({ timeout: 180_000 });
     note({ phase: "task-started", key });
-    await expect.poll(() => existsSync(join(repo, "hog-pid.txt")), { timeout: 300_000 }).toBe(true);
-    const hogPid = Number(readFileSync(join(repo, "hog-pid.txt"), "utf8"));
+    await expect.poll(() => existsSync(join(hogDir, "hog-pid.txt")), { timeout: 300_000 }).toBe(true);
+    const hogPid = Number(readFileSync(join(hogDir, "hog-pid.txt"), "utf8"));
     note({ phase: "hog-started", hogPid });
 
     // Fill: until the hog's first refused allocation, or 20 minutes.
@@ -216,8 +225,8 @@ test("a task program that fills the commit limit: what happens to the installed 
     let firstRefusal: number | null = null;
     while (Date.now() - fillStart < 20 * 60_000) {
       const row = await probe("filling");
-      const hogLog = existsSync(join(repo, "hog-log.txt"))
-        ? readFileSync(join(repo, "hog-log.txt"), "utf8")
+      const hogLog = existsSync(join(hogDir, "hog-log.txt"))
+        ? readFileSync(join(hogDir, "hog-log.txt"), "utf8")
         : "";
       if (hogLog.includes('"error"')) {
         firstRefusal = Date.now();
