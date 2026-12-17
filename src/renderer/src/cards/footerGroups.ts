@@ -1,4 +1,45 @@
 import type { CardAction } from "@shared/cards";
+import { type CSSProperties, createElement, type ReactNode } from "react";
+
+/**
+ * A footer group's own row (design skill ResponseCard footer rule): its
+ * buttons stay on one row while the group fits beside the card's edges, and
+ * a group wider than that, such as an approval card's five choices at the
+ * usual width (INF-14504), wraps its buttons onto more right-aligned rows
+ * rather than squeezing their labels onto two lines.
+ */
+export const FOOTER_GROUP_ROW: CSSProperties = {
+  display: "flex",
+  gap: "var(--space-2)",
+  flexWrap: "wrap",
+  justifyContent: "flex-end",
+  minWidth: 0,
+  maxWidth: "100%",
+};
+
+/**
+ * The last group's buttons with its closing ones bound together: wherever the
+ * row wraps, the default never sits alone on a line, so it shares the last
+ * one, at its trailing edge, with Chat, or with the choice before it where no
+ * Chat is drawn, as on a past card (design skill ResponseCard footer rule).
+ */
+export function withFooterEnd(buttons: readonly ReactNode[], chat?: ReactNode): ReactNode[] {
+  const kept = chat ? 1 : 2;
+  const end = chat ? [...buttons.slice(-kept), chat] : buttons.slice(-kept);
+  if (end.length < 2) return end;
+  return [
+    ...buttons.slice(0, buttons.length - kept),
+    createElement(
+      "span",
+      {
+        key: "footer-end",
+        "data-card-footer-end": "",
+        style: { display: "flex", gap: "var(--space-2)", maxWidth: "100%" },
+      },
+      ...end,
+    ),
+  ];
+}
 
 /**
  * A card footer's two groups, in order: the quiet actions (ghost: explain

@@ -46,7 +46,13 @@ import { CardSound } from "../../cards/CardSound";
 import { ChatButton, LiveMessageList, ThreadSegments } from "../../cards/CardThread";
 import { useCardReadingPlace } from "../../cards/cardReadingPlace";
 import { useCardTask } from "../../cards/cardTask";
-import { choiceOrder, footerGroups, footerVariant } from "../../cards/footerGroups";
+import {
+  choiceOrder,
+  FOOTER_GROUP_ROW,
+  footerGroups,
+  footerVariant,
+  withFooterEnd,
+} from "../../cards/footerGroups";
 import { CARD_BUTTONS, useFooterLift } from "../../cards/footerLift";
 import {
   CardFactsFrame,
@@ -418,24 +424,10 @@ export function StackedCard({
     ) : reply !== undefined || choicesIn ? (
       <ChatButton key="chat" cardId={card.id} collect={collect} />
     ) : null;
-  // Under the thread's narrow field the buttons wrap as one row, and the
-  // default and Chat never part: they share the last line at its trailing edge.
-  const withChat = (lastGroup: boolean, buttons: React.ReactNode[]): React.ReactNode[] => {
-    if (!chat || !lastGroup) return buttons;
-    const last = buttons.at(-1);
-    if (!choicesIn || last === undefined) return [...buttons, chat];
-    return [
-      ...buttons.slice(0, -1),
-      <span
-        key="default-and-chat"
-        data-card-default-and-chat=""
-        style={{ display: "flex", gap: "var(--space-2)", maxWidth: "100%" }}
-      >
-        {last}
-        {chat}
-      </span>,
-    ];
-  };
+  // Under the thread's narrow field or in a group wider than the card's own
+  // row, the default keeps Chat beside it on the last line (withFooterEnd).
+  const withChat = (lastGroup: boolean, buttons: React.ReactNode[]): React.ReactNode[] =>
+    lastGroup ? withFooterEnd(buttons, chat) : buttons;
   // The footer's queue group: the stepper, or the answers' count.
   const queueNode =
     asking &&
@@ -480,22 +472,15 @@ export function StackedCard({
     index: number,
     all: readonly unknown[],
   ) => (
-    // Each group stays on one row: a narrow card moves the choices
-    // down together, never the default alone (design skill
-    // ResponseCard footer rule). Under an open thread's field the
-    // column is too narrow for that, so the groups give their buttons
-    // to the slot's one wrapping row (`withChat`), and no label breaks.
+    // Each group stays on one row while it fits: a narrow card moves the
+    // choices down together, never the default alone, and a group wider
+    // than the row wraps its own buttons (FOOTER_GROUP_ROW). Under an
+    // open thread's field the column is too narrow for groups, so they
+    // give their buttons to the slot's one wrapping row (`withChat`).
     <div
       key={group.key}
       data-card-footer-group={group.key}
-      style={{
-        display: choicesIn ? "contents" : "flex",
-        gap: "var(--space-2)",
-        flexWrap: choicesIn ? "wrap" : "nowrap",
-        justifyContent: "flex-end",
-        minWidth: 0,
-        maxWidth: "100%",
-      }}
+      style={{ ...FOOTER_GROUP_ROW, display: choicesIn ? "contents" : "flex" }}
     >
       {withChat(index === all.length - 1, [
         ...group.actions.map((action) => {

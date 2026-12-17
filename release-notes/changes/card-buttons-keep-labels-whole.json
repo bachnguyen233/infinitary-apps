@@ -1,0 +1,20 @@
+{
+  "entries": [
+    {
+      "id": "card-buttons-keep-labels-whole",
+      "kind": "fix",
+      "area": "cards",
+      "title": "Card buttons keep each label on one line",
+      "body": "When a card offers more choices than one row of buttons can hold, such as an approval card with Not now, Always allow here, Allow for this task, Yes, and make it standing and Only this time, the buttons now move onto a second row and each label stays whole. Before, the buttons squeezed into one row and their labels broke onto two lines. The default choice stays on the last row beside Chat, and a card you answered earlier lays out the same way.",
+      "picture": {
+        "dark": "card-buttons-keep-labels-whole-dark.webp",
+        "light": "card-buttons-keep-labels-whole-light.webp",
+        "alt": "An approval card's footer at its usual width: Not now, Always allow here, Allow for this task and Yes, and make it standing on one row, and the default Only this time with Chat on the row below, each label on one line"
+      },
+      "provenance": {
+        "origin": "change"
+      }
+    }
+  ],
+  "exclusions": []
+}

@@ -23,7 +23,7 @@ import { CardRefusedLink } from "./CardRefusedLink";
 import { MessageList } from "./CardThread";
 import { pastReadingPlaceId, useCardReadingPlace } from "./cardReadingPlace";
 import { useCardTask } from "./cardTask";
-import { footerGroups } from "./footerGroups";
+import { FOOTER_GROUP_ROW, footerGroups, withFooterEnd } from "./footerGroups";
 import { HtmlCardBody } from "./PrototypeBody";
 import { SentFileRow, SentPictureRow } from "./SentRows";
 import { KeyedText } from "./TaskKey";
@@ -320,39 +320,39 @@ export function PastCardColumn({
       }
       actions={
         past.actions.length > 0
-          ? footerGroups(past.actions).map((group) => (
-              <div
-                key={group.key}
-                style={{ display: "flex", gap: "var(--space-2)", flexWrap: "nowrap", minWidth: 0 }}
-              >
-                {group.actions.map((action) => {
-                  const chosen = past.ending.how === "chose" && past.ending.actionId === action.id;
-                  return (
-                    <Button
-                      key={action.id}
-                      variant="secondary"
-                      disabled
-                      data-past-action={action.id}
-                      data-past-chosen={chosen ? "" : undefined}
-                      style={{
-                        minWidth: 0,
-                        maxWidth: "100%",
-                        flexShrink: 1,
-                        whiteSpace: "normal",
-                        overflowWrap: "anywhere",
-                        opacity: 1,
-                        color: chosen ? "var(--fg-1)" : "var(--fg-3)",
-                        borderColor: chosen ? "var(--accent)" : "var(--line-1)",
-                      }}
-                    >
-                      {chosen
-                        ? `✓ ${wordedCardText(action.label, past.body)}`
-                        : wordedCardText(action.label, past.body)}
-                    </Button>
-                  );
-                })}
-              </div>
-            ))
+          ? footerGroups(past.actions).map((group, index, all) => {
+              const buttons = group.actions.map((action) => {
+                const chosen = past.ending.how === "chose" && past.ending.actionId === action.id;
+                return (
+                  <Button
+                    key={action.id}
+                    variant="secondary"
+                    disabled
+                    data-past-action={action.id}
+                    data-past-chosen={chosen ? "" : undefined}
+                    style={{
+                      minWidth: 0,
+                      maxWidth: "100%",
+                      flexShrink: 1,
+                      whiteSpace: "normal",
+                      overflowWrap: "anywhere",
+                      opacity: 1,
+                      color: chosen ? "var(--fg-1)" : "var(--fg-3)",
+                      borderColor: chosen ? "var(--accent)" : "var(--line-1)",
+                    }}
+                  >
+                    {chosen
+                      ? `✓ ${wordedCardText(action.label, past.body)}`
+                      : wordedCardText(action.label, past.body)}
+                  </Button>
+                );
+              });
+              return (
+                <div key={group.key} style={FOOTER_GROUP_ROW}>
+                  {index === all.length - 1 ? withFooterEnd(buttons) : buttons}
+                </div>
+              );
+            })
           : undefined
       }
     >

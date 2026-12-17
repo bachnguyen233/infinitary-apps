@@ -42,16 +42,29 @@ function bodyLines(lineHeight: number): number {
   return Math.max(0, bottom - top) / lineHeight;
 }
 
-/** Where the footer's count and Decline stand, and how many rows the buttons' row takes. */
+/**
+ * Where the footer's count and Decline stand, how many rows the buttons' row
+ * takes, and whether its buttons fit one row at their whole labels' widths.
+ */
 function footer() {
   const comment = part("[data-card-comment-row]") as HTMLElement;
   const actions = part("[data-card-actions]") as HTMLElement;
-  const tops = new Set([...actions.querySelectorAll("button")].map((b) => Math.round(box(b).top)));
+  const buttons = [...actions.querySelectorAll("button")];
+  const tops = new Set(buttons.map((b) => Math.round(box(b).top)));
   const field = comment.querySelector("[data-card-reply]") as HTMLElement;
+  const style = getComputedStyle(actions);
+  const room =
+    actions.clientWidth -
+    Number.parseFloat(style.paddingInlineStart) -
+    Number.parseFloat(style.paddingInlineEnd);
+  const oneRow =
+    buttons.reduce((sum, b) => sum + box(b).width, 0) +
+    Number.parseFloat(style.columnGap) * (buttons.length - 1);
   return {
     lifted: comment.querySelector("[data-card-declines]") !== null,
     countLifted: comment.querySelector("[data-card-footer-queue]") !== null,
     rows: tops.size,
+    fits: oneRow <= room + 0.5,
     field: box(field).width,
   };
 }
@@ -124,7 +137,9 @@ test("the issue's card gives its words the room: folded files, one-row asked lin
 
   const shownCard = (home["inf:cards:list"] as Card[]).find((each) => each.title === TITLE) as Card;
   // Section: across window widths the footer settles in one place and stays there a frame later;
-  // the narrowest keep the field its room, so their buttons wrap as before.
+  // the narrowest keep the field its room, so their buttons wrap as before. Beside the field the
+  // count and Decline leave the choices with Chat one row whenever those fit it; where they do
+  // not, the choices wrap onto another row rather than breaking their labels (INF-14504).
   const places = new Set<boolean>();
   for (let width = 480; width <= 1240; width += 40) {
     await page.viewport(width, 800);
@@ -135,7 +150,7 @@ test("the issue's card gives its words the room: folded files, one-row asked lin
     expect(footer(), `${width} wide`).toEqual(settled);
     places.add(settled.lifted);
     if (settled.lifted) {
-      expect(settled.rows, `${width} wide`).toBe(1);
+      if (settled.fits) expect(settled.rows, `${width} wide`).toBe(1);
       expect(settled.field, `${width} wide`).toBeGreaterThanOrEqual(FIELD_KEEPS);
     }
   }
