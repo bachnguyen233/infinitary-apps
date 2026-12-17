@@ -24,6 +24,7 @@ import {
   setup,
   tick,
 } from "../../../tests/helpers/crewHarness";
+import { mergeAsks, readingsNone } from "../../../tests/helpers/mergeReadings";
 import { scratchDir } from "../../../tests/helpers/scratchDirs";
 import { seedDelivery } from "../../../tests/helpers/taskDelivery";
 import type { ComputerCopiesSide } from "../computers/copies";
@@ -1111,6 +1112,8 @@ describe("the merge question's answer on a merge card the captain clicks", () =>
   };
   const asked = (directions: (typeof direction)[]) => {
     const decide = vi.fn<EventScreenModels["decide"]>(async (_caller, _state, questions) => {
+      const readings = readingsNone(questions);
+      if (readings) return readings;
       const serving = nativeServing(questions, "meter-decision-model");
       return {
         merge: { value: "unsure", outcome: "abstained", version: serving.versions.merge ?? "" },
@@ -1148,7 +1151,7 @@ describe("the merge question's answer on a merge card the captain clicks", () =>
 
   it("adds no line when the decision model cannot tell, while Activity keeps its answer", async () => {
     const { body, activity, decide } = await shown([direction]);
-    expect(decide).toHaveBeenCalledTimes(1);
+    expect(mergeAsks(decide)).toBe(1);
     expect(activity).toEqual([
       "Version 5ca2d466ee21: The decision model could not tell whether a direction covers this merge.",
     ]);
@@ -1189,6 +1192,8 @@ describe("a merge the app took under a direction when the directions change", ()
     const directions = [tests];
     const answers = ["merge:d:d-meter-tests", ...later];
     const decide = vi.fn<EventScreenModels["decide"]>(async (_caller, _state, questions) => {
+      const readings = readingsNone(questions);
+      if (readings) return readings;
       const serving = nativeServing(questions, "meter-decision-model");
       const value = answers.shift() ?? "unsure";
       return {
@@ -1232,7 +1237,7 @@ describe("a merge the app took under a direction when the directions change", ()
     directions.push(sweep);
     at.supervisor.settling.kept.directionsChanged();
     await tick();
-    expect(decide).toHaveBeenCalledTimes(2);
+    expect(mergeAsks(decide)).toBe(2);
     expect(activity()).toEqual([
       `Version 5ca2d466ee21: Under your direction d:d-meter-tests: “${tests.text}”`,
       `Version 5ca2d466ee21: Under your direction d:d-meter-tests: “${tests.text}”`,
@@ -1249,7 +1254,7 @@ describe("a merge the app took under a direction when the directions change", ()
     directions.push(sweep);
     await at.supervisor.settling.kept.runMergeAuthorization(at.taskId);
     await tick();
-    expect(decide).toHaveBeenCalledTimes(2);
+    expect(mergeAsks(decide)).toBe(2);
     expect(approval()).toMatchObject({
       status: "invalidated",
       reason:

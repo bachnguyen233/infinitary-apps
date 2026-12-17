@@ -1,6 +1,7 @@
 import type { DecisionOutcome, DecisionState } from "@shared/decisions";
 import { expect, it } from "vitest";
 import { fakeCrewmate, setup } from "../../../tests/helpers/crewHarness";
+import { readingsNone } from "../../../tests/helpers/mergeReadings";
 import { scratchDir } from "../../../tests/helpers/scratchDirs";
 import type { ComputerCopiesSide } from "../computers/copies";
 import { nativeServing } from "../decisions/decisionModel";
@@ -83,6 +84,8 @@ it("keeps a direction approval through changed facts only on a heard direction's
         allowsUse: () => true,
         switchMark: () => 0,
         decide: async (_caller, state, questions) => {
+          const readings = readingsNone(questions);
+          if (readings) return readings;
           states.push(state);
           const serving = nativeServing(questions, "meter-decision-model");
           const value = answers.shift() ?? "unsure";

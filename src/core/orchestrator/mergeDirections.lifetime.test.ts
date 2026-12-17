@@ -8,6 +8,7 @@ import { expect, it, vi } from "vitest";
 import { fakeCrewmate, setup } from "../../../tests/helpers/crewHarness";
 import { gitRepo } from "../../../tests/helpers/crewHarnessGit";
 import { deferred } from "../../../tests/helpers/deferred";
+import { readingsNone } from "../../../tests/helpers/mergeReadings";
 import { seedDelivery } from "../../../tests/helpers/taskDelivery";
 import { combine } from "../batches/combine";
 import { combined, toldRebuild } from "../batches/line";
@@ -86,6 +87,8 @@ it("reads committed file counts, keeps the answer in the ledger and invalidates 
           allowsUse: () => true,
           switchMark: () => 0,
           decide: async (_caller, state, questions) => {
+            const readings = readingsNone(questions);
+            if (readings) return readings;
             states.push(state);
             if (delayed) {
               called.resolve();
