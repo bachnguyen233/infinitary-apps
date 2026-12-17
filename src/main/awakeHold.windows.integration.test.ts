@@ -28,7 +28,6 @@ function requests(heading: string): string[] {
 }
 
 describe.runIf(process.platform === "win32")("the hold as Windows lists it", () => {
-  vi.setConfig({ testTimeout: 60_000, hookTimeout: 60_000 });
   let app: ElectronApplication | undefined;
 
   beforeAll(async () => {
