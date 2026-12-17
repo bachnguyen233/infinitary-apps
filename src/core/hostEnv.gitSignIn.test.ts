@@ -194,13 +194,13 @@ describe.each(gits)("$name under the app", ({ bundled }) => {
     expect(host.auths.join("\n")).not.toContain("gho_");
   });
 
-  it("sends a git without a task's key nothing: the host is never asked with the sign-in", async () => {
+  it("sends a git that carries no key nothing: the host is never asked with the sign-in", async () => {
     const host = await challengingHost();
     const signedIn = new Map([
       [`127.0.0.1:${host.port}`, { user: "x-access-token", token: TOKEN }],
     ]);
     const { home, globalConfig } = await setup(signedIn, host.port);
-    const result = await lsRemote(host.port, globalConfig, home, {});
+    const result = await lsRemote(host.port, globalConfig, home, { [GIT_KEY_ENV]: undefined });
     expect(result.code).not.toBe(0);
     expect(host.auths).toEqual([]);
   });
