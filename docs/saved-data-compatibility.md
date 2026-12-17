@@ -501,9 +501,11 @@ Each phone keeps its own choice in its own preferences under `phone-crew-groupin
 ## What crew labels show
 
 What crew labels show (`docs/crew-orbits.md`, "Crew labels") is the `crew-labels` settings row, written only while it is Task key or Short title; Model and Off stay the look's `showCrewModelNames`, true or false, which every older build reads.
-So a profile with nothing chosen needs no migration and reads Model, one whose switch was off reads Off, and an older build ignores the row and shows model names for a key or short title.
+A look with no row means Model, as it always has, so an older build or view reads every saved look as before; one whose switch was off reads Off, and a build from before the choice ignores the row and shows model names for a key or short title.
+Short title is the default: a look on Model, with nothing chosen or Model chosen, which an older build saves alike, moves to Short title once, under the `crew-labels-short-v1` settings flag (`SettingsStore.getAppearance`).
+The move writes the row, so an older build with the choice shows Short title too and keeps the row when it saves; the flag is written whether or not anything moved, so a Model chosen afterwards, by this build or an older one, stays.
 `showCrewModelNames` false is Off whatever the row says (`crewLabelsOf`), so an older build that turns the switch off is obeyed, and the next save removes the row.
-A computer showing another's first mate keeps the same choice beside its own look in `crew-labels.json` (`docs/view.md`), since an older version reads `appearance.json` strictly.
+A computer showing another's first mate keeps the same choice beside its own look in `crew-labels.json` (`docs/view.md`), since an older version reads `appearance.json` strictly, and moves it once under `crew-labels-short.json` beside it (`JoinedHome.look`): a look this version saves writes that marker when it is missing, first for a Model look, whose save fails when it cannot, and a move it cannot save still answers Short title and tries again at the next read, as the 40% wash move does.
 The appearance it hands a view carries `crewLabels` only for a view whose hello lists the `crew-labels` change (`unreadLook`), since an older view's strict look refuses a field it does not know.
 
 ## The card list view

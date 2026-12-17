@@ -7,7 +7,7 @@ source:
   "#general":
     "4d08e39a17869528"
   "#appearance":
-    "0e9152023509c7f5"
+    "639faa02c09bcb75"
   "#fonts":
     "1aabbfb466bd221d"
   "#language":
@@ -112,7 +112,7 @@ Trên máy tính nơi thuyền phó của bạn sống, chúng nằm dưới **T
   Bạn vẫn có thể đổi kích thước từng thẻ.
 - **Giữ thẻ ở trạng thái phóng to** giữ mọi thẻ ở trạng thái phóng to sau khi bạn phóng to một thẻ, cho đến khi bạn thu nhỏ lại một thẻ.
 - **Hiển thị các chế độ xem cạnh nhau trên cửa sổ rộng** bật sẵn và hiển thị danh sách thẻ, thẻ và cuộc trò chuyện thành các cột trên cửa sổ rộng.
-- **Nhãn thủy thủ đoàn** chọn nội dung nhãn của mỗi thủy thủ trong hình động thủy thủ đoàn: **Mô hình** (mặc định), **Mã tác vụ**, **Tiêu đề ngắn** gồm vài chữ gọi tên tác vụ, hoặc **Tắt**.
+- **Nhãn thủy thủ đoàn** chọn nội dung nhãn của mỗi thủy thủ trong hình động thủy thủ đoàn: **Mô hình**, **Mã tác vụ**, **Tiêu đề ngắn** (mặc định) gồm vài chữ gọi tên tác vụ, hoặc **Tắt**.
   Nhãn hiện khi một quỹ đạo có từ 12 thủy thủ trở xuống, và trỏ vào một thủy thủ vẫn mở phần tóm tắt của thủy thủ đó.
 - **Nhóm hình động thủy thủ đoàn** xếp thủy thủ đoàn trong hoạt ảnh **Theo máy tính**, mặc định, **Theo dự án**, thủy thủ đoàn của mỗi dự án ngồi cùng nhau dù máy tính nào đang chạy họ, hoặc **Không nhóm**, mọi thành viên ngồi quanh thuyền phó.
   Nó chỉ áp dụng trên máy tính này, nên các máy tính và điện thoại khác của bạn giữ lựa chọn riêng.

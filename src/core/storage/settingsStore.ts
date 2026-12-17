@@ -70,6 +70,7 @@ import {
   crewLabelsOf,
   DEFAULT_AMBIENT_VOLUME,
   DEFAULT_APPEARANCE,
+  DEFAULT_CREW_LABELS,
   DEFAULT_LAYOUT,
   DEFAULT_PERSONAL_PANELS,
   foldAmbientPause,
@@ -258,6 +259,9 @@ function crewLabelsRow(saved: unknown): { crewLabels?: "key" | "short" } {
 function crewGroupingRow(saved: unknown): { crewGrouping?: "project" | "none" } {
   return saved === "project" || saved === "none" ? { crewGrouping: saved } : {};
 }
+
+/** Says the look's crew labels had their one move to Short title (`SettingsStore.getAppearance`). */
+const CREW_LABELS_MOVED = "crew-labels-short-v1";
 
 export class SettingsStore {
   private projection: Map<string, unknown> | undefined;
@@ -640,6 +644,18 @@ export class SettingsStore {
       }
       this.set("wash-default-forty-v1", true);
     }
+    // Short title is the crew labels' default: a look on Model moves to it
+    // once, whether Model was chosen or never chosen, since an older build
+    // saves both alike, and a Model chosen afterwards stays. The move saves
+    // Short title in the row an older build reads too, so its later saves keep it.
+    let labels = crewLabelsRow(this.get("crew-labels"));
+    if (!this.has(CREW_LABELS_MOVED)) {
+      if (crewLabelsOf({ ...appearance, ...labels }) === "model") {
+        labels = { crewLabels: DEFAULT_CREW_LABELS };
+        this.set("crew-labels", DEFAULT_CREW_LABELS);
+      }
+      this.set(CREW_LABELS_MOVED, true);
+    }
     const maximize = cardMaximizeRowSchema.safeParse(this.get("card-maximize"));
     const language = languageRowSchema.safeParse(this.get("language"));
     const fonts = fontsRowSchema.safeParse(this.get("fonts"));
@@ -665,7 +681,7 @@ export class SettingsStore {
       ...(ambient.data?.on && this.get("ambient-paused") === true ? { ambientPaused: true } : {}),
       ...(this.get("ambient-away-plays") === true ? { ambientPlaysWhenAway: true } : {}),
       ...crewGroupingRow(this.get("crew-grouping")),
-      ...crewLabelsRow(this.get("crew-labels")),
+      ...labels,
       ...(this.get("card-view") === "list" ? { cardView: "list" as const } : {}),
       ...(this.get("side-by-side-views") === false ? { sideBySideViews: false } : {}),
       ...(ambient.success

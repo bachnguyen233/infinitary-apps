@@ -1,0 +1,18 @@
+{
+  "entries": [
+    {
+      "id": "crew-labels-short-default",
+      "kind": "improvement",
+      "area": "settings",
+      "title": "Crew labels show short titles by default",
+      "body": "The label under each crewmate in the crew animation now shows a short title of a few words naming its task, where it showed the crewmate's model. If your crew labels showed models, they switch to short titles once with this update. You can pick Model again in Settings → Appearance → Crew labels, and it stays.",
+      "picture": {
+        "dark": "crew-labels-short-default-dark.webp",
+        "light": "crew-labels-short-default-light.webp",
+        "alt": "The crew animation on a fresh install with six crewmates in one orbit, each labeled with a short title of its task, such as Login timeout fix and CSV usage export"
+      },
+      "docsSite": ["settings"],
+      "provenance": { "origin": "change" }
+    }
+  ]
+}

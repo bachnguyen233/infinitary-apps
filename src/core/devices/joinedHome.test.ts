@@ -1,13 +1,22 @@
-import { existsSync, readFileSync, writeFileSync } from "node:fs";
+import { existsSync, readdirSync, readFileSync, rmSync, writeFileSync } from "node:fs";
 import { join } from "node:path";
 import {
   appearanceSchema,
+  type CrewLabels,
+  crewLabelsOf,
   DEFAULT_APPEARANCE,
   DEFAULT_LAYOUT,
   layoutSchema,
 } from "@shared/preferences";
 import { expect, it, vi } from "vitest";
 import { z } from "zod";
+import {
+  exploreLabels,
+  type LabelsOp,
+  LABELS_STARTS,
+  labelsAtStart,
+  opWords,
+} from "../../../tests/helpers/crewLabelsMove";
 import { scratchDir } from "../../../tests/helpers/scratchDirs";
 import { JoinedHome } from "./joinedHome";
 
@@ -489,4 +498,162 @@ it("keeps this window's own crew label choice beside the look an older build rea
   const off = new JoinedHome(dir).look()?.appearance;
   expect(off?.showCrewModelNames).toBe(false);
   expect(off?.crewLabels).toBeUndefined();
+});
+
+// The captain's words: "let's make the "short title" the default crew label in
+// the animation area (including swapping users who have been on the current
+// default to the new default)". A window showing another computer's first mate
+// keeps its own look, so that look moves once too; Task key and Off stay.
+const OLDER_LABELS_LOOK = { theme: "dark", size: 100, washStrength: 40 } as const;
+
+/** The look files as an older version leaves them, from its switch and its kept key or short title. */
+function olderLabelsSaved(dir: string, showNames: boolean, kept: "key" | "short" | null): void {
+  writeFileSync(
+    join(dir, "appearance.json"),
+    JSON.stringify({
+      version: 1,
+      appearance: { ...OLDER_LABELS_LOOK, showCrewModelNames: showNames },
+      layout: DEFAULT_LAYOUT,
+    }),
+  );
+  writeFileSync(join(dir, "wash-default-forty.json"), JSON.stringify({ version: 1 }));
+  if (kept) writeFileSync(join(dir, "crew-labels.json"), JSON.stringify({ version: 1, labels: kept }));
+}
+
+/**
+ * What a version with the crew labels choice from before Short title became
+ * the default reads (docs/view.md): the switch off is Off, else a Task key or
+ * Short title beside the look, else Model.
+ */
+function olderLabelsRead(dir: string): CrewLabels {
+  const look = JSON.parse(readFileSync(join(dir, "appearance.json"), "utf8"));
+  if (look.appearance.showCrewModelNames === false) return "off";
+  if (!existsSync(join(dir, "crew-labels.json"))) return "model";
+  const kept = JSON.parse(readFileSync(join(dir, "crew-labels.json"), "utf8"));
+  return kept.version === 1 && (kept.labels === "key" || kept.labels === "short")
+    ? kept.labels
+    : "model";
+}
+
+/** What an older version writes when it saves the look: the switch, and the file only for a key or short title. */
+function olderLabelsSave(dir: string, label: CrewLabels): void {
+  const look = JSON.parse(readFileSync(join(dir, "appearance.json"), "utf8"));
+  look.appearance = { ...look.appearance, showCrewModelNames: label !== "off" };
+  writeFileSync(join(dir, "appearance.json"), JSON.stringify(look));
+  if (label === "key" || label === "short")
+    writeFileSync(join(dir, "crew-labels.json"), JSON.stringify({ version: 1, labels: label }));
+  else rmSync(join(dir, "crew-labels.json"), { force: true });
+}
+
+/** A version from before the choice writes its switch and leaves the file beside it alone. */
+function olderSwitchSave(dir: string, on: boolean): void {
+  const look = JSON.parse(readFileSync(join(dir, "appearance.json"), "utf8"));
+  look.appearance = { ...look.appearance, showCrewModelNames: on };
+  writeFileSync(join(dir, "appearance.json"), JSON.stringify(look));
+}
+
+const labelsShown = (dir: string) => {
+  const look = new JoinedHome(dir).look();
+  if (!look) throw new Error("The saved look reads as none");
+  return crewLabelsOf(look.appearance);
+};
+
+/** The window's save: the whole look it read, with the choice and the switch an older version reads. */
+function pickLabels(dir: string, label: CrewLabels): void {
+  const joined = new JoinedHome(dir);
+  const look = joined.look();
+  if (!look) throw new Error("The saved look reads as none");
+  joined.setLook({
+    ...look,
+    appearance: { ...look.appearance, crewLabels: label, showCrewModelNames: label !== "off" },
+  });
+}
+
+it.each([
+  { saved: "Model", showNames: true, kept: null, reads: "short" },
+  { saved: "Task key", showNames: true, kept: "key", reads: "key" },
+  { saved: "Short title", showNames: true, kept: "short", reads: "short" },
+  { saved: "Off", showNames: false, kept: null, reads: "off" },
+] as const)("reads $reads for this window's look an older version saved on $saved", ({
+  showNames,
+  kept,
+  reads,
+}) => {
+  const dir = scratchDir("joined-labels-default-");
+  olderLabelsSaved(dir, showNames, kept);
+  expect(labelsShown(dir)).toBe(reads);
+  // An older version reading the same files sees the same choice.
+  expect(olderLabelsRead(dir)).toBe(reads);
+  pickLabels(dir, "model");
+  expect(labelsShown(dir)).toBe("model");
+});
+
+it("keeps answering Short title when the move cannot be saved, and moves it on a later read", () => {
+  const dir = scratchDir("joined-labels-full-");
+  olderLabelsSaved(dir, true, null);
+  disk.fails = (path) => path.endsWith("crew-labels.json");
+  try {
+    expect(labelsShown(dir)).toBe("short");
+    expect(olderLabelsRead(dir)).toBe("model");
+    expect(existsSync(join(dir, "crew-labels-short.json"))).toBe(false);
+  } finally {
+    disk.fails = null;
+  }
+  expect(labelsShown(dir)).toBe("short");
+  expect(olderLabelsRead(dir)).toBe("short");
+});
+
+it("refuses to save a Model look it cannot mark, so it never moves later", () => {
+  const dir = scratchDir("joined-labels-marker-full-");
+  olderLabelsSaved(dir, true, "key");
+  disk.fails = (path) => path.endsWith("crew-labels-short.json");
+  try {
+    const joined = new JoinedHome(dir);
+    expect(() =>
+      joined.setLook({
+        appearance: { ...DEFAULT_APPEARANCE, crewLabels: "model", showCrewModelNames: true },
+        layout: DEFAULT_LAYOUT,
+      }),
+    ).toThrow();
+    expect(olderLabelsRead(dir)).toBe("key");
+  } finally {
+    disk.fails = null;
+  }
+  pickLabels(dir, "model");
+  expect(labelsShown(dir)).toBe("model");
+});
+
+// Formal verification, bounded check: every order of up to three steps, from
+// each look an older version saves, run on the real files and compared with
+// the rule's own answer after each step.
+it("moves this window's look at most once and reads back every later choice, in every order of three steps", () => {
+  const dir = scratchDir("joined-labels-orders-");
+  const snapshot = () =>
+    new Map(readdirSync(dir).map((name) => [name, readFileSync(join(dir, name), "utf8")]));
+  // Puts back only the files a step changed, so each order costs a few file writes.
+  const restore = (saved: Map<string, string>) => {
+    const now = snapshot();
+    for (const name of now.keys()) if (!saved.has(name)) rmSync(join(dir, name));
+    for (const [name, text] of saved)
+      if (now.get(name) !== text) writeFileSync(join(dir, name), text);
+  };
+  let read: CrewLabels | null = null;
+  const apply = (op: LabelsOp) => {
+    if (op.kind === "read") read = labelsShown(dir);
+    else if (op.kind === "pick") pickLabels(dir, op.label);
+    else if (op.kind === "older") olderLabelsSave(dir, op.label);
+    else olderSwitchSave(dir, op.on);
+  };
+  const check = (expected: { label: CrewLabels }, op: LabelsOp, path: readonly LabelsOp[]) => {
+    if (op.kind === "read") expect(read, opWords(path)).toBe(expected.label);
+    expect(olderLabelsRead(dir), opWords(path)).toBe(expected.label);
+  };
+  let orders = 0;
+  for (const start of LABELS_STARTS) {
+    for (const name of readdirSync(dir)) rmSync(join(dir, name));
+    olderLabelsSaved(dir, start.showNames, start.kept);
+    orders += exploreLabels(3, labelsAtStart(start), { snapshot, restore, apply, check });
+  }
+  // 5 starts, each with every order of 3 of the 11 steps.
+  expect(orders).toBe(5 * 11 ** 3);
 });

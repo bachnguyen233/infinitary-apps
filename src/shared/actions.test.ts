@@ -293,6 +293,8 @@ describe("action permissions and channel parity", () => {
   });
   // The captain's ask (INF-13224): crew labels show the model, the task key, a
   // short title, or nothing, and a panel's older show-or-hide switch keeps working.
+  // The captain's later ask made Short title the default, so the switch shows it
+  // when it turns labels back on, and keeps a model or key someone chose.
   it("reads and saves each crew label choice, and keeps a chosen label through the panel switch", () => {
     const labels = ACTIONS["crew-labels"];
     const saved = { theme: "dark" as const, showCrewModelNames: true };
@@ -317,9 +319,13 @@ describe("action permissions and channel parity", () => {
     expect(names.toRequest({ visible: false }, short, (path) => path)).toEqual([
       { ...short, crewLabels: "off", showCrewModelNames: false },
     ]);
+    const model = { ...saved, crewLabels: "model" as const };
+    expect(names.toRequest({ visible: true }, model, (path) => path)).toEqual([
+      { ...model, crewLabels: "model", showCrewModelNames: true },
+    ]);
     const off = { ...saved, showCrewModelNames: false };
     expect(names.toRequest({ visible: true }, off, (path) => path)).toEqual([
-      { ...off, crewLabels: "model", showCrewModelNames: true },
+      { ...off, crewLabels: "short", showCrewModelNames: true },
     ]);
   });
   it("reads an appearance saved before the size control as 100%, and changes size alone", () => {

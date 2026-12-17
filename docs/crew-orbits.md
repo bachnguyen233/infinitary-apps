@@ -433,9 +433,9 @@ Each crewmate's label shows one thing, the captain's choice in Settings → Appe
 
 | Choice | The label |
 | --- | --- |
-| Model, the default | the current model's display name; empty before a model is assigned |
+| Short title, the default | the task's short title as its author wrote it, else its title's first three words with an ellipsis (`taskShortTitle`, `docs/task-record.md`, "A task's short title"), from the crewmate's arrival |
+| Model | the current model's display name; empty before a model is assigned |
 | Task key | the task's key, such as `INF-12`, in the code font, from the crewmate's arrival |
-| Short title | the task's short title as its author wrote it, else its title's first three words with an ellipsis (`taskShortTitle`, `docs/task-record.md`, "A task's short title"), from the crewmate's arrival |
 | Off | no label |
 
 Captain-approved after the playable prototype: the label follows each crewmate’s painted frame, 4 px above its glyph sphere, in secondary 11 px text with a 128 px maximum width.
@@ -460,11 +460,12 @@ Labels hide with the character’s mounted, inert frame behind cards and do not 
 The last turn above the input is separate (`docs/composer.md` "The last turn").
 
 Settings → Appearance → Crew labels is four pills, Model, Task key, Short title and Off, and writes the core-owned appearance record through ShellPreferencesService (`crewLabels`).
-It reads Model on a fresh install and an older one, and Off where the older Crew model names switch was turned off: the look keeps that switch (`showCrewModelNames`) false for Off and true for every other choice, so an older build still shows or hides model names as the choice says (`crewLabelsOf`, `docs/saved-data-compatibility.md`).
+It reads Short title on a fresh install, and Off where the older Crew model names switch was turned off: the look keeps that switch (`showCrewModelNames`) false for Off and true for every other choice, so an older build still shows or hides model names as the choice says (`crewLabelsOf`, `docs/saved-data-compatibility.md`).
+Short title is the default, at the captain's ask "including swapping users who have been on the current default to the new default": a look on Model, chosen or never chosen, moves to Short title once, Task key and Off stay, and a Model picked afterwards stays (`DEFAULT_CREW_LABELS`).
 Automatic orbit visibility never changes that stored choice.
 The choice takes effect at once and survives a restart with a fresh window profile; theme and wash writes preserve it.
 A computer that shows another's first mate keeps its own choice, as it keeps the rest of its look (`docs/view.md`).
-The first mate changes it through the `crew-labels` line when asked; a panel reads and changes `crew-labels`, and still reads and changes the older `crew-model-names`, whose visible means anything but Off and whose turning on keeps a chosen key or short title (`docs/ui-plugins.md`).
+The first mate changes it through the `crew-labels` line when asked; a panel reads and changes `crew-labels`, and still reads and changes the older `crew-model-names`, whose visible means anything but Off and whose turning on shows Short title after Off and keeps any other choice (`docs/ui-plugins.md`).
 The phone apps draw no crew labels and have no such row.
 
 A crewmate's state word ("Working" while ember, "Idle" once cyan) is a second line on the same anchors, 4 px under the solid, drawn for someone new until each word has been seen in full (docs/first-launch.md "The crewmate's state words").

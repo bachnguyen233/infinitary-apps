@@ -226,6 +226,7 @@ describe("the trail a change leaves, driven through the core with no Electron in
   // The captain's ask (INF-13224) turned the crew model names switch into the
   // crew labels choice; a panel's older switch still changes the same look,
   // and one step writes one Activity line, never one for each line it moves.
+  // Shown again, the labels take the default the captain chose, Short title.
   it("writes one Activity line for a crew labels step, whichever line made it", async () => {
     const appearance = await core.dispatch("inf:settings:appearance:get", []);
     const changes: string[] = [];
@@ -250,7 +251,7 @@ describe("the trail a change leaves, driven through the core with no Electron in
       });
       expect(changes).toEqual([
         "captain · crew labels off",
-        "firstmate · crew labels show model names",
+        "firstmate · crew labels show short titles",
       ]);
     } finally {
       detach();

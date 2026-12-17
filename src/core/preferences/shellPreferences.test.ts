@@ -1,6 +1,6 @@
 import type { PushPayload } from "@shared/ipc";
 import { DEFAULT_SAVED_KEYMAP, presetKeymap } from "@shared/keymap";
-import { DEFAULT_AMBIENT_STYLE } from "@shared/preferences";
+import { DEFAULT_AMBIENT_STYLE, DEFAULT_CREW_LABELS } from "@shared/preferences";
 import { describe, expect, it } from "vitest";
 import { openInMemoryDatabase } from "../storage/db";
 import { keyboardPresets, MIGRATIONS } from "../storage/migrations";
@@ -31,12 +31,19 @@ describe("ShellPreferencesService", () => {
       size: 100,
       washStrength: 40,
       showCrewModelNames: true,
+      crewLabels: DEFAULT_CREW_LABELS,
     });
     expect(pushes).toEqual([
       {
         channel: "inf:shell:preferences",
         payload: {
-          appearance: { theme: "light", size: 100, washStrength: 40, showCrewModelNames: true },
+          appearance: {
+            theme: "light",
+            size: 100,
+            washStrength: 40,
+            showCrewModelNames: true,
+            crewLabels: DEFAULT_CREW_LABELS,
+          },
           layout: { collapsedPanels: {}, hiddenPanels: {}, placements: {} },
           panels: { enabled: true, offReason: null },
         },
