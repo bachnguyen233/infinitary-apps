@@ -9,7 +9,7 @@ What a crewmate is now told:
 - `allowance`: a yes the action gate kept lets only its own call run and passes no write.
 - The card contract's `request_write` names the id a `github_write` answer said it kept.
 - The Already allowed block's closing line: a yes the action gate kept lets only its own call run, once.
-- The integrations line: a `github_write` that asks goes on the same card under the same yeses.
+- The integrations line: a write where a project lives that the app holds joins the same card under the same yeses, worded without the tool's name so a crewmate that runs commands reads it too.
 - A task yes lasts for the task and any task that takes over its work (a takeover or a retry), so the write-answered wake, the asked-ahead wake and the ask-ahead help say so in place of "until this task closes".
 
 Each rule's one home: the `github_write` description and its parameters, the card contract's actions, the Already allowed block, and the integrations line.
