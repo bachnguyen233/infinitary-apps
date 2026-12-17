@@ -39,7 +39,8 @@ export class PanelGrants {
   private pins: Record<string, Record<string, string>> | undefined;
 
   constructor(
-    private readonly root: string,
+    /** The integrations folder's store, whose folder holds the file. */
+    private readonly store: { readonly root: string },
     private readonly lookup: GrantLookup,
   ) {}
 
@@ -114,7 +115,7 @@ export class PanelGrants {
   /** This service is the file's one writer, so it reads it once. */
   private read(): Record<string, Record<string, string>> {
     try {
-      return fileSchema.parse(JSON.parse(readFileSync(join(this.root, FILE), "utf8")));
+      return fileSchema.parse(JSON.parse(readFileSync(join(this.store.root, FILE), "utf8")));
     } catch {
       return {};
     }
@@ -122,8 +123,8 @@ export class PanelGrants {
 
   /** Write whole, never readable by anyone else even mid-write. */
   private write(pins: Record<string, Record<string, string>>): void {
-    mkdirSync(this.root, { recursive: true, mode: 0o700 });
-    const file = join(this.root, FILE);
+    mkdirSync(this.store.root, { recursive: true, mode: 0o700 });
+    const file = join(this.store.root, FILE);
     const temp = `${file}.${process.pid}.tmp`;
     writeFileSync(temp, `${JSON.stringify(pins)}\n`, { mode: 0o600 });
     renameSync(temp, file);

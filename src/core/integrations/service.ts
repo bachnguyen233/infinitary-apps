@@ -174,7 +174,7 @@ export class IntegrationsService {
     this.yeses = new IntegrationYeses(options.store, options.asks, options.now ?? Date.now);
     this.keeps = new IntegrationPlaceKeeps(options.store, options.now ?? Date.now);
     this.names = new IntegrationConnectionNames(options.bindings, options.store, () => this.rows());
-    this.grants = new PanelGrants(options.store.root, {
+    this.grants = new PanelGrants(options.store, {
       find: (name, rows, pinning) => this.find(name, rows, pinning),
       nameKey: (name) => this.names.nameKey(name),
       nameOf: (row) => this.viewOf(row).name,
