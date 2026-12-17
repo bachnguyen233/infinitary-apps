@@ -820,6 +820,7 @@
   {"said":{"m":"cardHeadingBefore"},"words":"Before"},
   {"said":{"m":"cardHeadingWhatChanged"},"words":"What changed"},
   {"said":{"m":"cardHeadingWhy"},"words":"Why"},
+  {"said":{"m":"cardIntegrationAskAccount","a":{"account":"‹account›"}},"words":"Signed in as ‹account›."},
   {"said":{"m":"cardKnowledgeConceptRef","a":{"id":"‹id›","title":"‹title›"}},"words":"Concept ‹id›: ‹title›"},
   {"said":{"m":"cardKnowledgeFindingRef","a":{"id":"‹id›","title":"‹title›"}},"words":"Finding ‹id›: ‹title›"},
   {"said":{"m":"cardKnowledgeRetired"},"words":"Retired"},

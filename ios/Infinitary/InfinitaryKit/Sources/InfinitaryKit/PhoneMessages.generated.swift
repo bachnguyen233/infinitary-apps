@@ -889,6 +889,7 @@ public enum PhoneMessages {
     public static func `cardHeadingBefore`() -> String { PhoneWords.format("cardHeadingBefore", []) }
     public static func `cardHeadingWhatChanged`() -> String { PhoneWords.format("cardHeadingWhatChanged", []) }
     public static func `cardHeadingWhy`() -> String { PhoneWords.format("cardHeadingWhy", []) }
+    public static func `cardIntegrationAskAccount`(`account`: String) -> String { PhoneWords.format("cardIntegrationAskAccount", [`account`]) }
     public static func `cardKnowledgeConceptRef`(`id`: String, `title`: String) -> String { PhoneWords.format("cardKnowledgeConceptRef", [`id`, `title`]) }
     public static func `cardKnowledgeFindingRef`(`id`: String, `title`: String) -> String { PhoneWords.format("cardKnowledgeFindingRef", [`id`, `title`]) }
     public static func `cardKnowledgeRetired`() -> String { PhoneWords.format("cardKnowledgeRetired", []) }
@@ -8806,6 +8807,7 @@ extension PhoneWords {
         "cardHeadingBefore": [],
         "cardHeadingWhatChanged": [],
         "cardHeadingWhy": [],
+        "cardIntegrationAskAccount": ["account"],
         "cardKnowledgeConceptRef": ["id", "title"],
         "cardKnowledgeFindingRef": ["id", "title"],
         "cardKnowledgeRetired": [],

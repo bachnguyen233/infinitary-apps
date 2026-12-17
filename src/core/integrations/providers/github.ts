@@ -173,6 +173,11 @@ export function githubIntegration(
   const moved: MovedRepositories = new Map();
   return {
     kind: "github",
+    one: {
+      // i18n-exempt: why the binding holds one connection, read by the contract test that keeps the several-accounts rule, never shown
+      why: "The forge keeps one sign-in for each host, which every project's fetch, push and pull requests there use, so a second account needs a sign-in of its own for each project first.",
+      until: "code-host-accounts",
+    },
     identity: { id, name },
     connections: () => {
       const health = options.signIns.stateOf(host);

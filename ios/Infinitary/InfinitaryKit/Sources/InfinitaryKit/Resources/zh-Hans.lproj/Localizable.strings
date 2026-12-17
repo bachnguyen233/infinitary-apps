@@ -834,6 +834,7 @@
 "cardHeadingBefore" = "之前";
 "cardHeadingWhatChanged" = "改了什么";
 "cardHeadingWhy" = "原因";
+"cardIntegrationAskAccount" = "已作为 %1$@ 登录。";
 "cardKnowledgeConceptRef" = "概念 %1$@：%2$@";
 "cardKnowledgeFindingRef" = "发现 %1$@：%2$@";
 "cardKnowledgeRetired" = "已停用";

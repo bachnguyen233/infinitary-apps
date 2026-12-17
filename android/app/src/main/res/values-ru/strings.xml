@@ -1137,6 +1137,7 @@
     <string name="cardHeadingBefore">До</string>
     <string name="cardHeadingWhatChanged">Что изменилось</string>
     <string name="cardHeadingWhy">Зачем</string>
+    <string name="cardIntegrationAskAccount">Выполнен вход как %1$s.</string>
     <string name="cardKnowledgeConceptRef">Понятие %1$s: %2$s</string>
     <string name="cardKnowledgeFindingRef">Вывод %1$s: %2$s</string>
     <string name="cardKnowledgeRetired">Отозвано</string>

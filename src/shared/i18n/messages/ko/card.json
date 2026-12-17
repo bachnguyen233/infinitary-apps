@@ -317,6 +317,7 @@
   "cardHeadingBefore": "이전",
   "cardHeadingWhatChanged": "바뀐 점",
   "cardHeadingWhy": "이유",
+  "cardIntegrationAskAccount": "{account}(으)로 로그인됨.",
   "cardKnowledgeConceptRef": "개념 {id}: {title}",
   "cardKnowledgeFindingRef": "발견 {id}: {title}",
   "cardKnowledgeRetired": "폐기됨",

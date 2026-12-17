@@ -987,6 +987,7 @@
     <string name="cardHeadingBefore">이전</string>
     <string name="cardHeadingWhatChanged">바뀐 점</string>
     <string name="cardHeadingWhy">이유</string>
+    <string name="cardIntegrationAskAccount">%1$s(으)로 로그인됨.</string>
     <string name="cardKnowledgeConceptRef">개념 %1$s: %2$s</string>
     <string name="cardKnowledgeFindingRef">발견 %1$s: %2$s</string>
     <string name="cardKnowledgeRetired">폐기됨</string>

@@ -834,6 +834,7 @@
 "cardHeadingBefore" = "Trước";
 "cardHeadingWhatChanged" = "Những gì đã thay đổi";
 "cardHeadingWhy" = "Lý do";
+"cardIntegrationAskAccount" = "Đã đăng nhập với tên %1$@.";
 "cardKnowledgeConceptRef" = "Khái niệm %1$@: %2$@";
 "cardKnowledgeFindingRef" = "Phát hiện %1$@: %2$@";
 "cardKnowledgeRetired" = "Không còn dùng";

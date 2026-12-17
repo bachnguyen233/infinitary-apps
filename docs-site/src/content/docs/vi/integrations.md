@@ -10,10 +10,12 @@ source:
     "8b77b7cf6949d4c9"
   "#mcp-servers":
     "85b4183bd4e027f3"
+  "#several-accounts-of-one-service":
+    "250c340851467e32"
   "#on-a-computer-your-organization-manages":
     "42b4d37d4e547cc9"
   "#a-server-that-asks-you-to-sign-in":
-    "1a7eba7bde140bc3"
+    "d9e9e48f6b18ccb1"
   "#slack":
     "ac4e0d07820e5b76"
   "#x":
@@ -199,6 +201,14 @@ Bạn cũng có thể nhờ thuyền phó thực hiện thay đổi; hãy đưa 
 Nếu việc lưu bị gián đoạn, Infinitary chỉ khôi phục các phê duyệt trước đó khi khởi động lại nếu xác minh được lệnh gốc vẫn còn được lưu.
 Nếu bạn dùng một ứng dụng đã ghép nối phiên bản cũ hơn để xem Cài đặt, hãy cập nhật ứng dụng đó trước khi cấp **Luôn cho phép** cho một lệnh MCP cục bộ. Bạn vẫn có thể gỡ bỏ phê duyệt mà không cần cập nhật.
 
+### Nhiều tài khoản của một dịch vụ {#several-accounts-of-one-service}
+
+Mỗi tài khoản bạn kết nối là một hàng riêng, có tên, quy tắc và phê duyệt riêng.
+Khi hai hàng cùng đến một dịch vụ, thuyền phó và thủy thủ đoàn của bạn nêu tên hàng họ muốn dùng và cho biết họ đã dùng tài khoản nào.
+Một yêu cầu chỉ nêu tên dịch vụ, chẳng hạn Notion, sẽ bị từ chối thay vì đoán, và khi lời bạn để ngỏ tài khoản, họ hỏi bạn trước khi gửi hay thay đổi bất cứ điều gì.
+Thẻ phê duyệt cho biết tài khoản nào sẽ thực hiện khi dịch vụ cho biết ai đang đăng nhập.
+Hiện tại GitHub và Google mỗi bên chỉ nhận một tài khoản.
+
 ### Trên máy tính do tổ chức của bạn quản lý {#on-a-computer-your-organization-manages}
 
 Tổ chức của bạn có thể giới hạn máy chủ MCP trên máy tính đó ở `localhost` hoặc `127.0.0.1`, với cổng từ 1024 đến 65535 được ghi trong địa chỉ, chẳng hạn `http://localhost:3000/mcp`.
@@ -224,6 +234,7 @@ Một lần đăng nhập không quay về trong vòng 15 phút sẽ tự kết 
 Mở biểu mẫu cho một máy chủ khác, chẳng hạn từ một thẻ thứ hai, sẽ kết thúc lần đăng nhập vẫn đang chờ cho máy chủ trước.
 
 **Notion**, **Linear** và **Atlassian**, bên cạnh **Máy chủ MCP**, kết nối ba dịch vụ đó chỉ với một lần nhấn.
+Mỗi nút vẫn ở đó sau khi bạn kết nối dịch vụ: để kết nối một không gian làm việc hoặc tài khoản khác của cùng dịch vụ, nhấn lại nút đó và đặt cho hàng mới một tên riêng trước khi nhấn **Kết nối**.
 
 Infinitary giữ đăng nhập trong [Bí mật](/vi/secrets/) và tự gia hạn nó.
 Khi dịch vụ kết thúc đăng nhập, hàng hiển thị **cần đăng nhập lại**, kèm **Đăng nhập lại** trên hàng và trong menu của nó.

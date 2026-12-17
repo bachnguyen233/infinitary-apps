@@ -917,6 +917,11 @@ export function googleIntegration(options: GoogleIntegrationOptions): Integratio
       await lastingKey().catch(() => {});
     },
     kind: "google",
+    one: {
+      // i18n-exempt: why the binding holds one connection, read by the contract test that keeps the several-accounts rule, never shown
+      why: "Google keeps one sign-in file and one client of the person's own, so a second account needs its own folder and client first.",
+      until: "google-accounts",
+    },
     // One Google sign-in: its name stays its own while signed out (INF-946).
     identity: { id: GOOGLE_ID, name: INTEGRATION_KIND_NAMES.google },
     fence: GOOGLE_DATA_FENCE,

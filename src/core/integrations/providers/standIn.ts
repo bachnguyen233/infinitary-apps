@@ -60,6 +60,10 @@ export function standInIntegration(options: StandInIntegrationOptions): Integrat
   };
   return {
     kind: "stand-in",
+    one: {
+      // i18n-exempt: why the binding holds one connection, read by the contract test that keeps the several-accounts rule, never shown
+      why: "The stand-in reads one test folder the run names; it signs in nowhere.",
+    },
     connections: () => [
       {
         id: STAND_IN_ID,

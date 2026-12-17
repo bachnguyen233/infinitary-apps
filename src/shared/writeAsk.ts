@@ -203,6 +203,12 @@ export type IntegrationAsk = {
   connection?: string;
   /** Its name when it was asked, as the card says it. */
   place: string;
+  /**
+   * Who the connection was signed in as when it was asked, kept only while
+   * another connection reached the same service (docs/integrations.md,
+   * "Several accounts"), so the card says which account would act.
+   */
+  account?: string;
   action: string;
   /** Facts shown on the host's approval card (absent on older kept asks). */
   label?: string;

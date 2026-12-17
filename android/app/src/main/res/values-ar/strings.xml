@@ -1237,6 +1237,7 @@
     <string name="cardHeadingBefore">قبل</string>
     <string name="cardHeadingWhatChanged">ما الذي تغيّر</string>
     <string name="cardHeadingWhy">السبب</string>
+    <string name="cardIntegrationAskAccount">تم تسجيل الدخول باسم %1$s.</string>
     <string name="cardKnowledgeConceptRef">مفهوم %1$s: %2$s</string>
     <string name="cardKnowledgeFindingRef">نتيجة %1$s: %2$s</string>
     <string name="cardKnowledgeRetired">مُستبعَد</string>

@@ -10,10 +10,12 @@ source:
     "8b77b7cf6949d4c9"
   "#mcp-servers":
     "85b4183bd4e027f3"
+  "#several-accounts-of-one-service":
+    "250c340851467e32"
   "#on-a-computer-your-organization-manages":
     "42b4d37d4e547cc9"
   "#a-server-that-asks-you-to-sign-in":
-    "1a7eba7bde140bc3"
+    "d9e9e48f6b18ccb1"
   "#slack":
     "ac4e0d07820e5b76"
   "#x":
@@ -199,6 +201,14 @@ Du kannst auch deinen ersten Offizier darum bitten; gib ihm den neuen Befehl ohn
 Wird das Speichern unterbrochen, stellt Infinitary beim Neustart frühere Freigaben nur wieder her, wenn der ursprüngliche Befehl nachweislich noch gespeichert ist.
 Wenn du die Einstellungen in einer älteren gekoppelten App öffnest, aktualisiere sie, bevor du **Immer erlauben** für einen lokalen MCP-Befehl auswählst. Freigaben kannst du ohne Update entfernen.
 
+### Mehrere Konten eines Dienstes {#several-accounts-of-one-service}
+
+Jedes Konto, das du verbindest, ist eine eigene Zeile mit eigenem Namen, eigenen Regeln und eigenen Freigaben.
+Wenn zwei Zeilen denselben Dienst erreichen, nennen dein erster Offizier und deine Crew die Zeile, die sie meinen, und sagen, welches Konto sie benutzt haben.
+Eine Anfrage, die nur den Dienst nennt, etwa Notion, wird abgelehnt statt erraten, und wenn deine Worte das Konto offenlassen, fragen sie dich, bevor etwas gesendet oder geändert wird.
+Die Freigabekarte sagt, welches Konto handeln würde, wenn der Dienst sagt, wer angemeldet ist.
+GitHub und Google nehmen vorerst je ein Konto.
+
 ### Auf einem Computer, den deine Organisation verwaltet {#on-a-computer-your-organization-manages}
 
 Deine Organisation kann MCP-Server auf einem solchen Computer auf `localhost` oder `127.0.0.1` beschränken, mit einem Port von 1024 bis 65535 in der Adresse, etwa `http://localhost:3000/mcp`.
@@ -224,6 +234,7 @@ Eine Anmeldung, die nicht innerhalb von 15 Minuten zurückkommt, endet von selbs
 Wenn du das Formular für einen anderen Server öffnest, etwa über eine zweite Karte, endet eine Anmeldung, die noch für den vorigen Server wartet.
 
 **Notion**, **Linear** und **Atlassian**, neben **MCP-Server**, verbinden diese drei Dienste mit einem Klick.
+Jede bleibt, nachdem du ihren Dienst verbunden hast: Um einen weiteren Arbeitsbereich oder ein weiteres Konto desselben Dienstes zu verbinden, drücke sie erneut und gib der neuen Zeile vor **Verbinden** einen eigenen Namen.
 
 Infinitary bewahrt die Anmeldung in [Geheimnisse](/de/secrets/) auf und erneuert sie von selbst.
 Wenn der Dienst sie beendet, sagt die Zeile **muss neu angemeldet werden**, mit **Erneut anmelden** in der Zeile und in ihrem Menü.

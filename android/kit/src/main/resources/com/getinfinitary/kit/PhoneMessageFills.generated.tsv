@@ -883,6 +883,7 @@ cardHeadingAfter
 cardHeadingBefore		
 cardHeadingWhatChanged		
 cardHeadingWhy		
+cardIntegrationAskAccount	account	
 cardKnowledgeConceptRef	id,title	
 cardKnowledgeFindingRef	id,title	
 cardKnowledgeRetired		

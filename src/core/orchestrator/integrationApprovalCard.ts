@@ -93,6 +93,7 @@ export function integrationApprovalCard(
         ? scopedAskBody(ask, scope)
         : [
             `<p>${asker} wants to use this action. ${effect}</p>`,
+            accountLine(ask),
             `<p>${text(ask.description ?? "")}</p>`,
             `<h3>Why, in ${words}</h3><blockquote>${text(ask.reason ?? "")}</blockquote>`,
             alwaysParagraph(ask),
@@ -150,6 +151,19 @@ function alwaysParagraph(ask: IntegrationAsk): string {
 }
 
 /**
+ * Which account would act, said once another connection reaches the same
+ * service (`IntegrationAsk.account`, docs/integrations.md "Several
+ * accounts"); empty on a service with one connection, or one whose place
+ * says nobody is signed in, whose name alone tells it apart. A grouped
+ * card's asks share one connection, so its first ask's account is theirs.
+ */
+function accountLine(ask: IntegrationAsk): string {
+  return ask.account
+    ? `<p data-inf-ask-account>${withMono((account) => m.cardIntegrationAskAccount({ account }), ask.account)}</p>`
+    : "";
+}
+
+/**
  * The fold under a card's rows counting the asks on the cards waiting their
  * turn behind it, which come up once the captain answers it
  * (`IntegrationAsks.showWaiting`); empty when none waits.
@@ -193,6 +207,7 @@ function scopedAskBody(ask: IntegrationAsk, scope: SavedScope): string {
       );
   const still = stillAsks([scope]);
   return [
+    accountLine(ask),
     '<dl class="inf-grants" data-inf-ask-facts>',
     place?.container
       ? `<dt>${text(words.project)}</dt><dd><span class="inf-mono">${text(place.container)}</span></dd>`
@@ -348,6 +363,7 @@ function integrationApprovalsCard(
     answeredBy: "crewmate",
     body: [
       `<p>The crewmate on “${text(task.title)}” asks to run these on ${place}. ${effect} ${descriptions.map((description) => text(description)).join(" ")}</p>`,
+      accountLine(first),
       `<p>Each row is one call: the input it runs, then the crewmate's reason. Every row comes ticked; untick ${ASK_ROW_WORDS.allow} on any you do not want to run.</p>`,
       `<ol class="inf-asks">${rows.join("")}<li class="inf-asks-tally" data-of="${ASK_ROW_WORDS.of}" data-ticked="${ASK_ROW_WORDS.ticked}"></li></ol>`,
       moreWaitingFold(options.more),

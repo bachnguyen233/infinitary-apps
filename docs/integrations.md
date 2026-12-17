@@ -10,7 +10,7 @@ The captain's principle of 2026-11-02 extends it to every surface: the first mat
 `IntegrationsService` (`src/core/integrations/service.ts`) is the one writer and the one door for every caller.
 A row is one connection a kind's binding has now (`IntegrationBinding`, `src/core/integrations/binding.ts`): its id, who it is signed in as, its health, its actions, and the events it can tell.
 Each action declares what it does to the world, `reads`, `changes` or `sends`, in its binding, never read off its name, and an input schema.
-A kind connects once, as GitHub does, or many times, as MCP servers do; a kind added from a form (`add`) answers the new row's id.
+A kind connects once for each account the person adds, unless its binding declares why it holds one ("Several accounts"); a kind added from a form (`add`) answers the new row's id.
 The row's own settings - a name of the person's choosing, paused, and which actions are off - live in `userData/integrations/settings.json`, 0600 in a 0700 folder, written whole (`IntegrationSettingsStore`).
 An automatic name repair keeps its previous name and the connection whose name it conflicted with (`renamed`) in the same store's `name-repairs.json`, until the person chooses a name themselves.
 The explanation matches the resulting name; an older build still reads `settings.json` unchanged, and a name it changes cannot inherit stale words.
@@ -36,7 +36,7 @@ Discovery gives each row's reference as `connection` (the roster, `show`), and a
 A name is how the person, the first mate and the crew reach a connection, so the service is the one owner of every name and id (INF-946, piece 2; the captain's approval extends INF-882's rule to every kind).
 Within the service, `connectionNames.ts` holds pending names, repairs clashes and compares names for lookups; connection references are reconciled by `connectionRows.ts`.
 Names compare ignoring case and surrounding spaces, and one compared form belongs to one holder: a row's name, a row's id, a name or id an addition or sign-in is waiting on, or a reserved identity's names while it is signed out.
-A kind with one connection declares its identity (`IntegrationBinding.identity`): GitHub and Google do, so their id, default name and saved custom name stay theirs even while signed out.
+A kind with one connection (`IntegrationBinding.one`) may declare its identity (`IntegrationBinding.identity`): GitHub and Google do, so their id, default name and saved custom name stay theirs even while signed out.
 Adding, signing in, renaming and restoring a default name all run the same check, and a new name that another holds is refused in words; so is a name shaped like a reference.
 An addition holds its name, and every id its binding tries (`add`'s `claim`), before it waits on the place, and a sign-in holds the name its row will take while the browser is open; each lets go when it is published, fails or is cancelled (INF-948), so two overlapping additions never publish the same name or id.
 A name that clashes anyway - saved by an older version, or a sign-in that arrived outside the service, such as GitHub's - is repaired before any view, roster or lookup escapes, the captain's automatic distinct name with an explanation.
@@ -45,6 +45,22 @@ The renamed row takes its kind's name after the old one when the holder is anoth
 Only the name changes: ids, references, paused state, disabled actions, keys, event rules and kept requests stay attached to the same connection.
 A lookup by reference reaches only that connection, and a reference whose connection was removed or replaced is refused, never looked up again as a name.
 Anything else is a name or an id, and reaches a row only when exactly one row answers to it; otherwise it is refused with the candidates and their references.
+
+## Several accounts
+
+Every kind takes another connection for each account the person adds, so a second Notion workspace or Slack team is one more row with its own name, reference, rules, approvals and Automation rules (INF-14501's approved plan, part 1).
+A kind holds one connection only for a reason its binding declares (`IntegrationBinding.one`), with `until` naming the planned work that lets it take several: the inbox and the stand-in hold one for good, and GitHub and Google until each account gets its own sign-in.
+Settings stops offering a kind that declares one once it is connected, and offers every other kind always.
+A new kind takes several accounts: `src/core/integrations/bindingAccounts.contract.test.ts` builds every registered binding and fails one that holds one connection without a reason, or keeps an identity without declaring one.
+
+Two rows reach the same service when they share a kind and the service their binding names (`IntegrationConnection.service`), or a kind that names none: an MCP connection names its address (or its program line), and a server row of GitLab, GitHub Enterprise or Bitbucket its host, so two servers of one kind stay two services (`serviceOf`, `src/core/integrations/accounts.ts`).
+While a service has two rows, each automatic name carries the row's account, such as `Google (sam@acme.example)`; a name the person chose stays, and a place that says nobody is signed in, such as an MCP server, keeps its name alone.
+Only the name changes: references, approvals, rules, Automation rules and panel grants stay on their row.
+
+A call never picks one account of a service by the service's own name or by an old fixed id: once two rows answer to it, a call naming `Notion` (a pick's name for its address), `Google` or `google` is refused, naming each row, its account and its reference, and nothing runs.
+That holds for the first mate, a crewmate, a reader, a work computer and a panel, for reads, writes, `show` and events, since each looks the name up in one place (`find`); a row's own name, id or reference still reaches it, and with one row nothing changes.
+The roster entry of each such row carries `several`, and the first mate's `integrations` line its reference and the same words: name the connection meant, say which account was used, and ask the captain before anything is sent or changed when their words leave the account open.
+An ask kept on such a row carries the account (`IntegrationAsk.account`), and its approval card, single or grouped, and a write github_write keeps on the connection that would send it ("One tool rule and one approval card" in `docs/forge.md`), say which account would act.
 
 ## What an integration can tell
 
@@ -665,6 +681,7 @@ Connections holds every other connection, from every computer: each row shows it
 An MCP program's row says it runs on the first mate's computer and an address server's names its host, both from the typed `runsAt` the core sends with the row, never from reading its command; the whole command is one press deeper, in a mono line under its actions in the open row and in Edit command.
 A row's chevron opens its actions, each with what it does, its rule and a switch, then what it can tell, and its menu checks it now, pauses or resumes it, offers Edit command for local MCP servers, or signs out and removes it.
 Its foot's chips connect a kind not yet connected: the "MCP server" chip is always there, and its form takes a name and what the server runs, and Connect opens the new row on the server's tools, or says in the form why it could not; for a server that asks for a sign-in, Connect opens its page first ("MCP servers that sign in"), and the Notion, Linear, Atlassian and Slack picks beside the chip connect with one press.
+A pick stays after its first account ("Several accounts"): pressed again while a row already reaches its address, it opens the form with its address filled in and the name empty, so the next account takes a name of its own before Connect.
 For Google it shows the setup in the same place while no client of the person's is kept or Google refused the kept one ("Google"), and otherwise Google's notice ("Google's notice"), whose accept opens Google's page in the browser (`inf:integrations:sign-in`); an aside then says to finish there, with Open the page again and Cancel (`inf:integrations:sign-in-cancel`); the new row opens once the browser is back, and a sign-in that did not finish says why in the tab.
 While nothing at all is connected, its one quiet line says so.
 
@@ -678,7 +695,7 @@ Like Projects, the tab shows on a paired view too, read and changed on the first
 
 ## How the first mate reaches them
 
-The first mate's context block carries one `integrations` line naming each connected integration and who it is signed in as, so an integration nobody uses costs one name.
+The first mate's context block carries one `integrations` line naming each connected integration and who it is signed in as, so an integration nobody uses costs one name; while two rows reach one service, each also names its reference ("Several accounts").
 `integrations` lists them with each action's rule and the input names its schema requires at the top level, or one's actions with their effect, rule and whole input schema; `use_integration` runs one action (`src/core/pi/integrationTools.ts`).
 An action at Asks you needs its `reason`; the app keeps the call and raises its own card, and the first mate emits no card of its own and hears the outcome once as `write-answered` ("The rules").
 That card, or a change or send that ran, counts as what its turn did for answer delivery (`docs/task-capture.md`, "Answer delivery").

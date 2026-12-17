@@ -71,13 +71,18 @@ export function forgeHostIntegration(
   };
   return {
     kind,
-    many: true,
     connections: () =>
       hosts().flatMap((row) => {
         const id = forgeIntegrationId(kind, row.host);
+        // Each host is a service of its own: one GitLab server is not another's account.
         return binding(id)
           .connections()
-          .map((connection) => ({ ...connection, host: row.host, name: rowName(row.host) }));
+          .map((connection) => ({
+            ...connection,
+            host: row.host,
+            name: rowName(row.host),
+            service: { key: row.host, name: rowName(row.host) },
+          }));
       }),
     // From the store's own listing, never a view: no sign-in file is read to
     // tell whether one is here. A server's kind is inside its file, so any

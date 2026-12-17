@@ -26,6 +26,8 @@ export type AskedCall = {
   connection: string;
   /** The row's name, which the crew calls it by. */
   name: string;
+  /** Who it is signed in as, while another row reaches the same service (`IntegrationAsk.account`). */
+  account?: string;
   spec: IntegrationActionSpec;
   input: unknown;
   reason: string | undefined;
@@ -148,6 +150,7 @@ export function askOf(call: AskedCall): IntegrationAsk {
     integration: call.integration,
     connection: call.connection,
     place: call.name,
+    ...(call.account !== undefined ? { account: call.account } : {}),
     action: spec.name,
     label: spec.label,
     description: spec.description,

@@ -987,6 +987,7 @@
     <string name="cardHeadingBefore">Trước</string>
     <string name="cardHeadingWhatChanged">Những gì đã thay đổi</string>
     <string name="cardHeadingWhy">Lý do</string>
+    <string name="cardIntegrationAskAccount">Đã đăng nhập với tên %1$s.</string>
     <string name="cardKnowledgeConceptRef">Khái niệm %1$s: %2$s</string>
     <string name="cardKnowledgeFindingRef">Phát hiện %1$s: %2$s</string>
     <string name="cardKnowledgeRetired">Không còn dùng</string>

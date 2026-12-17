@@ -323,6 +323,10 @@ export class Inbox {
   binding(): IntegrationBinding {
     return {
       kind: "inbox",
+      one: {
+        // i18n-exempt: why the binding holds one connection, read by the contract test that keeps the several-accounts rule, never shown
+        why: "The inbox is this computer's own door for notes, not an account somewhere else, so there is nothing to sign in to twice.",
+      },
       fence: INBOX_FENCE,
       // Switched off, the connection stays, paused, so the switch can turn it back on.
       connections: () =>

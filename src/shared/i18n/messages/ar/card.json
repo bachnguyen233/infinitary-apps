@@ -417,6 +417,7 @@
   "cardHeadingBefore": "قبل",
   "cardHeadingWhatChanged": "ما الذي تغيّر",
   "cardHeadingWhy": "السبب",
+  "cardIntegrationAskAccount": "تم تسجيل الدخول باسم {account}.",
   "cardKnowledgeConceptRef": "مفهوم {id}: {title}",
   "cardKnowledgeFindingRef": "نتيجة {id}: {title}",
   "cardKnowledgeRetired": "مُستبعَد",

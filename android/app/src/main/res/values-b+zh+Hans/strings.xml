@@ -987,6 +987,7 @@
     <string name="cardHeadingBefore">之前</string>
     <string name="cardHeadingWhatChanged">改了什么</string>
     <string name="cardHeadingWhy">原因</string>
+    <string name="cardIntegrationAskAccount">已作为 %1$s 登录。</string>
     <string name="cardKnowledgeConceptRef">概念 %1$s：%2$s</string>
     <string name="cardKnowledgeFindingRef">发现 %1$s：%2$s</string>
     <string name="cardKnowledgeRetired">已停用</string>

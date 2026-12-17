@@ -76,6 +76,7 @@ import {
   factsOf,
   type McpRuns,
   McpRunsError,
+  mcpService,
   parseRuns,
   runsWithKeys,
   STAYS_ON_LINE,
@@ -1274,6 +1275,7 @@ export function mcpIntegration(
     ...withFacts(serverFacts(server.runs)),
     name: server.name,
     runs: server.runs,
+    service: mcpService(server.runs),
     ...runsAtOf(server.runs),
     ...(!isAddress(server.runs) ? { canEditRuns: true as const } : {}),
     actions: actionsOf(server, serviceOf(server)),
@@ -1291,7 +1293,6 @@ export function mcpIntegration(
 
   return {
     kind: "mcp",
-    many: true,
     // X's words go after their days even once every X row is removed.
     keptLabels: [{ label: X_DATA_FENCE, ...X_KEPT }],
     // A file that could not be read may hold servers, so it is never read as none.

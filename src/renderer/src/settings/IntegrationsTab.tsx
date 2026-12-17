@@ -942,20 +942,24 @@ export function IntegrationsTab() {
                     )}
                   </span>
                 ))}
+                {/* A pick stays after the first account; another one asks for its own name first. */}
                 {mcpAddable &&
-                  MCP_SIGN_IN_PICKS.filter(
-                    (pick) =>
-                      !view.integrations.some(
-                        (row) => row.kind === "mcp" && row.runs === pick.runs,
-                      ),
-                  ).map((pick) => (
+                  MCP_SIGN_IN_PICKS.map((pick) => (
                     <button
                       key={pick.runs}
                       type="button"
                       className="fm-connect-chip"
                       data-integration-mcp-pick={pick.name}
                       aria-label={m.integrationsMcpAdd({ name: pick.name })}
-                      onClick={() => openMcpForm({ server: pick, go: true })}
+                      onClick={() =>
+                        openMcpForm(
+                          view.integrations.some(
+                            (row) => row.kind === "mcp" && row.runs === pick.runs,
+                          )
+                            ? { server: { name: "", runs: pick.runs }, go: false }
+                            : { server: pick, go: true },
+                        )
+                      }
                     >
                       {plusIcon}
                       <span>{pick.name}</span>

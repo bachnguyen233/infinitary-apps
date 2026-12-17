@@ -1,0 +1,23 @@
+{
+  "entries": [
+    {
+      "id": "integration-several-accounts",
+      "kind": "feature",
+      "title": "Connect a second account of a service you already use",
+      "body": "The one-press buttons in Settings → Integrations, Connections now stay after you connect a service, so a second workspace or team is one more connection with its own name, rules and approvals. Pressing the button again asks for the new connection's name first. When two connections reach one service, your first mate and your crew name the one they use, a request that names only the service is refused instead of guessing, and the approval card says which account would act when the service says who is signed in. GitHub and Google still take one account each.",
+      "area": "settings",
+      "picture": {
+        "dark": "integration-several-accounts-dark.webp",
+        "light": "integration-several-accounts-light.webp",
+        "alt": "Settings, Integrations, Connections with two Notion connections, Notion and Notion Studio, and the Notion button still offered beside Linear, Atlassian and Slack"
+      },
+      "docsSite": [
+        "integrations"
+      ],
+      "provenance": {
+        "origin": "change"
+      }
+    }
+  ],
+  "exclusions": []
+}

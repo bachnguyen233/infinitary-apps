@@ -10,10 +10,12 @@ source:
     "8b77b7cf6949d4c9"
   "#mcp-servers":
     "85b4183bd4e027f3"
+  "#several-accounts-of-one-service":
+    "250c340851467e32"
   "#on-a-computer-your-organization-manages":
     "42b4d37d4e547cc9"
   "#a-server-that-asks-you-to-sign-in":
-    "1a7eba7bde140bc3"
+    "d9e9e48f6b18ccb1"
   "#slack":
     "ac4e0d07820e5b76"
   "#x":
@@ -199,6 +201,14 @@ Você também pode pedir ao imediato que faça a mudança; dê a ele o novo coma
 Se o salvamento for interrompido, o Infinitary só restaura as aprovações anteriores ao reiniciar se puder verificar que o comando original continua salvo.
 Se você usa um app emparelhado antigo para abrir os Ajustes, atualize-o antes de escolher **Sempre permitir** para um comando MCP local. Você ainda pode remover aprovações sem atualizá-lo.
 
+### Várias contas de um mesmo serviço {#several-accounts-of-one-service}
+
+Cada conta que você conecta é uma linha própria, com seu nome, suas regras e suas aprovações.
+Quando duas linhas chegam ao mesmo serviço, seu imediato e sua tripulação nomeiam a linha que querem dizer e contam qual conta usaram.
+Um pedido que nomeia só o serviço, como Notion, é recusado em vez de adivinhado, e quando suas palavras deixam a conta em aberto, eles perguntam a você antes de enviar ou mudar qualquer coisa.
+O cartão de aprovação diz qual conta agiria quando o serviço diz quem está conectado.
+Por enquanto, GitHub e Google aceitam uma conta cada.
+
 ### Em um computador gerenciado pela sua organização {#on-a-computer-your-organization-manages}
 
 Sua organização pode limitar os servidores MCP desse computador a `localhost` ou `127.0.0.1`, com uma porta de 1024 a 65535 escrita no endereço, como `http://localhost:3000/mcp`.
@@ -224,6 +234,7 @@ Um login que não volta em 15 minutos termina sozinho, e o formulário diz que o
 Abrir o formulário para outro servidor, por exemplo a partir de um segundo cartão, encerra um login que ainda espera pelo servidor anterior.
 
 **Notion**, **Linear** e **Atlassian**, ao lado de **Servidor MCP**, conectam esses três serviços com um único clique.
+Cada um continua lá depois que você conecta o serviço: para conectar outro espaço de trabalho ou outra conta do mesmo serviço, clique nele de novo e dê à nova linha um nome próprio antes de **Conectar**.
 
 O Infinitary guarda o login em [Segredos](/pt-br/secrets/) e o renova sozinho.
 Quando o serviço o encerra, a linha diz **precisa fazer login de novo**, com **Fazer login de novo** na linha e no menu dela.

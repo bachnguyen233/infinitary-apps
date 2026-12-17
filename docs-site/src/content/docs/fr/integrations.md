@@ -10,10 +10,12 @@ source:
     "8b77b7cf6949d4c9"
   "#mcp-servers":
     "85b4183bd4e027f3"
+  "#several-accounts-of-one-service":
+    "250c340851467e32"
   "#on-a-computer-your-organization-manages":
     "42b4d37d4e547cc9"
   "#a-server-that-asks-you-to-sign-in":
-    "1a7eba7bde140bc3"
+    "d9e9e48f6b18ccb1"
   "#slack":
     "ac4e0d07820e5b76"
   "#x":
@@ -199,6 +201,14 @@ Vous pouvez aussi demander à votre second de la modifier en lui donnant la nouv
 Si l’enregistrement est interrompu, Infinitary ne rétablit les autorisations précédentes au redémarrage que s’il peut vérifier que la commande d’origine est toujours enregistrée.
 Si vous consultez les réglages depuis une ancienne application jumelée, mettez-la à jour avant de choisir **Toujours autoriser** pour une commande MCP locale. Vous pouvez retirer des autorisations sans la mettre à jour.
 
+### Plusieurs comptes d’un même service {#several-accounts-of-one-service}
+
+Chaque compte que vous connectez est une ligne à part, avec son nom, ses règles et ses autorisations.
+Quand deux lignes atteignent le même service, votre second et votre équipage nomment la ligne qu’ils visent et disent quel compte ils ont utilisé.
+Une demande qui ne nomme que le service, comme Notion, est refusée plutôt que devinée, et quand vos mots laissent le compte ouvert, ils vous demandent avant que rien ne soit envoyé ou modifié.
+La carte d’approbation indique quel compte agirait quand le service dit qui est connecté.
+GitHub et Google prennent un seul compte chacun pour l’instant.
+
 ### Sur un ordinateur géré par votre organisation {#on-a-computer-your-organization-manages}
 
 Votre organisation peut limiter les serveurs MCP d’un tel ordinateur à `localhost` ou `127.0.0.1`, avec un port de 1024 à 65535 écrit dans l’adresse, comme `http://localhost:3000/mcp`.
@@ -224,6 +234,7 @@ Une connexion qui ne revient pas dans les 15 minutes prend fin d’elle-même, e
 Ouvrir le formulaire pour un autre serveur, par exemple depuis une deuxième carte, met fin à une connexion qui attend encore pour le serveur précédent.
 
 **Notion**, **Linear** et **Atlassian**, à côté de **Serveur MCP**, connectent ces trois services en un seul appui.
+Chacun reste une fois son service connecté : pour connecter un autre espace de travail ou un autre compte du même service, appuyez dessus de nouveau et donnez à la nouvelle ligne un nom à elle avant **Connecter**.
 
 Infinitary garde la connexion dans [Secrets](/fr/secrets/) et la renouvelle de lui-même.
 Quand le service y met fin, la ligne indique **doit se reconnecter**, avec **Se reconnecter** sur la ligne et dans son menu.

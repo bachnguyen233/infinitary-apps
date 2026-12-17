@@ -10,10 +10,12 @@ source:
     "8b77b7cf6949d4c9"
   "#mcp-servers":
     "85b4183bd4e027f3"
+  "#several-accounts-of-one-service":
+    "250c340851467e32"
   "#on-a-computer-your-organization-manages":
     "42b4d37d4e547cc9"
   "#a-server-that-asks-you-to-sign-in":
-    "1a7eba7bde140bc3"
+    "d9e9e48f6b18ccb1"
   "#slack":
     "ac4e0d07820e5b76"
   "#x":
@@ -199,6 +201,14 @@ También puedes pedirle a tu primer oficial que lo cambie; dale el nuevo comando
 Si se interrumpe el guardado, Infinitary solo restaura las aprobaciones anteriores al reiniciarse si puede comprobar que el comando original sigue guardado.
 Si ves los ajustes desde una app enlazada antigua, actualízala antes de elegir **Permitir siempre** para un comando MCP local. Puedes quitar aprobaciones sin actualizarla.
 
+### Varias cuentas de un mismo servicio {#several-accounts-of-one-service}
+
+Cada cuenta que conectas es una fila propia, con su nombre, sus reglas y sus aprobaciones.
+Cuando dos filas llegan al mismo servicio, tu primer oficial y tu tripulación nombran la fila a la que se refieren y dicen qué cuenta usaron.
+Una solicitud que solo nombra el servicio, como Notion, se rechaza en lugar de adivinarse, y cuando tus palabras dejan la cuenta abierta, te preguntan antes de enviar o cambiar nada.
+La tarjeta de aprobación dice qué cuenta actuaría cuando el servicio dice quién inició sesión.
+Por ahora, GitHub y Google aceptan una cuenta cada uno.
+
 ### En una computadora que administra tu organización {#on-a-computer-your-organization-manages}
 
 Tu organización puede limitar los servidores MCP de esa computadora a `localhost` o `127.0.0.1`, con un puerto de 1024 a 65535 escrito en la dirección, como `http://localhost:3000/mcp`.
@@ -224,6 +234,7 @@ Un inicio de sesión que no vuelve en 15 minutos termina por sí solo, y el form
 Abrir el formulario para otro servidor, por ejemplo desde una segunda tarjeta, termina un inicio de sesión que aún espera por el servidor anterior.
 
 **Notion**, **Linear** y **Atlassian**, junto a **Servidor MCP**, conectan esos tres servicios con solo presionarlos.
+Cada uno se queda después de conectar su servicio: para conectar otro espacio de trabajo u otra cuenta del mismo servicio, presiónalo de nuevo y dale a la nueva fila un nombre propio antes de **Conectar**.
 
 Infinitary guarda el inicio de sesión en [Secretos](/es/secrets/) y lo renueva por sí mismo.
 Cuando el servicio le pone fin, la fila dice **necesita volver a iniciar sesión**, con **Volver a iniciar sesión** en la fila y en su menú.

@@ -194,6 +194,16 @@ export type IntegrationConnection = {
   forgeSignIn?: string;
   /** Who it is signed in as; null until it has answered once, or where nothing signs in. */
   account: string | null;
+  /**
+   * The service it reaches when that is narrower than its kind
+   * (docs/integrations.md, "Several accounts"): two connections of one kind
+   * with the same `key` are two accounts of one service, such as two MCP
+   * connections to one address. `name` is what a caller calls the service
+   * itself, such as Notion, which picks none of them once it has two;
+   * absent where the service has no name of its own. Without `service`,
+   * the kind is the service and its name the service's name.
+   */
+  service?: { key: string; name?: string };
   health: ForgeSignInState;
   /** Its name until the person renames it; the kind's name without one. */
   name?: string;
@@ -332,13 +342,33 @@ export type IntegrationSignInHandle = {
   app?: IntegrationAppChoice;
 };
 
+/**
+ * Why a kind holds one connection (docs/integrations.md, "Several
+ * accounts"). Every other kind takes another connection for each account
+ * the person adds, so a kind declares this only for a reason it can name;
+ * `bindingAccounts.contract.test.ts` holds every registered binding to it.
+ * `until` names the planned work that lets the kind take several; absent,
+ * it holds one for good.
+ */
+export type IntegrationOneConnection = {
+  why: string;
+  until?: "google-accounts" | "code-host-accounts";
+};
+
 export type IntegrationBinding = {
   kind: IntegrationKind;
   /**
-   * A kind with one connection, whose identity exists even while signed
-   * out (GitHub's project sign-in, Google's). Its id, default name and
-   * saved name belong to it; another connection cannot take them while it
-   * is absent. A kind the person adds again and again declares none.
+   * The kind holds one connection, for the reason given: Settings stops
+   * offering it once it is connected. Absent, the kind is always addable,
+   * one connection for each account.
+   */
+  one?: IntegrationOneConnection;
+  /**
+   * A kind with one connection (`one`), whose identity exists even while
+   * signed out (GitHub's project sign-in, Google's). Its id, default name
+   * and saved name belong to it; another connection cannot take them while
+   * it is absent. Once its kind takes several connections, its id is the
+   * old fixed id a call may no longer pick one of them by.
    */
   identity?: { id: string; name: string };
   /**
@@ -376,8 +406,6 @@ export type IntegrationBinding = {
    * ask but Infinitary, as on an MCP server, whose questions nothing relays.
    */
   asksItself?: { name: string; effects: readonly IntegrationEffect[] };
-  /** A kind the person adds again and again, one row each (an MCP server): always addable. */
-  many?: true;
   connections: () => IntegrationConnection[];
   /**
    * Whether a connection of this kind may be saved here, read from whether

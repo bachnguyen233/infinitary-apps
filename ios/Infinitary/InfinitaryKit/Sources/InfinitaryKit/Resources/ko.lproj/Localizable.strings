@@ -834,6 +834,7 @@
 "cardHeadingBefore" = "이전";
 "cardHeadingWhatChanged" = "바뀐 점";
 "cardHeadingWhy" = "이유";
+"cardIntegrationAskAccount" = "%1$@(으)로 로그인됨.";
 "cardKnowledgeConceptRef" = "개념 %1$@: %2$@";
 "cardKnowledgeFindingRef" = "발견 %1$@: %2$@";
 "cardKnowledgeRetired" = "폐기됨";

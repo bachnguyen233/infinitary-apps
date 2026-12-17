@@ -1087,6 +1087,7 @@
     <string name="cardHeadingBefore">Avant</string>
     <string name="cardHeadingWhatChanged">Ce qui a changé</string>
     <string name="cardHeadingWhy">Pourquoi</string>
+    <string name="cardIntegrationAskAccount">Connecté en tant que %1$s.</string>
     <string name="cardKnowledgeConceptRef">Concept %1$s : %2$s</string>
     <string name="cardKnowledgeFindingRef">Constat %1$s : %2$s</string>
     <string name="cardKnowledgeRetired">Retiré</string>

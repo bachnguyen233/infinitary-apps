@@ -834,6 +834,7 @@
 "cardHeadingBefore" = "До";
 "cardHeadingWhatChanged" = "Что изменилось";
 "cardHeadingWhy" = "Зачем";
+"cardIntegrationAskAccount" = "Выполнен вход как %1$@.";
 "cardKnowledgeConceptRef" = "Понятие %1$@: %2$@";
 "cardKnowledgeFindingRef" = "Вывод %1$@: %2$@";
 "cardKnowledgeRetired" = "Отозвано";

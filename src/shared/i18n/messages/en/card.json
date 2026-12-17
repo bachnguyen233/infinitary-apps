@@ -337,6 +337,7 @@
   "cardHeadingBefore": "Before",
   "cardHeadingWhatChanged": "What changed",
   "cardHeadingWhy": "Why",
+  "cardIntegrationAskAccount": "Signed in as {account}.",
   "cardKnowledgeConceptRef": "Concept {id}: {title}",
   "cardKnowledgeFindingRef": "Finding {id}: {title}",
   "cardKnowledgeRetired": "Retired",

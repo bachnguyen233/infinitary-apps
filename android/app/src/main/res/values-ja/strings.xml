@@ -987,6 +987,7 @@
     <string name="cardHeadingBefore">変更前</string>
     <string name="cardHeadingWhatChanged">変更内容</string>
     <string name="cardHeadingWhy">理由</string>
+    <string name="cardIntegrationAskAccount">%1$sとしてサインイン済みです。</string>
     <string name="cardKnowledgeConceptRef">概念 %1$s：%2$s</string>
     <string name="cardKnowledgeFindingRef">知見 %1$s：%2$s</string>
     <string name="cardKnowledgeRetired">廃止</string>

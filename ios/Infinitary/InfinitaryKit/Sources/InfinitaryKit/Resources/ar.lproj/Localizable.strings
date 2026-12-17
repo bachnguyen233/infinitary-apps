@@ -834,6 +834,7 @@
 "cardHeadingBefore" = "قبل";
 "cardHeadingWhatChanged" = "ما الذي تغيّر";
 "cardHeadingWhy" = "السبب";
+"cardIntegrationAskAccount" = "تم تسجيل الدخول باسم %1$@.";
 "cardKnowledgeConceptRef" = "مفهوم %1$@: %2$@";
 "cardKnowledgeFindingRef" = "نتيجة %1$@: %2$@";
 "cardKnowledgeRetired" = "مُستبعَد";

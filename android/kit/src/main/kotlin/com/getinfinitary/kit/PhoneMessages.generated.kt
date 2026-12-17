@@ -889,6 +889,7 @@ object PhoneMessages {
     fun `cardHeadingBefore`(): String = PhoneWords.format("cardHeadingBefore", listOf())
     fun `cardHeadingWhatChanged`(): String = PhoneWords.format("cardHeadingWhatChanged", listOf())
     fun `cardHeadingWhy`(): String = PhoneWords.format("cardHeadingWhy", listOf())
+    fun `cardIntegrationAskAccount`(`account`: String): String = PhoneWords.format("cardIntegrationAskAccount", listOf(`account`))
     fun `cardKnowledgeConceptRef`(`id`: String, `title`: String): String = PhoneWords.format("cardKnowledgeConceptRef", listOf(`id`, `title`))
     fun `cardKnowledgeFindingRef`(`id`: String, `title`: String): String = PhoneWords.format("cardKnowledgeFindingRef", listOf(`id`, `title`))
     fun `cardKnowledgeRetired`(): String = PhoneWords.format("cardKnowledgeRetired", listOf())

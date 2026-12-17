@@ -166,6 +166,14 @@ You can also ask your first mate to make the change; give it the new command wit
 If a save is interrupted, Infinitary restores the previous approvals on restart only when it can verify that the original command is still saved.
 If you use an older paired app to view Settings, update that app before granting **Always allow** for a local MCP command. You can still remove approvals without updating.
 
+### Several accounts of one service
+
+Each account you connect is a row of its own, with its own name, rules and approvals.
+When two rows reach the same service, your first mate and your crew name the row they mean and say which account they used.
+A request that names only the service, such as Notion, is refused rather than guessed, and when your words leave the account open, they ask you before anything is sent or changed.
+The approval card says which account would act when the service says who is signed in.
+GitHub and Google take one account each for now.
+
 ### On a computer your organization manages
 
 Your organization can limit MCP servers on that computer to `localhost` or `127.0.0.1`, with a port from 1024 to 65535 written in the address, such as `http://localhost:3000/mcp`.
@@ -191,6 +199,7 @@ A sign-in that does not come back within 15 minutes ends by itself, and the form
 Opening the form for another server, such as from a second card, ends a sign-in still waiting for the earlier server.
 
 **Notion**, **Linear** and **Atlassian**, beside **MCP server**, connect those three services with one press.
+Each stays after you connect it: to connect another workspace or account of the same service, press it again and give the new row a name of its own before **Connect**.
 
 Infinitary keeps the sign-in in [Secrets](/secrets/) and renews it by itself.
 When the service ends it, the row says **needs a sign-in again**, with **Sign in again** on the row and in its menu.

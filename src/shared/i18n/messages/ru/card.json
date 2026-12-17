@@ -377,6 +377,7 @@
   "cardHeadingBefore": "До",
   "cardHeadingWhatChanged": "Что изменилось",
   "cardHeadingWhy": "Зачем",
+  "cardIntegrationAskAccount": "Выполнен вход как {account}.",
   "cardKnowledgeConceptRef": "Понятие {id}: {title}",
   "cardKnowledgeFindingRef": "Вывод {id}: {title}",
   "cardKnowledgeRetired": "Отозвано",

@@ -987,6 +987,7 @@
     <string name="cardHeadingBefore">變更前</string>
     <string name="cardHeadingWhatChanged">變更內容</string>
     <string name="cardHeadingWhy">原因</string>
+    <string name="cardIntegrationAskAccount">已作為 %1$s 登入。</string>
     <string name="cardKnowledgeConceptRef">概念 %1$s：%2$s</string>
     <string name="cardKnowledgeFindingRef">發現 %1$s：%2$s</string>
     <string name="cardKnowledgeRetired">已停用</string>

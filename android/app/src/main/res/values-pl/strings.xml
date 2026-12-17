@@ -1137,6 +1137,7 @@
     <string name="cardHeadingBefore">Przed</string>
     <string name="cardHeadingWhatChanged">Co się zmieniło</string>
     <string name="cardHeadingWhy">Dlaczego</string>
+    <string name="cardIntegrationAskAccount">Zalogowano jako %1$s.</string>
     <string name="cardKnowledgeConceptRef">Pojęcie %1$s: %2$s</string>
     <string name="cardKnowledgeFindingRef">Ustalenie %1$s: %2$s</string>
     <string name="cardKnowledgeRetired">Wycofane</string>

@@ -33577,6 +33577,40 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     }
     return `Why`;
   }
+  function cardIntegrationAskAccount(input2) {
+    const account = input2.account;
+    switch (currentLanguage()) {
+      case "ar":
+        return `تم تسجيل الدخول باسم ${account}.`;
+      case "de":
+        return `Angemeldet als ${account}.`;
+      case "es":
+        return `Sesión iniciada como ${account}.`;
+      case "fr":
+        return `Connecté en tant que ${account}.`;
+      case "ja":
+        return `${account}としてサインイン済みです。`;
+      case "ko":
+        return `${account}(으)로 로그인됨.`;
+      case "pl":
+        return `Zalogowano jako ${account}.`;
+      case "pt-BR":
+        return `Conectado como ${account}.`;
+      case "ru":
+        return `Выполнен вход как ${account}.`;
+      case "vi":
+        return `Đã đăng nhập với tên ${account}.`;
+      case "zh-Hans":
+        return `已作为 ${account} 登录。`;
+      case "zh-Hant":
+        return `已作為 ${account} 登入。`;
+      case "en-XA":
+        return `[Šîĝñéð îñ áš ${account}. ~~~~~]`;
+      case "ar-XB":
+        return `‮Signed in as ‬${account}‮.‬`;
+    }
+    return `Signed in as ${account}.`;
+  }
   function cardKnowledgeConceptRef(input2) {
     const id2 = input2.id;
     const title = input2.title;
@@ -243367,6 +243401,7 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     cardHeadingBefore,
     cardHeadingWhatChanged,
     cardHeadingWhy,
+    cardIntegrationAskAccount,
     cardKnowledgeConceptRef,
     cardKnowledgeFindingRef,
     cardKnowledgeRetired,
@@ -249925,6 +249960,7 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     "cardHeadingBefore": [],
     "cardHeadingWhatChanged": [],
     "cardHeadingWhy": [],
+    "cardIntegrationAskAccount": ["account"],
     "cardKnowledgeConceptRef": ["id", "title"],
     "cardKnowledgeFindingRef": ["id", "title"],
     "cardKnowledgeRetired": [],

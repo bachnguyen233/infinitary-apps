@@ -834,6 +834,7 @@
 "cardHeadingBefore" = "変更前";
 "cardHeadingWhatChanged" = "変更内容";
 "cardHeadingWhy" = "理由";
+"cardIntegrationAskAccount" = "%1$@としてサインイン済みです。";
 "cardKnowledgeConceptRef" = "概念 %1$@：%2$@";
 "cardKnowledgeFindingRef" = "知見 %1$@：%2$@";
 "cardKnowledgeRetired" = "廃止";

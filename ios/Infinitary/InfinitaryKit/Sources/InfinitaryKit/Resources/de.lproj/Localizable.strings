@@ -834,6 +834,7 @@
 "cardHeadingBefore" = "Vorher";
 "cardHeadingWhatChanged" = "Was sich geändert hat";
 "cardHeadingWhy" = "Warum";
+"cardIntegrationAskAccount" = "Angemeldet als %1$@.";
 "cardKnowledgeConceptRef" = "Begriff %1$@: %2$@";
 "cardKnowledgeFindingRef" = "Erkenntnis %1$@: %2$@";
 "cardKnowledgeRetired" = "Zurückgezogen";

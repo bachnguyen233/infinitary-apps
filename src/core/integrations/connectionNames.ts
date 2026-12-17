@@ -16,6 +16,8 @@ export type IntegrationRow = {
   connection: IntegrationConnection;
   settings: IntegrationSettings;
   ref: string;
+  /** Another row reaches the same service now (`markShared`, `./accounts`). */
+  shared?: true;
 };
 
 type Holder =
@@ -108,9 +110,14 @@ export class IntegrationConnectionNames {
     return row.settings.name ?? this.defaultName(row);
   }
 
-  /** A row's name until the person renames it. */
+  /**
+   * A row's name until the person renames it, carrying its account while
+   * another row reaches the same service and the place says who it is
+   * (docs/integrations.md, "Several accounts").
+   */
   defaultName(row: IntegrationRow): string {
-    return row.connection.name ?? INTEGRATION_KIND_NAMES[row.binding.kind];
+    const base = row.connection.name ?? INTEGRATION_KIND_NAMES[row.binding.kind];
+    return row.shared && row.connection.account ? `${base} (${row.connection.account})` : base;
   }
 
   /**

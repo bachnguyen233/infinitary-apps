@@ -317,6 +317,7 @@
   "cardHeadingBefore": "變更前",
   "cardHeadingWhatChanged": "變更內容",
   "cardHeadingWhy": "原因",
+  "cardIntegrationAskAccount": "已作為 {account} 登入。",
   "cardKnowledgeConceptRef": "概念 {id}：{title}",
   "cardKnowledgeFindingRef": "發現 {id}：{title}",
   "cardKnowledgeRetired": "已停用",
