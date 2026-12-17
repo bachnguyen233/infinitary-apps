@@ -41,8 +41,8 @@ type Kept = { key: string; answer: AwakeAnswer };
  * The home's side of staying awake (docs/helper.md, "Staying awake while it
  * works"): it asks the awake question for a computer when work starts
  * there, keeps the answer until the directions change, the person turns the
- * awake use on or off or, for an answer that depends on the time, the next
- * local quarter hour, and hands the rule to that computer's hold, its own or
+ * awake use on or off or, for an answer that depends on the time or names no
+ * direction for what it decided, the next local quarter hour, and hands the rule to that computer's hold, its own or
  * one there by the awake order. Each quarter hour while work runs it looks
  * for those changes and tells every working computer again, which also reads
  * a computer's power for its row.
@@ -90,13 +90,19 @@ export class AwakeChoices {
   /**
    * What a kept answer was asked under: the directions' words, whether the
    * person has the awake use on (off, nothing is asked and the default
-   * applies), and the quarter hour for an answer that depends on the time.
+   * applies), and the quarter hour for an answer that depends on the time or
+   * that decides without naming the direction it follows: a model that read
+   * unrelated directions as a decision is then wrong for a quarter hour at
+   * most.
    */
-  private keyOf(answerTimed: boolean, directions: readonly string[]): string {
+  private keyOf(answer: AwakeAnswer, directions: readonly string[]): string {
     const hash = createHash("sha256");
     hash.update(this.options.models.allowsUse("awake") ? "on\0" : "off\0");
     for (const text of directions) hash.update(`${text}\0`);
-    const quarter = answerTimed ? `:${Math.floor(this.options.now() / AWAKE_QUARTER_MS)}` : "";
+    const { plugged, battery, direction } = answer.rule;
+    const unnamed = (plugged !== "usual" || battery !== "usual") && !direction;
+    const quarter =
+      answer.timed || unnamed ? `:${Math.floor(this.options.now() / AWAKE_QUARTER_MS)}` : "";
     return `${hash.digest("hex").slice(0, 16)}${quarter}`;
   }
 
@@ -112,7 +118,7 @@ export class AwakeChoices {
     const directions = this.options.directions();
     const before = this.kept.get(computerId);
     let answer = before?.answer;
-    if (!before || before.key !== this.keyOf(before.answer.timed, directions)) {
+    if (!before || before.key !== this.keyOf(before.answer, directions)) {
       const power =
         computerId === null
           ? (this.options.here?.reading().power ?? "plugged")
@@ -128,7 +134,7 @@ export class AwakeChoices {
         this.abort.signal,
       );
       if (this.disposed) return;
-      this.kept.set(computerId, { key: this.keyOf(answer.timed, directions), answer });
+      this.kept.set(computerId, { key: this.keyOf(answer, directions), answer });
     }
     const rule = answer?.rule ?? USUAL_AWAKE_RULE;
     if (computerId === null) {

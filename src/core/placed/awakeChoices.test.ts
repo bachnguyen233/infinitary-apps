@@ -198,6 +198,23 @@ describe("asking for each working computer", () => {
     expect(run.asked).toHaveLength(1);
   });
 
+  // Review finding unnamed-decision-kept: unrelated directions were once read
+  // as "let it sleep" with no direction named, which must not last.
+  it("asks again at the next quarter hour when an answer decides but names no direction", async () => {
+    const answers = { plugged: "sleep", battery: "usual", clock: "no", which: "none" };
+    const run = harness(answers);
+    run.choices.setWorking(null, true);
+    await run.settle();
+    expect(run.port.holds).toBe(0);
+    answers.plugged = "usual";
+    await run.tick();
+    expect(run.asked).toHaveLength(2);
+    expect(run.port.holds).toBe(1);
+    // Nothing decided and nothing timed: this one is kept.
+    await run.tick();
+    expect(run.asked).toHaveLength(2);
+  });
+
   // Review finding awake-use-off-kept: docs/decision-models.md says that with
   // the use off nothing is asked and a computer stays awake plugged in only.
   it("drops a kept answer when the person turns the use off, and asks again once it is back on", async () => {

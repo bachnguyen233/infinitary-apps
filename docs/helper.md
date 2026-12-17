@@ -430,7 +430,7 @@ The display may still sleep, and closing a laptop's lid still sleeps it.
 - **The rule.**
   By default a computer stays awake while it works only while it is plugged in, and sleeps as usual on battery.
   Standing directions can say otherwise: the home asks the awake question (`docs/decision-models.md`, "The uses") for a computer when work starts there, reading the local time, whether that computer is plugged in or on battery, and every current standing direction, and the answer covers both power sources, so a power change follows the kept answer without asking again.
-  An answer is asked again at each local quarter hour while work runs anywhere, unless the answer says the directions do not depend on the time; that one is kept until the directions change or the person turns the decision use "Keep a computer awake while it works" on or off.
+  An answer is asked again at each local quarter hour while work runs anywhere, unless the answer says the directions do not depend on the time and, where it keeps the computer awake or lets it sleep, names the direction that decided; that one is kept until the directions change or the person turns the decision use "Keep a computer awake while it works" on or off.
   Either change is read at the next quarter hour while work runs, or when work next starts there.
   No direction, an unsure answer, a failure or the use turned off keeps the default.
   The home holds its own rule and sends each computer that runs work its rule with `inf:computer:awake` (`src/shared/contract-changes/computer-awake.md`), which answers that computer's power source and whether it can hold; a computer that never heard a rule, such as one older than the order, follows the default.
