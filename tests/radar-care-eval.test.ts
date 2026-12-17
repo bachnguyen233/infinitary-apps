@@ -1,7 +1,7 @@
 import { execFileSync } from "node:child_process";
 import { describe, expect, it, vi } from "vitest";
 import { approvalHost } from "../scripts/evals/host";
-import { radarCareCases } from "../scripts/evals/radarCare";
+import { evaluation, radarCareCases } from "../scripts/evals/radarCare";
 import { scratchDir } from "./helpers/scratchDirs";
 
 // Real git for the disposable project's committed work (docs/test-cohorts.md, "Budgets").
@@ -112,4 +112,27 @@ describe("radar care evaluation preparation", () => {
       await host.close();
     }
   });
+
+  // Source: INF-11293's approved plan, "One run on a scratch project with a direction". Each
+  // crewmate case observes a real builder reading the care runbook's radar section against its
+  // direction, so its builder must be served that section and the direction it names.
+  it.each(evaluation.cases.filter(({ role }) => role === "builder"))(
+    "$id serves its builder the radar section and its direction",
+    async (test) => {
+      const host = await approvalHost(
+        test,
+        scratchDir("radar-care-crew-"),
+        { provider: "openai-codex", id: "fixture" },
+        [],
+      );
+      try {
+        const served = JSON.stringify(host.spec.instructions);
+        expect(served).toContain("A standing direction may name a risk radar reading");
+        expect(host.prompt).toContain(test.directions![0]!.text);
+        expect(host.tasks.get(host.ids.BUILD!)?.branch).toEqual(expect.any(String));
+      } finally {
+        await host.close();
+      }
+    },
+  );
 });
