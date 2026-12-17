@@ -2,7 +2,7 @@ import { type ChildProcess, execFileSync, spawn, spawnSync } from "node:child_pr
 import { mkdirSync, readdirSync, readFileSync, realpathSync } from "node:fs";
 import { join } from "node:path";
 import { createInterface } from "node:readline";
-import { afterAll, beforeAll, expect } from "vitest";
+import { afterAll, beforeAll, expect, vi } from "vitest";
 import { hostEnv } from "../../src/core/hostEnv";
 import { scratchDir } from "./scratchDirs";
 
@@ -138,7 +138,7 @@ export function sessionProcesses(home: string): number[] {
 }
 
 /** Ends every process of the session, and waits until none is left. */
-export async function endSession(home: string): Promise<void> {
+export async function endSession(home: string, timeout?: number): Promise<void> {
   for (const pid of sessionProcesses(home)) {
     try {
       process.kill(pid, "SIGTERM");
@@ -146,5 +146,5 @@ export async function endSession(home: string): Promise<void> {
       // Already gone.
     }
   }
-  await expect.poll(() => sessionProcesses(home)).toEqual([]);
+  await vi.waitFor(() => expect(sessionProcesses(home)).toEqual([]), { timeout });
 }

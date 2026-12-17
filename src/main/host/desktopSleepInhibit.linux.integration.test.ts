@@ -2,7 +2,7 @@ import { type ChildProcess, execFileSync, spawn } from "node:child_process";
 import { existsSync, mkdirSync, writeFileSync } from "node:fs";
 import { join } from "node:path";
 import { createInterface } from "node:readline";
-import { afterEach, describe, expect, it, vi } from "vitest";
+import { afterEach, beforeAll, describe, expect, it, vi } from "vitest";
 import {
   endSession,
   installed,
@@ -36,10 +36,13 @@ const ready = () =>
   existsSync("/run/systemd/system");
 
 let sessionHome = "";
+async function endDesktop(timeout?: number) {
+  if (sessionHome) await endSession(sessionHome, timeout);
+  sessionHome = "";
+}
 afterEach(async () => {
   vi.useRealTimers();
-  if (sessionHome) await endSession(sessionHome);
-  sessionHome = "";
+  await endDesktop();
 });
 
 /** A private bus with no desktop on it, as a computer with no one signed in to its screen has. */
@@ -70,6 +73,7 @@ async function startDesktop(
   name: string,
   command: string,
   args: string[],
+  timeout?: number,
 ): Promise<ChildProcess> {
   const display = spawn("Xvfb", ["-displayfd", "1", "-nolisten", "tcp"], {
     env,
@@ -80,9 +84,10 @@ async function startDesktop(
     lines.once("line", (line) => resolve(`:${line.trim()}`)),
   );
   const desktop = spawn(command, args, { env, stdio: "ignore" });
-  await expect
-    .poll(
-      () =>
+  // expect.poll refuses a hook, where the first start runs.
+  await vi.waitFor(
+    () =>
+      expect(
         call(
           env,
           "org.freedesktop.DBus",
@@ -90,10 +95,31 @@ async function startDesktop(
           "org.freedesktop.DBus.NameHasOwner",
           name,
         ),
-      { timeout: 4_000 },
-    )
-    .toBe("(true,)");
+      ).toBe("(true,)"),
+    { timeout },
+  );
   return desktop;
+}
+
+const GNOME = "org.gnome.SessionManager";
+
+async function startGnome(timeout?: number): Promise<NodeJS.ProcessEnv> {
+  const { root, env } = await signedOut();
+  const data = join(root, "data");
+  mkdirSync(join(data, "gnome-session", "sessions"), { recursive: true });
+  writeFileSync(
+    join(data, "gnome-session", "sessions", "probe.session"),
+    "[GNOME Session]\nName=probe\nRequiredComponents=\n",
+  );
+  await startDesktop(
+    // An empty configuration folder, so nothing of the machine's own starts with the session.
+    Object.assign(env, { XDG_DATA_DIRS: `${data}:/usr/share`, XDG_CONFIG_DIRS: data }),
+    GNOME,
+    "gnome-session",
+    ["--disable-acceleration-check", "--session=probe"],
+    timeout,
+  );
+  return env;
 }
 
 function port(env: NodeJS.ProcessEnv) {
@@ -122,26 +148,23 @@ const systemdHolds = () =>
 describe.skipIf(!runsOnLinux(ready))("staying awake on a real Linux desktop", () => {
   installsHere(PACKAGES, ready);
 
+  // The first start after an install reads the desktop off the disk, 2 to 4 s
+  // on a hosted runner against 0.3 s for each later one, so it is spent here
+  // and no test's limit has to hold it.
+  beforeAll(async () => {
+    try {
+      await startGnome(40_000);
+    } finally {
+      await endDesktop(10_000);
+    }
+  }, 60_000);
+
   it("asks GNOME not to suspend, and leaves it free to turn the display off", async () => {
-    const { root, env } = await signedOut();
-    const data = join(root, "data");
-    mkdirSync(join(data, "gnome-session", "sessions"), { recursive: true });
-    writeFileSync(
-      join(data, "gnome-session", "sessions", "probe.session"),
-      "[GNOME Session]\nName=probe\nRequiredComponents=\n",
-    );
-    const name = "org.gnome.SessionManager";
-    await startDesktop(
-      // An empty configuration folder, so nothing of the machine's own starts with the session.
-      Object.assign(env, { XDG_DATA_DIRS: `${data}:/usr/share`, XDG_CONFIG_DIRS: data }),
-      name,
-      "gnome-session",
-      ["--disable-acceleration-check", "--session=probe"],
-    );
+    const env = await startGnome();
     // GNOME's flags: 4 stops the suspend, 8 keeps the session from going
     // idle, which is what keeps a display on.
     const inhibited = (flag: 4 | 8) =>
-      call(env, name, "/org/gnome/SessionManager", `${name}.IsInhibited`, String(flag));
+      call(env, GNOME, "/org/gnome/SessionManager", `${GNOME}.IsInhibited`, String(flag));
     expect(inhibited(4)).toBe("(false,)");
     const awake = port(env);
     expect(awake.start()).toBe(true);
