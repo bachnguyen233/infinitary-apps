@@ -15,8 +15,8 @@ import { scratchDir } from "./helpers/scratchDirs";
  * `tests/fixtures/shared-worker-memory` shows it: two files keep 256 MiB each, four keep nothing.
  */
 
-// One Vitest start: a Mac fastest 0.6 s; docs/test-cohorts.md holds the row.
-vi.setConfig({ testTimeout: 15_000 });
+// One Vitest start: 1.2 s on Linux in a branch check; docs/test-cohorts.md holds the row.
+vi.setConfig({ testTimeout: 10_000 });
 
 const repoRoot = join(__dirname, "..");
 const KEEP_BYTES = 256 * 1024 ** 2;

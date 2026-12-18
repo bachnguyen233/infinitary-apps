@@ -390,7 +390,7 @@ A file whose slowest test fits the 5 s default under the rule carries none.
 | `tests/replay-gate-catches-lock-refusal.test.ts` | the replay CLI, git | 60 s |
 | `src/core/claude/claudeRenewProbe.test.ts` | a recording client; the installed Claude client only with `INFINITARY_CLAUDE_RENEW_PROBE=1` on disposable Linux | 5 s default; 240 s on each opt-in leg |
 | `tests/run-temp-root.test.ts` | a nested vitest run | 120 s |
-| `tests/shared-worker-memory.test.ts` | a nested vitest run of `tests/fixtures/shared-worker-memory`, two forks workers shared across six files, two of which keep 256 MiB | 15 s (a Mac fastest 0.49 s; not yet measured on Linux) |
+| `tests/shared-worker-memory.test.ts` | a nested vitest run of `tests/fixtures/shared-worker-memory`, two forks workers shared across six files, two of which keep 256 MiB | 10 s (Linux 1.2 s in a branch check; a Mac fastest 0.49 s) |
 | `tests/generate-self-source.test.ts` | node, git archive | 60 s |
 | `src/core/sql/sqlService.test.ts` | a forked SQL process, bundled with vite | 5 s default (60 s on the bundling `beforeAll`, kept) |
 | `src/core/files/fileReachLocks.integration.test.ts` | the forked process a file is set aside in and a Node process holding a database open, both bundled with vite, and a fresh Node reader | 5 s default (Mac fastest per case 0.43 s; 60 s on the bundling `beforeAll`) |
