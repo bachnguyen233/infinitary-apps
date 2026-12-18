@@ -147,36 +147,35 @@ it("counts a local land the captain's click sent, with the commits it brought, a
 it.each([
   { who: "the captain's click", issuer: "captain", actor: "captain", counted: true },
   { who: "the app under autonomy", issuer: "autonomy", actor: "app", counted: false },
-] as const)("a plain Git push $who sent names its whole range only when it is the captain's", async ({
-  issuer,
-  actor,
-  counted,
-}) => {
-  const world = settleWorld();
-  world.live.autonomy = issuer === "autonomy";
-  seedDelivery(world.tasks, TASK, { mergeAuthorization: standingApproval({ issuer }) });
-  world.merge = async (guard) => {
-    const refusal = guard?.beforeDispatch(SETTLE_HEAD);
-    return refusal
-      ? { ok: false, text: `Cannot merge: ${refusal}` }
-      : {
-          ok: true,
-          text: "Merged on git.example.com.",
-          receipt: { head: SETTLE_HEAD, sha: SETTLE_HEAD, from: LOCAL_FROM },
-        };
-  };
+] as const)(
+  "a plain Git push $who sent names its whole range only when it is the captain's",
+  async ({ issuer, actor, counted }) => {
+    const world = settleWorld();
+    world.live.autonomy = issuer === "autonomy";
+    seedDelivery(world.tasks, TASK, { mergeAuthorization: standingApproval({ issuer }) });
+    world.merge = async (guard) => {
+      const refusal = guard?.beforeDispatch(SETTLE_HEAD);
+      return refusal
+        ? { ok: false, text: `Cannot merge: ${refusal}` }
+        : {
+            ok: true,
+            text: "Merged on git.example.com.",
+            receipt: { head: SETTLE_HEAD, sha: SETTLE_HEAD, from: LOCAL_FROM },
+          };
+    };
 
-  if (actor === "captain") await world.settle.reportCardSettle(TASK, "merge-pr");
-  else await world.kept.runMergeAuthorization(TASK);
+    if (actor === "captain") await world.settle.reportCardSettle(TASK, "merge-pr");
+    else await world.kept.runMergeAuthorization(TASK);
 
-  expect(world.tasks.get(TASK)).toMatchObject({ status: "done", closedReason: "merged" });
-  const changes = new ChangeStore(world.db).list();
-  expect(changes.find((change) => change.taskId === TASK)?.receipt).toMatchObject({
-    outcome: "merged",
-    sha: SETTLE_HEAD,
-    from: LOCAL_FROM,
-  });
-  expect(captainMergeCommits(changes, "project")).toEqual(
-    counted ? [{ sha: SETTLE_HEAD, from: LOCAL_FROM }] : [],
-  );
-});
+    expect(world.tasks.get(TASK)).toMatchObject({ status: "done", closedReason: "merged" });
+    const changes = new ChangeStore(world.db).list();
+    expect(changes.find((change) => change.taskId === TASK)?.receipt).toMatchObject({
+      outcome: "merged",
+      sha: SETTLE_HEAD,
+      from: LOCAL_FROM,
+    });
+    expect(captainMergeCommits(changes, "project")).toEqual(
+      counted ? [{ sha: SETTLE_HEAD, from: LOCAL_FROM }] : [],
+    );
+  },
+);

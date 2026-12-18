@@ -508,7 +508,7 @@ describe("ChangeMerge", () => {
     // records every commit its push landed, so its project file changes
     // count as his (docs/project-files.md, "Which text runs").
     it("puts on an approved merge's receipt the commit the push left the default branch at and where it stood before", async () => {
-      const from = "0".repeat(39) + "1";
+      const from = `${"0".repeat(39)}1`;
       const forge = plainHost();
       forge.putIn = async (change, headSha) => {
         forge.calls.push(`putIn ${change.branch} ${headSha}`);
