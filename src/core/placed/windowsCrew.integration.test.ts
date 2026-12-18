@@ -130,6 +130,70 @@ describe.skipIf(!windows)("task programs under the crew job's memory limit", () 
 });
 
 /**
+ * A Node program that waits for one line, then starts a second program that
+ * holds `mib` megabytes as `holder` does, and prints that program's number and
+ * answer. A command a task left running starts it after the restart, in the
+ * task program's own job.
+ */
+function starter(mib: number): {
+  child: ChildProcess;
+  start: () => Promise<{ pid: number; heldMib: number; refused: boolean }>;
+} {
+  const held = `
+    const held = [];
+    let refused = false;
+    try {
+      while (held.length * 16 < ${mib}) held.push(Buffer.alloc(16 * 1024 * 1024, 1));
+    } catch {
+      refused = true;
+    }
+    console.log(JSON.stringify({ heldMib: held.length * 16, refused }));
+    process.stdin.resume();
+  `;
+  const source = `
+    const { spawn } = require("node:child_process");
+    process.stdin.once("data", () => {
+      const child = spawn(process.execPath, ["-e", ${JSON.stringify(held)}], {
+        stdio: ["pipe", "pipe", "inherit"],
+        windowsHide: true,
+      });
+      let text = "";
+      child.stdout.on("data", (chunk) => {
+        text += chunk.toString();
+        const end = text.indexOf("\\n");
+        if (end >= 0) console.log(JSON.stringify({ pid: child.pid, ...JSON.parse(text.slice(0, end)) }));
+      });
+      process.stdin.once("end", () => child.kill());
+    });
+    process.stdin.resume();
+  `;
+  const child = spawn(process.execPath, ["-e", source], {
+    env: hostEnv(),
+    stdio: ["pipe", "pipe", "inherit"],
+    windowsHide: true,
+  });
+  children.push(child);
+  const answer = new Promise<{ pid: number; heldMib: number; refused: boolean }>(
+    (resolve, reject) => {
+      let text = "";
+      child.stdout?.on("data", (chunk) => {
+        text += chunk.toString();
+        const end = text.indexOf("\n");
+        if (end >= 0) resolve(JSON.parse(text.slice(0, end)));
+      });
+      child.once("exit", (code) => reject(new Error(`exited ${code} before it answered`)));
+    },
+  );
+  return {
+    child,
+    start: () => {
+      child.stdin?.write("go\n");
+      return answer;
+    },
+  };
+}
+
+/**
  * The app's run before a restart: a Node program of its own that opens the
  * crew job by `name` at `ceilingBytes`, leads the program `pid` for `task` as
  * the app leads a crewmate's shell, looks once as the crew's watch does
@@ -222,5 +286,22 @@ describe.skipIf(!windows)("the crew job after the app that made it exits", () =>
     expect(answer.refused).toBe(true);
     expect(restarted.crewRefusals()).toContainEqual({ pid, task });
     expect(restarted.crewTasks()).toEqual(new Map([[pid, task]]));
+  });
+
+  it("tells the task of a program its leftover command starts after the restart", async () => {
+    const name = crewJobName(`windowsCrew.integration ${process.pid} ${Date.now()} started after`);
+    const program = starter(512);
+    const task = { owner: "task-a", label: "node start 512" };
+    const saved = await leadAndExit(name, 256 * MIB, program.child.pid as number, task);
+
+    const restarted = new WindowsJobs();
+    expect(restarted.openCrew(256 * MIB, name)).toBe(true);
+    expect(restarted.adoptCrewTask(saved[0] as SavedCrewTask)).toBe(true);
+    // This program joins after the restart, so only the task job's message on
+    // this run's port names its task.
+    const answer = await program.start();
+
+    expect(answer.refused).toBe(true);
+    expect(restarted.crewRefusals()).toContainEqual({ pid: answer.pid, task });
   });
 });
