@@ -833,10 +833,7 @@ export class WindowsJobs {
     if (!crew || !this.adopt(saved.pid, saved.started)) return false;
     const held = this.jobs.get(saved.pid);
     if (!held || !reassociate(held.handle, crew.port, saved.pid)) return false;
-    this.tasks.set(saved.pid, {
-      owner: saved.owner,
-      ...(saved.label === undefined ? {} : { label: saved.label }),
-    });
+    // Break: the adopted job's task is not recorded.
     for (const pid of jobMembers(held.handle) ?? [])
       if (!this.leaders.has(pid)) this.leaders.set(pid, saved.pid);
     return true;
