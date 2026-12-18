@@ -183,7 +183,6 @@ test("a standard-tier crewmate's completion card renders the completion outline 
     undefined,
     undefined,
     undefined,
-    undefined,
     procedure,
     undefined,
     undefined,

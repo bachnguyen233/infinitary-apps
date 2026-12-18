@@ -50,6 +50,7 @@ import {
   composePrompt,
   computersNoteFor,
   directionsFor,
+  timeZoneNoteFor,
 } from "./promptContext";
 import { closingWords } from "./readerData";
 import { implausibleReport } from "./reportPlausibility";
@@ -267,7 +268,12 @@ export class CrewTurns {
     if (options.rows?.some((row) => held.has(row.id)))
       ({ text: laneText, images: laneImages } = laneOf(options.rows));
     const foldsHeard = this.core.facts.foldsHeard(task.id);
-    const compose = (directions?: string, computers?: string, assignment?: string) =>
+    const compose = (
+      directions?: string,
+      computers?: string,
+      timeZone?: string,
+      assignment?: string,
+    ) =>
       composePrompt(this.core, task.id, {
         label: task.key || task.id,
         ...(leading.length > 0 ? { leading: laneTurnText(leading) } : {}),
@@ -278,6 +284,7 @@ export class CrewTurns {
         ids,
         directions,
         computers,
+        timeZone,
         assignment,
         holdsPending: (snapshot) =>
           !servesDirections(task.heldPending, task.session?.sessionId, snapshot, foldsHeard),
@@ -289,8 +296,10 @@ export class CrewTurns {
       // turn carries them only when its conversation does not hold the
       // current set (`crewDirections.ts`).
       const directions = directionsFor(this.core, task.id, task);
-      // The captain's computers ride a turn the same way (`computersNoteFor`).
+      // The captain's computers and time zone ride a turn the same way
+      // (`computersNoteFor`, `timeZoneNoteFor`).
       const computers = computersNoteFor(this.core, task.id, task);
+      const timeZone = timeZoneNoteFor(this.core, task.id, task);
       // What this very conversation read of its assignment, while it still holds it.
       const heldReview =
         foldsHeard &&
@@ -307,7 +316,7 @@ export class CrewTurns {
       // A limit saved while the review refreshed counts too: nothing is handed over yet.
       if (boundLeftOut(this.core, task.id, task.accountId)) throw new UseOnRefusal(task.id);
       task.servedAssignment = assignment;
-      let { served, lane, pending } = compose(directions, computers, assignment);
+      let { served, lane, pending } = compose(directions, computers, timeZone, assignment);
       // The rows it delivers name the turn, so a conversation on another
       // computer starts it once however often it is asked.
       let order = laneOrder(ids);
@@ -325,7 +334,7 @@ export class CrewTurns {
         laneIds = laneIds.filter((id) => id !== left.id);
         ids = ids.filter((id) => id !== left.id);
         ({ text: laneText, images: laneImages } = laneOf(rows));
-        ({ served, lane, pending } = compose(directions, computers, assignment));
+        ({ served, lane, pending } = compose(directions, computers, timeZone, assignment));
         order = laneOrder(ids);
       }
       // This computer is being updated: the turn never reaches its model,
@@ -340,6 +349,8 @@ export class CrewTurns {
         task.directions = handedDirections(conversation, directions, served);
       if (computers && conversation)
         task.heldComputers = handedDirections(conversation, computers, served);
+      if (timeZone && conversation)
+        task.heldTimeZone = handedDirections(conversation, timeZone, served);
       if (assignment && conversation)
         task.heldAssignment = handedDirections(conversation, assignment, served);
       // The brief or assignment this turn serves becomes what the conversation read, once it reads it.

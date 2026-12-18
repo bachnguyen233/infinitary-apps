@@ -1436,6 +1436,7 @@ export class CrewSupervisor {
       task.heldReview = undefined;
       task.heldPending = undefined;
       task.heldComputers = undefined;
+      task.heldTimeZone = undefined;
       if (task.turn.busy && !this.restarts.observing(taskId)) {
         this.restarts.observe(taskId);
         this.restarts.recordRestartOutcome(

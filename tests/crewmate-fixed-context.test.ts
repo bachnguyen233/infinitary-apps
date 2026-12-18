@@ -27,6 +27,7 @@ import {
   type CrewmateLanguage,
   type CrewmateProcedureFacts,
   crewmateComputersNote,
+  crewmateTimeZoneNote,
 } from "../src/core/pi/piResources";
 import { piToolsOf } from "../src/core/pi/toolSpec";
 import { CLAUDE_TOOL_DESCRIPTION_CAP } from "../src/core/prompts/cardContract";
@@ -117,7 +118,7 @@ const TASK_SOURCE: SelfSourceFacts = {
   availability: "available",
 };
 
-/** Its prompt, then what its first turn carries beside the brief: the computers paragraph. */
+/** Its prompt, then what its first turn carries beside the brief: the computers paragraph and the time zone. */
 function promptFor(
   runtime: CrewmateBackend | undefined,
   kind: CrewmateProcedureFacts | undefined,
@@ -126,7 +127,6 @@ function promptFor(
     runtime,
     TASK_EVIDENCE_DIR,
     TASK_CARD_BODIES_DIR,
-    TASK_TIME_ZONE,
     true,
     kind,
     TASK_TEMP_DIR,
@@ -137,7 +137,7 @@ function promptFor(
     "use",
     true,
     TASK_LANGUAGE,
-  )}\n${sourceContext(TASK_SOURCE, sourceIdentity(TASK_SOURCE))}\n\n${crewmateComputersNote(TASK_COMPUTERS)}`;
+  )}\n${sourceContext(TASK_SOURCE, sourceIdentity(TASK_SOURCE))}\n\n${crewmateComputersNote(TASK_COMPUTERS)}\n\n${crewmateTimeZoneNote(TASK_TIME_ZONE)}`;
 }
 
 type Schema = { description?: string; properties?: Record<string, Schema> };

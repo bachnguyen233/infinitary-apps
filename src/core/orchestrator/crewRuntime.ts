@@ -386,6 +386,8 @@ export type TaskRuntime = {
    * or folded.
    */
   heldComputers?: HeldDirections;
+  /** The captain's time zone line this conversation holds, held the same way (`timeZoneNoteFor`). */
+  heldTimeZone?: HeldDirections;
   /** Its open conversation's shell has the files command, which that paragraph names (`crewmateCopiesFiles`). */
   copiesFiles?: boolean;
   /**

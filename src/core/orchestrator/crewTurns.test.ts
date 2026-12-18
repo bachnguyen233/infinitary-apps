@@ -17,7 +17,7 @@ import { writeFileSync } from "node:fs";
 import { join } from "node:path";
 import { fileSizeWords } from "@shared/attachments";
 import { signInPlace } from "@shared/signIns";
-import { describe, expect, it } from "vitest";
+import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 import {
   fakeCrewmate,
   fakeCrewTimersEachTest,
@@ -460,6 +460,73 @@ describe("the captain's computers, as a crewmate's turns carry them", () => {
     // One conversation throughout, under a prompt that never named a computer.
     expect(h.sessionSpecs).toHaveLength(1);
     expect(h.sessionSpecs[0]?.instructions.base).not.toContain("The captain's computers");
+  });
+});
+
+/**
+ * INF-14671's review: the captain's time zone sat in the stamped prompt
+ * with its offset from UTC, so a daylight saving shift would start every
+ * Claude crewmate's conversation over. It now rides a turn, held as the
+ * computers paragraph is, and crewmates still write card times in the
+ * captain's local time after the shift (FI3-1006).
+ */
+describe("the captain's time zone, as a crewmate's turns carry it", () => {
+  let zone: string | undefined;
+  beforeEach(() => {
+    zone = process.env.TZ;
+    process.env.TZ = "America/Los_Angeles";
+  });
+  afterEach(() => {
+    if (zone === undefined) delete process.env.TZ;
+    else process.env.TZ = zone;
+  });
+
+  it("names the offset in force on the first turn, and the new one on the next turn after a daylight saving shift", async () => {
+    // Los Angeles left daylight saving time at 2 AM on Nov 1, 2026: 09:00 UTC.
+    // The clock moves only seconds across it, so no other wait comes due.
+    vi.setSystemTime(Date.parse("2026-11-01T08:59:50Z"));
+    const crewmate = fakeCrewmate();
+    const h = setup(crewmate);
+    const { taskId } = await h.supervisor.intake.commission({
+      title: "Fix the meter",
+      intent: intentOf("Make the press meter count every press."),
+    });
+    await tick();
+    const read = async () => {
+      crewmate.emit({ type: "request_started" });
+      crewmate.finishPrompt();
+      await tick();
+    };
+    const steer = async (text: string) => {
+      await h.supervisor.steer.steerCrewmate(taskId, text);
+      await tick();
+      return crewmate.promptCalls.at(-1) ?? "";
+    };
+
+    expect(crewmate.promptCalls).toHaveLength(1);
+    expect(crewmate.promptCalls[0]).toContain(
+      "The captain's local time zone is America/Los_Angeles (UTC-07:00).",
+    );
+    await read();
+    expect(await steer("Count the long presses too.")).not.toContain(
+      "The captain's local time zone is",
+    );
+    await read();
+
+    vi.setSystemTime(Date.parse("2026-11-01T09:00:10Z"));
+    const shifted = await steer("Carry on with the meter.");
+    expect(shifted).toContain("The captain's local time zone is America/Los_Angeles (UTC-08:00).");
+    expect(shifted).toContain(
+      "This supersedes any earlier time zone or offset in this conversation.",
+    );
+    await read();
+    expect(await steer("Say what blocks you, or finish.")).not.toContain(
+      "The captain's local time zone is",
+    );
+
+    // One conversation throughout, under a prompt that never named a zone.
+    expect(h.sessionSpecs).toHaveLength(1);
+    expect(h.sessionSpecs[0]?.instructions.base).not.toContain("The captain's local time zone is");
   });
 });
 

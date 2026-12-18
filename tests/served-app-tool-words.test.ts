@@ -195,7 +195,6 @@ async function collectCrewmateSurfaces(): Promise<Surface[]> {
           runtime,
           "/tmp/evidence",
           "/tmp/card-bodies",
-          "America/Los_Angeles (UTC-08:00)",
           true,
           kind,
           "/tmp/temp",

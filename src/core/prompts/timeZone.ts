@@ -2,7 +2,7 @@ import { servedDateTime } from "@shared/i18n/format";
 
 /**
  * The captain's time zone, as the Firstmate's context block and a crewmate's
- * prompt name it (FI3-1006, the captain's words: "whenever firstmate or
+ * turns name it (FI3-1006, the captain's words: "whenever firstmate or
  * crewmate mentions time, by default it should use the user's local time.
  * UTC is very difficult to understand").
  *

@@ -131,12 +131,17 @@ export function crewmateTempNote(tempDir: string, cardFiles = true): string {
 }
 
 /**
- * The captain's time zone, which `CARD_AUTHORING`'s time rule reads
- * (FI3-1006): named with its offset when the crewmate's session opens, as
- * the Firstmate's context block names it each turn.
+ * The captain's time zone with the offset in force now (`timeZoneFact`),
+ * which `CARD_AUTHORING`'s time rule reads (FI3-1006). It rides a turn,
+ * never the stamped system prompt (`timeZoneNoteFor`,
+ * `src/core/orchestrator/promptContext.ts`): a Claude conversation whose
+ * stamped prompt changed starts over, and the offset changes at every
+ * daylight saving shift, which reaches a running conversation as this line
+ * again instead.
  */
 export function crewmateTimeZoneNote(timeZone: string): string {
-  return `The captain's local time zone is ${timeZone}.`;
+  // i18n-exempt: served to a crewmate model, not shown to a person
+  return `The captain's local time zone is ${timeZone}. This supersedes any earlier time zone or offset in this conversation.`;
 }
 
 /** The captain's language, as a crewmate's prompt names it (docs/i18n.md, "The crew's language"). */
@@ -396,7 +401,6 @@ export function buildCrewmateSystemPrompt(
   backend?: CrewmateBackend,
   evidenceDir?: string,
   cardBodiesDir?: string,
-  timeZone?: string,
   browser?: boolean,
   procedure?: CrewmateProcedureFacts,
   tempDir?: string,
@@ -481,7 +485,6 @@ The user sees cards and their threads, never a chat of your own. Follow ${appToo
     ...(evidenceDir ? [crewmateEvidenceNote(evidenceDir)] : []),
     ...(tempDir ? [crewmateTempNote(tempDir, computers?.cardFiles !== false)] : []),
     ...(cardBodiesDir ? [crewmateCardBodiesNote(cardBodiesDir)] : []),
-    ...(timeZone ? [crewmateTimeZoneNote(timeZone)] : []),
     ...(language ? [crewmateLanguageNote(language)] : []),
     ...(search !== undefined ? [crewmateSearchLine(search, browser === true)] : []),
     ...(browser ? [CREWMATE_BROWSER_LINE] : []),

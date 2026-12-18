@@ -78,7 +78,7 @@ async function servedTexts(): Promise<Served[]> {
     for (const kind of KINDS) {
       served.push({
         surface: `crewmate prompt (${runtime ?? "unplaced"}, ${kind ? `${kind.delivery}/${kind.rigor}` : "unknown"})`,
-        text: buildCrewmateSystemPrompt(runtime, undefined, undefined, undefined, undefined, kind),
+        text: buildCrewmateSystemPrompt(runtime, undefined, undefined, undefined, kind),
       });
     }
   }

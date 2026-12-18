@@ -22,7 +22,6 @@ describe("buildCrewmateSystemPrompt working branch", () => {
       undefined,
       undefined,
       undefined,
-      undefined,
       "staging",
     );
     expect(set).toContain("git rebase onto `staging`, this project's working branch");

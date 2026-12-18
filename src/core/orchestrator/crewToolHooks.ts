@@ -602,6 +602,7 @@ export class CrewToolHooks {
         task.heldReview = heardDirections(task.heldReview, event);
         task.heldPending = heardDirections(task.heldPending, event);
         task.heldComputers = heardDirections(task.heldComputers, event);
+        task.heldTimeZone = heardDirections(task.heldTimeZone, event);
         // A fold is told on the next input, until its session reads it.
         this.core.sessions.hearFold(task, event);
         if (event.type === "background_work_changed") {

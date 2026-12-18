@@ -25,7 +25,6 @@ import {
   toolsFingerprint,
 } from "../pi/piResources";
 import { captainCompletionHeadings, captainLanguageFact } from "../prompts/captainLanguage";
-import { timeZoneFact } from "../prompts/timeZone";
 import type { SelfSourceFacts } from "../selfSource/resolve";
 import { sourceContext, sourceIdentity } from "../selfSource/resolve";
 import { serveAnswerFiles } from "../session/answerFiles";
@@ -497,7 +496,6 @@ function servedCrewmateSpec(
   const split = commands ? splitAppCommands(answered) : undefined;
   const tools = split ? split.kept : answered;
   const commandsNote = split ? appCommandsNote(split.commands) : undefined;
-  // The captain's zone as this Mac reads it when the session opens.
   const instructions =
     buildCrewmateSystemPrompt(
       binding.backend,
@@ -505,7 +503,6 @@ function servedCrewmateSpec(
       // write in: its card bodies go inline and it keeps no evidence.
       spec.fenced ? undefined : spec.evidenceDir,
       spec.fenced ? undefined : spec.cardBodiesDir,
-      timeZoneFact(Date.now()),
       // A task on another computer is granted its command by that computer's
       // own task channel, beside its shell there.
       spec.browser !== undefined &&
