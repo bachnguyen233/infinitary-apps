@@ -832,7 +832,8 @@ export class WindowsJobs {
     const crew = this.crew;
     if (!crew || !this.adopt(saved.pid, saved.started)) return false;
     const held = this.jobs.get(saved.pid);
-    if (!held || !reassociate(held.handle, crew.port, saved.pid)) return false;
+    // Break: the task job stays on the earlier run's port.
+    if (!held) return false;
     this.tasks.set(saved.pid, {
       owner: saved.owner,
       ...(saved.label === undefined ? {} : { label: saved.label }),
