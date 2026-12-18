@@ -5,7 +5,13 @@ import { playwright } from "@vitest/browser-playwright";
 import { defineConfig } from "vitest/config";
 import { PROBE_FILES } from "./scripts/affected-probes.ts";
 import { writeCompiledMessages } from "./scripts/generate-messages.ts";
-import { inMemoryWorkers, integrationWorkers, jobCores, jobMemory } from "./scripts/job-cores.ts";
+import {
+  inMemoryWorkers,
+  integrationWorkers,
+  jobCores,
+  jobMemory,
+  TEST_PROCESS_MEMORY_BYTES,
+} from "./scripts/job-cores.ts";
 import { FRAME_FOCUS_BLINK_FEATURE } from "./src/shared/plugins/containment.ts";
 import { chromiumLaunchOptions } from "./tests/helpers/browserChromiumTemp.ts";
 import { browserCommands } from "./tests/helpers/browserCommands.ts";
@@ -325,6 +331,12 @@ export default defineConfig({
     // finishing (docs/testing.md, "Every test makes an assertion"). Only the
     // config file reaches the projects: a command-line flag does not.
     expect: { requireAssertions: true },
+    // A worker the in-memory cohorts share across files (`isolate: false`) is
+    // replaced before its next file once its resident memory passes the share
+    // inMemoryWorkers counts it by, so the workers stay within the job's memory
+    // however many files each runs. Published Vitest reads this limit only for
+    // its vm pools; patches/vitest@4.1.12.patch holds the forks pool to it too.
+    vmMemoryLimit: TEST_PROCESS_MEMORY_BYTES,
     projects: [
       {
         extends: true,
