@@ -1,0 +1,14 @@
+{
+  "entries": [
+    {
+      "id": "crew-keep-conversation-clock-change",
+      "kind": "fix",
+      "area": "crewmates",
+      "title": "Crewmates keep their conversation when the clocks change",
+      "body": "When daylight saving time starts or ends, crewmates no longer start a new conversation and reread their earlier work. Each crewmate hears your new time offset with its next message, so the times it writes stay in your local time.",
+      "noPicture": "This changes what crewmates are told and when they start over, not how any view looks.",
+      "provenance": { "origin": "change" }
+    }
+  ],
+  "exclusions": []
+}
