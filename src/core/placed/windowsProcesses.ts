@@ -61,8 +61,13 @@ const PROCESS_QUERY_LIMITED_INFORMATION = 0x1000;
 const JOB_OBJECT_TERMINATE = 0x0008;
 /** `JOB_OBJECT_QUERY`: all a program in a heavy run's, a task program's or the crew job gets with the handle that keeps its name. */
 const JOB_OBJECT_QUERY = 0x0004;
-/** `JOB_OBJECT_QUERY | JOB_OBJECT_ASSIGN_PROCESS | JOB_OBJECT_SET_ATTRIBUTES | JOB_OBJECT_TERMINATE`. */
-const JOB_ACCESS = JOB_OBJECT_QUERY | 0x0001 | 0x0010 | JOB_OBJECT_TERMINATE;
+/**
+ * `JOB_OBJECT_QUERY | JOB_OBJECT_ASSIGN_PROCESS | JOB_OBJECT_SET_ATTRIBUTES |
+ * JOB_OBJECT_TERMINATE`. Setting a reopened job's port or limit needs
+ * `JOB_OBJECT_SET_ATTRIBUTES`, which is 0x0002; 0x0010 is the unsupported
+ * `JOB_OBJECT_SET_SECURITY_ATTRIBUTES`.
+ */
+const JOB_ACCESS = JOB_OBJECT_QUERY | 0x0001 | 0x0002 | JOB_OBJECT_TERMINATE;
 /** A cancelled run's programs exit as a shell program ended by SIGTERM reports: 128 + 15. */
 const CANCELLED_EXIT = 143;
 /** `JobObjectBasicProcessIdList`. */
@@ -701,8 +706,8 @@ function associate(job: Handle, port: Handle | null, key: number): boolean {
 
 /**
  * Points a job an earlier run of the app made at this run's port. Windows
- * refuses a second port while the job keeps the first, even with no program
- * reading it, and from Windows 8 lets a null port take the first away.
+ * refuses a second port while the job keeps the first, and from Windows 8
+ * lets a null port take the first away.
  */
 function reassociate(job: Handle, port: Handle, key: number): boolean {
   return associate(job, port, key) || (associate(job, null, key) && associate(job, port, key));
