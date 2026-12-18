@@ -1,6 +1,12 @@
 import { resolvedWorkBranch } from "@shared/workingBranch";
 import { git } from "../../workspace/git";
-import { type Forge, type ForgeChange, ForgeError, type ForgeLocation } from "../forge";
+import {
+  type Forge,
+  type ForgeChange,
+  ForgeError,
+  type ForgeLocation,
+  type MergeAnswer,
+} from "../forge";
 
 /**
  * A plain Git host (`git`) (the captain's Q4 and Q5, 2026-09-24): a proposed change is the
@@ -80,7 +86,7 @@ export class PlainGitForge implements Forge {
     return { items: [] };
   }
 
-  async putIn(change: ForgeChange, headSha: string): Promise<undefined> {
+  async putIn(change: ForgeChange, headSha: string): Promise<MergeAnswer> {
     const current = await this.changeFor(change.branch);
     if (!current) {
       throw new ForgeError("not-found", `${change.branch} is no longer where the project lives`);
@@ -92,9 +98,14 @@ export class PlainGitForge implements Forge {
       );
     }
     const target = await resolvedWorkBranch(this.workingBranch, () => this.defaultBranch());
+    // Read before the push, which is never forced: it lands only as a
+    // fast-forward from what the host holds then, so every commit from
+    // here to the head is one the checked head carries. A push someone
+    // made in between that the head already holds is in that range too.
+    const before = (await this.changeFor(target))?.headSha;
     await this.assertWriteRoute();
     await this.run(["push", "origin", `${headSha}:refs/heads/${target}`]);
-    return undefined;
+    return { sha: headSha, ...(before ? { from: before } : {}) };
   }
 
   async close(change: ForgeChange): Promise<void> {

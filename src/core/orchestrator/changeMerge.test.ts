@@ -504,6 +504,31 @@ describe("ChangeMerge", () => {
       });
     });
 
+    // Intent: INF-14974, a plain Git merge the captain's click sends
+    // records every commit its push landed, so its project file changes
+    // count as his (docs/project-files.md, "Which text runs").
+    it("puts on an approved merge's receipt the commit the push left the default branch at and where it stood before", async () => {
+      const from = "0".repeat(39) + "1";
+      const forge = plainHost();
+      forge.putIn = async (change, headSha) => {
+        forge.calls.push(`putIn ${change.branch} ${headSha}`);
+        return { sha: headSha, from };
+      };
+      const { tasks, repos, service } = setup({ forge });
+      await insertDirectPrTask(tasks, repos);
+      await service.checkTool.checkForCrew("ab12cd34");
+      const guard: MergeGuard = {
+        head: "5e0b",
+        unattended: false,
+        beforeDispatch: () => undefined,
+      };
+
+      const merged = await service.merges.merge("ab12cd34", guard);
+
+      expect(merged).toMatchObject({ ok: true, receipt: { head: "5e0b", sha: "5e0b", from } });
+      expect(forge.calls.at(-1)).toBe("putIn fm/task-ab12cd34 5e0b");
+    });
+
     it("says nothing was sent up yet, and takes the sent-up copy back on discard", async () => {
       const forge = plainHost();
       const { tasks, repos, service } = setup({ forge });

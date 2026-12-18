@@ -1,0 +1,15 @@
+{
+  "entries": [
+    {
+      "id": "plain-git-merge-click-applies-project-files",
+      "kind": "fix",
+      "area": "projects",
+      "title": "A change you merge in a project on a plain Git host takes effect without Apply",
+      "body": "In a project kept on a plain Git host, a change to its .infinitary folder that you merge with its merge card now takes effect at once, as it already did on GitHub, GitLab or Bitbucket. Before, its settings and automations waited for you to choose Apply even after you merged them. A change merged any other way, such as without asking you, still waits for Apply.",
+      "noPicture": "No view changes: the project's page already shows settings taken from the file; a change you merge now reaches that state without Apply.",
+      "noDocsSite": "The project files page already says a change you merged with its merge card takes effect once it is on the default branch; this fix makes that hold for a project on a plain Git host.",
+      "provenance": { "origin": "change" }
+    }
+  ],
+  "exclusions": []
+}

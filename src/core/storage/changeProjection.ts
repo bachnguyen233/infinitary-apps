@@ -585,12 +585,16 @@ function receiptOf(
     const head =
       authorization?.receipt?.head ?? reviewed?.head ?? finished?.landedHead ?? delivery?.headSha;
     const sha = finished?.mergedSha ?? authorization?.receipt?.sha ?? reviewed?.sha;
+    // The start of a range belongs only to the merge whose commit `sha` is.
+    const from =
+      finished?.landedFrom ??
+      (authorization?.receipt?.sha === sha ? authorization?.receipt?.from : undefined);
     return {
       outcome: "merged",
       ...(closing?.closedReason ? { reason: closing.closedReason } : {}),
       ...(head ? { head } : {}),
       ...(sha ? { sha } : {}),
-      ...(sha && finished?.landedFrom ? { from: finished.landedFrom } : {}),
+      ...(from ? { from } : {}),
       // The app's own merge under autonomy is not the captain's (INF-2744).
       ...((authorization?.receipt && authorization.issuer === "captain") ||
       reviewed?.by === "captain" ||

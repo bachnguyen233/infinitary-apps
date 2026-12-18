@@ -102,6 +102,7 @@ A draft follows its file: each read gives it the file's text.
 A rule that is on, or paused, takes new text at a read only when every commit since the text it runs that changed its two files landed through a merge the captain clicked.
 A merge commit lands each commit it brings in; a squash or a batch lands its one commit.
 In a project that lives only on the computer, a local merge the captain's own press of the merge card sent lands every commit between where the default branch stood and where it left it, a fast-forward included: its receipt names both commits (`TaskDelivery.landedFrom`, `landedBy`, `src/core/orchestrator/localLandReceipt.ts`).
+On a plain Git host, the push the captain's merge card click sends lands every commit between where the host's default branch stood just before the push and the head it sent: the merge approval's receipt names both commits (`MergeAnswer.from`, `MergeAuthorization.receipt.from`).
 A change merged any other way, by the project's autonomy or a direction, by the first mate's own land, by someone else on the project's host, by hand before the captain's press, or pushed straight to the default branch, waits: Settings shows Before, After and Apply, and the rule runs its last applied text until the captain applies it.
 A default branch rewritten so it no longer holds the commit a rule runs also waits for Apply.
 A change that removes a rule's files deletes a draft at once and otherwise waits for Apply, which deletes the rule.

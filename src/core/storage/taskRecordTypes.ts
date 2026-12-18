@@ -430,8 +430,12 @@ export type MergeAuthorization = {
     target: MergeAuthorization["target"];
     attempt: NonNullable<MergeAuthorization["attempt"]>;
   }[];
-  /** The merge GitHub confirmed. */
-  receipt?: { head: string; sha?: string; at: number; already?: true };
+  /**
+   * The merge the host confirmed. `from` is where the default branch stood
+   * before a merge that moved it straight to `sha`, as a plain Git host's
+   * push does (`MergeAnswer.from`).
+   */
+  receipt?: { head: string; sha?: string; from?: string; at: number; already?: true };
   /**
    * Approvals of the task's other pull requests, kept while this one
    * stands (INF-2746): a task may ask for many merges, and every merge

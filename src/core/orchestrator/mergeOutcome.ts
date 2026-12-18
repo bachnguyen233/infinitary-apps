@@ -24,7 +24,7 @@ export type PrOutcome = {
    */
   stop?: MergeStop;
   /** The merge GitHub confirmed, at the head it merged. */
-  receipt?: { head: string; sha?: string; already?: boolean };
+  receipt?: { head: string; sha?: string; from?: string; already?: boolean };
   /**
    * A merge's line in Activity: the result without its address or closing
    * period ("Merged #709 on GitHub", INF-1845).

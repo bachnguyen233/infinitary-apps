@@ -675,6 +675,7 @@ export class KeptApproval {
                 head: receipt.head,
                 ...(receipt.already ? { already: true as const } : {}),
                 ...(receipt.sha ? { sha: receipt.sha } : {}),
+                ...(receipt.sha && receipt.from ? { from: receipt.from } : {}),
                 at: now,
               },
             }
