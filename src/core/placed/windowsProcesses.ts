@@ -837,8 +837,7 @@ export class WindowsJobs {
       owner: saved.owner,
       ...(saved.label === undefined ? {} : { label: saved.label }),
     });
-    for (const pid of jobMembers(held.handle) ?? [])
-      if (!this.leaders.has(pid)) this.leaders.set(pid, saved.pid);
+    // Break: no program in the adopted job is seeded into leaders.
     return true;
   }
 
