@@ -18,6 +18,9 @@ const electronApp = vi.hoisted(() => {
     setPath: vi.fn(),
     getAppPath: vi.fn(() => "/Applications/Infinitary.app/Contents/Resources/app.asar"),
     getVersion: vi.fn(() => "0.0.0"),
+    // Never ready, so the stay-awake hold the work mode builds reads no power
+    // and holds nothing in these tests.
+    whenReady: vi.fn(() => new Promise<void>(() => {})),
     exit: vi.fn(),
   };
 });
@@ -27,6 +30,8 @@ const execFile = vi.hoisted(() => vi.fn());
 vi.mock("electron", () => ({
   app: electronApp,
   protocol: { registerSchemesAsPrivileged: registered },
+  powerSaveBlocker: { start: vi.fn(), stop: vi.fn(), isStarted: vi.fn() },
+  powerMonitor: { on: vi.fn(), isOnBatteryPower: vi.fn() },
 }));
 vi.mock("node:child_process", async (importOriginal) => ({
   ...(await importOriginal<typeof import("node:child_process")>()),
