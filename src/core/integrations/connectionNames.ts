@@ -113,10 +113,12 @@ export class IntegrationConnectionNames {
   /**
    * A row's name until the person renames it, carrying its account while
    * another row reaches the same service and the place says who it is
-   * (docs/integrations.md, "Several accounts").
+   * (docs/integrations.md, "Several accounts"). An MCP server's name is the
+   * one the person gave when adding it, so it never takes the account.
    */
   defaultName(row: IntegrationRow): string {
     const base = row.connection.name ?? INTEGRATION_KIND_NAMES[row.binding.kind];
+    if (row.binding.kind === "mcp") return base;
     return row.shared && row.connection.account ? `${base} (${row.connection.account})` : base;
   }
 
