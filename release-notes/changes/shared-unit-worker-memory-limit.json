@@ -1,0 +1,9 @@
+{
+  "entries": [],
+  "exclusions": [
+    {
+      "id": "shared-unit-worker-memory-limit",
+      "reason": "The project's own unit test runs replace a test worker shared across files once its memory passes its share, so a unit test group no longer fills a 16 GB Linux check machine; only how the project's tests run changes, and nothing a person sees in the app changes."
+    }
+  ]
+}

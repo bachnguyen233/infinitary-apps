@@ -28,11 +28,14 @@ export function jobMemory(): number {
 /**
  * The memory each process of an in-memory test run is given. A worker keeps
  * what each file it ran leaves behind (`isolate: false`), so it grows with the
- * files it runs: three workers running a third of those cohorts on a Mac
- * peaked at 6.5 GiB together with Vitest's own process, the largest worker at
- * 2.3 GiB and Vitest's process at 1.4 GiB, so four shares hold them. An
- * integration worker's share holds the programs its file starts as well
- * (`integrationWorkers`).
+ * files it runs, and vitest.config.ts holds each shared worker to this share
+ * (`vmMemoryLimit`): one whose resident memory passed it after a file is
+ * replaced before the next. Unheld, a unit group's three workers on GitHub's
+ * hosted 4-core, 16 GB Ubuntu runner grew to 3.7 to 6.7 GB each and filled it
+ * (INF-15027); held, the runner peaked at 10 to 11.5 GB. A worker still ends
+ * a file past its share by what that file holds, up to 2.9 GB there. Vitest's
+ * own process peaked at 1.4 GiB. An integration worker's share holds the
+ * programs its file starts as well (`integrationWorkers`).
  */
 export const TEST_PROCESS_MEMORY_BYTES = 2 * 1024 ** 3;
 
