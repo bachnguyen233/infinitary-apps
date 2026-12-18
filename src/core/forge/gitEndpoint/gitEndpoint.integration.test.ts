@@ -8,7 +8,7 @@ import {
 } from "node:http";
 import type { AddressInfo } from "node:net";
 import { delimiter, join } from "node:path";
-import { afterAll, beforeAll, beforeEach, describe, expect, it } from "vitest";
+import { afterAll, beforeAll, beforeEach, describe, expect, it, vi } from "vitest";
 import {
   cleanGitEnv,
   type Exchange,
@@ -44,6 +44,11 @@ import { type GitRouteHandle, openGitRoute } from "./openGitRoute";
  * sign-in the way GitHub does, standing where `git.example.test` stands.
  * The sign-in is made up.
  */
+
+// Budget (docs/test-cohorts.md, "Budgets"): the Git LFS case with the key
+// every child carries chains about ten git and git-lfs runs, 2.4 s at its
+// fastest on a Mac; Git for Windows starts each one about twice as slowly.
+vi.setConfig({ testTimeout: 15_000 });
 
 const HOST = "git.example.test";
 const PERSON = "person";

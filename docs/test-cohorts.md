@@ -511,6 +511,7 @@ A file whose slowest test fits the 5 s default under the rule carries none.
 | `src/core/integrations/providers/mcp/mcpIntegration.signIn.test.ts` | a stand-in MCP server and its sign-in on local HTTP servers, with real Secrets on disposable custody, through the integrations service | 10 s, the budget these cases carried in `mcpIntegration.test.ts` |
 | `src/core/claude/claudeCli.test.ts` | stub client executables | 5 s default |
 | `src/core/hostEnv.gitSignIn.test.ts` | real git, openssl, a local HTTPS host | 5 s default |
+| `src/core/forge/gitEndpoint/gitEndpoint.integration.test.ts` | real git and Git LFS, each git on the computer, through the app's git endpoint to `git http-backend` and a Git LFS stand-in on local ports | 15 s (Mac fastest 2.4 s, the Git LFS case with the key every child carries) |
 | `src/core/workspace/repoRegistry.test.ts` | real git, at the run's own priority | 5 s default |
 | `src/core/workspace/commitName.test.ts` | real git, at the run's own priority | 5 s default |
 | `src/core/workspace/projectContributions.test.ts` | disposable upstream and fork repositories, real fetch and branch pushes at the run's own priority | 15 s (Linux batch fastest of six runs 2.4 s, a prepared task kept on a detached checkout) |
