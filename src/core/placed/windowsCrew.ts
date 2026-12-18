@@ -1,5 +1,8 @@
+import { mkdirSync, readFileSync, renameSync, writeFileSync } from "node:fs";
 import { totalmem } from "node:os";
+import { dirname } from "node:path";
 import type { CrewMemoryEvent, LoadSnapshot } from "@shared/load";
+import { z } from "zod";
 import { crewCeiling, RESERVE_STEP_BYTES } from "../crewGroups";
 import {
   CREW_EVENT_KEEP_MS,
@@ -10,8 +13,10 @@ import {
 } from "./crewMemory";
 import {
   type CrewTask,
+  crewJobName,
   readWindowsCommits,
   readWindowsProcesses,
+  type SavedCrewTask,
   type WindowsJobs,
   windowsJobs,
 } from "./windowsProcesses";
@@ -34,6 +39,13 @@ import {
  *
  * Windows reports each refusal on the crew job's port. A task is told once
  * per stretch of refusals, and again only after `HELD_QUIET_MS` without one.
+ *
+ * A program a command left running outlives the app (docs/heavy-runs.md,
+ * "On Windows"), so the crew job is named after the data folder and each
+ * program in it holds a handle that keeps the name. An app that restarts
+ * reopens it, sets its limit again and reads its refusals on a new port;
+ * the task jobs it saved (`SavedTasks`) tell whose leftover program a
+ * refusal was.
  */
 
 /** Names this run of the app: its start time, which no later run repeats. */
@@ -42,7 +54,19 @@ const RUN = Date.now().toString(36);
 type Kept = CrewMemoryEvent & { at: number };
 
 export type WindowsCrewHost = {
-  jobs: Pick<WindowsJobs, "openCrew" | "crewRefusals" | "crewTasks" | "members">;
+  jobs: Pick<
+    WindowsJobs,
+    | "openCrew"
+    | "crewReopened"
+    | "adoptCrewTask"
+    | "crewSaved"
+    | "crewRefusals"
+    | "crewTasks"
+    | "members"
+  >;
+  /** The crew job's name, the same for every run of the app on this data folder. */
+  name: string;
+  saved: { read: () => SavedCrewTask[]; write: (tasks: SavedCrewTask[]) => void };
   totalBytes: () => number;
   /** Each program's private memory, by its number; null when unreadable. */
   commits: () => Map<number, number> | null;
@@ -66,19 +90,34 @@ export class WindowsCrew {
   private kept: Kept[] = [];
   private sequence = 0;
   private timer: ReturnType<typeof setInterval> | undefined;
+  private savedText = "";
+  private adoptedJobs = 0;
 
   constructor(
-    private readonly host: WindowsCrewHost = localHost(),
+    private readonly host: WindowsCrewHost,
     private readonly onEvent?: (event: CrewMemoryEvent) => void,
   ) {}
 
-  /** Makes the crew job at the ceiling for the app's memory now; false where Windows would not. */
+  /**
+   * Makes the crew job at the ceiling for the app's memory now, or reopens
+   * the one an earlier run left with the task jobs it saved; false where
+   * Windows would not.
+   */
   open(): boolean {
     const next = crewCeiling(this.host.totalBytes(), this.appMemory());
-    if (!this.host.jobs.openCrew(next.ceilingBytes)) return false;
+    if (!this.host.jobs.openCrew(next.ceilingBytes, this.host.name)) return false;
+    if (this.host.jobs.crewReopened())
+      for (const task of this.host.saved.read())
+        if (this.host.jobs.adoptCrewTask(task)) this.adoptedJobs += 1;
     this.ceiling = next;
     this.lastRefresh = this.host.now();
+    this.save();
     return true;
+  }
+
+  /** The task jobs adopted after a restart, for the start line. */
+  adopted(): number {
+    return this.adoptedJobs;
   }
 
   start(): () => void {
@@ -136,6 +175,20 @@ export class WindowsCrew {
     }
     this.taskMemory.clear();
     for (const [owner, bytes] of measured) this.taskMemory.set(owner, bytes);
+    this.save();
+  }
+
+  /** Writes the task jobs the app keeps when they changed since the last write. */
+  private save(): void {
+    const tasks = this.host.jobs.crewSaved();
+    const text = JSON.stringify(tasks);
+    if (text === this.savedText) return;
+    try {
+      this.host.saved.write(tasks);
+      this.savedText = text;
+    } catch {
+      // Unwritten now, written at the next look.
+    }
   }
 
   /** Each task's programs' private memory together now, for the tasks with a program in the crew. */
@@ -214,9 +267,42 @@ export function appProcesses(
   return found;
 }
 
-function localHost(): WindowsCrewHost {
+const savedSchema = z.array(
+  z.object({
+    pid: z.number().int().positive(),
+    started: z.string().min(1),
+    owner: z.string().min(1),
+    label: z.string().optional(),
+  }),
+);
+
+/**
+ * The task jobs the crew job holds, which the next run of the app adopts.
+ * `WindowsCrew` is the file's one writer; a file it cannot read holds none.
+ */
+export function savedTasks(file: string): WindowsCrewHost["saved"] {
+  return {
+    read: () => {
+      try {
+        return savedSchema.parse(JSON.parse(readFileSync(file, "utf8")));
+      } catch {
+        return [];
+      }
+    },
+    write: (tasks) => {
+      mkdirSync(dirname(file), { recursive: true, mode: 0o700 });
+      const temporary = `${file}.new`;
+      writeFileSync(temporary, JSON.stringify(tasks), { mode: 0o600 });
+      renameSync(temporary, file);
+    },
+  };
+}
+
+function localHost(stateFile: string): WindowsCrewHost {
   return {
     jobs: windowsJobs,
+    name: crewJobName(stateFile),
+    saved: savedTasks(stateFile),
     totalBytes: totalmem,
     commits: readWindowsCommits,
     appPids: (taskPids) => {
@@ -228,19 +314,24 @@ function localHost(): WindowsCrewHost {
   };
 }
 
-/** Starts the crew job and its watch; undefined where Windows would not make the crew job. */
-export function startWindowsCrew():
+/**
+ * Starts the crew job and its watch, saving its task jobs in `stateFile`;
+ * undefined where Windows would not make the crew job.
+ */
+export function startWindowsCrew(stateFile: string):
   | {
       crew: () => LoadSnapshot["crew"];
       ceiling: () => number | undefined;
     }
   | undefined {
-  const crew = new WindowsCrew();
+  const crew = new WindowsCrew(localHost(stateFile));
   if (!crew.open()) {
     console.info("[crew-job] off: Windows would not make or limit the crew job");
     return undefined;
   }
-  console.info(`[crew-job] on: task programs held to ${crew.ceilingBytes()} bytes together`);
+  console.info(
+    `[crew-job] on: task programs held to ${crew.ceilingBytes()} bytes together${crew.adopted() > 0 ? `, ${crew.adopted()} task jobs found from before a restart` : ""}`,
+  );
   crew.start();
   return { crew: () => crew.reading(), ceiling: () => crew.ceilingBytes() };
 }

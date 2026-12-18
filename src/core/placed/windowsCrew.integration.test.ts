@@ -1,7 +1,10 @@
 import { type ChildProcess, spawn } from "node:child_process";
+import { once } from "node:events";
+import { resolve } from "node:path";
+import { pathToFileURL } from "node:url";
 import { afterEach, describe, expect, it, vi } from "vitest";
 import { hostEnv } from "../hostEnv";
-import { WindowsJobs } from "./windowsProcesses";
+import { crewJobName, type SavedCrewTask, WindowsJobs } from "./windowsProcesses";
 
 // Each case starts one or two Node programs that allocate a few hundred megabytes.
 vi.setConfig({ testTimeout: 30_000 });
@@ -18,6 +21,7 @@ vi.setConfig({ testTimeout: 30_000 });
  */
 const windows = process.platform === "win32";
 const MIB = 1024 * 1024;
+const WINDOWS_PROCESSES = pathToFileURL(resolve(__dirname, "windowsProcesses.ts")).href;
 
 const children: ChildProcess[] = [];
 afterEach(() => {
@@ -122,5 +126,101 @@ describe.skipIf(!windows)("task programs under the crew job's memory limit", () 
 
     expect(await program.hold()).toEqual({ heldMib: 320, refused: false });
     expect(jobs.crewRefusals()).toEqual([]);
+  });
+});
+
+/**
+ * The app's run before a restart: a Node program of its own that opens the
+ * crew job by `name` at `ceilingBytes`, leads the program `pid` for `task` as
+ * the app leads a crewmate's shell, looks once as the crew's watch does
+ * (`crewRefusals`, then `members`), prints the task jobs it would save and
+ * exits, closing every handle it held.
+ */
+async function leadAndExit(
+  name: string,
+  ceilingBytes: number,
+  pid: number,
+  task: { owner: string; label: string },
+): Promise<SavedCrewTask[]> {
+  const source = `
+    const { WindowsJobs } = await import(process.argv[1]);
+    const [, , name, ceiling, pid, task] = process.argv;
+    const jobs = new WindowsJobs();
+    const opened = jobs.openCrew(Number(ceiling), name);
+    const started = jobs.lead(Number(pid), undefined, JSON.parse(task));
+    jobs.crewRefusals();
+    jobs.members();
+    console.log(JSON.stringify({ opened, started, saved: jobs.crewSaved() }));
+  `;
+  const app = spawn(
+    process.execPath,
+    [
+      "--input-type=module",
+      "-e",
+      source,
+      WINDOWS_PROCESSES,
+      name,
+      String(ceilingBytes),
+      String(pid),
+      JSON.stringify(task),
+    ],
+    { env: hostEnv(), stdio: ["ignore", "pipe", "inherit"], windowsHide: true },
+  );
+  let text = "";
+  app.stdout?.on("data", (chunk) => {
+    text += chunk.toString();
+  });
+  const [code] = await once(app, "exit");
+  expect(code).toBe(0);
+  const made = JSON.parse(text.trim()) as { opened: boolean; saved: SavedCrewTask[] };
+  expect(made.opened).toBe(true);
+  expect(made.saved).toEqual([{ ...task, pid, started: expect.stringMatching(/^win:\d+$/) }]);
+  return made.saved;
+}
+
+/**
+ * The captain's pick on INF-14583's review: a program a command left running
+ * outlives the app, so a restarted app reopens the crew job by its name and
+ * holds the programs from before and after the restart to the one limit.
+ */
+describe.skipIf(!windows)("the crew job after the app that made it exits", () => {
+  it("holds a program from before the restart and a new one to the one limit", async () => {
+    const name = crewJobName(`windowsCrew.integration ${process.pid} ${Date.now()} one limit`);
+    const before = holder(160);
+    const after = holder(160);
+    await leadAndExit(name, 256 * MIB, before.child.pid as number, {
+      owner: "task-a",
+      label: "before",
+    });
+    expect(await before.hold()).toEqual({ heldMib: 160, refused: false });
+
+    const restarted = new WindowsJobs();
+    expect(restarted.openCrew(256 * MIB, name)).toBe(true);
+    expect(restarted.crewReopened()).toBe(true);
+    expect(
+      restarted.lead(after.child.pid as number, undefined, { owner: "task-b", label: "after" }),
+    ).toBeTruthy();
+
+    const crossing = await after.hold();
+
+    expect(crossing.refused).toBe(true);
+    expect(crossing.heldMib).toBeLessThan(256 - 160);
+  });
+
+  it("tells the task of a program from before the restart that Windows refused", async () => {
+    const name = crewJobName(`windowsCrew.integration ${process.pid} ${Date.now()} left`);
+    const program = holder(512);
+    const pid = program.child.pid as number;
+    const task = { owner: "task-a", label: "node hold 512" };
+    const saved = await leadAndExit(name, 256 * MIB, pid, task);
+
+    const restarted = new WindowsJobs();
+    expect(restarted.openCrew(256 * MIB, name)).toBe(true);
+    expect(restarted.adoptCrewTask(saved[0] as SavedCrewTask)).toBe(true);
+    const answer = await program.hold();
+
+    expect(answer.refused).toBe(true);
+    expect(restarted.crewRefusals()).toContainEqual({ pid, task });
+    expect(restarted.crewTasks()).toEqual(new Map([[pid, task]]));
   });
 });

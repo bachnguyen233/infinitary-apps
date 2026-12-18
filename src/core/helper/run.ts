@@ -322,7 +322,10 @@ export function startHelper(options: StartHelperOptions): StartHelperOutcome {
   if (orgTelemetry) options.processesGone?.((gone) => orgTelemetry.processGone(gone));
   // Task programs under one memory ceiling: in groups on Linux (docs/helper.md), in
   // one crew job on Windows (docs/windows.md).
-  const crewWatch = startCrewWatch({ isolated: isolatedResources === true });
+  const crewWatch = startCrewWatch({
+    isolated: isolatedResources === true,
+    crewFile: join(dataDir, "load", "crew-jobs.json"),
+  });
   const { line: loadLine, answer: answerLoad } = workLoadLine({
     stateFile: join(dataDir, "load", "holds.json"),
     crewCeiling: crewWatch.ceiling,

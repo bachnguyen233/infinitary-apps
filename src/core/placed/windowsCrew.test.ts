@@ -1,6 +1,6 @@
 import { describe, expect, it } from "vitest";
 import { appProcesses, WindowsCrew, type WindowsCrewHost } from "./windowsCrew";
-import type { CrewTask } from "./windowsProcesses";
+import type { CrewTask, SavedCrewTask } from "./windowsProcesses";
 
 /**
  * #480 (INF-11789's plan, part 3): every task program on a Windows PC is held
@@ -23,6 +23,8 @@ const APP_COMMITS: [number, number][] = [
 const HOG_SHELL = 7120;
 const HOG = 7344;
 const HOG_TASK: CrewTask = { owner: "task-hog", label: "powershell.exe -File hog.ps1" };
+/** The hog's shell's job as the run before a restart saved it; its birth is the shell's start, in Windows' 100 ns ticks. */
+const HOG_SAVED: SavedCrewTask = { ...HOG_TASK, pid: HOG_SHELL, started: "win:134101932000000000" };
 
 function lab() {
   const state = {
@@ -35,6 +37,11 @@ function lab() {
       [HOG, 10_240_000_000],
     ]),
     members: new Map([[HOG_SHELL, [HOG_SHELL, HOG]]]),
+    reopened: false,
+    file: [] as SavedCrewTask[],
+    writes: [] as SavedCrewTask[][],
+    adopting: [] as SavedCrewTask[],
+    tasks: new Map([[HOG_SHELL, HOG_TASK]]),
   };
   const host: WindowsCrewHost = {
     jobs: {
@@ -42,9 +49,23 @@ function lab() {
         state.limits.push(bytes);
         return true;
       },
+      crewReopened: () => state.reopened,
+      adoptCrewTask: (saved) => {
+        state.adopting.push(saved);
+        return true;
+      },
+      crewSaved: () =>
+        [...state.tasks].map(([pid, task]) => ({ ...task, pid, started: HOG_SAVED.started })),
       crewRefusals: () => state.refusals.splice(0),
-      crewTasks: () => new Map([[HOG_SHELL, HOG_TASK]]),
+      crewTasks: () => new Map(state.tasks),
       members: () => state.members,
+    },
+    name: "Local\\Infinitary-crew-lab",
+    saved: {
+      read: () => state.file,
+      write: (tasks) => {
+        state.writes.push(tasks);
+      },
     },
     totalBytes: () => INSTALLED,
     commits: () => state.commits,
@@ -126,6 +147,40 @@ describe("a refused program that ended before the look", () => {
     crew.look();
 
     expect(crew.reading()?.events.map(({ memoryBytes }) => memoryBytes)).toEqual([10_281_000_000]);
+  });
+});
+
+describe("the crew job after an app restart", () => {
+  // The captain's pick on INF-14583's review: a restarted app reopens the crew job by its name.
+  it("adopts the task jobs the run before saved when it reopens the crew job", () => {
+    const { state, crew } = lab();
+    state.reopened = true;
+    state.file = [HOG_SAVED];
+
+    expect(crew.open()).toBe(true);
+
+    expect(state.adopting).toEqual([HOG_SAVED]);
+    expect(crew.adopted()).toBe(1);
+  });
+
+  it("adopts nothing into a crew job it made new", () => {
+    const { state, crew } = lab();
+    state.file = [HOG_SAVED];
+
+    crew.open();
+
+    expect(state.adopting).toEqual([]);
+  });
+
+  it("saves the task jobs whenever they change, and only then", () => {
+    const { state, crew } = lab();
+    crew.open();
+    crew.look();
+    state.tasks.clear();
+    crew.look();
+    crew.look();
+
+    expect(state.writes).toEqual([[HOG_SAVED], []]);
   });
 });
 

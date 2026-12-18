@@ -74,14 +74,19 @@ Those are a Pi crewmate's and the first mate's shell commands from their start, 
   The computer reads the port every five seconds, and the load reading carries a held event marked `refused` to the home (`load-crew-refused.md`).
   The task's crewmate hears that the system refused its program more memory, naming a Pi shell's command, its task's programs' private memory together and the ceiling, once per stretch of refusals and again only after two minutes without one, and the task gets one Activity line (`CrewMemoryNotices`, `src/core/placed/crewMemoryNotices.ts`).
   The first mate's own commands belong to no task, so nobody is told of theirs.
+- **After a restart.**
+  A program a command left running outlives the app ([heavy-runs.md](heavy-runs.md), "On Windows"), so the crew job is named after the data folder (`crewJobName`), and each program in it and in a task program's job holds a handle that only reads the job, which keeps its name while that program runs, as a heavy run's job does.
+  A restarted app reopens the crew job, sets its limit again by the rule above, and reads its refusals on a new port, which replaces the earlier run's; programs from before and after the restart share the one limit.
+  The app saves each task program's job, its leader's number and birth and its task, in `load/crew-jobs.json` under the home or work data folder, which the crew's watch alone writes, and a restarted app reopens each one by its name, so a refusal of a program from before the restart still reaches its task's crewmate.
+  A program whose every handle-holding program ended while the app was not running keeps the earlier run's job and its limit, which nothing reads.
 - **Where it does not apply.**
   A coding Claude crewmate's client itself, an Antigravity crewmate's program, a hook and a task page's start lead no job on Windows, so they stay outside the crew job.
   The app's own reads, such as Antigravity's allowance, lead a job outside it.
   Where Windows refuses to make or limit the crew job, every command leads its own job alone, as before.
   A journey's isolated resources skip the crew job, so no journey's own app holds the machine's programs.
 - **Its checks.**
-  `src/core/placed/windowsCrew.integration.test.ts` runs only on Windows, in the Windows check's tests job: real Node programs led as the app leads a shell command are refused past a 256 MiB crew limit, alone and together, the port names the refused program's task, and the test's own process, outside the crew job, is not refused.
-  `src/core/placed/windowsCrew.test.ts` covers the ceiling from the reproduction PC's readings, its lowering, the telling once per stretch, and which programs count as the app's.
+  `src/core/placed/windowsCrew.integration.test.ts` runs only on Windows, in the Windows check's tests job: real Node programs led as the app leads a shell command are refused past a 256 MiB crew limit, alone and together, the port names the refused program's task, and the test's own process, outside the crew job, is not refused; after the program that made the crew job exits, a reopened crew job holds a program from before and one from after to the one limit and names the earlier program's task when Windows refuses it.
+  `src/core/placed/windowsCrew.test.ts` covers the ceiling from the reproduction PC's readings, its lowering, the telling once per stretch, which programs count as the app's, and the saved task jobs a reopened crew job adopts.
 
 ## Joining another computer
 

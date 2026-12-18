@@ -1,3 +1,4 @@
+import { createHash } from "node:crypto";
 import { basename } from "node:path";
 import koffi from "koffi";
 import type { ProcessReading } from "./processResources";
@@ -287,6 +288,17 @@ export function jobProcessIds(buffer: Buffer): number[] | null {
 export function jobName(pid: number, started: string): string {
   return `Local\\Infinitary-group-${pid}-${started.replace(/^win:/, "")}`;
 }
+
+/**
+ * The crew job's name, one for each data folder (`key`), so an app that
+ * restarts reopens the crew job a program it left running is still held in.
+ */
+export function crewJobName(key: string): string {
+  return `Local\\Infinitary-crew-${createHash("sha256").update(key).digest("hex").slice(0, 16)}`;
+}
+
+/** A task program's job, as the app saves it to find again after a restart. */
+export type SavedCrewTask = CrewTask & { pid: number; started: string };
 
 type Handle = unknown;
 type Native = {
@@ -742,7 +754,8 @@ export class WindowsJobs {
     number,
     { handle: Handle; started: string; given?: Set<number> }
   >();
-  private crew: { job: Handle; port: Handle } | undefined;
+  /** `given` holds the programs in the crew job handed a handle to it, as a heavy run's job's are. */
+  private crew: { job: Handle; port: Handle; given: Set<number>; reopened: boolean } | undefined;
   /** Each task program's job leader, with the task it runs for. */
   private readonly tasks = new Map<number, CrewTask>();
   /** Each program in a task program's job, by the leader of that job, from the port's messages. */
@@ -751,14 +764,18 @@ export class WindowsJobs {
   /**
    * Makes the crew job, once, holding every task program led from now on to
    * `ceilingBytes` of private memory together, or sets a made one's limit
-   * again. False where Windows would not make or limit it: task programs then
-   * lead their own jobs alone, as before.
+   * again. A crew job by `name` that an earlier run of the app left, while a
+   * program it holds still runs, is reopened instead: its programs and the
+   * new ones share the one limit, and its refusals come to this run's port,
+   * which replaces the earlier run's. False where Windows would not make or
+   * limit it: task programs then lead their own jobs alone, as before.
    */
-  openCrew(ceilingBytes: number): boolean {
+  openCrew(ceilingBytes: number, name?: string): boolean {
     try {
       const native = system();
       if (!this.crew) {
-        const job = native.createJob(null, null as unknown as string);
+        const left = name ? native.openJob(JOB_ACCESS, 0, name) : null;
+        const job = left || native.createJob(null, (name ?? null) as unknown as string);
         if (!job) return false;
         const port = native.createPort(-1, null, 0, 1);
         if (!port || !associate(job, port, CREW_KEY) || !limitJobMemory(job, ceilingBytes)) {
@@ -766,7 +783,7 @@ export class WindowsJobs {
           native.closeHandle(job);
           return false;
         }
-        this.crew = { job, port };
+        this.crew = { job, port, given: new Set(), reopened: Boolean(left) };
         return true;
       }
       return limitJobMemory(this.crew.job, ceilingBytes);
@@ -775,10 +792,47 @@ export class WindowsJobs {
     }
   }
 
+  /** Whether the crew job is one an earlier run of the app left. */
+  crewReopened(): boolean {
+    return this.crew?.reopened === true;
+  }
+
+  /**
+   * Finds a task program's job an earlier run of the app led (`saved`) inside
+   * the reopened crew job, while a program is still in it, so that task's
+   * memory counts and its refusals reach its crewmate again. False when the
+   * job has ended or Windows would not reopen it.
+   */
+  adoptCrewTask(saved: SavedCrewTask): boolean {
+    const crew = this.crew;
+    if (!crew || !this.adopt(saved.pid, saved.started)) return false;
+    const held = this.jobs.get(saved.pid);
+    if (!held || !associate(held.handle, crew.port, saved.pid)) return false;
+    this.tasks.set(saved.pid, {
+      owner: saved.owner,
+      ...(saved.label === undefined ? {} : { label: saved.label }),
+    });
+    for (const pid of jobMembers(held.handle) ?? [])
+      if (!this.leaders.has(pid)) this.leaders.set(pid, saved.pid);
+    return true;
+  }
+
+  /** Each task program's job the app keeps, to save for the next run's `adoptCrewTask`. */
+  crewSaved(): SavedCrewTask[] {
+    const saved: SavedCrewTask[] = [];
+    for (const [pid, task] of this.tasks) {
+      const held = this.jobs.get(pid);
+      if (held) saved.push({ ...task, pid, started: held.started });
+    }
+    return saved;
+  }
+
   /**
    * The tasks whose programs Windows refused memory past the crew's limit
    * since the last call, one entry for each refusal it reported, with the
    * refused program's number. Reads every message waiting and none more.
+   * Hands each program in the crew job a handle to it, so the job's name
+   * outlives this run of the app while a task program runs.
    */
   crewRefusals(): { pid: number; task: CrewTask }[] {
     const crew = this.crew;
@@ -811,6 +865,12 @@ export class WindowsJobs {
       }
     } catch {
       // A port that cannot be read reports nothing more this time.
+    }
+    try {
+      const pids = jobMembers(crew.job);
+      if (pids) this.handOut(crew.job, crew.given, pids);
+    } catch {
+      // A program not handed one this time is handed one at the next call.
     }
     for (const leader of [...this.tasks.keys()])
       if (!this.jobs.has(leader)) this.tasks.delete(leader);
@@ -871,7 +931,13 @@ export class WindowsJobs {
           if (held) closeHandle(held.handle);
           // Kept in the order made, which `groupsFromJobs` reads for nesting.
           this.jobs.delete(pid);
-          this.jobs.set(pid, { handle: job, started: birth });
+          // A task's job is handed out as a heavy run's is, so its name lasts
+          // for the next run's `adoptCrewTask`.
+          this.jobs.set(pid, {
+            handle: job,
+            started: birth,
+            ...(this.tasks.has(pid) ? { given: new Set<number>() } : {}),
+          });
           joinStarted(job, pid);
           return birth;
         },

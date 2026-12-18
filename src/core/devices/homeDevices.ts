@@ -243,7 +243,10 @@ export async function startHomeDevices(options: {
   // the line it leaves (docs/heavy-runs.md, "A task that moves").
   // Task programs under one memory ceiling: in groups on Linux (docs/helper.md), in
   // one crew job on Windows (docs/windows.md).
-  const crewWatch = startCrewWatch({ isolated: standIns.isolatedResources === true });
+  const crewWatch = startCrewWatch({
+    isolated: standIns.isolatedResources === true,
+    crewFile: join(paths.userData, "load", "crew-jobs.json"),
+  });
   const loadLine = new LoadLine({
     stateFile: join(paths.userData, "load", "holds.json"),
     crewCeiling: crewWatch.ceiling,

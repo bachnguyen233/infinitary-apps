@@ -10,13 +10,17 @@ import { startWindowsCrew } from "./windowsCrew";
  * job (./windowsCrew.ts). A launch whose resources are stand-ins (a journey)
  * touches neither: its programs start as part 1 alone starts them.
  */
-export function startCrewWatch(options: { isolated?: boolean }): {
+export function startCrewWatch(options: {
+  isolated?: boolean;
+  /** Where Windows' crew job saves its task jobs for the next run (./windowsCrew.ts). */
+  crewFile: string;
+}): {
   crew: () => LoadSnapshot["crew"];
   ceiling: () => number | undefined;
 } {
   const none = { crew: () => undefined, ceiling: () => undefined };
   if (options.isolated) return none;
-  if (hostPlatform() === "win32") return startWindowsCrew() ?? none;
+  if (hostPlatform() === "win32") return startWindowsCrew(options.crewFile) ?? none;
   void startCrewGroups();
   const watch = new CrewMemory();
   watch.start();
