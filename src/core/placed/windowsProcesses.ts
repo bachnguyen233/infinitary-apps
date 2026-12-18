@@ -705,7 +705,12 @@ function associate(job: Handle, port: Handle | null, key: number): boolean {
  * reading it, and from Windows 8 lets a null port take the first away.
  */
 function reassociate(job: Handle, port: Handle, key: number): boolean {
-  return associate(job, port, key) || (associate(job, null, key) && associate(job, port, key));
+  const first = associate(job, port, key);
+  if (first) return true;
+  const cleared = associate(job, null, key);
+  const second = cleared && associate(job, port, key);
+  console.error(`[diagnostic] reassociate key ${key}: first ${first}, cleared ${cleared}, second ${second}`);
+  return second;
 }
 
 /** Holds the job's programs together to `bytes` of private memory. */
@@ -803,6 +808,7 @@ export class WindowsJobs {
   private holdCrew(job: Handle, ceilingBytes: number, reopened: boolean): boolean {
     const native = system();
     const port = native.createPort(-1, null, 0, 1);
+    console.error(`[diagnostic] holdCrew reopened ${reopened}: port ${Boolean(port)}`);
     if (!port || !reassociate(job, port, CREW_KEY) || !limitJobMemory(job, ceilingBytes)) {
       if (port) native.closeHandle(port);
       native.closeHandle(job);
