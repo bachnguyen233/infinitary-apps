@@ -1,5 +1,8 @@
+import { mkdtempSync, rmSync, writeFileSync } from "node:fs";
+import { tmpdir } from "node:os";
+import { join } from "node:path";
 import { describe, expect, it } from "vitest";
-import { appProcesses, WindowsCrew, type WindowsCrewHost } from "./windowsCrew";
+import { appProcesses, savedTasks, WindowsCrew, type WindowsCrewHost } from "./windowsCrew";
 import type { CrewTask, SavedCrewTask } from "./windowsProcesses";
 
 /**
@@ -181,6 +184,24 @@ describe("the crew job after an app restart", () => {
     crew.look();
 
     expect(state.writes).toEqual([[HOG_SAVED], []]);
+  });
+});
+
+describe("the saved task jobs file", () => {
+  it("gives the next run back what this run saved, and none from a file it cannot read", () => {
+    const folder = mkdtempSync(join(tmpdir(), "windows-crew-"));
+    try {
+      const file = join(folder, "load", "crew-jobs.json");
+      expect(savedTasks(file).read()).toEqual([]);
+
+      savedTasks(file).write([HOG_SAVED]);
+      expect(savedTasks(file).read()).toEqual([HOG_SAVED]);
+
+      writeFileSync(file, '[{"pid":7120}]');
+      expect(savedTasks(file).read()).toEqual([]);
+    } finally {
+      rmSync(folder, { recursive: true, force: true });
+    }
   });
 });
 
