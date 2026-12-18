@@ -59,7 +59,7 @@ const PROCESS_SUSPEND_RESUME = 0x0800;
 const PROCESS_QUERY_LIMITED_INFORMATION = 0x1000;
 /** `JOB_OBJECT_TERMINATE`, so a task can cancel its own run's job. */
 const JOB_OBJECT_TERMINATE = 0x0008;
-/** `JOB_OBJECT_QUERY`: all a program in a heavy run's job gets with the handle that keeps its name. */
+/** `JOB_OBJECT_QUERY`: all a program in a heavy run's, a task program's or the crew job gets with the handle that keeps its name. */
 const JOB_OBJECT_QUERY = 0x0004;
 /** `JOB_OBJECT_QUERY | JOB_OBJECT_ASSIGN_PROCESS | JOB_OBJECT_SET_ATTRIBUTES | JOB_OBJECT_TERMINATE`. */
 const JOB_ACCESS = JOB_OBJECT_QUERY | 0x0001 | 0x0010 | JOB_OBJECT_TERMINATE;
@@ -691,12 +691,21 @@ function joinStarted(job: Handle, leader: number): void {
 /** The task a task program's job runs for, and the words that name the program where the app has them. */
 export type CrewTask = { owner: string; label?: string };
 
-/** Points the job's messages at the port under `key`. */
-function associate(job: Handle, port: Handle, key: number): boolean {
+/** Points the job's messages at the port under `key`; a null port takes the job's port away. */
+function associate(job: Handle, port: Handle | null, key: number): boolean {
   const info = Buffer.alloc(JOB_COMPLETION_PORT_BYTES);
   info.writeBigUInt64LE(BigInt(key), 0);
-  info.writeBigUInt64LE(BigInt(koffi.address(port)), 8);
+  info.writeBigUInt64LE(port ? BigInt(koffi.address(port)) : 0n, 8);
   return system().setJob(job, JOB_COMPLETION_PORT, info, info.length) !== 0;
+}
+
+/**
+ * Points a job an earlier run of the app made at this run's port. Windows
+ * refuses a second port while the job keeps the first, even with no program
+ * reading it, and from Windows 8 lets a null port take the first away.
+ */
+function reassociate(job: Handle, port: Handle, key: number): boolean {
+  return associate(job, port, key) || (associate(job, null, key) && associate(job, port, key));
 }
 
 /** Holds the job's programs together to `bytes` of private memory. */
@@ -729,9 +738,10 @@ function jobMembers(job: Handle): number[] | null {
  * job starts is in the job too, after the program that started it ends; no
  * program in it may leave, since Git Bash's programs leave every job that
  * lets them. A job is named after its leader's number and birth (`jobName`),
- * so the app finds a heavy run's job again after it restarts (`adopt`).
- * Windows drops a job's name once no program holds a handle to it, even
- * while programs are still in it, so each program in a heavy run's job is
+ * so the app finds a heavy run's or a task program's job again after it
+ * restarts (`adopt`, `adoptCrewTask`). Windows drops a job's name once no
+ * program holds a handle to it, even while programs are still in it, so
+ * each program in a heavy run's job, a task program's job or the crew job is
  * handed one (`handOut`). A program's own job sets no limit: nothing in it
  * is slowed, capped or ended for being in it, until the app ends its
  * programs (`end`, `stop`).
@@ -746,9 +756,9 @@ function jobMembers(job: Handle): number[] | null {
  */
 export class WindowsJobs {
   /**
-   * Each kept job by its leader; `given`, on a heavy run's job alone, holds
-   * the numbers of the programs in it this app handed a handle to, each
-   * forgotten once the job no longer lists it.
+   * Each kept job by its leader; `given`, on a heavy run's or a task
+   * program's job, holds the numbers of the programs in it this app handed a
+   * handle to, each forgotten once the job no longer lists it.
    */
   private readonly jobs = new Map<
     number,
@@ -767,29 +777,39 @@ export class WindowsJobs {
    * again. A crew job by `name` that an earlier run of the app left, while a
    * program it holds still runs, is reopened instead: its programs and the
    * new ones share the one limit, and its refusals come to this run's port,
-   * which replaces the earlier run's. False where Windows would not make or
-   * limit it: task programs then lead their own jobs alone, as before.
+   * which replaces the earlier run's. A found job that will not take this
+   * run's port or limit is left, and a new crew job without its name holds
+   * the new task programs, so this run keeps a limit. False where Windows
+   * would not make or limit one: task programs then lead their own jobs
+   * alone, as before.
    */
   openCrew(ceilingBytes: number, name?: string): boolean {
     try {
       const native = system();
       if (!this.crew) {
         const left = name ? native.openJob(JOB_ACCESS, 0, name) : null;
-        const job = left || native.createJob(null, (name ?? null) as unknown as string);
-        if (!job) return false;
-        const port = native.createPort(-1, null, 0, 1);
-        if (!port || !associate(job, port, CREW_KEY) || !limitJobMemory(job, ceilingBytes)) {
-          if (port) native.closeHandle(port);
-          native.closeHandle(job);
-          return false;
-        }
-        this.crew = { job, port, given: new Set(), reopened: Boolean(left) };
-        return true;
+        if (left && this.holdCrew(left, ceilingBytes, true)) return true;
+        // Making a job by a name already taken opens that job, so the new one goes unnamed.
+        const job = native.createJob(null, (left ? null : (name ?? null)) as unknown as string);
+        return Boolean(job) && this.holdCrew(job, ceilingBytes, false);
       }
       return limitJobMemory(this.crew.job, ceilingBytes);
     } catch {
       return false;
     }
+  }
+
+  /** Keeps `job` as the crew job when it takes a new port and the limit; closes it otherwise. */
+  private holdCrew(job: Handle, ceilingBytes: number, reopened: boolean): boolean {
+    const native = system();
+    const port = native.createPort(-1, null, 0, 1);
+    if (!port || !reassociate(job, port, CREW_KEY) || !limitJobMemory(job, ceilingBytes)) {
+      if (port) native.closeHandle(port);
+      native.closeHandle(job);
+      return false;
+    }
+    this.crew = { job, port, given: new Set(), reopened };
+    return true;
   }
 
   /** Whether the crew job is one an earlier run of the app left. */
@@ -807,7 +827,7 @@ export class WindowsJobs {
     const crew = this.crew;
     if (!crew || !this.adopt(saved.pid, saved.started)) return false;
     const held = this.jobs.get(saved.pid);
-    if (!held || !associate(held.handle, crew.port, saved.pid)) return false;
+    if (!held || !reassociate(held.handle, crew.port, saved.pid)) return false;
     this.tasks.set(saved.pid, {
       owner: saved.owner,
       ...(saved.label === undefined ? {} : { label: saved.label }),
@@ -948,8 +968,9 @@ export class WindowsJobs {
   }
 
   /**
-   * Keep a heavy run's job findable after the app exits, finding it first
-   * when the app made it before it restarted, while a program is still in it.
+   * Keep a heavy run's or a task program's job findable after the app exits,
+   * finding it first when the app made it before it restarted, while a
+   * program is still in it.
    */
   adopt(pid: number, started: string): boolean {
     let held = this.jobs.get(pid);
