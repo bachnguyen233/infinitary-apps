@@ -705,11 +705,17 @@ function associate(job: Handle, port: Handle | null, key: number): boolean {
  * reading it, and from Windows 8 lets a null port take the first away.
  */
 function reassociate(job: Handle, port: Handle, key: number): boolean {
+  const lastError = koffi.load("kernel32.dll").func("uint32_t __stdcall GetLastError()");
   const first = associate(job, port, key);
+  const firstError = lastError();
   if (first) return true;
   const cleared = associate(job, null, key);
-  const second = cleared && associate(job, port, key);
-  console.error(`[diagnostic] reassociate key ${key}: first ${first}, cleared ${cleared}, second ${second}`);
+  const clearedError = lastError();
+  const second = associate(job, port, key);
+  const secondError = lastError();
+  console.error(
+    `[diagnostic] reassociate key ${key}: first ${first} (${firstError}), cleared ${cleared} (${clearedError}), second ${second} (${secondError})`,
+  );
   return second;
 }
 
@@ -794,6 +800,12 @@ export class WindowsJobs {
       if (!this.crew) {
         const left = name ? native.openJob(JOB_ACCESS, 0, name) : null;
         if (left && this.holdCrew(left, ceilingBytes, true)) return true;
+        if (name) {
+          // Diagnostic: the same with every access right a job has.
+          const all = native.openJob(0x1f001f, 0, name);
+          console.error(`[diagnostic] all-access open ${Boolean(all)}`);
+          if (all && this.holdCrew(all, ceilingBytes, true)) return true;
+        }
         // Making a job by a name already taken opens that job, so the new one goes unnamed.
         const job = native.createJob(null, (left ? null : (name ?? null)) as unknown as string);
         return Boolean(job) && this.holdCrew(job, ceilingBytes, false);
